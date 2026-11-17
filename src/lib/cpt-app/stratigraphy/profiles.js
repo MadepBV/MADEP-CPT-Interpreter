@@ -75,12 +75,21 @@ function snapshotLayer(layer, layerIdx, elev) {
 /**
  * Build the engine input from the project.
  *
+ * @param {object} project
+ * @param {{chainage?: Map<number, number>, include?: Set<number>}} [options]
+ *   Optional, for a section along an explicitly given line (headless `doorsnede`,
+ *   src/lib/cpt-app/site/). `include` keeps only those CPT indices (the others are
+ *   skipped silently — the caller reports why). `chainage` gives the distance along
+ *   the line per CPT index; it replaces the least-squares projection and is NOT
+ *   re-normalised to start at 0 (it already counts from the line's first point).
+ *   Without `options` the result is exactly the historical one.
  * @returns {{ cpts: Array<{cptIdx:number, id:string, elev:number, dist:number,
  *             toeTaw:number, layers:Array}>, excluded: Array<{id:string, reason:string}>,
  *             fingerprint: string } }
  *   cpts are sorted by chainage; layers top→bottom in TAW.
  */
-export function buildProfiles(project) {
+export function buildProfiles(project, options) {
+  if (options) return buildProfilesAlong(project, options);
   const eligible = [];
   const excluded = [];
   project.cpts.forEach((cpt, cptIdx) => {
@@ -108,6 +117,54 @@ export function buildProfiles(project) {
 
   // Normalise chainage to start at 0 for display and export.
   const d0 = cpts.length ? cpts[0].dist : 0;
+  cpts.forEach((c) => {
+    c.dist = +(c.dist - d0).toFixed(3);
+  });
+
+  return { cpts, excluded, fingerprint: profilesFingerprint(cpts) };
+}
+
+/* buildProfiles with options: same eligibility, same profile shape, same fingerprint
+   format; only the CPT set and the chainage source differ. */
+function buildProfilesAlong(project, { chainage = null, include = null }) {
+  const eligible = [];
+  const excluded = [];
+  project.cpts.forEach((cpt, cptIdx) => {
+    if (include && !include.has(cptIdx)) return;
+    if (cpt.elev == null) {
+      excluded.push({ id: cpt.id, reason: 'geen bevestigde maaiveldhoogte (m TAW)' });
+    } else if (!cpt.layers.length) {
+      excluded.push({ id: cpt.id, reason: 'geen laagindeling (doorloop Stage 1–3)' });
+    } else {
+      eligible.push({ cpt, cptIdx });
+    }
+  });
+
+  let dists;
+  if (chainage) {
+    dists = eligible.map(({ cpt, cptIdx }) => {
+      const d = chainage.get(cptIdx);
+      if (!Number.isFinite(d)) throw new Error(`buildProfiles: no chainage for CPT ${cpt.id} (index ${cptIdx})`);
+      return d;
+    });
+  } else {
+    dists = projectOntoSectionLine(eligible.map(({ cpt }) => cpt));
+  }
+  const cpts = eligible
+    .map(({ cpt, cptIdx }, i) => ({
+      cptIdx,
+      id: cpt.id,
+      elev: cpt.elev,
+      wt: cpt.wt ?? null,
+      dist: dists[i],
+      toeTaw: +(cpt.elev - (cpt.data[cpt.data.length - 1]?.z ?? cpt.layers[cpt.layers.length - 1].bot)).toFixed(3),
+      layers: cpt.layers.map((l, li) => snapshotLayer(l, li, cpt.elev))
+    }))
+    .sort((a, b) => a.dist - b.dist);
+
+  // Explicit chainage counts from the line's first point and is kept; the
+  // least-squares projection is normalised to start at 0 as above.
+  const d0 = !chainage && cpts.length ? cpts[0].dist : 0;
   cpts.forEach((c) => {
     c.dist = +(c.dist - d0).toFixed(3);
   });
