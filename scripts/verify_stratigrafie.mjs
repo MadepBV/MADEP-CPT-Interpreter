@@ -188,6 +188,51 @@ console.log('\n[4b] SOILIN m (ČSN 73 1001) and the m_soilin edit');
   check('methods: SOILIN m labelled CZ, HS m labelled NL', base.doc.methoden.stijfheid.m.land === 'CZ' && base.doc.methoden.stijfheid.m_HS.land === 'NL' && base.doc.methoden.stijfheid.E_def.land === 'CZ');
 }
 
+// ── [4c] CPTs supplied by a caller, with the engineer's units ─────────────────────────────────
+console.log('\n[4c] supplied CPTs (method aangeleverd) and the units of --ingrepen eenheden');
+{
+  const data = (end) => Array.from({ length: Math.round(end / 0.2) }, (_, i) => ({ z: +(0.2 * (i + 1)).toFixed(1), qc: i < 10 ? 1 + 0.1 * (i % 3) : 6 }));
+  const lay = (top, bot, type, subtype, extra = {}) => ({ top, bot, type, subtype, avgQc: null, avgRf: null, avgFs: null, g: 18, gs: 19, phi: 25, c: 2, cu: 0, ...extra });
+  const cpt = (id, x, layers) => ({ id, x, y: 0, elev: 10, wt: 1.5, method: 'aangeleverd', paramMethod: 'aangeleverd', data: data(6), layers });
+  const snap = (cpts) =>
+    new TextEncoder().encode(JSON.stringify({ kind: 'madep-cp/project', version: 1, savedAt: '', appVersion: 'civiel', project: { name: 'aangeleverd', cpts } }));
+  const A = cpt('K1', 0, [lay(0, 2, 'Clay', 'klei, matig vast'), lay(2, 6, 'Sand', 'zand, matig')]);
+  const B = cpt('K2', 20, [lay(0, 1, 'Clay', 'klei, matig vast'), lay(1, 2.4, 'Clay', 'klei, vast', { avgQc: 1.5 }), lay(2.4, 6, 'Sand', 'zand, matig')]);
+  const pos = { K1: { x: 0, y: 0, maaiveld: 10, grondwater: 1.5 }, K2: { x: 20, y: 0, maaiveld: 10, grondwater: 1.5 } };
+  const eenheden = [
+    { naam: 'Klei', leden: [{ cpt: 'K1', laag: 1 }, { cpt: 'K2', laag: 1 }, { cpt: 'K2', laag: 2 }] },
+    { naam: 'Zand', leden: [{ cpt: 'K1', laag: 2 }, { cpt: 'K2', laag: 3 }] }
+  ];
+  const r = run({ snapshotBytes: snap([A, B]), posities: pos, ingrepen: { eenheden } });
+  check('basis "ingrepen", manual, the given units in the given order', r.doc.basis === 'ingrepen' && r.doc.handmatig && r.doc.eenheden.map((e) => `${e.id}:${e.naam}`).join() === 'U1:Klei,U2:Zand');
+  check('members as given', r.doc.eenheden[0].leden.map((l) => `${l.cpt_id}/${l.laag}`).join() === 'K1/1,K2/1,K2/2');
+  const mean = (lo, hi) => {
+    const v = data(6).filter((d) => (lo === 0 ? d.z >= lo : d.z > lo) && d.z <= hi).map((d) => d.qc);
+    return +(v.reduce((a, b) => a + b, 0) / v.length).toFixed(3);
+  };
+  check('a layer without qc gets the mean of its readings, stated as an assumption', r.doc.aannames.some((x) => x.includes('qc per laag zonder opgegeven waarde (4)')));
+  check('the supplied method is reported as the caller’s, not as an unknown method', r.doc.waarschuwingen.some((w) => w.code === 'METHODE_AANGELEVERD') && !r.doc.waarschuwingen.some((w) => w.code === 'METHODE_LAND'));
+  check('no correlation assumption when the units are given', !r.doc.aannames.some((a) => a.startsWith('Correlatie (madep-cp)')));
+  // the mean qc of K1 layer 1 enters E_oed,i: compare against a run with the same value given explicitly
+  const A2 = cpt('K1', 0, [lay(0, 2, 'Clay', 'klei, matig vast', { avgQc: mean(0, 2) }), lay(2, 6, 'Sand', 'zand, matig', { avgQc: mean(2, 6) })]);
+  const B2 = cpt('K2', 20, [lay(0, 1, 'Clay', 'klei, matig vast', { avgQc: mean(0, 1) }), lay(1, 2.4, 'Clay', 'klei, vast', { avgQc: 1.5 }), lay(2.4, 6, 'Sand', 'zand, matig', { avgQc: mean(2.4, 6) })]);
+  const r2 = run({ snapshotBytes: snap([A2, B2]), posities: pos, ingrepen: { eenheden } });
+  check('computed qc = the explicit mean (same E_def)', r2.doc.eenheden.every((e, k) => e.soilin.E_def_MPa === r.doc.eenheden[k].soilin.E_def_MPa));
+  const refuse = (cpts, ing, code, label) => {
+    const x = refusalOf({ snapshotBytes: snap(cpts), posities: pos, ingrepen: ing });
+    check(label, x?.code === code, x ? `${x.code}: ${x.message} ${x.reasons}` : 'no refusal');
+  };
+  refuse([A, B], { eenheden: [eenheden[0], { naam: 'Zand', leden: [{ cpt: 'K1', laag: 2 }] }] }, 'INGREPEN_ONGELDIG', 'a layer in no unit is refused');
+  refuse([A, B], { eenheden: [eenheden[0], { naam: 'Zand', leden: [{ cpt: 'K1', laag: 2 }, { cpt: 'K2', laag: 3 }, { cpt: 'K2', laag: 2 }] }] }, 'INGREPEN_ONGELDIG', 'a layer in two units is refused');
+  refuse([A, B], { eenheden: [eenheden[1], eenheden[0]] }, 'EENHEDEN_VOLGORDE', 'units given bottom-up are refused');
+  refuse([A, B], { instellingen: { minMatch: 0.5 }, eenheden }, 'INGREPEN_ONGELDIG', 'minMatch next to units is refused');
+  refuse([cpt('K1', 0, [lay(0, 2, 'klei', ''), lay(2, 6, 'Sand', 'zand, matig')]), B], { eenheden }, 'GEGEVEN_ONGELDIG', 'a soil type that is no madep-cp class is refused');
+  refuse([cpt('K1', 0, [lay(0, 2, 'Clay', 'klei,vast'), lay(2, 6, 'Sand', 'zand, matig')]), B], { eenheden }, 'GEGEVEN_ONGELDIG', 'a subtype outside Tabel 3 is refused');
+  refuse([cpt('K1', 0, [lay(0, 2, 'Clay', ''), lay(2.5, 6, 'Sand', '')]), B], { eenheden }, 'GEGEVEN_ONGELDIG', 'a gap between layers is refused');
+  const auto = run({ snapshotBytes: snap([A, B]), posities: pos });
+  check('without units: madep-cp correlates the supplied layers', auto.doc.basis === 'automatisch' && auto.doc.eenheden.length >= 2);
+}
+
 // ── [5] CLI ───────────────────────────────────────────────────────────────────────────────────
 console.log('\n[5] CLI: files, exit codes, determinism');
 {

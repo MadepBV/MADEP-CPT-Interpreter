@@ -17,6 +17,8 @@
 //   layer parameters (`cpt.paramMethod`)
 //     sb260          Tabel 3 catalogue                BE   (see below)
 //     def            generic "DEF tabel" by CPT type  onbekend (origin not documented in madep-cp)
+//   both
+//     aangeleverd    supplied by the caller           onbekend here; the caller holds method and land
 //
 // Tabel 3 (src/lib/cpt-app/eurocode-tabel3.js, headed "NEN / Eurocode 7 Tabel 3" in the code):
 // established by the civiel lead with the user (2026-11-17) as Tabel 3 of the Buildwise guideline
@@ -33,6 +35,10 @@
 
 import { CAT } from '../eurocode-tabel3.js';
 
+/** Method id of CPTs whose layers, soil types and parameters a caller supplies (e.g. civiel's
+    confirmed interpretation): the method and its land are the caller's, not madep-cp's. */
+export const SUPPLIED = 'aangeleverd';
+
 const TABEL3 = {
   land: 'BE',
   bron: 'buildwise-ec7-beschoeiingen-2022, Tabel 3',
@@ -45,12 +51,14 @@ export const CLASSIFICATION_METHODS = {
   robertson2016: { land: 'INT', naam: 'Robertson (2016)' },
   cur3: { land: 'NL', naam: 'CUR 3 layers' },
   nen6740: { land: 'NL', naam: 'NEN 6740' },
-  sb260: { ...TABEL3, naam: 'Tabel 3 (Buildwise 2022 / NBN EN 1997-1 ANB:2022)' }
+  sb260: { ...TABEL3, naam: 'Tabel 3 (Buildwise 2022 / NBN EN 1997-1 ANB:2022)' },
+  [SUPPLIED]: { land: 'onbekend', naam: 'aangeleverd door de aanroeper (methode en land bij de aanroeper)' }
 };
 
 export const PARAMETER_METHODS = {
   sb260: { ...TABEL3, naam: 'Tabel 3 (Buildwise 2022 / NBN EN 1997-1 ANB:2022)' },
-  def: { land: 'onbekend', naam: 'DEF-tabel (herkomst niet vastgesteld)' }
+  def: { land: 'onbekend', naam: 'DEF-tabel (herkomst niet vastgesteld)' },
+  [SUPPLIED]: { land: 'onbekend', naam: 'aangeleverd door de aanroeper (methode en land bij de aanroeper)' }
 };
 
 function describeMethod(table, id) {
@@ -119,6 +127,10 @@ export function methodsOfSelection(cpts, order, units) {
   const cls = methodsOf('method', classificationMethod);
   const par = methodsOf('paramMethod', parameterMethod);
   [...cls.map((x) => ({ ...x, kind: 'classificatie' })), ...par.map((x) => ({ ...x, kind: 'parameters' }))].forEach(({ m, cpts: ids, kind }) => {
+    if (m.id === SUPPLIED) {
+      push('METHODE_AANGELEVERD', `${kind} ${m.id} (${ids.join(', ')}): aangeleverd door de aanroeper; methode, land en bron staan bij de aanroeper.`);
+      return;
+    }
     if (m.land === 'BE') {
       if (m.verificatie) {
         push(

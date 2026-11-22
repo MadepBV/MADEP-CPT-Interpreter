@@ -20,7 +20,11 @@
 //     over to confirmed positions when only the chainage changed; a stale interpretation with the
 //     engineer's edits is never dropped silently (STRATIGRAFIE_VEROUDERD unless --opnieuw);
 //   - the edits file: the store's own operations (assignMember, mergeUnits, renameUnit,
-//     setUnitSoilinM) and settings, replayed in order;
+//     setUnitSoilinM) and settings, replayed in order; or the units themselves (`eenheden`, the
+//     engineer's correlation: no automatic correlation, the given order kept);
+//   - CPTs supplied by a caller (`method` and `paramMethod` = 'aangeleverd': layers, soil types and
+//     parameters of the caller's confirmed interpretation): their soil types are checked against
+//     madep-cp's classes and a missing layer qc is the mean of the readings, as Stage 3 computes it;
 //   - stratigrafie.json: units, members, SOILIN rows with the reason of each 0.01 m row,
 //     methods with their land, assumptions and warnings, hashes of every file.
 
@@ -38,6 +42,9 @@ import { restoreProject, unitOutId } from '../site/section.js';
 import { methodsOfSelection } from './methods.js';
 import { renderSoilinHtml } from './soilin-html.js';
 import { CSN_M_VALUES } from '../stratigraphy/soilin-m.js';
+import { DEF } from '../model-params/soil-defaults.js';
+import { CAT } from '../eurocode-tabel3.js';
+import { SUPPLIED } from './methods.js';
 import { Refusal, nl } from './refusal.js';
 import { canonicalJson, r3, sha256Hex } from './json.js';
 
@@ -99,9 +106,9 @@ function checkPosities(posities, ids, chosen) {
 }
 
 function checkIngrepen(ingrepen) {
-  if (!isObj(ingrepen)) throw new Refusal('--ingrepen moet een JSON-object {"instellingen": {…}, "stappen": […]} zijn');
+  if (!isObj(ingrepen)) throw new Refusal('--ingrepen moet een JSON-object {"instellingen": {…}, "eenheden": […], "stappen": […]} zijn');
   const bad = [];
-  const extra = Object.keys(ingrepen).filter((k) => !['instellingen', 'stappen'].includes(k));
+  const extra = Object.keys(ingrepen).filter((k) => !['instellingen', 'eenheden', 'stappen'].includes(k));
   if (extra.length) bad.push(`onbekende sleutel(s): ${extra.join(', ')}`);
   const inst = ingrepen.instellingen;
   if (inst != null) {
@@ -114,6 +121,28 @@ function checkIngrepen(ingrepen) {
       }
       if (inst.karakteristiek != null && !['wmean', 'min'].includes(inst.karakteristiek)) bad.push('instellingen.karakteristiek moet "wmean" of "min" zijn');
     }
+  }
+  if (ingrepen.eenheden != null) {
+    if (!Array.isArray(ingrepen.eenheden) || !ingrepen.eenheden.length) bad.push('eenheden moet een niet-lege lijst zijn (van boven naar onder)');
+    else
+      ingrepen.eenheden.forEach((e, n) => {
+        const where = `eenheden[${n}]`;
+        if (!isObj(e)) {
+          bad.push(`${where}: geen object`);
+          return;
+        }
+        const ex = Object.keys(e).filter((k) => !['naam', 'leden'].includes(k));
+        if (ex.length) bad.push(`${where}: onbekende sleutel(s) ${ex.join(', ')}`);
+        if (e.naam != null && typeof e.naam !== 'string') bad.push(`${where}: naam is tekst`);
+        if (!Array.isArray(e.leden) || !e.leden.length) bad.push(`${where}: leden moet een niet-lege lijst zijn`);
+        else
+          e.leden.forEach((l, k) => {
+            if (!isObj(l) || Object.keys(l).some((x) => !['cpt', 'laag'].includes(x)) || typeof l.cpt !== 'string' || !(Number.isInteger(l.laag) && l.laag >= 1)) {
+              bad.push(`${where}.leden[${k}]: {"cpt": "<id>", "laag": <nummer ≥ 1>}`);
+            }
+          });
+      });
+    if (ingrepen.instellingen?.minMatch != null) bad.push('instellingen.minMatch heeft geen betekenis naast eenheden (geen automatische correlatie)');
   }
   const steps = ingrepen.stappen ?? [];
   if (!Array.isArray(steps)) bad.push('stappen moet een lijst zijn');
@@ -276,7 +305,40 @@ export function buildStratigraphy({
     if (!chosen.includes(i)) c.layers = [];
   });
 
-  // ── interpretation: saved, carried over, or recomputed ──
+  // ── CPTs supplied by the caller: soil classes checked, a missing layer qc from the readings ──
+  const supplied = chosen.filter((i) => working.cpts[i].method === SUPPLIED || working.cpts[i].paramMethod === SUPPLIED);
+  if (supplied.length) {
+    const subtypes = new Set(CAT.map((r) => r.subtype));
+    const wrong = [];
+    let fromReadings = 0;
+    supplied.forEach((i) => {
+      const c = working.cpts[i];
+      c.layers.forEach((l, k) => {
+        const where = `${c.id} laag ${k + 1}`;
+        if (!Object.prototype.hasOwnProperty.call(DEF, l.type)) wrong.push(`${where}: grondtype ${JSON.stringify(l.type)} is geen klasse van madep-cp (${Object.keys(DEF).join(', ')})`);
+        if (l.subtype && !subtypes.has(l.subtype)) wrong.push(`${where}: subtype ${JSON.stringify(l.subtype)} staat niet in Tabel 3 van madep-cp`);
+        if (!finite(l.top) || !finite(l.bot) || l.bot <= l.top) wrong.push(`${where}: top en bot (m onder maaiveld) met bot > top`);
+        else if (k > 0 && Math.abs(l.top - c.layers[k - 1].bot) > 1e-6) wrong.push(`${where}: sluit niet aan op de laag erboven`);
+        if (l.avgQc == null && finite(l.top) && finite(l.bot)) {
+          // Stage 3 (layers/segments.js segmentSummary): mean of the readings with qc > 0,02 MPa.
+          const rows = c.data.filter((r) => finite(r.z) && finite(r.qc) && (k === 0 ? r.z >= l.top : r.z > l.top) && r.z <= l.bot);
+          const used = rows.filter((r) => r.qc > 0.02).length ? rows.filter((r) => r.qc > 0.02) : rows;
+          if (!used.length) wrong.push(`${where}: geen meting tussen ${nl(l.top, 2)} en ${nl(l.bot, 2)} m en geen qc opgegeven`);
+          else {
+            l.avgQc = +(used.reduce((sum, r) => sum + r.qc, 0) / used.length).toFixed(3);
+            fromReadings += 1;
+          }
+        }
+        l.ovr = isObj(l.ovr) ? l.ovr : {};
+      });
+    });
+    if (wrong.length) throw new Refusal('aangeleverde laagindeling ongeldig', wrong, 'GEGEVEN_ONGELDIG');
+    aannames.push(
+      `Laagindeling, grondsoort en parameters van ${supplied.map((i) => working.cpts[i].id).join(', ')} aangeleverd door de aanroeper (bevestigde interpretatie); madep-cp leidt er enkel de stijfheid voor SOILIN uit af${fromReadings ? `. qc per laag zonder opgegeven waarde (${fromReadings}): gemiddelde van de metingen met qc > 0,02 MPa in de laag, zoals Stage 3` : ''}.`
+    );
+  }
+
+  // ── interpretation: the engineer's units, saved, carried over, or recomputed ──
   const store = createStratigraphyStore({ getProject: () => working, layerParamsFor });
   const savedRaw = original.stratigraphy;
   const saved = savedRaw && savedRaw.version === STATE_VERSION && savedRaw.result ? savedRaw : null;
@@ -284,9 +346,40 @@ export function buildStratigraphy({
   const inst = ingrepen?.instellingen || {};
   const profiles = buildProfiles(working);
   let basis;
-  let mustRun = !saved;
+  let mustRun = !saved && !ingrepen?.eenheden;
   const staleReasons = [];
-  if (saved) {
+  const given = ingrepen?.eenheden ?? null;
+  if (given) {
+    // The engineer's correlation: every layer of every chosen CPT in exactly one unit.
+    const byId = new Map(profiles.cpts.map((c) => [c.id, c]));
+    const seen = new Map();
+    const bad = [];
+    const units = given.map((e, n) => {
+      const members = [];
+      e.leden.forEach((l) => {
+        const pc = byId.get(l.cpt);
+        if (!pc) bad.push(`eenheden[${n}]: sondering ${l.cpt} doet niet mee`);
+        else if (l.laag > pc.layers.length) bad.push(`eenheden[${n}]: ${l.cpt} heeft ${pc.layers.length} lagen, geen laag ${l.laag}`);
+        else {
+          const key = `${l.cpt}:${l.laag}`;
+          if (seen.has(key)) bad.push(`${l.cpt} laag ${l.laag} staat in eenheden[${seen.get(key)}] en eenheden[${n}]`);
+          seen.set(key, n);
+          members.push({ cptIdx: pc.cptIdx, layerIdx: l.laag - 1 });
+        }
+      });
+      members.sort((a, b) => a.cptIdx - b.cptIdx || a.layerIdx - b.layerIdx);
+      return { id: `u${n + 1}`, name: e.naam ? String(e.naam).trim() || null : null, members };
+    });
+    profiles.cpts.forEach((c) =>
+      c.layers.forEach((l) => {
+        if (!seen.has(`${c.id}:${l.layerIdx + 1}`)) bad.push(`${c.id} laag ${l.layerIdx + 1} staat in geen eenheid`);
+      })
+    );
+    if (bad.length) throw new Refusal('--ingrepen eenheden: elke laag van elke gekozen sondering hoort in precies één eenheid', bad, 'INGREPEN_ONGELDIG');
+    st.result = { fingerprint: profiles.fingerprint, nextUnitSeq: units.length + 1, manual: true, units };
+    basis = 'ingrepen';
+    if (saved) aannames.push('De stratigrafie van de snapshot is niet gebruikt: de eenheden komen uit --ingrepen.');
+  } else if (saved) {
     if (saved.result.fingerprint === profiles.fingerprint) {
       basis = 'snapshot';
     } else {
@@ -359,15 +452,30 @@ export function buildStratigraphy({
 
   const d = store.derived();
   if (d.stale || !d.units.length) throw new Error('stratigrafie: geen verse eenheden na de correlatie');
+  if (given) {
+    // SOILIN takes the units in madep-cp's order (by mean elevation); it must be the given one.
+    const order = d.units.map((u) => Number(u.id.slice(1)) - 1);
+    if (order.some((v, k) => v !== k)) {
+      throw new Refusal(
+        '--ingrepen eenheden: de volgorde van boven naar onder volgens het gemiddelde peil van de eenheden verschilt van de opgegeven volgorde',
+        [`opgegeven: ${given.map((e, k) => e.naam || `U${k + 1}`).join(', ')}`, `volgens het peil: ${order.map((k) => given[k].naam || `U${k + 1}`).join(', ')}`],
+        'EENHEDEN_VOLGORDE'
+      );
+    }
+  }
   const handmatig = !!st.result.manual;
   aannames.push(
-    basis === 'snapshot'
+    basis === 'ingrepen'
+      ? `Eenheden van de ingenieur uit --ingrepen (${given.length}, van boven naar onder), zonder automatische correlatie${steps.length ? `, gevolgd door ${steps.length} ingreep/ingrepen` : ''}.`
+      : basis === 'snapshot'
       ? `Eenheden uit de stratigrafie van de snapshot${saved.result.manual ? ' (met de ingrepen van de ingenieur)' : ' (automatische correlatie)'}${steps.length ? `, gevolgd door ${steps.length} ingreep/ingrepen uit --ingrepen` : ''}.`
       : `Eenheden uit de automatische correlatie van madep-cp${steps.length ? `, gevolgd door ${steps.length} ingreep/ingrepen uit --ingrepen` : ''}.`
   );
-  aannames.push(
-    `Correlatie (madep-cp): ordebewarende uitlijning tussen naburige sonderingen langs de kleinstekwadratenlijn door de sonderingen, minMatch ${nl(d.settings.minMatch, 2)}; eenheden geordend op diktegewogen gemiddeld peil.`
-  );
+  if (basis !== 'ingrepen') {
+    aannames.push(
+      `Correlatie (madep-cp): ordebewarende uitlijning tussen naburige sonderingen langs de kleinstekwadratenlijn door de sonderingen, minMatch ${nl(d.settings.minMatch, 2)}; eenheden geordend op diktegewogen gemiddeld peil.`
+    );
+  }
   aannames.push(
     d.settings.characteristic === 'min'
       ? "Parameters per eenheid: φ', c' en cu = kleinste waarde over de leden (ondergrens); γ, γsat en de stijfheid = diktegewogen gemiddelde."
@@ -426,7 +534,10 @@ export function buildStratigraphy({
     'SOILIN_STIJFHEID',
     'SOILIN-stijfheid: E_def = β·E_oed,i met β = 1 − 2ν²/(1 − ν) volgt de ČSN 73 1001-conventie [CZ] en E_oed,i = α·qc met α volgens SB260-21-6.4.10; geen van beide is als Belgische methode vastgesteld.'
   ));
-  const mAuto = soilin.units.filter((u) => !u.mManual && u.m === 0.1).map((u) => u.letter);
+  // the SCIA layer name is the letter; a unit with its own name is named too (e.g. "D (C2)")
+  const mAuto = soilin.units
+    .filter((u) => !u.mManual && u.m === 0.1)
+    .map((u) => (!u.name || u.name.startsWith(`${u.letter} — `) || u.name === u.letter ? u.letter : `${u.letter} (${u.name})`));
   waarschuwingen.push(melding(
     'SOILIN_M',
     `m in de SOILIN-profielen is de coëfficiënt van de structurele sterkte van ČSN 73 1001 [CZ], per eenheid afgeleid uit de grondsoort, E_def en de grondwaterstand${mAuto.length ? `; eenheid ${mAuto.join(', ')}: fijne grond met E_def < 4 MPa, overconsolidatie niet aangetoond (m = 0,1)` : ''}. Rots en löss krijgen hun m enkel van de ingenieur (ingreep m_soilin).`

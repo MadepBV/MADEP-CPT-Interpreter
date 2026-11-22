@@ -144,6 +144,19 @@ unless `--opnieuw` (then a warning says the edits are not in the result). `basis
 }
 ```
 
+Instead of correlating, the units can be given (`"eenheden"`, top to bottom, the engineer's
+correlation): `[{"naam": "Leem", "leden": [{"cpt": "S1", "laag": 1}, …]}, …]`. Every layer of every
+chosen CPT belongs to exactly one unit; the order by mean elevation must be the given order
+(`EENHEDEN_VOLGORDE` otherwise); `minMatch` is refused next to it; `basis` is `ingrepen`. Steps
+(`hernoemen`, `m_soilin`, …) follow on these units.
+
+**Supplied CPTs.** A caller (civiel) can write the snapshot itself from its confirmed
+interpretation: per CPT `method` and `paramMethod` = `"aangeleverd"`, `data` [{z, qc}], `layers`
+[{top, bot, type, subtype, g, gs, phi, c, cu, avgQc?, avgRf?}] with `type` a madep-cp class and
+`subtype` empty or a Tabel 3 row (`GEGEVEN_ONGELDIG` otherwise, also for gaps between layers). A
+layer without `avgQc` gets the mean of its readings with qc > 0,02 MPa, as Stage 3. The method and
+its land stay with the caller (warning `METHODE_AANGELEVERD`, not `METHODE_LAND`).
+
 `m_soilin` sets the SOILIN coefficient m of one unit to a value of the ČSN 73 1001 table (0,1 – 0,5)
 with its reason (required); `"m": null` returns to the derived value. The derived m (per unit,
 `eenheden[].soilin.m` with `m_regel`): fine soil 0,1 when E_def < 4 MPa, else 0,2; sand and gravel
@@ -156,7 +169,7 @@ for a mixed unit. It is NOT the Hardening Soil stress exponent, which stays in `
 or units: `INGREPEN_ONGELDIG`.
 
 **Warnings** (`waarschuwingen: [{code, tekst}]`, fixed codes for the caller: `METHODE_LAND`, `TABEL3_VERIFICATIE`,
-`PARAMETERS_DEF`, `PARAMETERS_HANDMATIG`, `METHODEN_GEMENGD`, `SOILIN_STIJFHEID`, `SOILIN_M`, `EENHEID_NIET_BEREIKT`,
+`PARAMETERS_DEF`, `PARAMETERS_HANDMATIG`, `METHODEN_GEMENGD`, `METHODE_AANGELEVERD`, `SOILIN_STIJFHEID`, `SOILIN_M`, `EENHEID_NIET_BEREIKT`,
 `EENHEID_GEMENGD`, `EENHEID_NIET_AANEENGESLOTEN`, `INGREPEN_VERVALLEN`) carried in every result: the classification and parameter methods with their land (as
 `doorsnede`), the SOILIN stiffness route (E_def by the ČSN 73 1001 convention, α per
 SB260-21-6.4.10, m = the ČSN 73 1001 coefficient of structural strength, both [CZ]), the
