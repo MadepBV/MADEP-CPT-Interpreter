@@ -1,0 +1,70 @@
+{
+  "boreholes": [
+    {
+      "dist": 0,
+      "elev": 10,
+      "id": "S1",
+      "rows": [
+        {"absent":false,"thickness":1,"unit":0},
+        {"absent":false,"thickness":2,"unit":1},
+        {"absent":true,"thickness":0.01,"unit":2},
+        {"absent":false,"thickness":5,"unit":3},
+        {"absent":false,"thickness":7,"unit":4}
+      ],
+      "waterDepth": 1.2
+    },
+    {
+      "dist": 28.7,
+      "elev": 10.6,
+      "id": "S2",
+      "rows": [
+        {"absent":true,"thickness":0.01,"unit":0},
+        {"absent":false,"thickness":3,"unit":1},
+        {"absent":false,"thickness":1,"unit":2},
+        {"absent":false,"thickness":4.5,"unit":3},
+        {"absent":false,"thickness":6.5,"unit":4}
+      ],
+      "waterDepth": 1.3
+    },
+    {
+      "dist": 59.4,
+      "elev": 11,
+      "id": "S3",
+      "rows": [
+        {"absent":true,"thickness":0.01,"unit":0},
+        {"absent":false,"thickness":3.2,"unit":1},
+        {"absent":true,"thickness":0.01,"unit":2},
+        {"absent":false,"thickness":4.8,"unit":3},
+        {"absent":false,"thickness":7,"unit":4}
+      ],
+      "waterDepth": 1.4
+    },
+    {
+      "dist": 83.9,
+      "elev": 9.8,
+      "id": "S4",
+      "rows": [
+        {"absent":true,"thickness":0.01,"unit":0},
+        {"absent":false,"thickness":2.8,"unit":1},
+        {"absent":true,"thickness":0.01,"unit":2},
+        {"absent":false,"thickness":5,"unit":3},
+        {"absent":false,"thickness":7.2,"unit":4}
+      ],
+      "waterDepth": 1.5
+    }
+  ],
+  "characteristic": "wmean",
+  "generatedAt": "<masked>",
+  "kind": "soilin",
+  "project": {
+    "name": "Synthetische site"
+  },
+  "units": [
+    {"EdefMPa":1.2,"beta":0.467,"color":"#AFA9EC","gammaDry":14,"gammaSat":14,"letter":"A","m":1,"name":"A — klei, weinig vast","nu":0.4,"subtype":"klei, weinig vast","type":"Clay"},
+    {"EdefMPa":32.7,"beta":0.743,"color":"#D3D1C7","gammaDry":18,"gammaSat":20,"letter":"B","m":0.5,"name":"B — zand, matig","nu":0.3,"subtype":"zand, matig","type":"Sand"},
+    {"EdefMPa":0.8,"beta":0.9,"color":"#C0DD97","gammaDry":12,"gammaSat":12,"letter":"C","m":1,"name":"C — veen, matig vast","nu":0.2,"subtype":"veen, matig vast","type":"Peat / organic"},
+    {"EdefMPa":1.9,"beta":0.534,"color":"#AFA9EC","gammaDry":17,"gammaSat":17,"letter":"D","m":1,"name":"D — klei, matig vast","nu":0.38,"subtype":"klei, matig vast","type":"Clay"},
+    {"EdefMPa":37.1,"beta":0.743,"color":"#D3D1C7","gammaDry":18,"gammaSat":20,"letter":"E","m":0.5,"name":"E — zand, matig","nu":0.3,"subtype":"zand, matig","type":"Sand"}
+  ],
+  "version": 1
+}

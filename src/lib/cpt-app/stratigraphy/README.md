@@ -57,6 +57,9 @@ Plaxis 2D / SCIA SOILIN exports.
   byte-identical reconstruction of that sample
   (`npm run verify:scia-db4`).
 
+Headless: `madep-cp stratigrafie` (`../headless/stratigraphy.js`, docs/features/headless-cli.md)
+writes the units CSV, the SOILIN payload and report and the db4 with these same builders.
+
 ## Integration
 
 `index.js` exposes `installStratigraphyApp(ctx)`; the legacy controller wires

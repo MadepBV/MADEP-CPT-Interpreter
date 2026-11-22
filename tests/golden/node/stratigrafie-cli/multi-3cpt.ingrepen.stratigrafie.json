@@ -1,0 +1,772 @@
+{
+  "aannames": [
+    "Ligging uit de x/y van de snapshot; madep-cp kent het stelsel van x/y niet (\"local or RD\"). De ligging bepaalt enkel de volgorde en de afstand langs de meetlijn.",
+    "Eenheden uit de stratigrafie van de snapshot (met de ingrepen van de ingenieur), gevolgd door 3 ingreep/ingrepen uit --ingrepen.",
+    "Correlatie (madep-cp): ordebewarende uitlijning tussen naburige sonderingen langs de kleinstekwadratenlijn door de sonderingen, minMatch 0,45; eenheden geordend op diktegewogen gemiddeld peil.",
+    "Parameters per eenheid: φ', c' en cu = kleinste waarde over de leden (ondergrens); γ, γsat en de stijfheid = diktegewogen gemiddelde.",
+    "SOILIN-boorprofielen: elke boring bevat alle eenheden in dezelfde volgorde; een eenheid die in een sondering ontbreekt, staat er met 0,01 m (SOILIN aanvaardt geen dikte 0). Waterdiepte per profiel = de grondwaterstand van de sondering (m onder maaiveld)."
+  ],
+  "basis": "snapshot",
+  "bestanden": {
+    "EP_GeologicProfile.db4": "8178ff2bbf9da23d893ec356d863d204ddfd43c1405d3b5049a42514379cbb20",
+    "eenheden.csv": "2565b908d53f41613a0bde9e3139d48799d8e90cee5773f9a7aa482ddc2ada49",
+    "soilin.html": "9d34e7973fdda2da2a28910e3100f3f6525db8757313e3a8c283461ca3dc1909",
+    "soilin.json": "2e6bbb3d2c5a01971701cc75a84d7f636b5c2e182b1655be5f5b983e34e53a7e"
+  },
+  "boorprofielen": [
+    {
+      "lagen": [
+        {"dikte_m":0.95,"eenheid_id":"U1","letter":"A"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U24","letter":"B"},
+        {"dikte_m":3,"eenheid_id":"U2","letter":"C"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U4","letter":"D"},
+        {"dikte_m":1,"eenheid_id":"U5","letter":"E"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U6","letter":"F"},
+        {"dikte_m":0.7,"eenheid_id":"U7","letter":"G"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U8","letter":"H"},
+        {"dikte_m":2.3,"eenheid_id":"U9","letter":"I"},
+        {"dikte_m":0.7,"eenheid_id":"U10","letter":"J"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U11","letter":"K"},
+        {"dikte_m":1.2,"eenheid_id":"U12","letter":"L"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U13","letter":"M"},
+        {"dikte_m":1.1,"eenheid_id":"U14","letter":"N"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U15","letter":"O"},
+        {"dikte_m":4,"eenheid_id":"U16","letter":"P"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U17","letter":"Q"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U18","letter":"R"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U19","letter":"S"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U20","letter":"T"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U21","letter":"U"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U22","letter":"V"},
+        {"dikte_m":3.05,"eenheid_id":"U23","letter":"W"}
+      ],
+      "sondering_id": "layered",
+      "waterdiepte_m": 1.7
+    },
+    {
+      "lagen": [
+        {"dikte_m":1.05,"eenheid_id":"U1","letter":"A"},
+        {"dikte_m":1.9,"eenheid_id":"U24","letter":"B"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U2","letter":"C"},
+        {"dikte_m":2,"eenheid_id":"U4","letter":"D"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U5","letter":"E"},
+        {"dikte_m":1.35,"eenheid_id":"U6","letter":"F"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U7","letter":"G"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U8","letter":"H"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U9","letter":"I"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U10","letter":"J"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U11","letter":"K"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U12","letter":"L"},
+        {"dikte_m":0.95,"eenheid_id":"U13","letter":"M"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U14","letter":"N"},
+        {"dikte_m":0.8,"eenheid_id":"U15","letter":"O"},
+        {"dikte_m":3.15,"eenheid_id":"U16","letter":"P"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U17","letter":"Q"},
+        {"dikte_m":1.15,"eenheid_id":"U18","letter":"R"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U19","letter":"S"},
+        {"dikte_m":1.15,"eenheid_id":"U20","letter":"T"},
+        {"dikte_m":0.6,"eenheid_id":"U21","letter":"U"},
+        {"dikte_m":0.9,"eenheid_id":"U22","letter":"V"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U23","letter":"W"}
+      ],
+      "sondering_id": "sand-only",
+      "waterdiepte_m": 2.5
+    },
+    {
+      "lagen": [
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U1","letter":"A"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U24","letter":"B"},
+        {"dikte_m":1.05,"eenheid_id":"U2","letter":"C"},
+        {"dikte_m":3.8,"eenheid_id":"U4","letter":"D"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U5","letter":"E"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U6","letter":"F"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U7","letter":"G"},
+        {"dikte_m":1.95,"eenheid_id":"U8","letter":"H"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U9","letter":"I"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U10","letter":"J"},
+        {"dikte_m":3.55,"eenheid_id":"U11","letter":"K"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U12","letter":"L"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U13","letter":"M"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U14","letter":"N"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U15","letter":"O"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U16","letter":"P"},
+        {"dikte_m":0.95,"eenheid_id":"U17","letter":"Q"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U18","letter":"R"},
+        {"dikte_m":0.7,"eenheid_id":"U19","letter":"S"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U20","letter":"T"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U21","letter":"U"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U22","letter":"V"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U23","letter":"W"}
+      ],
+      "sondering_id": "clay-only",
+      "waterdiepte_m": 1
+    }
+  ],
+  "datum": "<iso>",
+  "eenheden": [
+    {
+      "id": "U1",
+      "leden": [
+        {"cpt_id":"layered","laag":1,"tot_m":0.95,"van_m":0},
+        {"cpt_id":"sand-only","laag":1,"tot_m":1.05,"van_m":0}
+      ],
+      "letter": "A",
+      "naam": "Aanvulling",
+      "parameters": {
+        "afleiding": "ondergrens",
+        "c": 0,
+        "cu": 0,
+        "gamma": 17.1,
+        "gamma_sat": 19,
+        "phi": 25
+      },
+      "soilin": {
+        "E_def_MPa": 21.9,
+        "gamma_droog": 17.1,
+        "gamma_sat": 19,
+        "m": 0.5,
+        "nu": 0.33
+      },
+      "subtype": "zand, zeer dicht",
+      "type": "Sand",
+      "volgorde": 0
+    },
+    {
+      "id": "U24",
+      "leden": [
+        {"cpt_id":"sand-only","laag":2,"tot_m":2.95,"van_m":1.05}
+      ],
+      "letter": "B",
+      "naam": "B — zand, zeer dicht",
+      "parameters": {
+        "afleiding": "ondergrens",
+        "c": 0,
+        "cu": 0,
+        "gamma": 18,
+        "gamma_sat": 20,
+        "phi": 35
+      },
+      "soilin": {
+        "E_def_MPa": 35,
+        "gamma_droog": 18,
+        "gamma_sat": 20,
+        "m": 0.5,
+        "nu": 0.35
+      },
+      "subtype": "zand, zeer dicht",
+      "type": "Sand",
+      "volgorde": 1
+    },
+    {
+      "id": "U2",
+      "leden": [
+        {"cpt_id":"layered","laag":2,"tot_m":3.95,"van_m":0.95},
+        {"cpt_id":"clay-only","laag":1,"tot_m":1.05,"van_m":0}
+      ],
+      "letter": "C",
+      "naam": "C — zand, dicht",
+      "parameters": {
+        "afleiding": "ondergrens",
+        "c": 0,
+        "cu": 0,
+        "gamma": 17.7,
+        "gamma_sat": 19.2,
+        "phi": 22
+      },
+      "soilin": {
+        "E_def_MPa": 21.5,
+        "gamma_droog": 17.7,
+        "gamma_sat": 19.2,
+        "m": 0.5,
+        "nu": 0.34
+      },
+      "subtype": "zand, dicht",
+      "type": "Sand",
+      "volgorde": 2
+    },
+    {
+      "id": "U4",
+      "leden": [
+        {"cpt_id":"sand-only","laag":3,"tot_m":4.95,"van_m":2.95},
+        {"cpt_id":"clay-only","laag":2,"tot_m":4.85,"van_m":1.05}
+      ],
+      "letter": "D",
+      "naam": "D — leem, weinig vast",
+      "parameters": {
+        "afleiding": "ondergrens",
+        "c": 0,
+        "cu": 0,
+        "gamma": 17.3,
+        "gamma_sat": 18,
+        "phi": 22
+      },
+      "soilin": {
+        "E_def_MPa": 14.5,
+        "gamma_droog": 17.3,
+        "gamma_sat": 18,
+        "m": 0.5,
+        "nu": 0.35
+      },
+      "subtype": "leem, weinig vast",
+      "type": "Silty sand",
+      "volgorde": 3
+    },
+    {
+      "id": "U5",
+      "leden": [
+        {"cpt_id":"layered","laag":3,"tot_m":4.95,"van_m":3.95}
+      ],
+      "letter": "E",
+      "naam": "E — klei, weinig vast",
+      "parameters": {
+        "afleiding": "ondergrens",
+        "c": 2,
+        "cu": 20,
+        "gamma": 16,
+        "gamma_sat": 16,
+        "phi": 20
+      },
+      "soilin": {
+        "E_def_MPa": 1.2,
+        "gamma_droog": 16,
+        "gamma_sat": 16,
+        "m": 1,
+        "nu": 0.4
+      },
+      "subtype": "klei, weinig vast",
+      "type": "Clay",
+      "volgorde": 4
+    },
+    {
+      "id": "U6",
+      "leden": [
+        {"cpt_id":"sand-only","laag":4,"tot_m":6.3,"van_m":4.95}
+      ],
+      "letter": "F",
+      "naam": "F — zand, zeer dicht",
+      "parameters": {
+        "afleiding": "ondergrens",
+        "c": 0,
+        "cu": 0,
+        "gamma": 18,
+        "gamma_sat": 20,
+        "phi": 35
+      },
+      "soilin": {
+        "E_def_MPa": 37.6,
+        "gamma_droog": 18,
+        "gamma_sat": 20,
+        "m": 0.5,
+        "nu": 0.35
+      },
+      "subtype": "zand, zeer dicht",
+      "type": "Sand",
+      "volgorde": 5
+    },
+    {
+      "id": "U7",
+      "leden": [
+        {"cpt_id":"layered","laag":4,"tot_m":5.65,"van_m":4.95}
+      ],
+      "letter": "G",
+      "naam": "G — klei, weinig vast",
+      "parameters": {
+        "afleiding": "ondergrens",
+        "c": 2,
+        "cu": 20,
+        "gamma": 16,
+        "gamma_sat": 16,
+        "phi": 20
+      },
+      "soilin": {
+        "E_def_MPa": 1.3,
+        "gamma_droog": 16,
+        "gamma_sat": 16,
+        "m": 1,
+        "nu": 0.4
+      },
+      "subtype": "klei, weinig vast",
+      "type": "Sandy clay",
+      "volgorde": 6
+    },
+    {
+      "id": "U8",
+      "leden": [
+        {"cpt_id":"clay-only","laag":3,"tot_m":6.8,"van_m":4.85}
+      ],
+      "letter": "H",
+      "naam": "H — klei, weinig vast",
+      "parameters": {
+        "afleiding": "ondergrens",
+        "c": 2,
+        "cu": 20,
+        "gamma": 16,
+        "gamma_sat": 16,
+        "phi": 20
+      },
+      "soilin": {
+        "E_def_MPa": 1.3,
+        "gamma_droog": 16,
+        "gamma_sat": 16,
+        "m": 1,
+        "nu": 0.4
+      },
+      "subtype": "klei, weinig vast",
+      "type": "Sandy clay",
+      "volgorde": 7
+    },
+    {
+      "id": "U9",
+      "leden": [
+        {"cpt_id":"layered","laag":5,"tot_m":7.95,"van_m":5.65}
+      ],
+      "letter": "I",
+      "naam": "I — klei, weinig vast",
+      "parameters": {
+        "afleiding": "ondergrens",
+        "c": 2,
+        "cu": 20,
+        "gamma": 16,
+        "gamma_sat": 16,
+        "phi": 20
+      },
+      "soilin": {
+        "E_def_MPa": 1.3,
+        "gamma_droog": 16,
+        "gamma_sat": 16,
+        "m": 1,
+        "nu": 0.4
+      },
+      "subtype": "klei, weinig vast",
+      "type": "Clay",
+      "volgorde": 8
+    },
+    {
+      "id": "U10",
+      "leden": [
+        {"cpt_id":"layered","laag":6,"tot_m":8.65,"van_m":7.95}
+      ],
+      "letter": "J",
+      "naam": "J — leem, vrij vast",
+      "parameters": {
+        "afleiding": "ondergrens",
+        "c": 4,
+        "cu": 50,
+        "gamma": 19,
+        "gamma_sat": 19,
+        "phi": 22
+      },
+      "soilin": {
+        "E_def_MPa": 3.2,
+        "gamma_droog": 19,
+        "gamma_sat": 19,
+        "m": 0.5,
+        "nu": 0.32
+      },
+      "subtype": "leem, vrij vast",
+      "type": "Silty sand",
+      "volgorde": 9
+    },
+    {
+      "id": "U11",
+      "leden": [
+        {"cpt_id":"clay-only","laag":4,"tot_m":10.35,"van_m":6.8}
+      ],
+      "letter": "K",
+      "naam": "K — klei, weinig vast",
+      "parameters": {
+        "afleiding": "ondergrens",
+        "c": 2,
+        "cu": 20,
+        "gamma": 16,
+        "gamma_sat": 16,
+        "phi": 20
+      },
+      "soilin": {
+        "E_def_MPa": 1.3,
+        "gamma_droog": 16,
+        "gamma_sat": 16,
+        "m": 1,
+        "nu": 0.4
+      },
+      "subtype": "klei, weinig vast",
+      "type": "Clay",
+      "volgorde": 10
+    },
+    {
+      "id": "U12",
+      "leden": [
+        {"cpt_id":"layered","laag":7,"tot_m":9.85,"van_m":8.65}
+      ],
+      "letter": "L",
+      "naam": "L — leem, vrij vast",
+      "parameters": {
+        "afleiding": "ondergrens",
+        "c": 4,
+        "cu": 50,
+        "gamma": 19,
+        "gamma_sat": 19,
+        "phi": 22
+      },
+      "soilin": {
+        "E_def_MPa": 3.3,
+        "gamma_droog": 19,
+        "gamma_sat": 19,
+        "m": 0.5,
+        "nu": 0.32
+      },
+      "subtype": "leem, vrij vast",
+      "type": "Silty sand",
+      "volgorde": 11
+    },
+    {
+      "id": "U13",
+      "leden": [
+        {"cpt_id":"sand-only","laag":6,"tot_m":10.4,"van_m":9.45}
+      ],
+      "letter": "M",
+      "naam": "M — zand, zeer dicht",
+      "parameters": {
+        "afleiding": "ondergrens",
+        "c": 0,
+        "cu": 0,
+        "gamma": 18,
+        "gamma_sat": 20,
+        "phi": 35
+      },
+      "soilin": {
+        "E_def_MPa": 38.1,
+        "gamma_droog": 18,
+        "gamma_sat": 20,
+        "m": 0.5,
+        "nu": 0.35
+      },
+      "subtype": "zand, zeer dicht",
+      "type": "Sand",
+      "volgorde": 12
+    },
+    {
+      "id": "U14",
+      "leden": [
+        {"cpt_id":"layered","laag":8,"tot_m":10.95,"van_m":9.85}
+      ],
+      "letter": "N",
+      "naam": "N — klei (zh), vrij vast",
+      "parameters": {
+        "afleiding": "ondergrens",
+        "c": 8,
+        "cu": 100,
+        "gamma": 18,
+        "gamma_sat": 18,
+        "phi": 22
+      },
+      "soilin": {
+        "E_def_MPa": 3,
+        "gamma_droog": 18,
+        "gamma_sat": 18,
+        "m": 1,
+        "nu": 0.33
+      },
+      "subtype": "klei (zh), vrij vast",
+      "type": "Sandy clay",
+      "volgorde": 13
+    },
+    {
+      "id": "U15",
+      "leden": [
+        {"cpt_id":"sand-only","laag":7,"tot_m":11.2,"van_m":10.4}
+      ],
+      "letter": "O",
+      "naam": "O — zand, zeer dicht",
+      "parameters": {
+        "afleiding": "ondergrens",
+        "c": 0,
+        "cu": 0,
+        "gamma": 18,
+        "gamma_sat": 20,
+        "phi": 35
+      },
+      "soilin": {
+        "E_def_MPa": 33.4,
+        "gamma_droog": 18,
+        "gamma_sat": 20,
+        "m": 0.5,
+        "nu": 0.35
+      },
+      "subtype": "zand, zeer dicht",
+      "type": "Sand",
+      "volgorde": 14
+    },
+    {
+      "id": "U16",
+      "leden": [
+        {"cpt_id":"layered","laag":9,"tot_m":14.95,"van_m":10.95},
+        {"cpt_id":"sand-only","laag":5,"tot_m":9.45,"van_m":6.3}
+      ],
+      "letter": "P",
+      "naam": "P — zand, zeer dicht",
+      "parameters": {
+        "afleiding": "ondergrens",
+        "c": 0,
+        "cu": 0,
+        "gamma": 18,
+        "gamma_sat": 20,
+        "phi": 35
+      },
+      "soilin": {
+        "E_def_MPa": 34.6,
+        "gamma_droog": 18,
+        "gamma_sat": 20,
+        "m": 0.5,
+        "nu": 0.35
+      },
+      "subtype": "zand, zeer dicht",
+      "type": "Sand",
+      "volgorde": 15
+    },
+    {
+      "id": "U17",
+      "leden": [
+        {"cpt_id":"clay-only","laag":5,"tot_m":11.3,"van_m":10.35}
+      ],
+      "letter": "Q",
+      "naam": "Q — klei, matig vast",
+      "parameters": {
+        "afleiding": "ondergrens",
+        "c": 4,
+        "cu": 50,
+        "gamma": 17,
+        "gamma_sat": 17,
+        "phi": 20
+      },
+      "soilin": {
+        "E_def_MPa": 1.7,
+        "gamma_droog": 17,
+        "gamma_sat": 17,
+        "m": 1,
+        "nu": 0.38
+      },
+      "subtype": "klei, matig vast",
+      "type": "Clay",
+      "volgorde": 16
+    },
+    {
+      "id": "U18",
+      "leden": [
+        {"cpt_id":"sand-only","laag":8,"tot_m":12.35,"van_m":11.2}
+      ],
+      "letter": "R",
+      "naam": "R — zand, zeer dicht",
+      "parameters": {
+        "afleiding": "ondergrens",
+        "c": 0,
+        "cu": 0,
+        "gamma": 18,
+        "gamma_sat": 20,
+        "phi": 35
+      },
+      "soilin": {
+        "E_def_MPa": 33.9,
+        "gamma_droog": 18,
+        "gamma_sat": 20,
+        "m": 0.5,
+        "nu": 0.35
+      },
+      "subtype": "zand, zeer dicht",
+      "type": "Sand",
+      "volgorde": 17
+    },
+    {
+      "id": "U19",
+      "leden": [
+        {"cpt_id":"clay-only","laag":6,"tot_m":12,"van_m":11.3}
+      ],
+      "letter": "S",
+      "naam": "S — klei, weinig vast",
+      "parameters": {
+        "afleiding": "ondergrens",
+        "c": 2,
+        "cu": 20,
+        "gamma": 16,
+        "gamma_sat": 16,
+        "phi": 20
+      },
+      "soilin": {
+        "E_def_MPa": 1.3,
+        "gamma_droog": 16,
+        "gamma_sat": 16,
+        "m": 1,
+        "nu": 0.4
+      },
+      "subtype": "klei, weinig vast",
+      "type": "Clay",
+      "volgorde": 18
+    },
+    {
+      "id": "U20",
+      "leden": [
+        {"cpt_id":"sand-only","laag":9,"tot_m":13.5,"van_m":12.35}
+      ],
+      "letter": "T",
+      "naam": "T — zand, zeer dicht",
+      "parameters": {
+        "afleiding": "ondergrens",
+        "c": 0,
+        "cu": 0,
+        "gamma": 18,
+        "gamma_sat": 20,
+        "phi": 35
+      },
+      "soilin": {
+        "E_def_MPa": 35.4,
+        "gamma_droog": 18,
+        "gamma_sat": 20,
+        "m": 0.5,
+        "nu": 0.35
+      },
+      "subtype": "zand, zeer dicht",
+      "type": "Sand",
+      "volgorde": 19
+    },
+    {
+      "id": "U21",
+      "leden": [
+        {"cpt_id":"sand-only","laag":10,"tot_m":14.1,"van_m":13.5}
+      ],
+      "letter": "U",
+      "naam": "U — zand, zeer dicht",
+      "parameters": {
+        "afleiding": "ondergrens",
+        "c": 0,
+        "cu": 0,
+        "gamma": 18,
+        "gamma_sat": 20,
+        "phi": 35
+      },
+      "soilin": {
+        "E_def_MPa": 33.8,
+        "gamma_droog": 18,
+        "gamma_sat": 20,
+        "m": 0.5,
+        "nu": 0.35
+      },
+      "subtype": "zand, zeer dicht",
+      "type": "Sand",
+      "volgorde": 20
+    },
+    {
+      "id": "U22",
+      "leden": [
+        {"cpt_id":"sand-only","laag":11,"tot_m":15,"van_m":14.1}
+      ],
+      "letter": "V",
+      "naam": "V — zand, zeer dicht",
+      "parameters": {
+        "afleiding": "ondergrens",
+        "c": 0,
+        "cu": 0,
+        "gamma": 18,
+        "gamma_sat": 20,
+        "phi": 35
+      },
+      "soilin": {
+        "E_def_MPa": 36.1,
+        "gamma_droog": 18,
+        "gamma_sat": 20,
+        "m": 0.5,
+        "nu": 0.35
+      },
+      "subtype": "zand, zeer dicht",
+      "type": "Sand",
+      "volgorde": 21
+    },
+    {
+      "id": "U23",
+      "leden": [
+        {"cpt_id":"layered","laag":10,"tot_m":18,"van_m":14.95}
+      ],
+      "letter": "W",
+      "naam": "W — klei, matig vast",
+      "parameters": {
+        "afleiding": "ondergrens",
+        "c": 4,
+        "cu": 50,
+        "gamma": 17,
+        "gamma_sat": 17,
+        "phi": 20
+      },
+      "soilin": {
+        "E_def_MPa": 2.3,
+        "gamma_droog": 17,
+        "gamma_sat": 17,
+        "m": 1,
+        "nu": 0.38
+      },
+      "subtype": "klei, matig vast",
+      "type": "Clay",
+      "volgorde": 22
+    }
+  ],
+  "handmatig": true,
+  "ingrepen_sha256": "6f770708d17d38ea3123e83621ed47a95fddbb4d8b1457ce25e7d811b580f3ea",
+  "instellingen": {
+    "karakteristiek": "min",
+    "minMatch": 0.45
+  },
+  "methoden": {
+    "classificatie": [
+      {"id":"robertson2016","land":"INT"}
+    ],
+    "parameters": [
+      {"bron":"buildwise-ec7-beschoeiingen-2022, Tabel 3","editie":"ANB:2022 via Buildwise 2022","id":"sb260","land":"BE","verificatie":"lopend"}
+    ],
+    "stijfheid": {
+      "E50": [
+        {
+          "id": "B",
+          "land": "onbekend",
+          "naam": "E50 = Eoed",
+          "sonderingen": ["layered","sand-only","clay-only"]
+        }
+      ],
+      "E_def": {
+        "land": "CZ",
+        "naam": "E_def = β·E_oed,i, β = (1+ν)(1−2ν)/(1−ν) (ČSN 73 1001-conventie)"
+      },
+      "alpha": [
+        {
+          "id": "B",
+          "land": "onbekend",
+          "naam": "α volgens SB260-21-6.4.10 Tabel 21-6-5",
+          "sonderingen": ["layered","sand-only","clay-only"]
+        }
+      ],
+      "m": {
+        "land": "NL",
+        "naam": "spanningsexponent m: 0,5 granulair, 1,0 cohesief (CUR 2003-7), tenzij handmatig"
+      }
+    }
+  },
+  "posities_sha256": null,
+  "project": "Golden multi-CPT",
+  "snapshot_sha256": "0aab73eee6bc1483ce12838371a59f14c3250bc7b7da27e8b22b194cc1bad25f",
+  "sonderingen": [
+    {"afstand_m":0,"einddiepte_m":18,"grondwater_bron":"bestand (MEASUREMENTVAR 14)","grondwater_m":1.7,"id":"layered","maaiveld_bron":"snapshot (ingevoerd in madep-cp)","maaiveld_mTAW":10,"x":0,"y":0},
+    {"afstand_m":30,"einddiepte_m":15,"grondwater_bron":"bestand (MEASUREMENTVAR 14)","grondwater_m":2.5,"id":"sand-only","maaiveld_bron":"snapshot (ingevoerd in madep-cp)","maaiveld_mTAW":10.4,"x":30,"y":0},
+    {"afstand_m":60,"einddiepte_m":12,"grondwater_bron":"bestand (MEASUREMENTVAR 14)","grondwater_m":1,"id":"clay-only","maaiveld_bron":"snapshot (ingevoerd in madep-cp)","maaiveld_mTAW":9.7,"x":60,"y":0}
+  ],
+  "tool": {
+    "commit": "golden",
+    "naam": "madep-cp",
+    "versie": "golden"
+  },
+  "uitgesloten": [],
+  "waarschuwingen": [
+    {"code":"METHODE_LAND","tekst":"classificatie robertson2016 [INT] (layered, sand-only, clay-only): internationale vakliteratuur, geen Belgische methode."},
+    {"code":"TABEL3_VERIFICATIE","tekst":"parameters sb260 [BE, verificatie lopend] (layered, sand-only, clay-only): buildwise-ec7-beschoeiingen-2022, Tabel 3, ANB:2022 via Buildwise 2022; de cel-per-celverificatie van de catalogus in madep-cp loopt nog."},
+    {"code":"SOILIN_STIJFHEID","tekst":"SOILIN-stijfheid: E_def volgt de ČSN 73 1001-conventie (Tsjechische norm) en E_oed,i = α·qc met α volgens SB260-21-6.4.10; geen van beide is als Belgische methode vastgesteld."},
+    {"code":"SOILIN_M","tekst":"m in de SOILIN-profielen is de spanningsexponent uit Stage 4 (CUR 2003-7, Nederlands); controleer of dit overeenkomt met de door uw SOILIN-werkwijze verwachte coëfficiënt m."},
+    {"code":"EENHEID_NIET_BEREIKT","tekst":"sand-only (einddiepte 15,00 m) bereikt eenheid W niet: in het SCIA-profiel met 0,01 m; de grond onder de einddiepte is niet gemeten, niet afwezig."},
+    {"code":"EENHEID_NIET_BEREIKT","tekst":"clay-only (einddiepte 12,00 m) bereikt eenheid T, U, V, W niet: in het SCIA-profiel met 0,01 m; de grond onder de einddiepte is niet gemeten, niet afwezig."}
+  ]
+}

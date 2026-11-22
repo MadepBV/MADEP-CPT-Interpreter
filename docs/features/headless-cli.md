@@ -1,14 +1,16 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
-# Headless CLI: `madep-cp interpreteer` and `madep-cp doorsnede`
+# Headless CLI: `madep-cp interpreteer`, `madep-cp doorsnede` and `madep-cp stratigrafie`
 
 madep-cp driven from outside (by civiel, the Belgian geotechnical platform), with the app's own
-modules and without changing the browser app. Two commands plus a version query:
+modules and without changing the browser app. Three commands plus a version query:
 
 ```bash
 node bin/madep-cp.mjs --versie
 node bin/madep-cp.mjs interpreteer S1.gef S2.xlsx --uit project.madep.json [--methode <id>] [--param <id>] [--naam <naam>]
 node bin/madep-cp.mjs doorsnede project.madep.json --lijn "x1,y1;x2,y2[;…]" --max-dwars <m> \
      [--posities posities.json] [--cpts S1,S2] [--terrein profiel.json] --uit doorsnede.json
+node bin/madep-cp.mjs stratigrafie project.madep.json --uit <map> [--posities posities.json] [--ingrepen ingrepen.json] \
+     [--cpts S1,S2] [--naam <projectnaam>] [--datum <ISO>] [--opnieuw] [--pdf]
 ```
 
 stdout carries one JSON object (`{"ok": true, …}` or `{"ok": false, "fout": {code, tekst, redenen}}`),
@@ -88,6 +90,74 @@ Output (binding format of civiel WP-02 §3): keys sorted at every level, numbers
 decimals, one-space indentation, LF and a trailing newline; `snapshot_sha256` is the SHA-256 of the
 snapshot file bytes.
 
+## `stratigrafie`
+
+The app's multi-CPT stratigraphy (Correlatie phase) and its SCIA deliverables
+(`src/lib/cpt-app/headless/stratigraphy.js`). The engine is the app's own store
+(`createStratigraphyStore`) on the restored project, with the Stage 4 parameters of the
+controller's `layerParamsFor` (`cptModelCtx` + `hsParams` + `khParams` per member CPT); the files
+come from the app's own builders. On the `multi-3cpt` golden fixture the units CSV is byte-identical,
+the SOILIN payload value-identical and the db4 SHA-256 identical to the app's exports
+(`verify:stratigrafie` [1] against `stratigraphy/with-stage4-params.*`).
+
+Written in `--uit` (created if needed; only after every check passed):
+
+| File | Content |
+|---|---|
+| `eenheden.csv` | `buildUnitsCsv`: aggregate table per unit + presence matrix (m TAW per CPT) |
+| `soilin.json` | `buildSoilinReportPayload`: units with E_def, ν, γ_dry, γ_sat, m; one borehole per CPT with every unit in fixed order, 0,01 m where absent |
+| `soilin.html` | the `/report/soilin` report as one self-contained, printable file (logo and fonts inlined) |
+| `EP_GeologicProfile.db4` | `buildGeologicProfilesPayload` + `wrapDb4Container` (zlib via `node:zlib`) — the SCIA geologic-profile library |
+| `stratigrafie.json` | canonical JSON (form of `doorsnede`): tool, input hashes, settings, `basis`, CPTs with the source of surface level and groundwater, units with members (`cpt_id`, `laag` 1-based, depths), strength and SOILIN parameters, `boorprofielen` with `afwezig: ontbreekt / niet_bereikt` for every 0,01 m row, methods with their land, `aannames`, `waarschuwingen`, SHA-256 of every file above |
+| `soilin.pdf` | only with `--pdf`: the HTML printed by a headless Chromium browser (`MADEP_CP_CHROMIUM` or Chrome/Chromium/Edge/Brave; throw-away profile). Not byte-reproducible (creation date); refused up front (`BROWSER_ONTBREEKT`) when no browser is found |
+
+**Review gate.** Where the app silently leaves a CPT out, the command refuses (`GEGEVEN_ONTBREEKT`,
+nothing written) with one reason per CPT: no surface level, no layer model, no position, or a
+groundwater level that is madep-cp's default (`wtFromFile` false) — the groundwater feeds the
+Stage 4 stresses and is the water depth of every SCIA profile. `--posities`
+`{"<id>": {"x", "y", "maaiveld"?, "grondwater"?}}` (grondwater in m below surface level) supplies
+what the engineer confirmed and must cover every chosen CPT. The app's 50 m fallback spacing is
+never used. Fewer than two CPTs: `TE_WEINIG_SONDERINGEN`. `--cpts` chooses CPTs; the others are
+listed in `uitgesloten`.
+
+**Interpretation.** The snapshot's saved stratigraphy is used when its fingerprint still matches
+(as in the app). When only the chainage changed (confirmed positions) it is carried over if it was
+fresh in the app and the CPT set, the surface levels and the order along the section (or its
+reverse) are the app's. Otherwise an automatic correlation is recomputed; a saved interpretation
+with the engineer's edits is never dropped silently: `STRATIGRAFIE_VEROUDERD` with the reasons,
+unless `--opnieuw` (then a warning says the edits are not in the result). `basis` is `snapshot` or
+`automatisch`, `handmatig` whether edits are in it.
+
+**Edits** (`--ingrepen`), the store's own operations replayed in order, ids as written in
+`stratigrafie.json` (`U<n>`, stable over edits; letters follow the elevation order):
+
+```json
+{
+  "instellingen": { "minMatch": 0.45, "karakteristiek": "wmean" },
+  "stappen": [
+    { "actie": "toewijzen", "cpt": "S2", "laag": 3, "eenheid": "U4" },
+    { "actie": "toewijzen", "cpt": "S2", "laag": 4, "eenheid": "nieuw" },
+    { "actie": "samenvoegen", "van": "U5", "in": "U3" },
+    { "actie": "hernoemen", "eenheid": "U2", "naam": "Tertiaire klei" }
+  ]
+}
+```
+
+`minMatch` (0,2–0,8, the app's range) changes the correlation and follows the staleness rule above;
+`karakteristiek` (`wmean` | `min`) only the strength parameters. Unknown keys, steps, CPTs, layers
+or units: `INGREPEN_ONGELDIG`.
+
+**Warnings** (`waarschuwingen: [{code, tekst}]`, fixed codes for the caller: `METHODE_LAND`, `TABEL3_VERIFICATIE`,
+`PARAMETERS_DEF`, `PARAMETERS_HANDMATIG`, `METHODEN_GEMENGD`, `SOILIN_STIJFHEID`, `SOILIN_M`, `EENHEID_NIET_BEREIKT`,
+`EENHEID_GEMENGD`, `EENHEID_NIET_AANEENGESLOTEN`, `INGREPEN_VERVALLEN`) carried in every result: the classification and parameter methods with their land (as
+`doorsnede`), the SOILIN stiffness route (E_def by the ČSN 73 1001 convention, α per
+SB260-21-6.4.10, m = the Stage 4 stress exponent of CUR 2003-7 — the app's own caveat on m), the
+store's unit warnings, and every CPT that does not reach a unit (`niet_bereikt`: in the SCIA profile
+at 0,01 m, but not measured, not absent).
+
+`--datum` (ISO) is the report date; without it the date is empty and the files are byte-identical
+for the same input.
+
 ## Verification
 
 ```bash
@@ -95,6 +165,9 @@ npm run verify:headless   # interpreteer = import / classification / layers gold
                           # snapshot round trip and determinism, CLI, controller newCptState equality
 npm run verify:site       # projection by hand, engine unchanged, constructed 4-CPT site, terrain, manual
                           # stratigraphy, determinism and file form
+npm run verify:stratigrafie   # parity with the app's exports, edits = store operations, carry-over and
+                              # staleness, db4 parsed back, CLI exit codes, determinism, --pdf refusal
+npm run golden:check -- --filter stratigrafie-cli   # every file and every refusal locked
 ```
 
 The constructed site lives in `scripts/fixtures/site/` (`build.mjs --write` regenerates it).

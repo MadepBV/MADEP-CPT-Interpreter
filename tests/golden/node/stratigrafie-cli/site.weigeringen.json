@@ -1,0 +1,75 @@
+{
+  "een-sondering": {
+    "code": "TE_WEINIG_SONDERINGEN",
+    "redenen": ["S2: niet geselecteerd (--cpts)","S3: niet geselecteerd (--cpts)","S4: niet geselecteerd (--cpts)"],
+    "tekst": "minstens twee sonderingen nodig voor een stratigrafie"
+  },
+  "geen-snapshot": {
+    "code": "GEWEIGERD",
+    "redenen": [],
+    "tekst": "snapshot is geen geldig madep-cp-projectbestand (kind \"madep-cp/project\")"
+  },
+  "laag-buiten-bereik": {
+    "code": "INGREPEN_ONGELDIG",
+    "redenen": [],
+    "tekst": "--ingrepen stap 1 (toewijzen): S3 heeft 3 lagen, geen laag 4"
+  },
+  "minmatch-buiten-bereik": {
+    "code": "INGREPEN_ONGELDIG",
+    "redenen": ["instellingen.minMatch moet een getal tussen 0,2 en 0,8 zijn (het bereik van de app)"],
+    "tekst": "ongeldig --ingrepen-bestand"
+  },
+  "onbekende-eenheid": {
+    "code": "INGREPEN_ONGELDIG",
+    "redenen": [],
+    "tekst": "--ingrepen stap 1 (samenvoegen): onbekende eenheid U9"
+  },
+  "onbekende-sondering": {
+    "code": "GEWEIGERD",
+    "redenen": ["niet in de snapshot: S9"],
+    "tekst": "onbekende sondering(en) in --cpts"
+  },
+  "ongeldige-datum": {
+    "code": "GEWEIGERD",
+    "redenen": [],
+    "tekst": "--datum moet een ISO-datum zijn (JJJJ-MM-DD of JJJJ-MM-DDTuu:mm:ssZ)"
+  },
+  "ongeldige-ingrepen": {
+    "code": "INGREPEN_ONGELDIG",
+    "redenen": ["onbekende sleutel(s): extra","stap 1: actie moet toewijzen, samenvoegen of hernoemen zijn"],
+    "tekst": "ongeldig --ingrepen-bestand"
+  },
+  "onvolledige-posities": {
+    "code": "GEWEIGERD",
+    "redenen": ["geen positie voor S2","geen positie voor S3","geen positie voor S4"],
+    "tekst": "--posities moet elke gekozen sondering bevatten (geen mengsel van bevestigde en snapshot-liggingen)"
+  },
+  "zonder-grondwater": {
+    "code": "GEGEVEN_ONTBREEKT",
+    "redenen": [
+      "S1: grondwaterstand niet uit het bestand (standaardwaarde 1,50 m van madep-cp); geef ze op in --posities (grondwater, m onder maaiveld)",
+      "S2: grondwaterstand niet uit het bestand (standaardwaarde 1,50 m van madep-cp); geef ze op in --posities (grondwater, m onder maaiveld)",
+      "S3: grondwaterstand niet uit het bestand (standaardwaarde 1,50 m van madep-cp); geef ze op in --posities (grondwater, m onder maaiveld)",
+      "S4: grondwaterstand niet uit het bestand (standaardwaarde 1,50 m van madep-cp); geef ze op in --posities (grondwater, m onder maaiveld)"
+    ],
+    "tekst": "gegevens ontbreken voor de stratigrafie"
+  },
+  "zonder-maaiveld-en-lagen": {
+    "code": "GEGEVEN_ONTBREEKT",
+    "redenen": [
+      "S2: geen bevestigd maaiveld (m TAW); geef het op in --posities (maaiveld)",
+      "S3: geen laagindeling (doorloop Stage 1–3 in madep-cp, of madep-cp interpreteer)"
+    ],
+    "tekst": "gegevens ontbreken voor de stratigrafie"
+  },
+  "zonder-posities": {
+    "code": "GEGEVEN_ONTBREEKT",
+    "redenen": [
+      "S1: grondwaterstand niet uit het bestand (standaardwaarde 1,50 m van madep-cp); geef ze op in --posities (grondwater, m onder maaiveld)",
+      "S2: grondwaterstand niet uit het bestand (standaardwaarde 1,50 m van madep-cp); geef ze op in --posities (grondwater, m onder maaiveld)",
+      "S3: grondwaterstand niet uit het bestand (standaardwaarde 1,50 m van madep-cp); geef ze op in --posities (grondwater, m onder maaiveld)",
+      "S4: grondwaterstand niet uit het bestand (standaardwaarde 1,50 m van madep-cp); geef ze op in --posities (grondwater, m onder maaiveld)"
+    ],
+    "tekst": "gegevens ontbreken voor de stratigrafie"
+  }
+}

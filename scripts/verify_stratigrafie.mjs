@@ -1,0 +1,197 @@
+#!/usr/bin/env node
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// Verification of `madep-cp stratigrafie` (src/lib/cpt-app/headless/stratigraphy.js):
+//   [1] parity with the app: on the multi-3cpt fixture the headless files equal the app's own
+//       exports with the controller's Stage 4 parameters (the stratigraphy goldens
+//       with-stage4-params.*): units CSV byte for byte, SOILIN payload value for value, db4 SHA-256
+//   [2] the edits file = the store's own operations applied by hand (same units CSV)
+//   [3] the saved interpretation: kept when it fits, carried over to confirmed positions with the
+//       same order (or reversed), refused when the order changes, recomputed with --opnieuw
+//   [4] the db4 parsed back: every profile lists every unit in the same order, 0.01 m where a
+//       unit is absent, the confirmed groundwater as water depth, thickness = layers + placeholders
+//   [5] CLI: exit 0 with the five files and their hashes on stdout, exit 1 with nothing written,
+//       exit 2 on wrong usage, two runs byte-identical, --pdf without a browser refused up front
+
+import { readFileSync, mkdtempSync, rmSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { spawnSync } from 'node:child_process';
+import { inflateSync } from 'node:zlib';
+import { buildStratigraphy, OUTPUT_FILES, SOILIN_PLACEHOLDER_M } from '../src/lib/cpt-app/headless/stratigraphy.js';
+import { Refusal } from '../src/lib/cpt-app/headless/refusal.js';
+import { sha256Hex } from '../src/lib/cpt-app/headless/json.js';
+import { restoreProject } from '../src/lib/cpt-app/site/section.js';
+import { createStratigraphyStore } from '../src/lib/cpt-app/stratigraphy/store.js';
+import { buildUnitsCsv } from '../src/lib/cpt-app/stratigraphy/exports.js';
+import { parseGeologicProfilesPayload } from '../src/lib/cpt-app/stratigraphy/scia-db4.js';
+import { cptModelCtx, hsParams, khParams } from '../src/lib/cpt-app/model-params/index.js';
+import { ROOT, GOLDEN } from './golden/lib/store.mjs';
+import { POSITIES } from './fixtures/site/build.mjs';
+
+let failures = 0;
+function check(label, ok, detail = '') {
+  if (ok) console.log(`  ok  ${label}`);
+  else {
+    failures += 1;
+    console.error(`FAIL  ${label}${detail ? ` — ${detail}` : ''}`);
+  }
+}
+const TOOL = { naam: 'madep-cp', versie: 'test', commit: 'test' };
+const dec = (b) => new TextDecoder().decode(b);
+const MULTI = readFileSync(join(GOLDEN, 'fixtures/projects/multi-3cpt.madep.json'));
+const SITE = readFileSync(join(ROOT, 'scripts/fixtures/site/vier-sonderingen.madep.json'));
+const run = (input) => buildStratigraphy({ tool: TOOL, ...input });
+const refusalOf = (input) => {
+  try {
+    run(input);
+    return null;
+  } catch (err) {
+    if (err instanceof Refusal) return err;
+    throw err;
+  }
+};
+const sorted = (v) =>
+  JSON.stringify(v, (k, x) => (x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).sort().map((key) => [key, x[key]])) : x));
+
+// ── [1] parity with the app's exports ─────────────────────────────────────────────────────────
+console.log('\n[1] multi-3cpt: headless = the app with its Stage 4 parameters (with-stage4-params goldens)');
+{
+  const G = join(GOLDEN, 'node/stratigraphy');
+  const r = run({ snapshotBytes: MULTI, datum: '2026-01-01T00:00:00.000Z' });
+  const csvGolden = readFileSync(join(G, 'with-stage4-params.units-csv.csv'), 'utf8');
+  check('units CSV byte-identical to the app export', dec(r.files[OUTPUT_FILES.eenheden]) + '\n' === csvGolden);
+  const soilinGolden = JSON.parse(readFileSync(join(G, 'with-stage4-params.soilin.json'), 'utf8')).payload;
+  const soilin = JSON.parse(dec(r.files[OUTPUT_FILES.soilin]));
+  check('SOILIN payload equal to the app export (generatedAt masked in the golden)', sorted({ ...soilin, generatedAt: '<masked>' }) === sorted(soilinGolden));
+  const db4Golden = JSON.parse(readFileSync(join(G, 'with-stage4-params.db4.json'), 'utf8'));
+  check('EP_GeologicProfile.db4 SHA-256 equal to the app export', sha256Hex(r.files[OUTPUT_FILES.db4]) === db4Golden.sha256, sha256Hex(r.files[OUTPUT_FILES.db4]));
+  check('basis = the saved manual stratigraphy', r.doc.basis === 'snapshot' && r.doc.handmatig === true);
+  check('bestanden hashes match the files', Object.entries(r.doc.bestanden).every(([n, h]) => sha256Hex(r.files[n]) === h));
+}
+
+// ── [2] edits = the store's operations ────────────────────────────────────────────────────────
+console.log('\n[2] --ingrepen replays the store operations');
+{
+  const stappen = [
+    { actie: 'hernoemen', eenheid: 'U1', naam: 'Aanvulling' },
+    { actie: 'toewijzen', cpt: 'sand-only', laag: 2, eenheid: 'nieuw' },
+    { actie: 'samenvoegen', van: 'U3', in: 'U2' },
+    { actie: 'toewijzen', cpt: 'clay-only', laag: 1, eenheid: 'U5' }
+  ];
+  const r = run({ snapshotBytes: MULTI, ingrepen: { stappen } });
+  const project = restoreProject(JSON.parse(dec(MULTI)));
+  const store = createStratigraphyStore({
+    getProject: () => project,
+    layerParamsFor: (cpt, layer) => {
+      const ctx = cptModelCtx(cpt);
+      return { hs: hsParams(layer, ctx), kh: khParams(layer, ctx) };
+    }
+  });
+  store.renameUnit('u1', 'Aanvulling');
+  store.assignMember(1, 1, 'new');
+  store.mergeUnits('u3', 'u2');
+  store.assignMember(2, 0, 'u5');
+  const csv = buildUnitsCsv(store.derived(), project.name).text;
+  check('same units CSV as the store operations by hand', dec(r.files[OUTPUT_FILES.eenheden]) === csv);
+  check('renamed unit carries the name', r.doc.eenheden.some((e) => e.id === 'U1' && e.naam === 'Aanvulling'));
+  check('the new unit got the next id (U24)', r.doc.eenheden.some((e) => e.id === 'U24' && e.leden.length === 1 && e.leden[0].cpt_id === 'sand-only' && e.leden[0].laag === 2));
+  check('merged unit U3 is gone', !r.doc.eenheden.some((e) => e.id === 'U3'));
+  const bad = refusalOf({ snapshotBytes: MULTI, ingrepen: { stappen: [{ actie: 'toewijzen', cpt: 'layered', laag: 99, eenheid: 'U1' }] } });
+  check('a layer that does not exist is refused', bad?.code === 'INGREPEN_ONGELDIG');
+}
+
+// ── [3] the saved interpretation ──────────────────────────────────────────────────────────────
+console.log('\n[3] saved interpretation: kept, carried over, refused, recomputed');
+{
+  const snap = JSON.parse(dec(MULTI));
+  const pos = (f) => Object.fromEntries(snap.project.cpts.map((c, i) => [c.id, { x: f(c, i), y: 5, grondwater: c.wt }]));
+  const base = run({ snapshotBytes: MULTI });
+  const members = (doc) => doc.eenheden.map((e) => `${e.id}:${e.leden.map((l) => `${l.cpt_id}/${l.laag}`).sort().join(',')}`).sort().join(';');
+  const along = run({ snapshotBytes: MULTI, posities: pos((c) => c.x * 2 + 100) });
+  check('same order, other distances: carried over (same units)', along.doc.basis === 'snapshot' && members(along.doc) === members(base.doc));
+  check('carry-over is stated', along.doc.aannames.some((a) => a.includes('overgenomen op de opgegeven ligging')));
+  check('distances are the confirmed ones', along.doc.sonderingen.map((s) => s.afstand_m).join(',') === '0,60,120');
+  const reversed = run({ snapshotBytes: MULTI, posities: pos((c) => -c.x) });
+  check('reversed order: carried over', reversed.doc.basis === 'snapshot' && members(reversed.doc) === members(base.doc));
+  const swapped = refusalOf({ snapshotBytes: MULTI, posities: pos((c, i) => [30, 0, 60][i]) });
+  check('another order: refused (STRATIGRAFIE_VEROUDERD)', swapped?.code === 'STRATIGRAFIE_VEROUDERD' && swapped.reasons.some((x) => x.includes('volgorde')));
+  const elev = refusalOf({ snapshotBytes: MULTI, posities: Object.fromEntries(Object.entries(pos((c) => c.x)).map(([id, p]) => [id, { ...p, maaiveld: 12 }])) });
+  check('another surface level: refused', elev?.code === 'STRATIGRAFIE_VEROUDERD' && elev.reasons.some((x) => x.includes('maaiveld')));
+  const again = run({ snapshotBytes: MULTI, posities: pos((c, i) => [30, 0, 60][i]), opnieuw: true });
+  check('--opnieuw: recomputed, with the warning that the edits are gone', again.doc.basis === 'automatisch' && !again.doc.handmatig && again.doc.waarschuwingen.some((w) => w.code === 'INGREPEN_VERVALLEN' && w.tekst.includes('NIET in deze stratigrafie')));
+}
+
+// ── [4] the db4 parsed back ───────────────────────────────────────────────────────────────────
+console.log('\n[4] EP_GeologicProfile.db4 parsed back (constructed site)');
+{
+  const posities = Object.fromEntries(Object.entries(POSITIES).map(([id, p], i) => [id, { ...p, grondwater: 1.2 + 0.1 * i }]));
+  const r = run({ snapshotBytes: SITE, posities });
+  const file = r.files[OUTPUT_FILES.db4];
+  check('ZEP container', dec(file.slice(0, 4)) === 'ZEP\0' && dec(file.slice(4, 8)) === 'MX8e');
+  const payload = new Uint8Array(inflateSync(Buffer.from(file.slice(16))));
+  check('declared payload length', new DataView(file.buffer, file.byteOffset).getUint32(8, true) === payload.length);
+  const { profiles } = parseGeologicProfilesPayload(payload);
+  const letters = r.doc.eenheden.map((e) => e.letter).join('');
+  check('one profile per CPT, in section order', profiles.map((p) => p.name).join(',') === 'S1,S2,S3,S4');
+  check('every profile lists every unit in the same order', profiles.every((p) => p.layers.map((l) => l.name).join('') === letters));
+  check('water depth = the confirmed groundwater', profiles.map((p) => p.waterDepth).join(',') === '1.2,1.3,1.4,1.5');
+  const rows = r.doc.boorprofielen;
+  check(
+    `absent units at ${SOILIN_PLACEHOLDER_M} m, present ones at their thickness`,
+    profiles.every((p, k) => p.layers.every((l, i) => (rows[k].lagen[i].afwezig ? l.thickness === SOILIN_PLACEHOLDER_M : l.thickness === rows[k].lagen[i].dikte_m && l.thickness > SOILIN_PLACEHOLDER_M)))
+  );
+  const s2 = r.doc.boorprofielen.find((b) => b.sondering_id === 'S2');
+  check('the peat lens is present only in S2', r.doc.boorprofielen.filter((b) => b.lagen.some((l) => l.letter === 'C' && !l.afwezig)).map((b) => b.sondering_id).join() === 'S2' && s2.lagen[2].dikte_m === 1);
+  check('present thickness = end depth for every CPT (15 m)', rows.every((b) => Math.abs(b.lagen.filter((l) => !l.afwezig).reduce((s, l) => s + l.dikte_m, 0) - 15) < 1e-9));
+  const nu = r.doc.eenheden.map((e) => e.soilin.nu);
+  check('SOILIN parameters complete for every unit', r.doc.eenheden.every((e) => Object.values(e.soilin).every((v) => Number.isFinite(v))) && nu.every((v) => v > 0 && v < 0.5));
+  check('Edef in N/m² in the file = E_def_MPa × 10⁶', profiles[0].layers.every((l, i) => Math.abs(l.EdefMPa - r.doc.eenheden[i].soilin.E_def_MPa) < 1e-9));
+  // short CPT: units below its end depth are "niet bereikt", not absent
+  const snap = JSON.parse(dec(SITE));
+  const s4 = snap.project.cpts[3];
+  s4.layers = s4.layers.slice(0, 2);
+  s4.data = s4.data.filter((d) => d.z <= 7.8);
+  const short = run({ snapshotBytes: new TextEncoder().encode(JSON.stringify(snap)), posities });
+  const b4 = short.doc.boorprofielen.find((b) => b.sondering_id === 'S4');
+  check('short CPT: the deepest unit is "niet_bereikt"', b4.lagen[b4.lagen.length - 1].afwezig === 'niet_bereikt');
+  check('short CPT: a warning names it', short.doc.waarschuwingen.some((w) => w.code === 'EENHEID_NIET_BEREIKT' && w.tekst.startsWith('S4 (einddiepte 7,00 m) bereikt eenheid E niet')));
+}
+
+// ── [5] CLI ───────────────────────────────────────────────────────────────────────────────────
+console.log('\n[5] CLI: files, exit codes, determinism');
+{
+  const BIN = join(ROOT, 'bin/madep-cp.mjs');
+  const tmp = mkdtempSync(join(tmpdir(), 'madep-cp-strat-'));
+  try {
+    const posFile = join(tmp, 'posities.json');
+    writeFileSync(posFile, JSON.stringify(Object.fromEntries(Object.entries(POSITIES).map(([id, p]) => [id, { ...p, grondwater: 1.4 }]))));
+    const cli = (args, env = {}) => spawnSync(process.execPath, [BIN, ...args], { encoding: 'utf8', env: { ...process.env, ...env } });
+    const a = cli(['stratigrafie', join(ROOT, 'scripts/fixtures/site/vier-sonderingen.madep.json'), '--posities', posFile, '--uit', join(tmp, 'a'), '--datum', '2026-11-22']);
+    const b = cli(['stratigrafie', join(ROOT, 'scripts/fixtures/site/vier-sonderingen.madep.json'), '--posities', posFile, '--uit', join(tmp, 'b'), '--datum', '2026-11-22']);
+    const out = JSON.parse(a.stdout);
+    const expected = [OUTPUT_FILES.eenheden, OUTPUT_FILES.soilin, OUTPUT_FILES.html, OUTPUT_FILES.db4, OUTPUT_FILES.stratigrafie].sort();
+    check('exit 0, the five files', a.status === 0 && out.ok && readdirSync(join(tmp, 'a')).sort().join() === expected.join(), a.stderr);
+    check('stdout hashes = the files', Object.entries(out.bestanden).every(([n, h]) => sha256Hex(readFileSync(join(tmp, 'a', n))) === h));
+    check('two runs byte-identical', expected.every((n) => Buffer.compare(readFileSync(join(tmp, 'a', n)), readFileSync(join(tmp, 'b', n))) === 0));
+    const doc = JSON.parse(readFileSync(join(tmp, 'a', OUTPUT_FILES.stratigrafie), 'utf8'));
+    check('stratigrafie.json carries tool, input hashes and file hashes', doc.tool.naam === 'madep-cp' && doc.snapshot_sha256 === sha256Hex(SITE) && doc.posities_sha256 === sha256Hex(readFileSync(posFile)) && doc.bestanden[OUTPUT_FILES.db4] === out.bestanden[OUTPUT_FILES.db4]);
+    const text = readFileSync(join(tmp, 'a', OUTPUT_FILES.stratigrafie), 'utf8');
+    check('file form: sorted keys, LF, trailing newline', text.endsWith('}\n') && !text.includes('\r') && text.indexOf('"aannames"') < text.indexOf('"basis"'));
+    const html = readFileSync(join(tmp, 'a', OUTPUT_FILES.html), 'utf8');
+    check('HTML report is self-contained (no external URL)', !/(src|href)="(https?:|\/)/.test(html) && html.includes('SOILIN invoerparameters') && html.includes('22-11-2026'));
+    const refused = cli(['stratigrafie', join(ROOT, 'scripts/fixtures/site/vier-sonderingen.madep.json'), '--uit', join(tmp, 'c')]);
+    check('refusal → exit 1, GEGEVEN_ONTBREEKT, nothing written', refused.status === 1 && JSON.parse(refused.stdout).fout.code === 'GEGEVEN_ONTBREEKT' && !existsSync(join(tmp, 'c')));
+    const usage = cli(['stratigrafie', join(ROOT, 'scripts/fixtures/site/vier-sonderingen.madep.json')]);
+    check('no --uit → exit 2', usage.status === 2);
+    const flag = cli(['stratigrafie', join(ROOT, 'scripts/fixtures/site/vier-sonderingen.madep.json'), '--uit', join(tmp, 'd'), '--lijn', '0,0;1,1']);
+    check('a flag of another command → exit 2', flag.status === 2);
+    const noBrowser = cli(['stratigrafie', join(ROOT, 'scripts/fixtures/site/vier-sonderingen.madep.json'), '--posities', posFile, '--uit', join(tmp, 'e'), '--pdf'], { MADEP_CP_CHROMIUM: join(tmp, 'geen-browser') });
+    check('--pdf without a browser → exit 1 BROWSER_ONTBREEKT, nothing written', noBrowser.status === 1 && JSON.parse(noBrowser.stdout).fout.code === 'BROWSER_ONTBREEKT' && !existsSync(join(tmp, 'e')));
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+}
+
+console.log(failures ? `\n${failures} check(s) FAILED` : '\nAll stratigrafie checks passed.');
+process.exit(failures ? 1 : 0);

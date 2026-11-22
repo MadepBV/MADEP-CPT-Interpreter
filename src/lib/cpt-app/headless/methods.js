@@ -94,3 +94,65 @@ export function tabel3Origin(cpt, layer) {
   if (row && PARAM_KEYS.every((k) => row[k] === layer[k])) return 'tabel3';
   return layer.ovr && PARAM_KEYS.some((k) => layer.ovr[k]) ? 'handmatig' : 'def';
 }
+
+/**
+ * Methods of a CPT selection with their land, and the warnings every headless output carries
+ * (moved out of site/section.js unchanged; shared by `doorsnede` and `stratigrafie`).
+ *
+ * @param {object[]} cpts   the project's CPT states
+ * @param {number[]} order  indices of the chosen CPTs, in section order
+ * @param {Array<{name: string, members: Array<{cptIdx: number, layerIdx: number}>}>} units
+ * @returns {{classificatie: object[], parameters: object[], meldingen: Array<{code: string, tekst: string}>, waarschuwingen: string[]}}
+ */
+export function methodsOfSelection(cpts, order, units) {
+  const meldingen = [];
+  const push = (code, tekst) => meldingen.push({ code, tekst });
+  const methodsOf = (pick, label) => {
+    const byId = new Map();
+    order.forEach((i) => {
+      const id = cpts[i][pick];
+      if (!byId.has(id)) byId.set(id, []);
+      byId.get(id).push(cpts[i].id);
+    });
+    return [...byId.keys()].sort().map((id) => ({ m: label(id), cpts: byId.get(id) }));
+  };
+  const cls = methodsOf('method', classificationMethod);
+  const par = methodsOf('paramMethod', parameterMethod);
+  [...cls.map((x) => ({ ...x, kind: 'classificatie' })), ...par.map((x) => ({ ...x, kind: 'parameters' }))].forEach(({ m, cpts: ids, kind }) => {
+    if (m.land === 'BE') {
+      if (m.verificatie) {
+        push(
+          'TABEL3_VERIFICATIE',
+          `${kind} ${methodLabel(m)} (${ids.join(', ')}): ${m.bron}, ${m.editie}; de cel-per-celverificatie van de catalogus in madep-cp loopt nog.`
+        );
+      }
+      return;
+    }
+    const why =
+      m.land === 'NL'
+        ? 'Nederlandse methode, niet stilzwijgend in België toe te passen'
+        : m.land === 'INT'
+          ? 'internationale vakliteratuur, geen Belgische methode'
+          : 'herkomst niet vastgesteld, niet bruikbaar in een toetsing';
+    push('METHODE_LAND', `${kind} ${methodLabel(m)} (${ids.join(', ')}): ${why}.`);
+  });
+  const notTable = { def: [], handmatig: [] };
+  units.forEach((u) =>
+    u.members.forEach(({ cptIdx, layerIdx }) => {
+      const cpt = cpts[cptIdx];
+      const origin = tabel3Origin(cpt, cpt.layers[layerIdx]);
+      if (origin === 'def' || origin === 'handmatig') notTable[origin].push(`${cpt.id} laag ${layerIdx + 1} (${cpt.layers[layerIdx].subtype || cpt.layers[layerIdx].type})`);
+    })
+  );
+  if (notTable.def.length) {
+    push('PARAMETERS_DEF', `Parameters niet uit Tabel 3 maar uit de DEF-terugval van madep-cp (herkomst onbekend): ${notTable.def.join(', ')}.`);
+  }
+  if (notTable.handmatig.length) {
+    push('PARAMETERS_HANDMATIG', `Parameters door de ingenieur gewijzigd, geen tabelwaarde: ${notTable.handmatig.join(', ')}.`);
+  }
+  units.forEach((u) => {
+    const used = new Set(u.members.map((m) => cpts[m.cptIdx].method));
+    if (used.size > 1) push('METHODEN_GEMENGD', `Eenheid ${u.name}: leden uit verschillende classificatiemethoden (${[...used].sort().join(', ')}).`);
+  });
+  return { classificatie: cls.map((x) => x.m), parameters: par.map((x) => x.m), meldingen, waarschuwingen: meldingen.map((m) => m.tekst) };
+}

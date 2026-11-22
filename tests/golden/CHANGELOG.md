@@ -3,6 +3,14 @@
 Every intentional golden update: date, commit, suite — reason — affected cases. CI requires an entry
 here whenever `tests/golden/**` changes in a pull request.
 
+## 2026-11-22 — new suite `stratigrafie-cli` (headless `madep-cp stratigrafie`)
+
+New cases only; no existing golden changed. `node/stratigrafie-cli/*`: the files of
+`madep-cp stratigrafie` (stratigrafie.json, eenheden.csv, soilin.json, soilin.html with inlined
+assets masked, db4 size / SHA-256 / parsed back) on `multi-3cpt` (saved manual stratigraphy, with
+edits, subset refused and recomputed, minMatch refused) and on the constructed site of
+`scripts/fixtures/site` (confirmed positions and groundwater), plus every refusal.
+
 ## 2026-10-14 — bearing depth-factor toggle, strict Annex D default (v0.6.0)
 
 `stage6.bearing.depthFactors` added (`'none'` default = EN 1997-1:2004 Annex D, every d = 1; `'hansen'` = the

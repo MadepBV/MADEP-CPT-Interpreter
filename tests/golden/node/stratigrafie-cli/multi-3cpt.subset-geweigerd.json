@@ -1,0 +1,8 @@
+{
+  "ok": false,
+  "refusal": {
+    "code": "STRATIGRAFIE_VEROUDERD",
+    "redenen": ["niet gekozen, wel in de stratigrafie van de snapshot: clay-only"],
+    "tekst": "de stratigrafie van de snapshot bevat ingrepen van de ingenieur en past niet meer; geef --opnieuw om de correlatie opnieuw te rekenen (de ingrepen vervallen dan)"
+  }
+}

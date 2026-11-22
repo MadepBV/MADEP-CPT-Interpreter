@@ -24,7 +24,7 @@ import { deriveUnitProperties, unitLetter } from '../stratigraphy/units.js';
 import { buildSectionPolygons } from '../stratigraphy/geometry.js';
 import { DEFAULT_SETTINGS } from '../stratigraphy/store.js';
 import { newCptState } from '../headless/cpt-state.js';
-import { classificationMethod, parameterMethod, methodLabel, tabel3Origin } from '../headless/methods.js';
+import { methodsOfSelection } from '../headless/methods.js';
 import { Refusal, nl } from '../headless/refusal.js';
 import { r3, sha256Hex } from '../headless/json.js';
 import { lineLength, projectOnLine, validateLine } from './polyline.js';
@@ -39,13 +39,13 @@ export const MIN_SPACING_ALONG_M = 0.01;
 
 const STATE_VERSION = 1; // stratigraphy/store.js STATE_VERSION
 
-function restoreProject(snapshot) {
+export function restoreProject(snapshot) {
   const project = { name: '', cpts: [], activeCptIdx: 0, phase: 'analysis', stratigraphy: null, sectionOrder: [] };
   applyProjectSnapshot(project, snapshot, { newCptState });
   return project;
 }
 
-function unitOutId(id) {
+export function unitOutId(id) {
   return /^u\d+$/.test(id) ? `U${id.slice(1)}` : String(id);
 }
 
@@ -308,55 +308,11 @@ export function buildSection({ snapshotBytes, lijn, maxDwars, posities = null, c
       : "Parameters per eenheid: diktegewogen gemiddelde over de leden (γ, γsat, φ', c', cu). Een gemiddelde van tabelwaarden is geen voorzichtige karakteristieke waarde."
   );
 
-  // methods, with their land
+  // methods, with their land (headless/methods.js, shared with `madep-cp stratigrafie`)
   const order = profiles.cpts.map((c) => c.cptIdx);
   const posOf = new Map(order.map((cptIdx, k) => [cptIdx, k]));
-  const methodsOf = (pick, label) => {
-    const byId = new Map();
-    order.forEach((i) => {
-      const id = working.cpts[i][pick];
-      if (!byId.has(id)) byId.set(id, []);
-      byId.get(id).push(working.cpts[i].id);
-    });
-    return [...byId.keys()].sort().map((id) => ({ m: label(id), cpts: byId.get(id) }));
-  };
-  const cls = methodsOf('method', classificationMethod);
-  const par = methodsOf('paramMethod', parameterMethod);
-  [...cls.map((x) => ({ ...x, kind: 'classificatie' })), ...par.map((x) => ({ ...x, kind: 'parameters' }))].forEach(({ m, cpts, kind }) => {
-    if (m.land === 'BE') {
-      if (m.verificatie) {
-        waarschuwingen.push(
-          `${kind} ${methodLabel(m)} (${cpts.join(', ')}): ${m.bron}, ${m.editie}; de cel-per-celverificatie van de catalogus in madep-cp loopt nog.`
-        );
-      }
-      return;
-    }
-    const why =
-      m.land === 'NL'
-        ? 'Nederlandse methode, niet stilzwijgend in België toe te passen'
-        : m.land === 'INT'
-          ? 'internationale vakliteratuur, geen Belgische methode'
-          : 'herkomst niet vastgesteld, niet bruikbaar in een toetsing';
-    waarschuwingen.push(`${kind} ${methodLabel(m)} (${cpts.join(', ')}): ${why}.`);
-  });
-  const notTable = { def: [], handmatig: [] };
-  derivedUnits.forEach((u) =>
-    u.members.forEach(({ cptIdx, layerIdx }) => {
-      const cpt = working.cpts[cptIdx];
-      const origin = tabel3Origin(cpt, cpt.layers[layerIdx]);
-      if (origin === 'def' || origin === 'handmatig') notTable[origin].push(`${cpt.id} laag ${layerIdx + 1} (${cpt.layers[layerIdx].subtype || cpt.layers[layerIdx].type})`);
-    })
-  );
-  if (notTable.def.length) {
-    waarschuwingen.push(`Parameters niet uit Tabel 3 maar uit de DEF-terugval van madep-cp (herkomst onbekend): ${notTable.def.join(', ')}.`);
-  }
-  if (notTable.handmatig.length) {
-    waarschuwingen.push(`Parameters door de ingenieur gewijzigd, geen tabelwaarde: ${notTable.handmatig.join(', ')}.`);
-  }
-  derivedUnits.forEach((u) => {
-    const used = new Set(u.members.map((m) => working.cpts[m.cptIdx].method));
-    if (used.size > 1) waarschuwingen.push(`Eenheid ${u.name}: leden uit verschillende classificatiemethoden (${[...used].sort().join(', ')}).`);
-  });
+  const { classificatie: clsMethods, parameters: parMethods, waarschuwingen: methodWarnings } = methodsOfSelection(working.cpts, order, derivedUnits);
+  methodWarnings.forEach((w) => waarschuwingen.push(w));
 
   // ── geometry ──
   const polygons = buildSectionPolygons(profiles.cpts, derivedUnits, lookup);
@@ -486,8 +442,8 @@ export function buildSection({ snapshotBytes, lijn, maxDwars, posities = null, c
     vlakken,
     terreinprofiel: terreinprofiel.map(([x, z]) => [r3(x), r3(z)]),
     methoden: {
-      classificatie: cls.map((x) => x.m),
-      parameters: par.map((x) => x.m)
+      classificatie: clsMethods,
+      parameters: parMethods
     },
     aannames,
     waarschuwingen

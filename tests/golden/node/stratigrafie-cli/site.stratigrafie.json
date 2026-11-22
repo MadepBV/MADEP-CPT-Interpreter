@@ -1,0 +1,266 @@
+{
+  "aannames": [
+    "Ligging van de sonderingen uit --posities (door de ingenieur bevestigd), in één vlak stelsel.",
+    "Eenheden uit de automatische correlatie van madep-cp.",
+    "Correlatie (madep-cp): ordebewarende uitlijning tussen naburige sonderingen langs de kleinstekwadratenlijn door de sonderingen, minMatch 0,45; eenheden geordend op diktegewogen gemiddeld peil.",
+    "Parameters per eenheid: diktegewogen gemiddelde over de leden (γ, γsat, φ', c', cu en de stijfheid). Een gemiddelde van tabelwaarden is geen voorzichtige karakteristieke waarde.",
+    "SOILIN-boorprofielen: elke boring bevat alle eenheden in dezelfde volgorde; een eenheid die in een sondering ontbreekt, staat er met 0,01 m (SOILIN aanvaardt geen dikte 0). Waterdiepte per profiel = de grondwaterstand van de sondering (m onder maaiveld)."
+  ],
+  "basis": "automatisch",
+  "bestanden": {
+    "EP_GeologicProfile.db4": "37960195ff1d1a3f1043141156ae402f08433bc7d8d9c3c783328f37b0d84614",
+    "eenheden.csv": "5697193f69e2337660b93abac8323511eec462d066be081e49f3fb4cc83b855f",
+    "soilin.html": "909459be392135d30be57bd4ea00d3b0ab9ddad634c8e8277239b79bf7df61ab",
+    "soilin.json": "7b5a296c9465aa099ae1998c15bbf70b2070324cdd842be1addf72ad4b76b34f"
+  },
+  "boorprofielen": [
+    {
+      "lagen": [
+        {"dikte_m":1,"eenheid_id":"U1","letter":"A"},
+        {"dikte_m":2,"eenheid_id":"U2","letter":"B"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U3","letter":"C"},
+        {"dikte_m":5,"eenheid_id":"U4","letter":"D"},
+        {"dikte_m":7,"eenheid_id":"U5","letter":"E"}
+      ],
+      "sondering_id": "S1",
+      "waterdiepte_m": 1.2
+    },
+    {
+      "lagen": [
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U1","letter":"A"},
+        {"dikte_m":3,"eenheid_id":"U2","letter":"B"},
+        {"dikte_m":1,"eenheid_id":"U3","letter":"C"},
+        {"dikte_m":4.5,"eenheid_id":"U4","letter":"D"},
+        {"dikte_m":6.5,"eenheid_id":"U5","letter":"E"}
+      ],
+      "sondering_id": "S2",
+      "waterdiepte_m": 1.3
+    },
+    {
+      "lagen": [
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U1","letter":"A"},
+        {"dikte_m":3.2,"eenheid_id":"U2","letter":"B"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U3","letter":"C"},
+        {"dikte_m":4.8,"eenheid_id":"U4","letter":"D"},
+        {"dikte_m":7,"eenheid_id":"U5","letter":"E"}
+      ],
+      "sondering_id": "S3",
+      "waterdiepte_m": 1.4
+    },
+    {
+      "lagen": [
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U1","letter":"A"},
+        {"dikte_m":2.8,"eenheid_id":"U2","letter":"B"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U3","letter":"C"},
+        {"dikte_m":5,"eenheid_id":"U4","letter":"D"},
+        {"dikte_m":7.2,"eenheid_id":"U5","letter":"E"}
+      ],
+      "sondering_id": "S4",
+      "waterdiepte_m": 1.5
+    }
+  ],
+  "datum": "<iso>",
+  "eenheden": [
+    {
+      "id": "U1",
+      "leden": [
+        {"cpt_id":"S1","laag":1,"tot_m":1,"van_m":0}
+      ],
+      "letter": "A",
+      "naam": "A — klei, weinig vast",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 0,
+        "cu": 25,
+        "gamma": 14,
+        "gamma_sat": 14,
+        "phi": 17.5
+      },
+      "soilin": {
+        "E_def_MPa": 1.2,
+        "gamma_droog": 14,
+        "gamma_sat": 14,
+        "m": 1,
+        "nu": 0.4
+      },
+      "subtype": "klei, weinig vast",
+      "type": "Clay",
+      "volgorde": 0
+    },
+    {
+      "id": "U2",
+      "leden": [
+        {"cpt_id":"S1","laag":2,"tot_m":3,"van_m":1},
+        {"cpt_id":"S2","laag":1,"tot_m":3,"van_m":0},
+        {"cpt_id":"S3","laag":1,"tot_m":3.2,"van_m":0},
+        {"cpt_id":"S4","laag":1,"tot_m":2.8,"van_m":0}
+      ],
+      "letter": "B",
+      "naam": "B — zand, matig",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 0,
+        "cu": 0,
+        "gamma": 18,
+        "gamma_sat": 20,
+        "phi": 32
+      },
+      "soilin": {
+        "E_def_MPa": 32.7,
+        "gamma_droog": 18,
+        "gamma_sat": 20,
+        "m": 0.5,
+        "nu": 0.3
+      },
+      "subtype": "zand, matig",
+      "type": "Sand",
+      "volgorde": 1
+    },
+    {
+      "id": "U3",
+      "leden": [
+        {"cpt_id":"S2","laag":2,"tot_m":4,"van_m":3}
+      ],
+      "letter": "C",
+      "naam": "C — veen, matig vast",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 2,
+        "cu": 20,
+        "gamma": 12,
+        "gamma_sat": 12,
+        "phi": 15
+      },
+      "soilin": {
+        "E_def_MPa": 0.8,
+        "gamma_droog": 12,
+        "gamma_sat": 12,
+        "m": 1,
+        "nu": 0.2
+      },
+      "subtype": "veen, matig vast",
+      "type": "Peat / organic",
+      "volgorde": 2
+    },
+    {
+      "id": "U4",
+      "leden": [
+        {"cpt_id":"S1","laag":3,"tot_m":8,"van_m":3},
+        {"cpt_id":"S2","laag":3,"tot_m":8.5,"van_m":4},
+        {"cpt_id":"S3","laag":2,"tot_m":8,"van_m":3.2},
+        {"cpt_id":"S4","laag":2,"tot_m":7.8,"van_m":2.8}
+      ],
+      "letter": "D",
+      "naam": "D — klei, matig vast",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 5,
+        "cu": 50,
+        "gamma": 17,
+        "gamma_sat": 17,
+        "phi": 22
+      },
+      "soilin": {
+        "E_def_MPa": 1.9,
+        "gamma_droog": 17,
+        "gamma_sat": 17,
+        "m": 1,
+        "nu": 0.38
+      },
+      "subtype": "klei, matig vast",
+      "type": "Clay",
+      "volgorde": 3
+    },
+    {
+      "id": "U5",
+      "leden": [
+        {"cpt_id":"S1","laag":4,"tot_m":15,"van_m":8},
+        {"cpt_id":"S2","laag":4,"tot_m":15,"van_m":8.5},
+        {"cpt_id":"S3","laag":3,"tot_m":15,"van_m":8},
+        {"cpt_id":"S4","laag":3,"tot_m":15,"van_m":7.8}
+      ],
+      "letter": "E",
+      "naam": "E — zand, matig",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 0,
+        "cu": 0,
+        "gamma": 18,
+        "gamma_sat": 20,
+        "phi": 32
+      },
+      "soilin": {
+        "E_def_MPa": 37.1,
+        "gamma_droog": 18,
+        "gamma_sat": 20,
+        "m": 0.5,
+        "nu": 0.3
+      },
+      "subtype": "zand, matig",
+      "type": "Sand",
+      "volgorde": 4
+    }
+  ],
+  "handmatig": false,
+  "ingrepen_sha256": null,
+  "instellingen": {
+    "karakteristiek": "wmean",
+    "minMatch": 0.45
+  },
+  "methoden": {
+    "classificatie": [
+      {"id":"robertson2016","land":"INT"}
+    ],
+    "parameters": [
+      {"bron":"buildwise-ec7-beschoeiingen-2022, Tabel 3","editie":"ANB:2022 via Buildwise 2022","id":"sb260","land":"BE","verificatie":"lopend"}
+    ],
+    "stijfheid": {
+      "E50": [
+        {
+          "id": "B",
+          "land": "onbekend",
+          "naam": "E50 = Eoed",
+          "sonderingen": ["S1","S2","S3","S4"]
+        }
+      ],
+      "E_def": {
+        "land": "CZ",
+        "naam": "E_def = β·E_oed,i, β = (1+ν)(1−2ν)/(1−ν) (ČSN 73 1001-conventie)"
+      },
+      "alpha": [
+        {
+          "id": "B",
+          "land": "onbekend",
+          "naam": "α volgens SB260-21-6.4.10 Tabel 21-6-5",
+          "sonderingen": ["S1","S2","S3","S4"]
+        }
+      ],
+      "m": {
+        "land": "NL",
+        "naam": "spanningsexponent m: 0,5 granulair, 1,0 cohesief (CUR 2003-7), tenzij handmatig"
+      }
+    }
+  },
+  "posities_sha256": "274afa98de97c8b23735e81edda4d3743afa844f7d9bb261fe2c2e8d9fb1e7eb",
+  "project": "Synthetische site",
+  "snapshot_sha256": "72b53be77756af192bfb1daa5686ba3f51415c1df43202a5d1ab34cf3c4ed00e",
+  "sonderingen": [
+    {"afstand_m":0,"einddiepte_m":15,"grondwater_bron":"--posities","grondwater_m":1.2,"id":"S1","maaiveld_bron":"--posities","maaiveld_mTAW":10,"x":11,"y":2},
+    {"afstand_m":28.722,"einddiepte_m":15,"grondwater_bron":"--posities","grondwater_m":1.3,"id":"S2","maaiveld_bron":"--posities","maaiveld_mTAW":10.6,"x":40,"y":-3},
+    {"afstand_m":59.418,"einddiepte_m":15,"grondwater_bron":"--posities","grondwater_m":1.4,"id":"S3","maaiveld_bron":"--posities","maaiveld_mTAW":11,"x":70,"y":12},
+    {"afstand_m":83.851,"einddiepte_m":15,"grondwater_bron":"--posities","grondwater_m":1.5,"id":"S4","maaiveld_bron":"--posities","maaiveld_mTAW":9.8,"x":95,"y":1}
+  ],
+  "tool": {
+    "commit": "golden",
+    "naam": "madep-cp",
+    "versie": "golden"
+  },
+  "uitgesloten": [],
+  "waarschuwingen": [
+    {"code":"METHODE_LAND","tekst":"classificatie robertson2016 [INT] (S1, S2, S3, S4): internationale vakliteratuur, geen Belgische methode."},
+    {"code":"TABEL3_VERIFICATIE","tekst":"parameters sb260 [BE, verificatie lopend] (S1, S2, S3, S4): buildwise-ec7-beschoeiingen-2022, Tabel 3, ANB:2022 via Buildwise 2022; de cel-per-celverificatie van de catalogus in madep-cp loopt nog."},
+    {"code":"PARAMETERS_DEF","tekst":"Parameters niet uit Tabel 3 maar uit de DEF-terugval van madep-cp (herkomst onbekend): S1 laag 1 (klei, weinig vast), S1 laag 2 (zand, matig), S2 laag 1 (zand, matig), S3 laag 1 (zand, matig), S4 laag 1 (zand, matig), S2 laag 2 (veen, matig vast), S1 laag 3 (klei, matig vast), S2 laag 3 (klei, matig vast), S3 laag 2 (klei, matig vast), S4 laag 2 (klei, matig vast), S1 laag 4 (zand, matig), S2 laag 4 (zand, matig), S3 laag 3 (zand, matig), S4 laag 3 (zand, matig)."},
+    {"code":"SOILIN_STIJFHEID","tekst":"SOILIN-stijfheid: E_def volgt de ČSN 73 1001-conventie (Tsjechische norm) en E_oed,i = α·qc met α volgens SB260-21-6.4.10; geen van beide is als Belgische methode vastgesteld."},
+    {"code":"SOILIN_M","tekst":"m in de SOILIN-profielen is de spanningsexponent uit Stage 4 (CUR 2003-7, Nederlands); controleer of dit overeenkomt met de door uw SOILIN-werkwijze verwachte coëfficiënt m."}
+  ]
+}
