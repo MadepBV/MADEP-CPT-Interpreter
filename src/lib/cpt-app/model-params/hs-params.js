@@ -88,7 +88,12 @@ export function hsParams(l, ctx){
      Edef = beta * Eoed,i with beta = (1+nu)(1-2nu)/(1-nu): the isotropic-
      elasticity link between the constrained (oedometric) modulus and the
      Young-type deformation modulus that SCIA's subsoil input (Soilin)
-     expects, following the CSN 73 1001 convention (Eoed = Edef / beta).
+     expects, following the CSN 73 1001 convention (Eoed = Edef / beta) [CZ].
+     (1+nu)(1-2nu)/(1-nu) = 1 - 2nu^2/(1-nu), the form of the source: SCIA Engineer 25 online
+     help, Foundations > "Defining a new geologic profile" (Czech standard): Eoed = Edef/beta,
+     beta = 1 - 2nu^2/(1-nu), next to the CSN 73 1001 settlement s = sum (sz - m sor)/Eoed h,
+     https://help.scia.net/25.0/en/foundations/foundationsubsoil/defining_a_new_geologic_profile.htm
+     (fetched 2026-11-22); scripts/verify_soilin_m.mjs checks both forms.
      Edef uses the in-situ Eoed,i, not the p_ref-normalised Eoed,ref.
      Edef is computed from the ROUNDED beta so the reported numbers
      reproduce exactly when the engineer checks beta x Eoed,i by hand. */

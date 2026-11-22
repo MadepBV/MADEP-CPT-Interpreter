@@ -145,7 +145,8 @@ console.log('\n[4] EP_GeologicProfile.db4 parsed back (constructed site)');
   check('the peat lens is present only in S2', r.doc.boorprofielen.filter((b) => b.lagen.some((l) => l.letter === 'C' && !l.afwezig)).map((b) => b.sondering_id).join() === 'S2' && s2.lagen[2].dikte_m === 1);
   check('present thickness = end depth for every CPT (15 m)', rows.every((b) => Math.abs(b.lagen.filter((l) => !l.afwezig).reduce((s, l) => s + l.dikte_m, 0) - 15) < 1e-9));
   const nu = r.doc.eenheden.map((e) => e.soilin.nu);
-  check('SOILIN parameters complete for every unit', r.doc.eenheden.every((e) => Object.values(e.soilin).every((v) => Number.isFinite(v))) && nu.every((v) => v > 0 && v < 0.5));
+  check('SOILIN parameters complete for every unit', r.doc.eenheden.every((e) => ['E_def_MPa', 'nu', 'beta', 'gamma_droog', 'gamma_sat', 'm'].every((k) => Number.isFinite(e.soilin[k])) && typeof e.soilin.m_regel === 'string') && nu.every((v) => v > 0 && v < 0.5));
+  check('SOILIN m is a value of the ČSN 73 1001 table, not the HS exponent', r.doc.eenheden.every((e) => [0.1, 0.2, 0.3, 0.4, 0.5].includes(e.soilin.m) && [0.5, 1].includes(e.m_HS)));
   check('Edef in N/m² in the file = E_def_MPa × 10⁶', profiles[0].layers.every((l, i) => Math.abs(l.EdefMPa - r.doc.eenheden[i].soilin.E_def_MPa) < 1e-9));
   // short CPT: units below its end depth are "niet bereikt", not absent
   const snap = JSON.parse(dec(SITE));
@@ -156,6 +157,35 @@ console.log('\n[4] EP_GeologicProfile.db4 parsed back (constructed site)');
   const b4 = short.doc.boorprofielen.find((b) => b.sondering_id === 'S4');
   check('short CPT: the deepest unit is "niet_bereikt"', b4.lagen[b4.lagen.length - 1].afwezig === 'niet_bereikt');
   check('short CPT: a warning names it', short.doc.waarschuwingen.some((w) => w.code === 'EENHEID_NIET_BEREIKT' && w.tekst.startsWith('S4 (einddiepte 7,00 m) bereikt eenheid E niet')));
+}
+
+// ── [4b] SOILIN m: ČSN 73 1001 coefficient, the engineer's value per unit ─────────────────────
+console.log('\n[4b] SOILIN m (ČSN 73 1001) and the m_soilin edit');
+{
+  const posities = Object.fromEntries(Object.entries(POSITIES).map(([id, p], i) => [id, { ...p, grondwater: 1.2 + 0.1 * i }]));
+  const base = run({ snapshotBytes: SITE, posities });
+  const first = base.doc.eenheden[0];
+  const edited = run({
+    snapshotBytes: SITE,
+    posities,
+    ingrepen: { stappen: [{ actie: 'm_soilin', eenheid: first.id, m: 0.5, reden: 'löss (boring)' }] }
+  });
+  const e0 = edited.doc.eenheden.find((e) => e.id === first.id);
+  check('m_soilin: the engineer’s table value replaces the derived m', e0.soilin.m === 0.5 && e0.soilin.m_handmatig && e0.soilin.m_regel === 'ingenieur: löss (boring)');
+  check('m_soilin: the other units keep their derived m', edited.doc.eenheden.filter((e) => e.id !== first.id).every((e) => !e.soilin.m_handmatig && e.soilin.m === base.doc.eenheden.find((x) => x.id === e.id).soilin.m));
+  check('m_soilin: the HS exponent is untouched', e0.m_HS === first.m_HS);
+  const { profiles } = parseGeologicProfilesPayload(new Uint8Array(inflateSync(Buffer.from(edited.files[OUTPUT_FILES.db4].slice(16)))));
+  check('m_soilin: the db4 carries the engineer’s m', profiles.every((p) => p.layers[0].m === 0.5));
+  check('m_soilin: the edit makes the stratigraphy manual', edited.doc.handmatig === true);
+  const back = run({ snapshotBytes: SITE, posities, ingrepen: { stappen: [{ actie: 'm_soilin', eenheid: first.id, m: 0.5, reden: 'x' }, { actie: 'm_soilin', eenheid: first.id, m: null, reden: '' }] } });
+  check('m_soilin: null returns to the derived m', back.doc.eenheden[0].soilin.m === first.soilin.m && !back.doc.eenheden[0].soilin.m_handmatig);
+  const notInTable = refusalOf({ snapshotBytes: SITE, posities, ingrepen: { stappen: [{ actie: 'm_soilin', eenheid: first.id, m: 0.25, reden: 'x' }] } });
+  check('m_soilin: a value outside the ČSN table is refused', notInTable?.code === 'INGREPEN_ONGELDIG');
+  const noReason = refusalOf({ snapshotBytes: SITE, posities, ingrepen: { stappen: [{ actie: 'm_soilin', eenheid: first.id, m: 0.2, reden: ' ' }] } });
+  check('m_soilin: a value without a reason is refused', noReason?.code === 'INGREPEN_ONGELDIG');
+  const unknown = refusalOf({ snapshotBytes: SITE, posities, ingrepen: { stappen: [{ actie: 'm_soilin', eenheid: 'E-ZZZ', m: 0.2, reden: 'x' }] } });
+  check('m_soilin: an unknown unit is refused', unknown?.code === 'INGREPEN_ONGELDIG');
+  check('methods: SOILIN m labelled CZ, HS m labelled NL', base.doc.methoden.stijfheid.m.land === 'CZ' && base.doc.methoden.stijfheid.m_HS.land === 'NL' && base.doc.methoden.stijfheid.E_def.land === 'CZ');
 }
 
 // ── [5] CLI ───────────────────────────────────────────────────────────────────────────────────

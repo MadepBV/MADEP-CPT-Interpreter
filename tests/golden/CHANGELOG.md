@@ -3,6 +3,23 @@
 Every intentional golden update: date, commit, suite — reason — affected cases. CI requires an entry
 here whenever `tests/golden/**` changes in a pull request.
 
+## 2026-11-22 — SOILIN m = ČSN 73 1001 coefficient of structural strength
+
+SOILIN's layer m was written with the Hardening Soil stress exponent of Stage 4 (0,5 / 1,0, CUR
+2003-7); SCIA reads it as the ČSN 73 1001 coefficient of structural strength (0,1 – 0,5, depth of
+the deformation zone). Now derived per unit from the ČSN table (stratigraphy/soilin-m.js) with an
+engineer override per unit; the HS exponent stays for PLAXIS (`mHS`, `m_HS`, CSV `m_HS`).
+Rewritten with `golden:update`: `stratigraphy` (12: SOILIN payloads gain m / mRule / mManual / mHS,
+units CSV `m` → `m_HS` + `m_SoilIn`, db4 payload and SHA-256), `stratigrafie-cli` (17: the same plus
+stratigrafie.json methods, warning SOILIN_M, unit `soilin.m_regel`, the HTML legend column and
+footnote, the edits refusal text naming `m_soilin`), `project-io` (3: the unit table gains the
+m SOILIN column). The db4 writer is unchanged: `with-stage4-params.db4-payload.txt` keeps its length
+(4 895 B), head and tail, and every field but m (69 layers) — checked by parsing old and new
+payloads; `verify:scia-db4` (clone of the SCIA-authored sample) stays byte-identical. Browser tier
+(`GOLDEN_MODE=update`, multi-cpt-journey and save-load-journey): the stratigraphy DOMs, the SOILIN
+payload and DOM, the CSV and db4 downloads; the screenshots differed by local Chromium rendering
+alone (soft signal) and were restored.
+
 ## 2026-11-22 — new suite `stratigrafie-cli` (headless `madep-cp stratigrafie`)
 
 New cases only; no existing golden changed. `node/stratigrafie-cli/*`: the files of

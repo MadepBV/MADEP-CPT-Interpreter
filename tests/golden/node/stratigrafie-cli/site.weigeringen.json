@@ -36,7 +36,10 @@
   },
   "ongeldige-ingrepen": {
     "code": "INGREPEN_ONGELDIG",
-    "redenen": ["onbekende sleutel(s): extra","stap 1: actie moet toewijzen, samenvoegen of hernoemen zijn"],
+    "redenen": [
+      "onbekende sleutel(s): extra",
+      "stap 1: actie moet toewijzen, samenvoegen, hernoemen of m_soilin zijn"
+    ],
     "tekst": "ongeldig --ingrepen-bestand"
   },
   "onvolledige-posities": {

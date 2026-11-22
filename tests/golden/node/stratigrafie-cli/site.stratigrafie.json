@@ -8,10 +8,10 @@
   ],
   "basis": "automatisch",
   "bestanden": {
-    "EP_GeologicProfile.db4": "37960195ff1d1a3f1043141156ae402f08433bc7d8d9c3c783328f37b0d84614",
-    "eenheden.csv": "5697193f69e2337660b93abac8323511eec462d066be081e49f3fb4cc83b855f",
-    "soilin.html": "909459be392135d30be57bd4ea00d3b0ab9ddad634c8e8277239b79bf7df61ab",
-    "soilin.json": "7b5a296c9465aa099ae1998c15bbf70b2070324cdd842be1addf72ad4b76b34f"
+    "EP_GeologicProfile.db4": "ca50e5edbe55e7a916bf3377f54d75ff0ed12b33ac54982a3ef7adda768d51be",
+    "eenheden.csv": "f9a13f51d0664d8ae821b66e9a123dc85b046c0c1446bbd6d09394a00c2226e8",
+    "soilin.html": "d25b3c78810791e9ad711b9e202e8b8c8c55026e7d005a38ee730eb81805f3ed",
+    "soilin.json": "ae7bddc92201588dc9234a07729fbb6490b206761b78c417c604540ba50fb629"
   },
   "boorprofielen": [
     {
@@ -67,6 +67,7 @@
         {"cpt_id":"S1","laag":1,"tot_m":1,"van_m":0}
       ],
       "letter": "A",
+      "m_HS": 1,
       "naam": "A — klei, weinig vast",
       "parameters": {
         "afleiding": "gewogen_gemiddelde",
@@ -78,9 +79,12 @@
       },
       "soilin": {
         "E_def_MPa": 1.2,
+        "beta": 0.467,
         "gamma_droog": 14,
         "gamma_sat": 14,
-        "m": 1,
+        "m": 0.1,
+        "m_handmatig": false,
+        "m_regel": "fijne grond (F1–F8), E_def < 4 MPa, overconsolidatie niet aangetoond",
         "nu": 0.4
       },
       "subtype": "klei, weinig vast",
@@ -96,6 +100,7 @@
         {"cpt_id":"S4","laag":1,"tot_m":2.8,"van_m":0}
       ],
       "letter": "B",
+      "m_HS": 0.5,
       "naam": "B — zand, matig",
       "parameters": {
         "afleiding": "gewogen_gemiddelde",
@@ -107,9 +112,12 @@
       },
       "soilin": {
         "E_def_MPa": 32.7,
+        "beta": 0.743,
         "gamma_droog": 18,
         "gamma_sat": 20,
-        "m": 0.5,
+        "m": 0.2,
+        "m_handmatig": false,
+        "m_regel": "zand of grind zonder fijne fractie (S1, S2, G1, G2), onder de grondwaterstand",
         "nu": 0.3
       },
       "subtype": "zand, matig",
@@ -122,6 +130,7 @@
         {"cpt_id":"S2","laag":2,"tot_m":4,"van_m":3}
       ],
       "letter": "C",
+      "m_HS": 1,
       "naam": "C — veen, matig vast",
       "parameters": {
         "afleiding": "gewogen_gemiddelde",
@@ -133,9 +142,12 @@
       },
       "soilin": {
         "E_def_MPa": 0.8,
+        "beta": 0.9,
         "gamma_droog": 12,
         "gamma_sat": 12,
-        "m": 1,
+        "m": 0.1,
+        "m_handmatig": false,
+        "m_regel": "fijne grond (F1–F8), E_def < 4 MPa, overconsolidatie niet aangetoond",
         "nu": 0.2
       },
       "subtype": "veen, matig vast",
@@ -151,6 +163,7 @@
         {"cpt_id":"S4","laag":2,"tot_m":7.8,"van_m":2.8}
       ],
       "letter": "D",
+      "m_HS": 1,
       "naam": "D — klei, matig vast",
       "parameters": {
         "afleiding": "gewogen_gemiddelde",
@@ -162,9 +175,12 @@
       },
       "soilin": {
         "E_def_MPa": 1.9,
+        "beta": 0.534,
         "gamma_droog": 17,
         "gamma_sat": 17,
-        "m": 1,
+        "m": 0.1,
+        "m_handmatig": false,
+        "m_regel": "fijne grond (F1–F8), E_def < 4 MPa, overconsolidatie niet aangetoond",
         "nu": 0.38
       },
       "subtype": "klei, matig vast",
@@ -180,6 +196,7 @@
         {"cpt_id":"S4","laag":3,"tot_m":15,"van_m":7.8}
       ],
       "letter": "E",
+      "m_HS": 0.5,
       "naam": "E — zand, matig",
       "parameters": {
         "afleiding": "gewogen_gemiddelde",
@@ -191,9 +208,12 @@
       },
       "soilin": {
         "E_def_MPa": 37.1,
+        "beta": 0.743,
         "gamma_droog": 18,
         "gamma_sat": 20,
-        "m": 0.5,
+        "m": 0.2,
+        "m_handmatig": false,
+        "m_regel": "zand of grind zonder fijne fractie (S1, S2, G1, G2), onder de grondwaterstand",
         "nu": 0.3
       },
       "subtype": "zand, matig",
@@ -225,7 +245,7 @@
       ],
       "E_def": {
         "land": "CZ",
-        "naam": "E_def = β·E_oed,i, β = (1+ν)(1−2ν)/(1−ν) (ČSN 73 1001-conventie)"
+        "naam": "E_def = β·E_oed,i, β = 1 − 2ν²/(1 − ν) = (1+ν)(1−2ν)/(1−ν) (ČSN 73 1001-conventie)"
       },
       "alpha": [
         {
@@ -236,8 +256,12 @@
         }
       ],
       "m": {
+        "land": "CZ",
+        "naam": "SOILIN-coëfficiënt m van de structurele sterkte volgens de tabel van ČSN 73 1001: fijne grond 0,1 (E_def < 4 MPa) of 0,2; zand en grind zonder fijne fractie 0,2 onder en 0,3 boven het grondwater; met fijne fractie 0,3; rots en löss enkel door de ingenieur"
+      },
+      "m_HS": {
         "land": "NL",
-        "naam": "spanningsexponent m: 0,5 granulair, 1,0 cohesief (CUR 2003-7), tenzij handmatig"
+        "naam": "spanningsexponent m van Hardening Soil (PLAXIS-export): 0,5 granulair, 1,0 cohesief (CUR 2003-7), tenzij handmatig"
       }
     }
   },
@@ -260,7 +284,7 @@
     {"code":"METHODE_LAND","tekst":"classificatie robertson2016 [INT] (S1, S2, S3, S4): internationale vakliteratuur, geen Belgische methode."},
     {"code":"TABEL3_VERIFICATIE","tekst":"parameters sb260 [BE, verificatie lopend] (S1, S2, S3, S4): buildwise-ec7-beschoeiingen-2022, Tabel 3, ANB:2022 via Buildwise 2022; de cel-per-celverificatie van de catalogus in madep-cp loopt nog."},
     {"code":"PARAMETERS_DEF","tekst":"Parameters niet uit Tabel 3 maar uit de DEF-terugval van madep-cp (herkomst onbekend): S1 laag 1 (klei, weinig vast), S1 laag 2 (zand, matig), S2 laag 1 (zand, matig), S3 laag 1 (zand, matig), S4 laag 1 (zand, matig), S2 laag 2 (veen, matig vast), S1 laag 3 (klei, matig vast), S2 laag 3 (klei, matig vast), S3 laag 2 (klei, matig vast), S4 laag 2 (klei, matig vast), S1 laag 4 (zand, matig), S2 laag 4 (zand, matig), S3 laag 3 (zand, matig), S4 laag 3 (zand, matig)."},
-    {"code":"SOILIN_STIJFHEID","tekst":"SOILIN-stijfheid: E_def volgt de ČSN 73 1001-conventie (Tsjechische norm) en E_oed,i = α·qc met α volgens SB260-21-6.4.10; geen van beide is als Belgische methode vastgesteld."},
-    {"code":"SOILIN_M","tekst":"m in de SOILIN-profielen is de spanningsexponent uit Stage 4 (CUR 2003-7, Nederlands); controleer of dit overeenkomt met de door uw SOILIN-werkwijze verwachte coëfficiënt m."}
+    {"code":"SOILIN_STIJFHEID","tekst":"SOILIN-stijfheid: E_def = β·E_oed,i met β = 1 − 2ν²/(1 − ν) volgt de ČSN 73 1001-conventie [CZ] en E_oed,i = α·qc met α volgens SB260-21-6.4.10; geen van beide is als Belgische methode vastgesteld."},
+    {"code":"SOILIN_M","tekst":"m in de SOILIN-profielen is de coëfficiënt van de structurele sterkte van ČSN 73 1001 [CZ], per eenheid afgeleid uit de grondsoort, E_def en de grondwaterstand; eenheid A, C, D: fijne grond met E_def < 4 MPa, overconsolidatie niet aangetoond (m = 0,1). Rots en löss krijgen hun m enkel van de ingenieur (ingreep m_soilin)."}
   ]
 }

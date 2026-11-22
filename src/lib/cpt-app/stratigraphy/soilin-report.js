@@ -10,8 +10,15 @@
 // the local thickness (0.00 where the unit pinches out) and the unit's
 // derived SOILIN parameters: E_def [MN/m²], ν, γ_dry, γ_sat and m.
 //
+// E_def = β·E_oed,i with β = 1 − 2ν²/(1 − ν) = (1 + ν)(1 − 2ν)/(1 − ν) (Stage 4, hs-params.js),
+// the Czech convention of SOILIN [CZ]. m is SOILIN's coefficient of structural strength of
+// ČSN 73 1001 [CZ] (soilin-m.js) — not the Hardening Soil stress exponent, which stays in the
+// unit params (`mHS` here, PowerM in the PLAXIS export).
+//
 // The payload is rendered by the /report/soilin route (print → PDF), using
 // the same storage hand-off pattern as the Stage 7 report.
+
+import { soilinCoefficientM } from './soilin-m.js';
 
 export const SOILIN_REPORT_STORAGE_PREFIX = 'soilin-report:';
 export const SOILIN_REPORT_VERSION = 1;
@@ -19,25 +26,61 @@ export const SOILIN_REPORT_VERSION = 1;
 const round = (v, d) => (v == null || !Number.isFinite(v) ? null : +(+v).toFixed(d));
 
 /**
+ * SOILIN coefficient m (ČSN 73 1001, soilin-m.js) of every unit of the view model, in unit order.
+ * @returns {Array<{m:number|null, regel:string, handmatig:boolean, bron:string}>}
+ */
+export function soilinMOfUnits(derived) {
+  // Every CPT layer of the profiles, with whether it reaches below the groundwater level of its
+  // CPT (no groundwater level known → taken as below: the smaller m).
+  const layerInfo = new Map();
+  derived.profiles.cpts.forEach((c) => {
+    const waterTaw = c.wt == null || !Number.isFinite(c.wt) ? null : c.elev - c.wt;
+    c.layers.forEach((l) => {
+      layerInfo.set(`${c.cptIdx}:${l.layerIdx}`, {
+        type: l.type,
+        subtype: l.subtype,
+        belowWater: waterTaw == null || l.botTaw < waterTaw
+      });
+    });
+  });
+
+  return derived.units.map((u) => {
+    const EdefMPa = u.params ? round(u.params.Edef.wmean / 1000, 1) : null;
+    const members = u.members.map((mem) => layerInfo.get(`${mem.cptIdx}:${mem.layerIdx}`)).filter(Boolean);
+    return soilinCoefficientM({ members, EdefMPa, override: u.soilinM || null });
+  });
+}
+
+/**
  * @param {object} derived  stratigraphy store view model (fresh, not stale)
  * @param {{projectName?: string, generatedAt?: string}} meta
  */
 export function buildSoilinReportPayload(derived, meta = {}) {
-  const units = derived.units.map((u) => ({
-    letter: u.letter,
-    name: u.name,
-    type: u.type,
-    subtype: u.subtype || u.type,
-    color: u.color,
-    // SOILIN layer parameters, unit-level (same values in every borehole —
-    // that is the point of correlating the layers into shared units).
-    EdefMPa: u.params ? round(u.params.Edef.wmean / 1000, 1) : null,
-    nu: u.params ? round(u.params.nu.wmean, 2) : null,
-    beta: u.params ? round(u.params.beta.wmean, 3) : null,
-    gammaDry: round(u.characteristic.g, 1),
-    gammaSat: round(u.characteristic.gs, 1),
-    m: u.params ? round(u.params.m, 2) : null
-  }));
+  const mOf = soilinMOfUnits(derived);
+  const units = derived.units.map((u, ui) => {
+    const EdefMPa = u.params ? round(u.params.Edef.wmean / 1000, 1) : null;
+    const csn = mOf[ui];
+    return {
+      letter: u.letter,
+      name: u.name,
+      type: u.type,
+      subtype: u.subtype || u.type,
+      color: u.color,
+      // SOILIN layer parameters, unit-level (same values in every borehole —
+      // that is the point of correlating the layers into shared units).
+      EdefMPa,
+      nu: u.params ? round(u.params.nu.wmean, 2) : null,
+      beta: u.params ? round(u.params.beta.wmean, 3) : null,
+      gammaDry: round(u.characteristic.g, 1),
+      gammaSat: round(u.characteristic.gs, 1),
+      // SOILIN m: ČSN 73 1001 coefficient of structural strength, with the rule that gave it.
+      m: csn.m,
+      mRule: csn.regel,
+      mManual: csn.handmatig,
+      // Hardening Soil stress exponent of Stage 4 (PLAXIS), for reference only.
+      mHS: u.params ? round(u.params.m, 2) : null
+    };
+  });
 
   const unitByMember = new Map();
   derived.units.forEach((u, ui) => {

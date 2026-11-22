@@ -15,6 +15,7 @@
 // soilin-report.js and the /report/soilin route.
 
 import { exportRegionsToDxf } from '../dxf-regions.js';
+import { soilinMOfUnits } from './soilin-report.js';
 
 function safeToken(value) {
   let txt = String(value ?? '').trim();
@@ -79,13 +80,15 @@ export function buildUnitsCsv(derived, projectName = 'project') {
       'E_mc_kPa',
       'Edef_kPa',
       'nu',
-      'm',
+      'm_HS',
+      'm_SoilIn',
       'kh_ms',
       'kv_ms',
       'Characteristic'
     ])
   );
-  derived.units.forEach((u) => {
+  const mSoilin = soilinMOfUnits(derived);
+  derived.units.forEach((u, ui) => {
     const p = u.params;
     lines.push(
       csvLine([
@@ -121,6 +124,7 @@ export function buildUnitsCsv(derived, projectName = 'project') {
         p ? fmt(p.Edef.wmean, 0) : '',
         p ? fmt(p.nu.wmean, 2) : '',
         p ? fmt(p.m, 2) : '',
+        fmt(mSoilin[ui].m, 2),
         p && p.kh != null ? p.kh.toExponential(2) : '',
         p && p.kv != null ? p.kv.toExponential(2) : '',
         derived.settings.characteristic

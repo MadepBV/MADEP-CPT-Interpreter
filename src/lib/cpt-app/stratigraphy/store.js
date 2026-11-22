@@ -5,7 +5,8 @@
 //
 // Persisted on PROJECT.stratigraphy (so future project save/load carries it):
 //   { version, settings, result: { fingerprint, nextUnitSeq,
-//     units: [{ id, name|null, members: [{cptIdx, layerIdx}] }] } | null }
+//     units: [{ id, name|null, members: [{cptIdx, layerIdx}],
+//               soilinM?: {m, reden} }] } | null }
 //
 // Everything else — aggregated properties, ordering, names, colours, section
 // polygons — is derived on demand from the persisted members plus the live
@@ -18,6 +19,7 @@ import { correlateProfiles } from './correlate.js';
 import { deriveUnitProperties, unitLetter } from './units.js';
 import { buildSectionPolygons } from './geometry.js';
 import { SOIL_FILL_COLORS } from '../soil-styles.js';
+import { CSN_M_VALUES } from './soilin-m.js';
 
 const STATE_VERSION = 1;
 
@@ -141,6 +143,27 @@ export function createStratigraphyStore(ctx) {
     state().result.manual = true;
   }
 
+  /**
+   * The engineer's SOILIN coefficient m for one unit (ČSN 73 1001 table value, with a reason),
+   * or null to return to the derived value (stratigraphy/soilin-m.js). Returns false (nothing
+   * changed) when the unit is unknown, the value is not a table value, the reason is empty, or
+   * there is no value to remove.
+   */
+  function setUnitSoilinM(unitId, m, reden) {
+    const unit = findUnit(unitId);
+    if (!unit) return false;
+    if (m == null) {
+      if (!unit.soilinM) return false;
+      delete unit.soilinM;
+    } else {
+      const text = String(reden || '').trim();
+      if (!CSN_M_VALUES.includes(m) || !text) return false;
+      unit.soilinM = { m, reden: text };
+    }
+    state().result.manual = true;
+    return true;
+  }
+
   // ── derivation ─────────────────────────────────────────────────────────
 
   function paramsFor(profiles) {
@@ -192,7 +215,7 @@ export function createStratigraphyStore(ctx) {
       .map((u) => {
         const props = deriveUnitProperties(u.members, lookup, getParams, { characteristic });
         if (!props) return null;
-        return { id: u.id, customName: u.name, ...props };
+        return { id: u.id, customName: u.name, ...(u.soilinM ? { soilinM: { ...u.soilinM } } : {}), ...props };
       })
       .filter(Boolean);
 
@@ -282,6 +305,7 @@ export function createStratigraphyStore(ctx) {
     assignMember,
     mergeUnits,
     renameUnit,
+    setUnitSoilinM,
     derived
   };
 }

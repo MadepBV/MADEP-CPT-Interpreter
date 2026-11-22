@@ -8,10 +8,10 @@
   ],
   "basis": "snapshot",
   "bestanden": {
-    "EP_GeologicProfile.db4": "c5abbf1caa8deaa38d55d12d8ac4209515b517d43a04fd58eebc6cbc8c0d0c55",
-    "eenheden.csv": "49cd1704767bf62087526272ea987d9ce5b779d2d053cbf7b994b520676b5b05",
-    "soilin.html": "3608db359b178b9fb7181e8b843f09ea31348f74bc588ecc349050fbc0845f7f",
-    "soilin.json": "87662572d06eb4ebedb3e5973788da7b6fa36456926f9d6c7f01e0904e3ed09a"
+    "EP_GeologicProfile.db4": "ff02d83fe1c270789ef5215a9553ee8599ad74ef04cd1b69542dd366e6f158bb",
+    "eenheden.csv": "6430e0212b8ba2d4f90067515e8ee0f5fdede9233b84d262efef6e1c0f19d29d",
+    "soilin.html": "f3ff8f30f92f13485a479ae3f49f495eaa98a2ae314ee954981d63d92cb579f2",
+    "soilin.json": "167bb4c2fb4255144266a2af81451c4c0dd328cd8e4f8b3f29f7432426055273"
   },
   "boorprofielen": [
     {
@@ -111,6 +111,7 @@
         {"cpt_id":"sand-only","laag":1,"tot_m":1.05,"van_m":0}
       ],
       "letter": "A",
+      "m_HS": 0.5,
       "naam": "Quartair zand",
       "parameters": {
         "afleiding": "gewogen_gemiddelde",
@@ -122,9 +123,12 @@
       },
       "soilin": {
         "E_def_MPa": 21.9,
+        "beta": 0.68,
         "gamma_droog": 17.1,
         "gamma_sat": 19,
-        "m": 0.5,
+        "m": 0.3,
+        "m_handmatig": false,
+        "m_regel": "zand of grind met fijne fractie (S3–S5, G3–G5)",
         "nu": 0.33
       },
       "subtype": "zand, zeer dicht",
@@ -137,6 +141,7 @@
         {"cpt_id":"clay-only","laag":1,"tot_m":1.05,"van_m":0}
       ],
       "letter": "B",
+      "m_HS": 0.5,
       "naam": "B — leem, weinig vast",
       "parameters": {
         "afleiding": "gewogen_gemiddelde",
@@ -148,9 +153,12 @@
       },
       "soilin": {
         "E_def_MPa": 2.1,
+        "beta": 0.623,
         "gamma_droog": 17,
         "gamma_sat": 17,
-        "m": 0.5,
+        "m": 0.1,
+        "m_handmatig": false,
+        "m_regel": "fijne grond (F1–F8), E_def < 4 MPa, overconsolidatie niet aangetoond",
         "nu": 0.35
       },
       "subtype": "leem, weinig vast",
@@ -164,6 +172,7 @@
         {"cpt_id":"sand-only","laag":2,"tot_m":2.95,"van_m":1.05}
       ],
       "letter": "C",
+      "m_HS": 0.5,
       "naam": "C — zand, dicht",
       "parameters": {
         "afleiding": "gewogen_gemiddelde",
@@ -175,9 +184,12 @@
       },
       "soilin": {
         "E_def_MPa": 30.9,
+        "beta": 0.655,
         "gamma_droog": 18,
         "gamma_sat": 20,
-        "m": 0.5,
+        "m": 0.2,
+        "m_handmatig": false,
+        "m_regel": "zand of grind zonder fijne fractie (S1, S2, G1, G2), onder de grondwaterstand",
         "nu": 0.34
       },
       "subtype": "zand, dicht",
@@ -191,6 +203,7 @@
         {"cpt_id":"clay-only","laag":2,"tot_m":4.85,"van_m":1.05}
       ],
       "letter": "D",
+      "m_HS": 0.5,
       "naam": "D — leem, weinig vast",
       "parameters": {
         "afleiding": "gewogen_gemiddelde",
@@ -202,9 +215,12 @@
       },
       "soilin": {
         "E_def_MPa": 14.5,
+        "beta": 0.623,
         "gamma_droog": 17.3,
         "gamma_sat": 18,
-        "m": 0.5,
+        "m": 0.2,
+        "m_handmatig": false,
+        "m_regel": "zand of grind zonder fijne fractie (S1, S2, G1, G2), onder de grondwaterstand",
         "nu": 0.35
       },
       "subtype": "leem, weinig vast",
@@ -217,6 +233,7 @@
         {"cpt_id":"layered","laag":3,"tot_m":4.95,"van_m":3.95}
       ],
       "letter": "E",
+      "m_HS": 1,
       "naam": "E — klei, weinig vast",
       "parameters": {
         "afleiding": "gewogen_gemiddelde",
@@ -228,9 +245,12 @@
       },
       "soilin": {
         "E_def_MPa": 1.2,
+        "beta": 0.467,
         "gamma_droog": 16,
         "gamma_sat": 16,
-        "m": 1,
+        "m": 0.1,
+        "m_handmatig": false,
+        "m_regel": "fijne grond (F1–F8), E_def < 4 MPa, overconsolidatie niet aangetoond",
         "nu": 0.4
       },
       "subtype": "klei, weinig vast",
@@ -243,6 +263,7 @@
         {"cpt_id":"sand-only","laag":4,"tot_m":6.3,"van_m":4.95}
       ],
       "letter": "F",
+      "m_HS": 0.5,
       "naam": "F — zand, zeer dicht",
       "parameters": {
         "afleiding": "gewogen_gemiddelde",
@@ -254,9 +275,12 @@
       },
       "soilin": {
         "E_def_MPa": 37.6,
+        "beta": 0.623,
         "gamma_droog": 18,
         "gamma_sat": 20,
-        "m": 0.5,
+        "m": 0.2,
+        "m_handmatig": false,
+        "m_regel": "zand of grind zonder fijne fractie (S1, S2, G1, G2), onder de grondwaterstand",
         "nu": 0.35
       },
       "subtype": "zand, zeer dicht",
@@ -269,6 +293,7 @@
         {"cpt_id":"layered","laag":4,"tot_m":5.65,"van_m":4.95}
       ],
       "letter": "G",
+      "m_HS": 1,
       "naam": "G — klei, weinig vast",
       "parameters": {
         "afleiding": "gewogen_gemiddelde",
@@ -280,9 +305,12 @@
       },
       "soilin": {
         "E_def_MPa": 1.3,
+        "beta": 0.467,
         "gamma_droog": 16,
         "gamma_sat": 16,
-        "m": 1,
+        "m": 0.1,
+        "m_handmatig": false,
+        "m_regel": "fijne grond (F1–F8), E_def < 4 MPa, overconsolidatie niet aangetoond",
         "nu": 0.4
       },
       "subtype": "klei, weinig vast",
@@ -295,6 +323,7 @@
         {"cpt_id":"clay-only","laag":3,"tot_m":6.8,"van_m":4.85}
       ],
       "letter": "H",
+      "m_HS": 1,
       "naam": "H — klei, weinig vast",
       "parameters": {
         "afleiding": "gewogen_gemiddelde",
@@ -306,9 +335,12 @@
       },
       "soilin": {
         "E_def_MPa": 1.3,
+        "beta": 0.467,
         "gamma_droog": 16,
         "gamma_sat": 16,
-        "m": 1,
+        "m": 0.1,
+        "m_handmatig": false,
+        "m_regel": "fijne grond (F1–F8), E_def < 4 MPa, overconsolidatie niet aangetoond",
         "nu": 0.4
       },
       "subtype": "klei, weinig vast",
@@ -321,6 +353,7 @@
         {"cpt_id":"layered","laag":5,"tot_m":7.95,"van_m":5.65}
       ],
       "letter": "I",
+      "m_HS": 1,
       "naam": "I — klei, weinig vast",
       "parameters": {
         "afleiding": "gewogen_gemiddelde",
@@ -332,9 +365,12 @@
       },
       "soilin": {
         "E_def_MPa": 1.3,
+        "beta": 0.467,
         "gamma_droog": 16,
         "gamma_sat": 16,
-        "m": 1,
+        "m": 0.1,
+        "m_handmatig": false,
+        "m_regel": "fijne grond (F1–F8), E_def < 4 MPa, overconsolidatie niet aangetoond",
         "nu": 0.4
       },
       "subtype": "klei, weinig vast",
@@ -347,6 +383,7 @@
         {"cpt_id":"layered","laag":6,"tot_m":8.65,"van_m":7.95}
       ],
       "letter": "J",
+      "m_HS": 0.5,
       "naam": "J — leem, vrij vast",
       "parameters": {
         "afleiding": "gewogen_gemiddelde",
@@ -358,9 +395,12 @@
       },
       "soilin": {
         "E_def_MPa": 3.2,
+        "beta": 0.699,
         "gamma_droog": 19,
         "gamma_sat": 19,
-        "m": 0.5,
+        "m": 0.1,
+        "m_handmatig": false,
+        "m_regel": "fijne grond (F1–F8), E_def < 4 MPa, overconsolidatie niet aangetoond",
         "nu": 0.32
       },
       "subtype": "leem, vrij vast",
@@ -373,6 +413,7 @@
         {"cpt_id":"clay-only","laag":4,"tot_m":10.35,"van_m":6.8}
       ],
       "letter": "K",
+      "m_HS": 1,
       "naam": "K — klei, weinig vast",
       "parameters": {
         "afleiding": "gewogen_gemiddelde",
@@ -384,9 +425,12 @@
       },
       "soilin": {
         "E_def_MPa": 1.3,
+        "beta": 0.467,
         "gamma_droog": 16,
         "gamma_sat": 16,
-        "m": 1,
+        "m": 0.1,
+        "m_handmatig": false,
+        "m_regel": "fijne grond (F1–F8), E_def < 4 MPa, overconsolidatie niet aangetoond",
         "nu": 0.4
       },
       "subtype": "klei, weinig vast",
@@ -399,6 +443,7 @@
         {"cpt_id":"layered","laag":7,"tot_m":9.85,"van_m":8.65}
       ],
       "letter": "L",
+      "m_HS": 0.5,
       "naam": "L — leem, vrij vast",
       "parameters": {
         "afleiding": "gewogen_gemiddelde",
@@ -410,9 +455,12 @@
       },
       "soilin": {
         "E_def_MPa": 3.3,
+        "beta": 0.699,
         "gamma_droog": 19,
         "gamma_sat": 19,
-        "m": 0.5,
+        "m": 0.1,
+        "m_handmatig": false,
+        "m_regel": "fijne grond (F1–F8), E_def < 4 MPa, overconsolidatie niet aangetoond",
         "nu": 0.32
       },
       "subtype": "leem, vrij vast",
@@ -425,6 +473,7 @@
         {"cpt_id":"sand-only","laag":6,"tot_m":10.4,"van_m":9.45}
       ],
       "letter": "M",
+      "m_HS": 0.5,
       "naam": "M — zand, zeer dicht",
       "parameters": {
         "afleiding": "gewogen_gemiddelde",
@@ -436,9 +485,12 @@
       },
       "soilin": {
         "E_def_MPa": 38.1,
+        "beta": 0.623,
         "gamma_droog": 18,
         "gamma_sat": 20,
-        "m": 0.5,
+        "m": 0.2,
+        "m_handmatig": false,
+        "m_regel": "zand of grind zonder fijne fractie (S1, S2, G1, G2), onder de grondwaterstand",
         "nu": 0.35
       },
       "subtype": "zand, zeer dicht",
@@ -451,6 +503,7 @@
         {"cpt_id":"layered","laag":8,"tot_m":10.95,"van_m":9.85}
       ],
       "letter": "N",
+      "m_HS": 1,
       "naam": "N — klei (zh), vrij vast",
       "parameters": {
         "afleiding": "gewogen_gemiddelde",
@@ -462,9 +515,12 @@
       },
       "soilin": {
         "E_def_MPa": 3,
+        "beta": 0.675,
         "gamma_droog": 18,
         "gamma_sat": 18,
-        "m": 1,
+        "m": 0.1,
+        "m_handmatig": false,
+        "m_regel": "fijne grond (F1–F8), E_def < 4 MPa, overconsolidatie niet aangetoond",
         "nu": 0.33
       },
       "subtype": "klei (zh), vrij vast",
@@ -477,6 +533,7 @@
         {"cpt_id":"sand-only","laag":7,"tot_m":11.2,"van_m":10.4}
       ],
       "letter": "O",
+      "m_HS": 0.5,
       "naam": "O — zand, zeer dicht",
       "parameters": {
         "afleiding": "gewogen_gemiddelde",
@@ -488,9 +545,12 @@
       },
       "soilin": {
         "E_def_MPa": 33.4,
+        "beta": 0.623,
         "gamma_droog": 18,
         "gamma_sat": 20,
-        "m": 0.5,
+        "m": 0.2,
+        "m_handmatig": false,
+        "m_regel": "zand of grind zonder fijne fractie (S1, S2, G1, G2), onder de grondwaterstand",
         "nu": 0.35
       },
       "subtype": "zand, zeer dicht",
@@ -504,6 +564,7 @@
         {"cpt_id":"sand-only","laag":5,"tot_m":9.45,"van_m":6.3}
       ],
       "letter": "P",
+      "m_HS": 0.5,
       "naam": "P — zand, zeer dicht",
       "parameters": {
         "afleiding": "gewogen_gemiddelde",
@@ -515,9 +576,12 @@
       },
       "soilin": {
         "E_def_MPa": 34.6,
+        "beta": 0.623,
         "gamma_droog": 18,
         "gamma_sat": 20,
-        "m": 0.5,
+        "m": 0.2,
+        "m_handmatig": false,
+        "m_regel": "zand of grind zonder fijne fractie (S1, S2, G1, G2), onder de grondwaterstand",
         "nu": 0.35
       },
       "subtype": "zand, zeer dicht",
@@ -530,6 +594,7 @@
         {"cpt_id":"clay-only","laag":5,"tot_m":11.3,"van_m":10.35}
       ],
       "letter": "Q",
+      "m_HS": 1,
       "naam": "Q — klei, matig vast",
       "parameters": {
         "afleiding": "gewogen_gemiddelde",
@@ -541,9 +606,12 @@
       },
       "soilin": {
         "E_def_MPa": 1.7,
+        "beta": 0.534,
         "gamma_droog": 17,
         "gamma_sat": 17,
-        "m": 1,
+        "m": 0.1,
+        "m_handmatig": false,
+        "m_regel": "fijne grond (F1–F8), E_def < 4 MPa, overconsolidatie niet aangetoond",
         "nu": 0.38
       },
       "subtype": "klei, matig vast",
@@ -556,6 +624,7 @@
         {"cpt_id":"sand-only","laag":8,"tot_m":12.35,"van_m":11.2}
       ],
       "letter": "R",
+      "m_HS": 0.5,
       "naam": "R — zand, zeer dicht",
       "parameters": {
         "afleiding": "gewogen_gemiddelde",
@@ -567,9 +636,12 @@
       },
       "soilin": {
         "E_def_MPa": 33.9,
+        "beta": 0.623,
         "gamma_droog": 18,
         "gamma_sat": 20,
-        "m": 0.5,
+        "m": 0.2,
+        "m_handmatig": false,
+        "m_regel": "zand of grind zonder fijne fractie (S1, S2, G1, G2), onder de grondwaterstand",
         "nu": 0.35
       },
       "subtype": "zand, zeer dicht",
@@ -582,6 +654,7 @@
         {"cpt_id":"clay-only","laag":6,"tot_m":12,"van_m":11.3}
       ],
       "letter": "S",
+      "m_HS": 1,
       "naam": "S — klei, weinig vast",
       "parameters": {
         "afleiding": "gewogen_gemiddelde",
@@ -593,9 +666,12 @@
       },
       "soilin": {
         "E_def_MPa": 1.3,
+        "beta": 0.467,
         "gamma_droog": 16,
         "gamma_sat": 16,
-        "m": 1,
+        "m": 0.1,
+        "m_handmatig": false,
+        "m_regel": "fijne grond (F1–F8), E_def < 4 MPa, overconsolidatie niet aangetoond",
         "nu": 0.4
       },
       "subtype": "klei, weinig vast",
@@ -608,6 +684,7 @@
         {"cpt_id":"sand-only","laag":9,"tot_m":13.5,"van_m":12.35}
       ],
       "letter": "T",
+      "m_HS": 0.5,
       "naam": "T — zand, zeer dicht",
       "parameters": {
         "afleiding": "gewogen_gemiddelde",
@@ -619,9 +696,12 @@
       },
       "soilin": {
         "E_def_MPa": 35.4,
+        "beta": 0.623,
         "gamma_droog": 18,
         "gamma_sat": 20,
-        "m": 0.5,
+        "m": 0.2,
+        "m_handmatig": false,
+        "m_regel": "zand of grind zonder fijne fractie (S1, S2, G1, G2), onder de grondwaterstand",
         "nu": 0.35
       },
       "subtype": "zand, zeer dicht",
@@ -634,6 +714,7 @@
         {"cpt_id":"sand-only","laag":10,"tot_m":14.1,"van_m":13.5}
       ],
       "letter": "U",
+      "m_HS": 0.5,
       "naam": "U — zand, zeer dicht",
       "parameters": {
         "afleiding": "gewogen_gemiddelde",
@@ -645,9 +726,12 @@
       },
       "soilin": {
         "E_def_MPa": 33.8,
+        "beta": 0.623,
         "gamma_droog": 18,
         "gamma_sat": 20,
-        "m": 0.5,
+        "m": 0.2,
+        "m_handmatig": false,
+        "m_regel": "zand of grind zonder fijne fractie (S1, S2, G1, G2), onder de grondwaterstand",
         "nu": 0.35
       },
       "subtype": "zand, zeer dicht",
@@ -660,6 +744,7 @@
         {"cpt_id":"sand-only","laag":11,"tot_m":15,"van_m":14.1}
       ],
       "letter": "V",
+      "m_HS": 0.5,
       "naam": "V — zand, zeer dicht",
       "parameters": {
         "afleiding": "gewogen_gemiddelde",
@@ -671,9 +756,12 @@
       },
       "soilin": {
         "E_def_MPa": 36.1,
+        "beta": 0.623,
         "gamma_droog": 18,
         "gamma_sat": 20,
-        "m": 0.5,
+        "m": 0.2,
+        "m_handmatig": false,
+        "m_regel": "zand of grind zonder fijne fractie (S1, S2, G1, G2), onder de grondwaterstand",
         "nu": 0.35
       },
       "subtype": "zand, zeer dicht",
@@ -686,6 +774,7 @@
         {"cpt_id":"layered","laag":10,"tot_m":18,"van_m":14.95}
       ],
       "letter": "W",
+      "m_HS": 1,
       "naam": "W — klei, matig vast",
       "parameters": {
         "afleiding": "gewogen_gemiddelde",
@@ -697,9 +786,12 @@
       },
       "soilin": {
         "E_def_MPa": 2.3,
+        "beta": 0.534,
         "gamma_droog": 17,
         "gamma_sat": 17,
-        "m": 1,
+        "m": 0.1,
+        "m_handmatig": false,
+        "m_regel": "fijne grond (F1–F8), E_def < 4 MPa, overconsolidatie niet aangetoond",
         "nu": 0.38
       },
       "subtype": "klei, matig vast",
@@ -731,7 +823,7 @@
       ],
       "E_def": {
         "land": "CZ",
-        "naam": "E_def = β·E_oed,i, β = (1+ν)(1−2ν)/(1−ν) (ČSN 73 1001-conventie)"
+        "naam": "E_def = β·E_oed,i, β = 1 − 2ν²/(1 − ν) = (1+ν)(1−2ν)/(1−ν) (ČSN 73 1001-conventie)"
       },
       "alpha": [
         {
@@ -742,8 +834,12 @@
         }
       ],
       "m": {
+        "land": "CZ",
+        "naam": "SOILIN-coëfficiënt m van de structurele sterkte volgens de tabel van ČSN 73 1001: fijne grond 0,1 (E_def < 4 MPa) of 0,2; zand en grind zonder fijne fractie 0,2 onder en 0,3 boven het grondwater; met fijne fractie 0,3; rots en löss enkel door de ingenieur"
+      },
+      "m_HS": {
         "land": "NL",
-        "naam": "spanningsexponent m: 0,5 granulair, 1,0 cohesief (CUR 2003-7), tenzij handmatig"
+        "naam": "spanningsexponent m van Hardening Soil (PLAXIS-export): 0,5 granulair, 1,0 cohesief (CUR 2003-7), tenzij handmatig"
       }
     }
   },
@@ -764,8 +860,8 @@
   "waarschuwingen": [
     {"code":"METHODE_LAND","tekst":"classificatie robertson2016 [INT] (layered, sand-only, clay-only): internationale vakliteratuur, geen Belgische methode."},
     {"code":"TABEL3_VERIFICATIE","tekst":"parameters sb260 [BE, verificatie lopend] (layered, sand-only, clay-only): buildwise-ec7-beschoeiingen-2022, Tabel 3, ANB:2022 via Buildwise 2022; de cel-per-celverificatie van de catalogus in madep-cp loopt nog."},
-    {"code":"SOILIN_STIJFHEID","tekst":"SOILIN-stijfheid: E_def volgt de ČSN 73 1001-conventie (Tsjechische norm) en E_oed,i = α·qc met α volgens SB260-21-6.4.10; geen van beide is als Belgische methode vastgesteld."},
-    {"code":"SOILIN_M","tekst":"m in de SOILIN-profielen is de spanningsexponent uit Stage 4 (CUR 2003-7, Nederlands); controleer of dit overeenkomt met de door uw SOILIN-werkwijze verwachte coëfficiënt m."},
+    {"code":"SOILIN_STIJFHEID","tekst":"SOILIN-stijfheid: E_def = β·E_oed,i met β = 1 − 2ν²/(1 − ν) volgt de ČSN 73 1001-conventie [CZ] en E_oed,i = α·qc met α volgens SB260-21-6.4.10; geen van beide is als Belgische methode vastgesteld."},
+    {"code":"SOILIN_M","tekst":"m in de SOILIN-profielen is de coëfficiënt van de structurele sterkte van ČSN 73 1001 [CZ], per eenheid afgeleid uit de grondsoort, E_def en de grondwaterstand; eenheid B, E, G, H, I, J, K, L, N, Q, S, W: fijne grond met E_def < 4 MPa, overconsolidatie niet aangetoond (m = 0,1). Rots en löss krijgen hun m enkel van de ingenieur (ingreep m_soilin)."},
     {"code":"EENHEID_NIET_BEREIKT","tekst":"sand-only (einddiepte 15,00 m) bereikt eenheid W niet: in het SCIA-profiel met 0,01 m; de grond onder de einddiepte is niet gemeten, niet afwezig."},
     {"code":"EENHEID_NIET_BEREIKT","tekst":"clay-only (einddiepte 12,00 m) bereikt eenheid T, U, V, W niet: in het SCIA-profiel met 0,01 m; de grond onder de einddiepte is niet gemeten, niet afwezig."}
   ]

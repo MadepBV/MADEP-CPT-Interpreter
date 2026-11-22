@@ -19,8 +19,8 @@
 //   - the choice of interpretation: the snapshot's saved correlation when it still fits, carried
 //     over to confirmed positions when only the chainage changed; a stale interpretation with the
 //     engineer's edits is never dropped silently (STRATIGRAFIE_VEROUDERD unless --opnieuw);
-//   - the edits file: the store's own operations (assignMember, mergeUnits, renameUnit) and
-//     settings, replayed in order;
+//   - the edits file: the store's own operations (assignMember, mergeUnits, renameUnit,
+//     setUnitSoilinM) and settings, replayed in order;
 //   - stratigrafie.json: units, members, SOILIN rows with the reason of each 0.01 m row,
 //     methods with their land, assumptions and warnings, hashes of every file.
 
@@ -37,6 +37,7 @@ import { khParams } from '../model-params/kh-params.js';
 import { restoreProject, unitOutId } from '../site/section.js';
 import { methodsOfSelection } from './methods.js';
 import { renderSoilinHtml } from './soilin-html.js';
+import { CSN_M_VALUES } from '../stratigraphy/soilin-m.js';
 import { Refusal, nl } from './refusal.js';
 import { canonicalJson, r3, sha256Hex } from './json.js';
 
@@ -57,7 +58,8 @@ const STATE_VERSION = 1; // stratigraphy/store.js STATE_VERSION
 const STEP_KEYS = {
   toewijzen: ['actie', 'cpt', 'laag', 'eenheid'],
   samenvoegen: ['actie', 'van', 'in'],
-  hernoemen: ['actie', 'eenheid', 'naam']
+  hernoemen: ['actie', 'eenheid', 'naam'],
+  m_soilin: ['actie', 'eenheid', 'm', 'reden']
 };
 
 /** A warning of stratigrafie.json: a fixed code (for the caller's routing) and the text. */
@@ -119,7 +121,7 @@ function checkIngrepen(ingrepen) {
     steps.forEach((s, n) => {
       const keys = isObj(s) ? STEP_KEYS[s.actie] : null;
       if (!keys) {
-        bad.push(`stap ${n + 1}: actie moet toewijzen, samenvoegen of hernoemen zijn`);
+        bad.push(`stap ${n + 1}: actie moet toewijzen, samenvoegen, hernoemen of m_soilin zijn`);
         return;
       }
       const ex = Object.keys(s).filter((k) => !keys.includes(k));
@@ -128,6 +130,12 @@ function checkIngrepen(ingrepen) {
       if (missing.length) bad.push(`stap ${n + 1} (${s.actie}): ontbreekt ${missing.join(', ')}`);
       if (s.actie === 'toewijzen' && 'laag' in s && !(Number.isInteger(s.laag) && s.laag >= 1)) bad.push(`stap ${n + 1}: laag is een geheel getal ≥ 1 (laagnummer in de sondering, van boven)`);
       if (s.actie === 'hernoemen' && 'naam' in s && s.naam !== null && typeof s.naam !== 'string') bad.push(`stap ${n + 1}: naam is tekst (of null: terug naar de standaardnaam)`);
+      if (s.actie === 'm_soilin' && 'm' in s && s.m !== null && !CSN_M_VALUES.includes(s.m)) {
+        bad.push(`stap ${n + 1}: m is een waarde uit de tabel van ČSN 73 1001 (${CSN_M_VALUES.map((v) => nl(v, 1)).join(', ')}), of null: terug naar de afgeleide waarde`);
+      }
+      if (s.actie === 'm_soilin' && 'reden' in s && (typeof s.reden !== 'string' || (s.m !== null && !s.reden.trim()))) {
+        bad.push(`stap ${n + 1}: reden is tekst; niet leeg als m gegeven is (bv. overgeconsolideerde korst, löss)`);
+      }
     });
   if (bad.length) throw new Refusal('ongeldig --ingrepen-bestand', bad, 'INGREPEN_ONGELDIG');
 }
@@ -338,6 +346,10 @@ export function buildStratigraphy({
       if (!into) fail(`onbekende eenheid ${s.in}`);
       if (from === into) fail('een eenheid kan niet met zichzelf samengevoegd worden');
       store.mergeUnits(from.id, into.id);
+    } else if (s.actie === 'm_soilin') {
+      const u = unitByOut(s.eenheid);
+      if (!u) fail(`onbekende eenheid ${s.eenheid}`);
+      store.setUnitSoilinM(u.id, s.m, s.reden);
     } else {
       const u = unitByOut(s.eenheid);
       if (!u) fail(`onbekende eenheid ${s.eenheid}`);
@@ -403,16 +415,21 @@ export function buildStratigraphy({
       naam: x.id === 'A' ? 'CUR 2003-7 (E50 = 1,25·Eoed voor cohesieve grond)' : x.id === 'B' ? 'E50 = Eoed' : 'onbekend',
       land: x.id === 'A' ? 'NL' : 'onbekend'
     })),
-    E_def: { naam: 'E_def = β·E_oed,i, β = (1+ν)(1−2ν)/(1−ν) (ČSN 73 1001-conventie)', land: 'CZ' },
-    m: { naam: 'spanningsexponent m: 0,5 granulair, 1,0 cohesief (CUR 2003-7), tenzij handmatig', land: 'NL' }
+    E_def: { naam: 'E_def = β·E_oed,i, β = 1 − 2ν²/(1 − ν) = (1+ν)(1−2ν)/(1−ν) (ČSN 73 1001-conventie)', land: 'CZ' },
+    m: {
+      naam: 'SOILIN-coëfficiënt m van de structurele sterkte volgens de tabel van ČSN 73 1001: fijne grond 0,1 (E_def < 4 MPa) of 0,2; zand en grind zonder fijne fractie 0,2 onder en 0,3 boven het grondwater; met fijne fractie 0,3; rots en löss enkel door de ingenieur',
+      land: 'CZ'
+    },
+    m_HS: { naam: 'spanningsexponent m van Hardening Soil (PLAXIS-export): 0,5 granulair, 1,0 cohesief (CUR 2003-7), tenzij handmatig', land: 'NL' }
   };
   waarschuwingen.push(melding(
     'SOILIN_STIJFHEID',
-    'SOILIN-stijfheid: E_def volgt de ČSN 73 1001-conventie (Tsjechische norm) en E_oed,i = α·qc met α volgens SB260-21-6.4.10; geen van beide is als Belgische methode vastgesteld.'
+    'SOILIN-stijfheid: E_def = β·E_oed,i met β = 1 − 2ν²/(1 − ν) volgt de ČSN 73 1001-conventie [CZ] en E_oed,i = α·qc met α volgens SB260-21-6.4.10; geen van beide is als Belgische methode vastgesteld.'
   ));
+  const mAuto = soilin.units.filter((u) => !u.mManual && u.m === 0.1).map((u) => u.letter);
   waarschuwingen.push(melding(
     'SOILIN_M',
-    'm in de SOILIN-profielen is de spanningsexponent uit Stage 4 (CUR 2003-7, Nederlands); controleer of dit overeenkomt met de door uw SOILIN-werkwijze verwachte coëfficiënt m.'
+    `m in de SOILIN-profielen is de coëfficiënt van de structurele sterkte van ČSN 73 1001 [CZ], per eenheid afgeleid uit de grondsoort, E_def en de grondwaterstand${mAuto.length ? `; eenheid ${mAuto.join(', ')}: fijne grond met E_def < 4 MPa, overconsolidatie niet aangetoond (m = 0,1)` : ''}. Rots en löss krijgen hun m enkel van de ingenieur (ingreep m_soilin).`
   ));
 
   // ── boreholes: rows with the reason of every placeholder ──
@@ -465,7 +482,17 @@ export function buildStratigraphy({
         cu: r3(u.characteristic.cu),
         afleiding: u.characteristic.mode === 'min' ? 'ondergrens' : 'gewogen_gemiddelde'
       },
-      soilin: { E_def_MPa: su.EdefMPa, nu: su.nu, gamma_droog: su.gammaDry, gamma_sat: su.gammaSat, m: su.m }
+      soilin: {
+        E_def_MPa: su.EdefMPa,
+        nu: su.nu,
+        beta: su.beta,
+        gamma_droog: su.gammaDry,
+        gamma_sat: su.gammaSat,
+        m: su.m,
+        m_regel: su.mRule,
+        m_handmatig: su.mManual
+      },
+      m_HS: su.mHS
     };
   });
 

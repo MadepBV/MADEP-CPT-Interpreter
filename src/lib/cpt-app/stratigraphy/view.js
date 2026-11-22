@@ -7,6 +7,8 @@
 // delegated event listener, reusing the app's existing CSS vocabulary.
 
 import { confirmDialog } from '../import-review/dialog.js';
+import { soilinMOfUnits } from './soilin-report.js';
+import { CSN_M_VALUES } from './soilin-m.js';
 
 const esc = (s) =>
   String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -193,10 +195,11 @@ ${l.topTaw.toFixed(2)} → ${l.botTaw.toFixed(2)} m TAW · qc ${fmt(l.avgQc)} MP
     const head =
       `<tr><th style="min-width:170px">Eenheid</th>` +
       cpts.map((c) => `<th style="min-width:130px">${esc(c.id)}</th>`).join('') +
-      `<th>Dikte (m)</th><th>qc (MPa)</th><th>φ′ (°)</th><th>c′ (kPa)</th><th>E_def (MPa)</th><th></th></tr>`;
+      `<th>Dikte (m)</th><th>qc (MPa)</th><th>φ′ (°)</th><th>c′ (kPa)</th><th>E_def (MPa)</th><th>m SOILIN</th><th></th></tr>`;
 
+    const mOf = soilinMOfUnits(d);
     const rows = d.units
-      .map((u) => {
+      .map((u, ui) => {
         const cells = cpts
           .map((c) => {
             const members = u.members.filter((m) => m.cptIdx === c.cptIdx);
@@ -238,6 +241,7 @@ ${l.topTaw.toFixed(2)} → ${l.botTaw.toFixed(2)} m TAW · qc ${fmt(l.avgQc)} MP
         <td style="font-size:11px">${fmt(u.characteristic.phi, 1)}<div style="font-size:9px;color:var(--tx3)">${range(u.agg.phi)}</div></td>
         <td style="font-size:11px">${fmt(u.characteristic.c, 1)}<div style="font-size:9px;color:var(--tx3)">${range(u.agg.c)}</div></td>
         <td style="font-size:11px">${u.params ? fmt(u.params.Edef.wmean / 1000, 1) : '—'}</td>
+        <td style="vertical-align:top">${soilinMCell(u, mOf[ui])}</td>
         <td style="vertical-align:top">
           ${
             mergeTargets
@@ -258,7 +262,21 @@ ${l.topTaw.toFixed(2)} → ${l.botTaw.toFixed(2)} m TAW · qc ${fmt(l.avgQc)} MP
     <div style="font-size:10px;color:var(--tx3);margin-top:8px">
       Waarden per eenheid: dikte-gewogen gemiddelde over de deelnemende lagen, met min–max eronder.
       Wijs een laag aan een andere eenheid toe via de dropdown in de CPT-kolom.
+      m SOILIN: coëfficiënt van de structurele sterkte volgens ČSN 73 1001 [CZ], afgeleid uit grondsoort,
+      E_def en grondwater; een andere tabelwaarde (bv. overgeconsolideerde korst, rots, löss) met haar reden.
     </div>`;
+  }
+
+  /* SOILIN m of one unit: the derived value, or the engineer's table value with a reason. */
+  function soilinMCell(u, csn) {
+    const derivedLabel = u.soilinM ? 'afgeleid' : `afgeleid (${fmt(csn.m, 1)})`;
+    const opts =
+      `<option value="" ${u.soilinM ? '' : 'selected'}>${derivedLabel}</option>` +
+      CSN_M_VALUES.map((v) => `<option value="${v}" ${u.soilinM?.m === v ? 'selected' : ''}>${fmt(v, 1)}</option>`).join('');
+    return `<select data-soilin-m="${esc(u.id)}" title="${esc(csn.regel)}" aria-label="m SOILIN eenheid ${esc(u.letter)}"
+        style="font-size:10px;max-width:110px">${opts}</select>
+      <input type="text" data-soilin-reden="${esc(u.id)}" value="${esc(u.soilinM?.reden || '')}" placeholder="reden"
+        aria-label="Reden m SOILIN eenheid ${esc(u.letter)}" style="display:block;margin-top:3px;font-size:10px;width:110px">`;
   }
 
   // ── events ─────────────────────────────────────────────────────────────
@@ -331,6 +349,17 @@ ${l.topTaw.toFixed(2)} → ${l.botTaw.toFixed(2)} m TAW · qc ${fmt(l.avgQc)} MP
       store.renameUnit(t.dataset.rename, t.value);
       render();
       actions.onChanged();
+    } else if (t.matches('[data-soilin-m], [data-soilin-reden]')) {
+      // A table value needs its reason: until both are given, nothing is stored.
+      const id = t.dataset.soilinM ?? t.dataset.soilinReden;
+      const row = t.closest('tr');
+      const value = row?.querySelector('[data-soilin-m]')?.value ?? '';
+      const reden = row?.querySelector('[data-soilin-reden]')?.value ?? '';
+      const ok = value === '' ? store.setUnitSoilinM(id, null) : store.setUnitSoilinM(id, Number(value), reden);
+      if (ok) {
+        render();
+        actions.onChanged();
+      }
     }
   }
 

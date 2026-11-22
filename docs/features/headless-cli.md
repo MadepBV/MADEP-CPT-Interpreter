@@ -138,10 +138,18 @@ unless `--opnieuw` (then a warning says the edits are not in the result). `basis
     { "actie": "toewijzen", "cpt": "S2", "laag": 3, "eenheid": "U4" },
     { "actie": "toewijzen", "cpt": "S2", "laag": 4, "eenheid": "nieuw" },
     { "actie": "samenvoegen", "van": "U5", "in": "U3" },
-    { "actie": "hernoemen", "eenheid": "U2", "naam": "Tertiaire klei" }
+    { "actie": "hernoemen", "eenheid": "U2", "naam": "Tertiaire klei" },
+    { "actie": "m_soilin", "eenheid": "U1", "m": 0.2, "reden": "overgeconsolideerde korst" }
   ]
 }
 ```
+
+`m_soilin` sets the SOILIN coefficient m of one unit to a value of the ČSN 73 1001 table (0,1 – 0,5)
+with its reason (required); `"m": null` returns to the derived value. The derived m (per unit,
+`eenheden[].soilin.m` with `m_regel`): fine soil 0,1 when E_def < 4 MPa, else 0,2; sand and gravel
+without fines 0,2 below / 0,3 above the groundwater level; with fines 0,3; the smallest member value
+for a mixed unit. It is NOT the Hardening Soil stress exponent, which stays in `eenheden[].m_HS`
+(PLAXIS). The edit makes the stratigraphy manual (`handmatig: true`).
 
 `minMatch` (0,2–0,8, the app's range) changes the correlation and follows the staleness rule above;
 `karakteristiek` (`wmean` | `min`) only the strength parameters. Unknown keys, steps, CPTs, layers
@@ -151,7 +159,7 @@ or units: `INGREPEN_ONGELDIG`.
 `PARAMETERS_DEF`, `PARAMETERS_HANDMATIG`, `METHODEN_GEMENGD`, `SOILIN_STIJFHEID`, `SOILIN_M`, `EENHEID_NIET_BEREIKT`,
 `EENHEID_GEMENGD`, `EENHEID_NIET_AANEENGESLOTEN`, `INGREPEN_VERVALLEN`) carried in every result: the classification and parameter methods with their land (as
 `doorsnede`), the SOILIN stiffness route (E_def by the ČSN 73 1001 convention, α per
-SB260-21-6.4.10, m = the Stage 4 stress exponent of CUR 2003-7 — the app's own caveat on m), the
+SB260-21-6.4.10, m = the ČSN 73 1001 coefficient of structural strength, both [CZ]), the
 store's unit warnings, and every CPT that does not reach a unit (`niet_bereikt`: in the SCIA profile
 at 0,01 m, but not measured, not absent).
 

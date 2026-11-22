@@ -130,6 +130,7 @@
                       <th class="num">γ_dry [kN/m³]</th>
                       <th class="num">γ_sat [kN/m³]</th>
                       <th class="num">m [-]</th>
+                      <th>Grondslag m</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -145,14 +146,18 @@
                         <td class="num">{fmt(unit.gammaDry, 1)}</td>
                         <td class="num">{fmt(unit.gammaSat, 1)}</td>
                         <td class="num">{fmt(unit.m, 2)}</td>
+                        <td>{unit.mRule ?? '—'}</td>
                       </tr>
                     {/each}
                   </tbody>
                 </table>
                 <p class="soilin-footnote">
-                  E_def = β·E_oed,i met β = (1+ν)(1−2ν)/(1−ν) (ČSN 73 1001-conventie, zie Stage 4).
-                  m is de spanningsexponent uit Stage 4 (CUR 2003-7); controleer of dit overeenkomt
-                  met de door uw SOILIN-werkwijze verwachte coëfficiënt m.
+                  E_def = β·E_oed,i met β = 1 − 2ν²/(1 − ν) [CZ] (ČSN 73 1001-conventie, zie Stage 4).
+                  m = coëfficiënt van de structurele sterkte volgens de tabel van ČSN 73 1001 [CZ] (diepte van
+                  de vervormingszone): fijne grond 0,1 bij E_def &lt; 4 MPa zonder aangetoonde overconsolidatie,
+                  anders 0,2; zand en grind zonder fijne fractie 0,2 onder en 0,3 boven het grondwater; met fijne
+                  fractie 0,3; rots en löss enkel door de ingenieur. De spanningsexponent van Hardening Soil
+                  (Stage 4) dient enkel voor de PLAXIS-export.
                 </p>
               </section>
 

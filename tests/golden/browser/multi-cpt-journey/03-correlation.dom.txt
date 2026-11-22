@@ -85,7 +85,7 @@ H
 K
 Q
 S
-EENHEID LAYERED SAND-ONLY CLAY-ONLY DIKTE (M) QC (MPA) Φ′ (°) C′ (KPA) E_DEF (MPA)
+EENHEID LAYERED SAND-ONLY CLAY-ONLY DIKTE (M) QC (MPA) Φ′ (°) C′ (KPA) E_DEF (MPA) M SOILIN
 Sand · 2 lagen
 10.00 → 9.05 TAW · 0.95 m
 A — zand, zeer dicht
@@ -144,6 +144,12 @@ W — klei, matig vast
 0.0
 0.0
 21.9
+afgeleid (0.3)
+0.1
+0.2
+0.3
+0.4
+0.5
 Voeg samen met…
 B — leem, weinig vast
 C — zand, dicht
@@ -201,6 +207,12 @@ W — klei, matig vast
 0.0
 0.0
 2.1
+afgeleid (0.1)
+0.1
+0.2
+0.3
+0.4
+0.5
 Voeg samen met…
 A — zand, zeer dicht
 C — zand, dicht
@@ -282,6 +294,12 @@ W — klei, matig vast
 0.0
 0.0
 30.9
+afgeleid (0.2)
+0.1
+0.2
+0.3
+0.4
+0.5
 Voeg samen met…
 A — zand, zeer dicht
 B — leem, weinig vast
@@ -364,6 +382,12 @@ W — klei, matig vast
 0.0
 0.0
 14.5
+afgeleid (0.2)
+0.1
+0.2
+0.3
+0.4
+0.5
 Voeg samen met…
 A — zand, zeer dicht
 B — leem, weinig vast
@@ -420,6 +444,12 @@ W — klei, matig vast
 2.0
 2.0
 1.2
+afgeleid (0.1)
+0.1
+0.2
+0.3
+0.4
+0.5
 Voeg samen met…
 A — zand, zeer dicht
 B — leem, weinig vast
@@ -477,6 +507,12 @@ W — klei, matig vast
 0.0
 0.0
 37.6
+afgeleid (0.2)
+0.1
+0.2
+0.3
+0.4
+0.5
 Voeg samen met…
 A — zand, zeer dicht
 B — leem, weinig vast
@@ -533,6 +569,12 @@ W — klei, matig vast
 2.0
 2.0
 1.3
+afgeleid (0.1)
+0.1
+0.2
+0.3
+0.4
+0.5
 Voeg samen met…
 A — zand, zeer dicht
 B — leem, weinig vast
@@ -590,6 +632,12 @@ W — klei, matig vast
 2.0
 2.0
 1.3
+afgeleid (0.1)
+0.1
+0.2
+0.3
+0.4
+0.5
 Voeg samen met…
 A — zand, zeer dicht
 B — leem, weinig vast
@@ -646,6 +694,12 @@ W — klei, matig vast
 2.0
 2.0
 1.3
+afgeleid (0.1)
+0.1
+0.2
+0.3
+0.4
+0.5
 Voeg samen met…
 A — zand, zeer dicht
 B — leem, weinig vast
@@ -702,6 +756,12 @@ W — klei, matig vast
 4.0
 4.0
 3.2
+afgeleid (0.1)
+0.1
+0.2
+0.3
+0.4
+0.5
 Voeg samen met…
 A — zand, zeer dicht
 B — leem, weinig vast
@@ -759,6 +819,12 @@ W — klei, matig vast
 2.0
 2.0
 1.3
+afgeleid (0.1)
+0.1
+0.2
+0.3
+0.4
+0.5
 Voeg samen met…
 A — zand, zeer dicht
 B — leem, weinig vast
@@ -815,6 +881,12 @@ W — klei, matig vast
 4.0
 4.0
 3.3
+afgeleid (0.1)
+0.1
+0.2
+0.3
+0.4
+0.5
 Voeg samen met…
 A — zand, zeer dicht
 B — leem, weinig vast
@@ -872,6 +944,12 @@ W — klei, matig vast
 0.0
 0.0
 38.1
+afgeleid (0.2)
+0.1
+0.2
+0.3
+0.4
+0.5
 Voeg samen met…
 A — zand, zeer dicht
 B — leem, weinig vast
@@ -928,6 +1006,12 @@ W — klei, matig vast
 8.0
 8.0
 3.0
+afgeleid (0.1)
+0.1
+0.2
+0.3
+0.4
+0.5
 Voeg samen met…
 A — zand, zeer dicht
 B — leem, weinig vast
@@ -985,6 +1069,12 @@ W — klei, matig vast
 0.0
 0.0
 33.4
+afgeleid (0.2)
+0.1
+0.2
+0.3
+0.4
+0.5
 Voeg samen met…
 A — zand, zeer dicht
 B — leem, weinig vast
@@ -1066,6 +1156,12 @@ W — klei, matig vast
 0.0
 0.0
 34.6
+afgeleid (0.2)
+0.1
+0.2
+0.3
+0.4
+0.5
 Voeg samen met…
 A — zand, zeer dicht
 B — leem, weinig vast
@@ -1123,6 +1219,12 @@ W — klei, matig vast
 4.0
 4.0
 1.7
+afgeleid (0.1)
+0.1
+0.2
+0.3
+0.4
+0.5
 Voeg samen met…
 A — zand, zeer dicht
 B — leem, weinig vast
@@ -1180,6 +1282,12 @@ W — klei, matig vast
 0.0
 0.0
 33.9
+afgeleid (0.2)
+0.1
+0.2
+0.3
+0.4
+0.5
 Voeg samen met…
 A — zand, zeer dicht
 B — leem, weinig vast
@@ -1237,6 +1345,12 @@ W — klei, matig vast
 2.0
 2.0
 1.3
+afgeleid (0.1)
+0.1
+0.2
+0.3
+0.4
+0.5
 Voeg samen met…
 A — zand, zeer dicht
 B — leem, weinig vast
@@ -1294,6 +1408,12 @@ W — klei, matig vast
 0.0
 0.0
 35.4
+afgeleid (0.2)
+0.1
+0.2
+0.3
+0.4
+0.5
 Voeg samen met…
 A — zand, zeer dicht
 B — leem, weinig vast
@@ -1351,6 +1471,12 @@ W — klei, matig vast
 0.0
 0.0
 33.8
+afgeleid (0.2)
+0.1
+0.2
+0.3
+0.4
+0.5
 Voeg samen met…
 A — zand, zeer dicht
 B — leem, weinig vast
@@ -1408,6 +1534,12 @@ W — klei, matig vast
 0.0
 0.0
 36.1
+afgeleid (0.2)
+0.1
+0.2
+0.3
+0.4
+0.5
 Voeg samen met…
 A — zand, zeer dicht
 B — leem, weinig vast
@@ -1464,6 +1596,12 @@ W — klei, matig vast
 4.0
 4.0
 2.3
+afgeleid (0.1)
+0.1
+0.2
+0.3
+0.4
+0.5
 Voeg samen met…
 A — zand, zeer dicht
 B — leem, weinig vast
@@ -1487,4 +1625,4 @@ S — klei, weinig vast
 T — zand, zeer dicht
 U — zand, zeer dicht
 V — zand, zeer dicht
-Waarden per eenheid: dikte-gewogen gemiddelde over de deelnemende lagen, met min–max eronder. Wijs een laag aan een andere eenheid toe via de dropdown in de CPT-kolom.
+Waarden per eenheid: dikte-gewogen gemiddelde over de deelnemende lagen, met min–max eronder. Wijs een laag aan een andere eenheid toe via de dropdown in de CPT-kolom. m SOILIN: coëfficiënt van de structurele sterkte volgens ČSN 73 1001 [CZ], afgeleid uit grondsoort, E_def en grondwater; een andere tabelwaarde (bv. overgeconsolideerde korst, rots, löss) met haar reden.
