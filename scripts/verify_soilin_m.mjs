@@ -13,10 +13,15 @@
 //       ČSN anchors ν = 0.40 → β = 0.467, 0.35 → 0.623, 0.30 → 0.743, 0.28 → 0.782
 //   [3] hand case (the SOILIN input of a project worked by hand): fine soil E_def 2.8 MPa → 0.1
 //       unless the engineer sets 0.2 for an over-consolidated crust
+//   [4] E_def of a unit by the characteristic choice (weighted mean or smallest member value),
+//       tested against 4 MPa unrounded: 3,96 MPa is fine soil of the first group (0.1) although
+//       it shows as 4,0 at one decimal; written to the N/m²
 
 import { soilinCoefficientM, csnGroupOf, CSN_M_VALUES } from '../src/lib/cpt-app/stratigraphy/soilin-m.js';
 import { MC_NU_BY_SUBTYPE, MC_NU_BY_TYPE } from '../src/lib/cpt-app/model-params/soil-defaults.js';
 import { hsParams } from '../src/lib/cpt-app/model-params/hs-params.js';
+import { buildSoilinReportPayload, soilinEdefMPa } from '../src/lib/cpt-app/stratigraphy/soilin-report.js';
+import { deriveUnitProperties } from '../src/lib/cpt-app/stratigraphy/units.js';
 
 let failures = 0;
 function check(label, ok, detail = '') {
@@ -82,6 +87,37 @@ check('hsParams keeps the HS stress exponent (1.0 cohesive)', hs.m === 1);
 console.log('\n[3] hand case: SOILIN input of a worked project');
 check('fine soil E_def 2.8 MPa: derived 0.1', one('Clay', 'klei, vast', 2.8, false).m === 0.1);
 check('same, crust over-consolidated by the engineer: 0.2', one('Clay', 'klei, vast', 2.8, false, { m: 0.2, reden: 'overgeconsolideerde korst' }).m === 0.2);
+
+console.log('\n[4] E_def by the characteristic choice, unrounded against 4 MPa');
+{
+  // two members of one clay unit with E_def 3 920 kPa (2 m) and 4 040 kPa (1 m): weighted mean
+  // 3 960 kPa (3,96 MPa, "4,0" at one decimal), smallest 3 920 kPa
+  const lookup = new Map([
+    ['0:0', { layerIdx: 0, type: 'Clay', subtype: 'klei, matig vast', thk: 2, topTaw: 10, botTaw: 8, g: 18, gs: 18 }],
+    ['1:0', { layerIdx: 0, type: 'Clay', subtype: 'klei, matig vast', thk: 1, topTaw: 10, botTaw: 9, g: 18, gs: 18 }]
+  ]);
+  const hsOf = { '0:0': 3920, '1:0': 4040 };
+  const paramsFor = (c, l) => ({ hs: { Edef: hsOf[`${c}:${l}`], Eoed_i: 0, Eoed_ref: 0, E50_ref: 0, Eur_ref: 0, Emc: 0, nu: 0.35, beta: 0.623, psi: 0, m: 1 }, kh: null });
+  const members = [{ cptIdx: 0, layerIdx: 0 }, { cptIdx: 1, layerIdx: 0 }];
+  const payloadFor = (characteristic) => {
+    const props = deriveUnitProperties(members, lookup, paramsFor, { characteristic });
+    const derived = {
+      settings: { characteristic },
+      profiles: { cpts: [0, 1].map((i) => ({ cptIdx: i, id: `S${i + 1}`, elev: 10, wt: 0, dist: i * 5, layers: [{ ...lookup.get(`${i}:0`), layerIdx: 0 }] })) },
+      units: [{ id: 'u1', letter: 'A', name: 'A — klei', color: '#fff', ...props }]
+    };
+    return buildSoilinReportPayload(derived, {});
+  };
+  const unitOf = (characteristic) => deriveUnitProperties(members, lookup, paramsFor, { characteristic });
+  check('weighted mean unrounded: 3,96 MPa', Math.abs(soilinEdefMPa(unitOf('wmean'), 'wmean') - 3.96) < 1e-12);
+  check('lower bound: the smallest member, 3,92 MPa', soilinEdefMPa(unitOf('min'), 'min') === 3.92);
+  const wmean = payloadFor('wmean').units[0];
+  check('wmean: E_def written 3,96 MPa (to the N/m²), not 4,0', wmean.EdefMPa === 3.96, String(wmean.EdefMPa));
+  check('wmean: 3,96 MPa < 4 MPa → m = 0,1 (first group)', wmean.m === 0.1 && wmean.mRule.includes('E_def = 3,960 MPa < 4 MPa'), wmean.mRule);
+  const min = payloadFor('min').units[0];
+  check('min: E_def written 3,92 MPa, m = 0,1', min.EdefMPa === 3.92 && min.m === 0.1, JSON.stringify(min));
+  check('at 4,000 MPa exactly: m = 0,2', one('Clay', 'klei, vast', 4, true).m === 0.2 && one('Clay', 'klei, vast', 3.9995, true).m === 0.1);
+}
 
 console.log(failures ? `\n${failures} check(s) FAILED` : '\nAll SOILIN m checks passed.');
 process.exit(failures ? 1 : 0);

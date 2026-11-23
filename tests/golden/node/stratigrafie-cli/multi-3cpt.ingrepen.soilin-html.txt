@@ -108,15 +108,15 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <section class="report-section">
 <div class="report-section__head">
 <h2>Grondeenheden — parameterlegenda</h2>
-<p>Dikte-gewogen gemiddelden over de deelnemende CPT-lagen; volumegewichten volgens karakteristieke keuze "ondergrens".</p>
+<p>E_def per eenheid: ondergrens (kleinste waarde) over de deelnemende CPT-lagen; ν en volumegewichten: dikte-gewogen gemiddelde. Eenheid = laagnaam in SCIA.</p>
 </div>
 <table class="soilin-table">
 <thead><tr><th class="soilin-table__unit">Eenheid</th><th>Grondsoort</th><th class="num">E_def [MN/m²]</th><th class="num">ν [-]</th><th class="num">γ_dry [kN/m³]</th><th class="num">γ_sat [kN/m³]</th><th class="num">m [-]</th><th>Grondslag m</th></tr></thead>
 <tbody>
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>A</strong></td>
-<td>zand, zeer dicht</td>
-<td class="num">21.9</td>
+<td>zand, zeer dicht<span class="soilin-table__subtype">Aanvulling</span></td>
+<td class="num">3.31</td>
 <td class="num">0.33</td>
 <td class="num">17.1</td>
 <td class="num">19.0</td>
@@ -126,7 +126,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>B</strong></td>
 <td>zand, zeer dicht</td>
-<td class="num">35.0</td>
+<td class="num">35.04</td>
 <td class="num">0.35</td>
 <td class="num">18.0</td>
 <td class="num">20.0</td>
@@ -136,37 +136,37 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>C</strong></td>
 <td>zand, dicht</td>
-<td class="num">21.5</td>
+<td class="num">2.10</td>
 <td class="num">0.34</td>
 <td class="num">17.7</td>
 <td class="num">19.2</td>
-<td class="num">0.20</td>
-<td>zand of grind zonder fijne fractie (S1, S2, G1, G2), onder de grondwaterstand</td>
+<td class="num">0.10</td>
+<td>fijne grond (F1–F8), E_def = 2,101 MPa &lt; 4 MPa, overconsolidatie niet aangetoond</td>
 </tr>
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#F4C0D1"></span><strong>D</strong></td>
 <td>leem, weinig vast</td>
-<td class="num">14.5</td>
+<td class="num">2.35</td>
 <td class="num">0.35</td>
 <td class="num">17.3</td>
 <td class="num">18.0</td>
-<td class="num">0.20</td>
-<td>zand of grind zonder fijne fractie (S1, S2, G1, G2), onder de grondwaterstand</td>
+<td class="num">0.10</td>
+<td>fijne grond (F1–F8), E_def = 2,355 MPa &lt; 4 MPa, overconsolidatie niet aangetoond</td>
 </tr>
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#AFA9EC"></span><strong>E</strong></td>
 <td>klei, weinig vast</td>
-<td class="num">1.2</td>
+<td class="num">1.22</td>
 <td class="num">0.40</td>
 <td class="num">16.0</td>
 <td class="num">16.0</td>
 <td class="num">0.10</td>
-<td>fijne grond (F1–F8), E_def &lt; 4 MPa, overconsolidatie niet aangetoond</td>
+<td>fijne grond (F1–F8), E_def = 1,220 MPa &lt; 4 MPa, overconsolidatie niet aangetoond</td>
 </tr>
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>F</strong></td>
 <td>zand, zeer dicht</td>
-<td class="num">37.6</td>
+<td class="num">37.58</td>
 <td class="num">0.35</td>
 <td class="num">18.0</td>
 <td class="num">20.0</td>
@@ -176,67 +176,67 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#FAC775"></span><strong>G</strong></td>
 <td>klei, weinig vast</td>
-<td class="num">1.3</td>
+<td class="num">1.29</td>
 <td class="num">0.40</td>
 <td class="num">16.0</td>
 <td class="num">16.0</td>
 <td class="num">0.10</td>
-<td>fijne grond (F1–F8), E_def &lt; 4 MPa, overconsolidatie niet aangetoond</td>
+<td>fijne grond (F1–F8), E_def = 1,295 MPa &lt; 4 MPa, overconsolidatie niet aangetoond</td>
 </tr>
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#FAC775"></span><strong>H</strong></td>
 <td>klei, weinig vast</td>
-<td class="num">1.3</td>
+<td class="num">1.29</td>
 <td class="num">0.40</td>
 <td class="num">16.0</td>
 <td class="num">16.0</td>
 <td class="num">0.10</td>
-<td>fijne grond (F1–F8), E_def &lt; 4 MPa, overconsolidatie niet aangetoond</td>
+<td>fijne grond (F1–F8), E_def = 1,292 MPa &lt; 4 MPa, overconsolidatie niet aangetoond</td>
 </tr>
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#AFA9EC"></span><strong>I</strong></td>
 <td>klei, weinig vast</td>
-<td class="num">1.3</td>
+<td class="num">1.31</td>
 <td class="num">0.40</td>
 <td class="num">16.0</td>
 <td class="num">16.0</td>
 <td class="num">0.10</td>
-<td>fijne grond (F1–F8), E_def &lt; 4 MPa, overconsolidatie niet aangetoond</td>
+<td>fijne grond (F1–F8), E_def = 1,309 MPa &lt; 4 MPa, overconsolidatie niet aangetoond</td>
 </tr>
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#F4C0D1"></span><strong>J</strong></td>
 <td>leem, vrij vast</td>
-<td class="num">3.2</td>
+<td class="num">3.25</td>
 <td class="num">0.32</td>
 <td class="num">19.0</td>
 <td class="num">19.0</td>
 <td class="num">0.10</td>
-<td>fijne grond (F1–F8), E_def &lt; 4 MPa, overconsolidatie niet aangetoond</td>
+<td>fijne grond (F1–F8), E_def = 3,249 MPa &lt; 4 MPa, overconsolidatie niet aangetoond</td>
 </tr>
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#AFA9EC"></span><strong>K</strong></td>
 <td>klei, weinig vast</td>
-<td class="num">1.3</td>
+<td class="num">1.25</td>
 <td class="num">0.40</td>
 <td class="num">16.0</td>
 <td class="num">16.0</td>
 <td class="num">0.10</td>
-<td>fijne grond (F1–F8), E_def &lt; 4 MPa, overconsolidatie niet aangetoond</td>
+<td>fijne grond (F1–F8), E_def = 1,251 MPa &lt; 4 MPa, overconsolidatie niet aangetoond</td>
 </tr>
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#F4C0D1"></span><strong>L</strong></td>
 <td>leem, vrij vast</td>
-<td class="num">3.3</td>
+<td class="num">3.31</td>
 <td class="num">0.32</td>
 <td class="num">19.0</td>
 <td class="num">19.0</td>
 <td class="num">0.10</td>
-<td>fijne grond (F1–F8), E_def &lt; 4 MPa, overconsolidatie niet aangetoond</td>
+<td>fijne grond (F1–F8), E_def = 3,309 MPa &lt; 4 MPa, overconsolidatie niet aangetoond</td>
 </tr>
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>M</strong></td>
 <td>zand, zeer dicht</td>
-<td class="num">38.1</td>
+<td class="num">38.05</td>
 <td class="num">0.35</td>
 <td class="num">18.0</td>
 <td class="num">20.0</td>
@@ -246,17 +246,17 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#FAC775"></span><strong>N</strong></td>
 <td>klei (zh), vrij vast</td>
-<td class="num">3.0</td>
+<td class="num">2.96</td>
 <td class="num">0.33</td>
 <td class="num">18.0</td>
 <td class="num">18.0</td>
 <td class="num">0.10</td>
-<td>fijne grond (F1–F8), E_def &lt; 4 MPa, overconsolidatie niet aangetoond</td>
+<td>fijne grond (F1–F8), E_def = 2,965 MPa &lt; 4 MPa, overconsolidatie niet aangetoond</td>
 </tr>
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>O</strong></td>
 <td>zand, zeer dicht</td>
-<td class="num">33.4</td>
+<td class="num">33.44</td>
 <td class="num">0.35</td>
 <td class="num">18.0</td>
 <td class="num">20.0</td>
@@ -266,7 +266,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>P</strong></td>
 <td>zand, zeer dicht</td>
-<td class="num">34.6</td>
+<td class="num">33.46</td>
 <td class="num">0.35</td>
 <td class="num">18.0</td>
 <td class="num">20.0</td>
@@ -276,17 +276,17 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#AFA9EC"></span><strong>Q</strong></td>
 <td>klei, matig vast</td>
-<td class="num">1.7</td>
+<td class="num">1.71</td>
 <td class="num">0.38</td>
 <td class="num">17.0</td>
 <td class="num">17.0</td>
 <td class="num">0.10</td>
-<td>fijne grond (F1–F8), E_def &lt; 4 MPa, overconsolidatie niet aangetoond</td>
+<td>fijne grond (F1–F8), E_def = 1,711 MPa &lt; 4 MPa, overconsolidatie niet aangetoond</td>
 </tr>
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>R</strong></td>
 <td>zand, zeer dicht</td>
-<td class="num">33.9</td>
+<td class="num">33.86</td>
 <td class="num">0.35</td>
 <td class="num">18.0</td>
 <td class="num">20.0</td>
@@ -296,17 +296,17 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#AFA9EC"></span><strong>S</strong></td>
 <td>klei, weinig vast</td>
-<td class="num">1.3</td>
+<td class="num">1.33</td>
 <td class="num">0.40</td>
 <td class="num">16.0</td>
 <td class="num">16.0</td>
 <td class="num">0.10</td>
-<td>fijne grond (F1–F8), E_def &lt; 4 MPa, overconsolidatie niet aangetoond</td>
+<td>fijne grond (F1–F8), E_def = 1,334 MPa &lt; 4 MPa, overconsolidatie niet aangetoond</td>
 </tr>
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>T</strong></td>
 <td>zand, zeer dicht</td>
-<td class="num">35.4</td>
+<td class="num">35.42</td>
 <td class="num">0.35</td>
 <td class="num">18.0</td>
 <td class="num">20.0</td>
@@ -316,7 +316,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>U</strong></td>
 <td>zand, zeer dicht</td>
-<td class="num">33.8</td>
+<td class="num">33.77</td>
 <td class="num">0.35</td>
 <td class="num">18.0</td>
 <td class="num">20.0</td>
@@ -326,7 +326,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>V</strong></td>
 <td>zand, zeer dicht</td>
-<td class="num">36.1</td>
+<td class="num">36.12</td>
 <td class="num">0.35</td>
 <td class="num">18.0</td>
 <td class="num">20.0</td>
@@ -336,12 +336,12 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#AFA9EC"></span><strong>W</strong></td>
 <td>klei, matig vast</td>
-<td class="num">2.3</td>
+<td class="num">2.26</td>
 <td class="num">0.38</td>
 <td class="num">17.0</td>
 <td class="num">17.0</td>
 <td class="num">0.10</td>
-<td>fijne grond (F1–F8), E_def &lt; 4 MPa, overconsolidatie niet aangetoond</td>
+<td>fijne grond (F1–F8), E_def = 2,262 MPa &lt; 4 MPa, overconsolidatie niet aangetoond</td>
 </tr>
 </tbody>
 </table>
@@ -361,7 +361,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>A</strong><span class="soilin-table__subtype">zand, zeer dicht</span></td>
 <td class="num soilin-table__thickness">0.95</td>
-<td class="num">21.9</td>
+<td class="num">3.31</td>
 <td class="num">0.33</td>
 <td class="num">17.1</td>
 <td class="num">19.0</td>
@@ -370,7 +370,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>B</strong><span class="soilin-table__subtype">zand, zeer dicht</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">35.0</td>
+<td class="num">35.04</td>
 <td class="num">0.35</td>
 <td class="num">18.0</td>
 <td class="num">20.0</td>
@@ -379,25 +379,25 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>C</strong><span class="soilin-table__subtype">zand, dicht</span></td>
 <td class="num soilin-table__thickness">3.00</td>
-<td class="num">21.5</td>
+<td class="num">2.10</td>
 <td class="num">0.34</td>
 <td class="num">17.7</td>
 <td class="num">19.2</td>
-<td class="num">0.20</td>
+<td class="num">0.10</td>
 </tr>
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#F4C0D1"></span><strong>D</strong><span class="soilin-table__subtype">leem, weinig vast</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">14.5</td>
+<td class="num">2.35</td>
 <td class="num">0.35</td>
 <td class="num">17.3</td>
 <td class="num">18.0</td>
-<td class="num">0.20</td>
+<td class="num">0.10</td>
 </tr>
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#AFA9EC"></span><strong>E</strong><span class="soilin-table__subtype">klei, weinig vast</span></td>
 <td class="num soilin-table__thickness">1.00</td>
-<td class="num">1.2</td>
+<td class="num">1.22</td>
 <td class="num">0.40</td>
 <td class="num">16.0</td>
 <td class="num">16.0</td>
@@ -406,7 +406,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>F</strong><span class="soilin-table__subtype">zand, zeer dicht</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">37.6</td>
+<td class="num">37.58</td>
 <td class="num">0.35</td>
 <td class="num">18.0</td>
 <td class="num">20.0</td>
@@ -415,7 +415,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#FAC775"></span><strong>G</strong><span class="soilin-table__subtype">klei, weinig vast</span></td>
 <td class="num soilin-table__thickness">0.70</td>
-<td class="num">1.3</td>
+<td class="num">1.29</td>
 <td class="num">0.40</td>
 <td class="num">16.0</td>
 <td class="num">16.0</td>
@@ -424,7 +424,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#FAC775"></span><strong>H</strong><span class="soilin-table__subtype">klei, weinig vast</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">1.3</td>
+<td class="num">1.29</td>
 <td class="num">0.40</td>
 <td class="num">16.0</td>
 <td class="num">16.0</td>
@@ -433,7 +433,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#AFA9EC"></span><strong>I</strong><span class="soilin-table__subtype">klei, weinig vast</span></td>
 <td class="num soilin-table__thickness">2.30</td>
-<td class="num">1.3</td>
+<td class="num">1.31</td>
 <td class="num">0.40</td>
 <td class="num">16.0</td>
 <td class="num">16.0</td>
@@ -442,7 +442,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#F4C0D1"></span><strong>J</strong><span class="soilin-table__subtype">leem, vrij vast</span></td>
 <td class="num soilin-table__thickness">0.70</td>
-<td class="num">3.2</td>
+<td class="num">3.25</td>
 <td class="num">0.32</td>
 <td class="num">19.0</td>
 <td class="num">19.0</td>
@@ -451,7 +451,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#AFA9EC"></span><strong>K</strong><span class="soilin-table__subtype">klei, weinig vast</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">1.3</td>
+<td class="num">1.25</td>
 <td class="num">0.40</td>
 <td class="num">16.0</td>
 <td class="num">16.0</td>
@@ -460,7 +460,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#F4C0D1"></span><strong>L</strong><span class="soilin-table__subtype">leem, vrij vast</span></td>
 <td class="num soilin-table__thickness">1.20</td>
-<td class="num">3.3</td>
+<td class="num">3.31</td>
 <td class="num">0.32</td>
 <td class="num">19.0</td>
 <td class="num">19.0</td>
@@ -469,7 +469,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>M</strong><span class="soilin-table__subtype">zand, zeer dicht</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">38.1</td>
+<td class="num">38.05</td>
 <td class="num">0.35</td>
 <td class="num">18.0</td>
 <td class="num">20.0</td>
@@ -478,7 +478,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#FAC775"></span><strong>N</strong><span class="soilin-table__subtype">klei (zh), vrij vast</span></td>
 <td class="num soilin-table__thickness">1.10</td>
-<td class="num">3.0</td>
+<td class="num">2.96</td>
 <td class="num">0.33</td>
 <td class="num">18.0</td>
 <td class="num">18.0</td>
@@ -487,7 +487,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>O</strong><span class="soilin-table__subtype">zand, zeer dicht</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">33.4</td>
+<td class="num">33.44</td>
 <td class="num">0.35</td>
 <td class="num">18.0</td>
 <td class="num">20.0</td>
@@ -496,7 +496,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>P</strong><span class="soilin-table__subtype">zand, zeer dicht</span></td>
 <td class="num soilin-table__thickness">4.00</td>
-<td class="num">34.6</td>
+<td class="num">33.46</td>
 <td class="num">0.35</td>
 <td class="num">18.0</td>
 <td class="num">20.0</td>
@@ -505,7 +505,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#AFA9EC"></span><strong>Q</strong><span class="soilin-table__subtype">klei, matig vast</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">1.7</td>
+<td class="num">1.71</td>
 <td class="num">0.38</td>
 <td class="num">17.0</td>
 <td class="num">17.0</td>
@@ -514,7 +514,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>R</strong><span class="soilin-table__subtype">zand, zeer dicht</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">33.9</td>
+<td class="num">33.86</td>
 <td class="num">0.35</td>
 <td class="num">18.0</td>
 <td class="num">20.0</td>
@@ -523,7 +523,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#AFA9EC"></span><strong>S</strong><span class="soilin-table__subtype">klei, weinig vast</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">1.3</td>
+<td class="num">1.33</td>
 <td class="num">0.40</td>
 <td class="num">16.0</td>
 <td class="num">16.0</td>
@@ -532,7 +532,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>T</strong><span class="soilin-table__subtype">zand, zeer dicht</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">35.4</td>
+<td class="num">35.42</td>
 <td class="num">0.35</td>
 <td class="num">18.0</td>
 <td class="num">20.0</td>
@@ -541,7 +541,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>U</strong><span class="soilin-table__subtype">zand, zeer dicht</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">33.8</td>
+<td class="num">33.77</td>
 <td class="num">0.35</td>
 <td class="num">18.0</td>
 <td class="num">20.0</td>
@@ -550,7 +550,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>V</strong><span class="soilin-table__subtype">zand, zeer dicht</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">36.1</td>
+<td class="num">36.12</td>
 <td class="num">0.35</td>
 <td class="num">18.0</td>
 <td class="num">20.0</td>
@@ -559,7 +559,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#AFA9EC"></span><strong>W</strong><span class="soilin-table__subtype">klei, matig vast</span></td>
 <td class="num soilin-table__thickness">3.05</td>
-<td class="num">2.3</td>
+<td class="num">2.26</td>
 <td class="num">0.38</td>
 <td class="num">17.0</td>
 <td class="num">17.0</td>
@@ -577,7 +577,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>A</strong><span class="soilin-table__subtype">zand, zeer dicht</span></td>
 <td class="num soilin-table__thickness">1.05</td>
-<td class="num">21.9</td>
+<td class="num">3.31</td>
 <td class="num">0.33</td>
 <td class="num">17.1</td>
 <td class="num">19.0</td>
@@ -586,7 +586,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>B</strong><span class="soilin-table__subtype">zand, zeer dicht</span></td>
 <td class="num soilin-table__thickness">1.90</td>
-<td class="num">35.0</td>
+<td class="num">35.04</td>
 <td class="num">0.35</td>
 <td class="num">18.0</td>
 <td class="num">20.0</td>
@@ -595,25 +595,25 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>C</strong><span class="soilin-table__subtype">zand, dicht</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">21.5</td>
+<td class="num">2.10</td>
 <td class="num">0.34</td>
 <td class="num">17.7</td>
 <td class="num">19.2</td>
-<td class="num">0.20</td>
+<td class="num">0.10</td>
 </tr>
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#F4C0D1"></span><strong>D</strong><span class="soilin-table__subtype">leem, weinig vast</span></td>
 <td class="num soilin-table__thickness">2.00</td>
-<td class="num">14.5</td>
+<td class="num">2.35</td>
 <td class="num">0.35</td>
 <td class="num">17.3</td>
 <td class="num">18.0</td>
-<td class="num">0.20</td>
+<td class="num">0.10</td>
 </tr>
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#AFA9EC"></span><strong>E</strong><span class="soilin-table__subtype">klei, weinig vast</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">1.2</td>
+<td class="num">1.22</td>
 <td class="num">0.40</td>
 <td class="num">16.0</td>
 <td class="num">16.0</td>
@@ -622,7 +622,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>F</strong><span class="soilin-table__subtype">zand, zeer dicht</span></td>
 <td class="num soilin-table__thickness">1.35</td>
-<td class="num">37.6</td>
+<td class="num">37.58</td>
 <td class="num">0.35</td>
 <td class="num">18.0</td>
 <td class="num">20.0</td>
@@ -631,7 +631,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#FAC775"></span><strong>G</strong><span class="soilin-table__subtype">klei, weinig vast</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">1.3</td>
+<td class="num">1.29</td>
 <td class="num">0.40</td>
 <td class="num">16.0</td>
 <td class="num">16.0</td>
@@ -640,7 +640,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#FAC775"></span><strong>H</strong><span class="soilin-table__subtype">klei, weinig vast</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">1.3</td>
+<td class="num">1.29</td>
 <td class="num">0.40</td>
 <td class="num">16.0</td>
 <td class="num">16.0</td>
@@ -649,7 +649,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#AFA9EC"></span><strong>I</strong><span class="soilin-table__subtype">klei, weinig vast</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">1.3</td>
+<td class="num">1.31</td>
 <td class="num">0.40</td>
 <td class="num">16.0</td>
 <td class="num">16.0</td>
@@ -658,7 +658,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#F4C0D1"></span><strong>J</strong><span class="soilin-table__subtype">leem, vrij vast</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">3.2</td>
+<td class="num">3.25</td>
 <td class="num">0.32</td>
 <td class="num">19.0</td>
 <td class="num">19.0</td>
@@ -667,7 +667,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#AFA9EC"></span><strong>K</strong><span class="soilin-table__subtype">klei, weinig vast</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">1.3</td>
+<td class="num">1.25</td>
 <td class="num">0.40</td>
 <td class="num">16.0</td>
 <td class="num">16.0</td>
@@ -676,7 +676,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#F4C0D1"></span><strong>L</strong><span class="soilin-table__subtype">leem, vrij vast</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">3.3</td>
+<td class="num">3.31</td>
 <td class="num">0.32</td>
 <td class="num">19.0</td>
 <td class="num">19.0</td>
@@ -685,7 +685,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>M</strong><span class="soilin-table__subtype">zand, zeer dicht</span></td>
 <td class="num soilin-table__thickness">0.95</td>
-<td class="num">38.1</td>
+<td class="num">38.05</td>
 <td class="num">0.35</td>
 <td class="num">18.0</td>
 <td class="num">20.0</td>
@@ -694,7 +694,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#FAC775"></span><strong>N</strong><span class="soilin-table__subtype">klei (zh), vrij vast</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">3.0</td>
+<td class="num">2.96</td>
 <td class="num">0.33</td>
 <td class="num">18.0</td>
 <td class="num">18.0</td>
@@ -703,7 +703,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>O</strong><span class="soilin-table__subtype">zand, zeer dicht</span></td>
 <td class="num soilin-table__thickness">0.80</td>
-<td class="num">33.4</td>
+<td class="num">33.44</td>
 <td class="num">0.35</td>
 <td class="num">18.0</td>
 <td class="num">20.0</td>
@@ -712,7 +712,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>P</strong><span class="soilin-table__subtype">zand, zeer dicht</span></td>
 <td class="num soilin-table__thickness">3.15</td>
-<td class="num">34.6</td>
+<td class="num">33.46</td>
 <td class="num">0.35</td>
 <td class="num">18.0</td>
 <td class="num">20.0</td>
@@ -721,7 +721,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#AFA9EC"></span><strong>Q</strong><span class="soilin-table__subtype">klei, matig vast</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">1.7</td>
+<td class="num">1.71</td>
 <td class="num">0.38</td>
 <td class="num">17.0</td>
 <td class="num">17.0</td>
@@ -730,7 +730,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>R</strong><span class="soilin-table__subtype">zand, zeer dicht</span></td>
 <td class="num soilin-table__thickness">1.15</td>
-<td class="num">33.9</td>
+<td class="num">33.86</td>
 <td class="num">0.35</td>
 <td class="num">18.0</td>
 <td class="num">20.0</td>
@@ -739,7 +739,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#AFA9EC"></span><strong>S</strong><span class="soilin-table__subtype">klei, weinig vast</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">1.3</td>
+<td class="num">1.33</td>
 <td class="num">0.40</td>
 <td class="num">16.0</td>
 <td class="num">16.0</td>
@@ -748,7 +748,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>T</strong><span class="soilin-table__subtype">zand, zeer dicht</span></td>
 <td class="num soilin-table__thickness">1.15</td>
-<td class="num">35.4</td>
+<td class="num">35.42</td>
 <td class="num">0.35</td>
 <td class="num">18.0</td>
 <td class="num">20.0</td>
@@ -757,7 +757,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>U</strong><span class="soilin-table__subtype">zand, zeer dicht</span></td>
 <td class="num soilin-table__thickness">0.60</td>
-<td class="num">33.8</td>
+<td class="num">33.77</td>
 <td class="num">0.35</td>
 <td class="num">18.0</td>
 <td class="num">20.0</td>
@@ -766,7 +766,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>V</strong><span class="soilin-table__subtype">zand, zeer dicht</span></td>
 <td class="num soilin-table__thickness">0.90</td>
-<td class="num">36.1</td>
+<td class="num">36.12</td>
 <td class="num">0.35</td>
 <td class="num">18.0</td>
 <td class="num">20.0</td>
@@ -775,7 +775,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#AFA9EC"></span><strong>W</strong><span class="soilin-table__subtype">klei, matig vast</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">2.3</td>
+<td class="num">2.26</td>
 <td class="num">0.38</td>
 <td class="num">17.0</td>
 <td class="num">17.0</td>
@@ -793,7 +793,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>A</strong><span class="soilin-table__subtype">zand, zeer dicht</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">21.9</td>
+<td class="num">3.31</td>
 <td class="num">0.33</td>
 <td class="num">17.1</td>
 <td class="num">19.0</td>
@@ -802,7 +802,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>B</strong><span class="soilin-table__subtype">zand, zeer dicht</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">35.0</td>
+<td class="num">35.04</td>
 <td class="num">0.35</td>
 <td class="num">18.0</td>
 <td class="num">20.0</td>
@@ -811,25 +811,25 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>C</strong><span class="soilin-table__subtype">zand, dicht</span></td>
 <td class="num soilin-table__thickness">1.05</td>
-<td class="num">21.5</td>
+<td class="num">2.10</td>
 <td class="num">0.34</td>
 <td class="num">17.7</td>
 <td class="num">19.2</td>
-<td class="num">0.20</td>
+<td class="num">0.10</td>
 </tr>
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#F4C0D1"></span><strong>D</strong><span class="soilin-table__subtype">leem, weinig vast</span></td>
 <td class="num soilin-table__thickness">3.80</td>
-<td class="num">14.5</td>
+<td class="num">2.35</td>
 <td class="num">0.35</td>
 <td class="num">17.3</td>
 <td class="num">18.0</td>
-<td class="num">0.20</td>
+<td class="num">0.10</td>
 </tr>
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#AFA9EC"></span><strong>E</strong><span class="soilin-table__subtype">klei, weinig vast</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">1.2</td>
+<td class="num">1.22</td>
 <td class="num">0.40</td>
 <td class="num">16.0</td>
 <td class="num">16.0</td>
@@ -838,7 +838,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>F</strong><span class="soilin-table__subtype">zand, zeer dicht</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">37.6</td>
+<td class="num">37.58</td>
 <td class="num">0.35</td>
 <td class="num">18.0</td>
 <td class="num">20.0</td>
@@ -847,7 +847,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#FAC775"></span><strong>G</strong><span class="soilin-table__subtype">klei, weinig vast</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">1.3</td>
+<td class="num">1.29</td>
 <td class="num">0.40</td>
 <td class="num">16.0</td>
 <td class="num">16.0</td>
@@ -856,7 +856,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#FAC775"></span><strong>H</strong><span class="soilin-table__subtype">klei, weinig vast</span></td>
 <td class="num soilin-table__thickness">1.95</td>
-<td class="num">1.3</td>
+<td class="num">1.29</td>
 <td class="num">0.40</td>
 <td class="num">16.0</td>
 <td class="num">16.0</td>
@@ -865,7 +865,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#AFA9EC"></span><strong>I</strong><span class="soilin-table__subtype">klei, weinig vast</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">1.3</td>
+<td class="num">1.31</td>
 <td class="num">0.40</td>
 <td class="num">16.0</td>
 <td class="num">16.0</td>
@@ -874,7 +874,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#F4C0D1"></span><strong>J</strong><span class="soilin-table__subtype">leem, vrij vast</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">3.2</td>
+<td class="num">3.25</td>
 <td class="num">0.32</td>
 <td class="num">19.0</td>
 <td class="num">19.0</td>
@@ -883,7 +883,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#AFA9EC"></span><strong>K</strong><span class="soilin-table__subtype">klei, weinig vast</span></td>
 <td class="num soilin-table__thickness">3.55</td>
-<td class="num">1.3</td>
+<td class="num">1.25</td>
 <td class="num">0.40</td>
 <td class="num">16.0</td>
 <td class="num">16.0</td>
@@ -892,7 +892,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#F4C0D1"></span><strong>L</strong><span class="soilin-table__subtype">leem, vrij vast</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">3.3</td>
+<td class="num">3.31</td>
 <td class="num">0.32</td>
 <td class="num">19.0</td>
 <td class="num">19.0</td>
@@ -901,7 +901,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>M</strong><span class="soilin-table__subtype">zand, zeer dicht</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">38.1</td>
+<td class="num">38.05</td>
 <td class="num">0.35</td>
 <td class="num">18.0</td>
 <td class="num">20.0</td>
@@ -910,7 +910,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#FAC775"></span><strong>N</strong><span class="soilin-table__subtype">klei (zh), vrij vast</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">3.0</td>
+<td class="num">2.96</td>
 <td class="num">0.33</td>
 <td class="num">18.0</td>
 <td class="num">18.0</td>
@@ -919,7 +919,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>O</strong><span class="soilin-table__subtype">zand, zeer dicht</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">33.4</td>
+<td class="num">33.44</td>
 <td class="num">0.35</td>
 <td class="num">18.0</td>
 <td class="num">20.0</td>
@@ -928,7 +928,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>P</strong><span class="soilin-table__subtype">zand, zeer dicht</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">34.6</td>
+<td class="num">33.46</td>
 <td class="num">0.35</td>
 <td class="num">18.0</td>
 <td class="num">20.0</td>
@@ -937,7 +937,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#AFA9EC"></span><strong>Q</strong><span class="soilin-table__subtype">klei, matig vast</span></td>
 <td class="num soilin-table__thickness">0.95</td>
-<td class="num">1.7</td>
+<td class="num">1.71</td>
 <td class="num">0.38</td>
 <td class="num">17.0</td>
 <td class="num">17.0</td>
@@ -946,7 +946,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>R</strong><span class="soilin-table__subtype">zand, zeer dicht</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">33.9</td>
+<td class="num">33.86</td>
 <td class="num">0.35</td>
 <td class="num">18.0</td>
 <td class="num">20.0</td>
@@ -955,7 +955,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#AFA9EC"></span><strong>S</strong><span class="soilin-table__subtype">klei, weinig vast</span></td>
 <td class="num soilin-table__thickness">0.70</td>
-<td class="num">1.3</td>
+<td class="num">1.33</td>
 <td class="num">0.40</td>
 <td class="num">16.0</td>
 <td class="num">16.0</td>
@@ -964,7 +964,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>T</strong><span class="soilin-table__subtype">zand, zeer dicht</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">35.4</td>
+<td class="num">35.42</td>
 <td class="num">0.35</td>
 <td class="num">18.0</td>
 <td class="num">20.0</td>
@@ -973,7 +973,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>U</strong><span class="soilin-table__subtype">zand, zeer dicht</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">33.8</td>
+<td class="num">33.77</td>
 <td class="num">0.35</td>
 <td class="num">18.0</td>
 <td class="num">20.0</td>
@@ -982,7 +982,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#D3D1C7"></span><strong>V</strong><span class="soilin-table__subtype">zand, zeer dicht</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">36.1</td>
+<td class="num">36.12</td>
 <td class="num">0.35</td>
 <td class="num">18.0</td>
 <td class="num">20.0</td>
@@ -991,7 +991,7 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 <tr class="soilin-row--absent">
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:#AFA9EC"></span><strong>W</strong><span class="soilin-table__subtype">klei, matig vast</span></td>
 <td class="num soilin-table__thickness">0.01</td>
-<td class="num">2.3</td>
+<td class="num">2.26</td>
 <td class="num">0.38</td>
 <td class="num">17.0</td>
 <td class="num">17.0</td>

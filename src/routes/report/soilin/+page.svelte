@@ -116,8 +116,8 @@
                 <div class="report-section__head">
                   <h2>Grondeenheden — parameterlegenda</h2>
                   <p>
-                    Dikte-gewogen gemiddelden over de deelnemende CPT-lagen; volumegewichten volgens
-                    karakteristieke keuze "{payload.characteristic === 'min' ? 'ondergrens' : 'gewogen gemiddelde'}".
+                    E_def per eenheid: {payload.characteristic === 'min' ? 'ondergrens (kleinste waarde)' : 'dikte-gewogen gemiddelde'}
+                    over de deelnemende CPT-lagen; ν en volumegewichten: dikte-gewogen gemiddelde. Eenheid = laagnaam in SCIA.
                   </p>
                 </div>
                 <table class="soilin-table">
@@ -140,8 +140,13 @@
                           <span class="soilin-chip" style={`background:${unit.color}`}></span>
                           <strong>{unit.letter}</strong>
                         </td>
-                        <td>{unit.subtype}</td>
-                        <td class="num">{fmt(unit.EdefMPa, 1)}</td>
+                        <td>
+                          {unit.subtype}
+                          {#if unit.name && unit.name !== unit.letter && !unit.name.startsWith(`${unit.letter} — `)}
+                            <span class="soilin-table__subtype">{unit.name}</span>
+                          {/if}
+                        </td>
+                        <td class="num">{fmt(unit.EdefMPa, 2)}</td>
                         <td class="num">{fmt(unit.nu, 2)}</td>
                         <td class="num">{fmt(unit.gammaDry, 1)}</td>
                         <td class="num">{fmt(unit.gammaSat, 1)}</td>
@@ -200,7 +205,7 @@
                                 <span class="soilin-table__subtype">{unit.subtype}</span>
                               </td>
                               <td class="num soilin-table__thickness">{fmt(row.thickness, 2)}</td>
-                              <td class="num">{fmt(unit.EdefMPa, 1)}</td>
+                              <td class="num">{fmt(unit.EdefMPa, 2)}</td>
                               <td class="num">{fmt(unit.nu, 2)}</td>
                               <td class="num">{fmt(unit.gammaDry, 1)}</td>
                               <td class="num">{fmt(unit.gammaSat, 1)}</td>

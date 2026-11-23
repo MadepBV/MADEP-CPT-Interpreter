@@ -3,15 +3,16 @@
     "Ligging uit de x/y van de snapshot; madep-cp kent het stelsel van x/y niet (\"local or RD\"). De ligging bepaalt enkel de volgorde en de afstand langs de meetlijn.",
     "Eenheden uit de stratigrafie van de snapshot (met de ingrepen van de ingenieur).",
     "Correlatie (madep-cp): ordebewarende uitlijning tussen naburige sonderingen langs de kleinstekwadratenlijn door de sonderingen, minMatch 0,45; eenheden geordend op diktegewogen gemiddeld peil.",
-    "Parameters per eenheid: diktegewogen gemiddelde over de leden (γ, γsat, φ', c', cu en de stijfheid). Een gemiddelde van tabelwaarden is geen voorzichtige karakteristieke waarde.",
+    "Parameters per eenheid: diktegewogen gemiddelde over de leden (γ, γsat, φ', c', cu, ν en de stijfheid, ook E_def voor SOILIN). Een gemiddelde van tabelwaarden is geen voorzichtige karakteristieke waarde.",
+    "E_def voor SOILIN: onafgerond getoetst aan de grens van 4 MPa voor m (ČSN 73 1001); geschreven tot op 1 N/m², de opslag van het db4-formaat.",
     "SOILIN-boorprofielen: elke boring bevat alle eenheden in dezelfde volgorde; een eenheid die in een sondering ontbreekt, staat er met 0,01 m (SOILIN aanvaardt geen dikte 0). Waterdiepte per profiel = de grondwaterstand van de sondering (m onder maaiveld)."
   ],
   "basis": "snapshot",
   "bestanden": {
-    "EP_GeologicProfile.db4": "ff02d83fe1c270789ef5215a9553ee8599ad74ef04cd1b69542dd366e6f158bb",
+    "EP_GeologicProfile.db4": "6542e0d268ab4a418a0922d701b206ebf4054e60954155f0110acdcc954dc781",
     "eenheden.csv": "6430e0212b8ba2d4f90067515e8ee0f5fdede9233b84d262efef6e1c0f19d29d",
-    "soilin.html": "f3ff8f30f92f13485a479ae3f49f495eaa98a2ae314ee954981d63d92cb579f2",
-    "soilin.json": "167bb4c2fb4255144266a2af81451c4c0dd328cd8e4f8b3f29f7432426055273"
+    "soilin.html": "5e2a893f8ad023c09602f87becd13ee847803f2e00ae7868cce495c90837917c",
+    "soilin.json": "4fcb4cab85ef4a00d5a6b0856b00a691e62dc8661c48c01dd3ddd7c4554c3ef7"
   },
   "boorprofielen": [
     {
@@ -122,7 +123,8 @@
         "phi": 30.3
       },
       "soilin": {
-        "E_def_MPa": 21.9,
+        "E_def_MPa": 21.905975,
+        "E_def_afleiding": "gewogen_gemiddelde",
         "beta": 0.68,
         "gamma_droog": 17.1,
         "gamma_sat": 19,
@@ -152,13 +154,14 @@
         "phi": 22
       },
       "soilin": {
-        "E_def_MPa": 2.1,
+        "E_def_MPa": 2.101,
+        "E_def_afleiding": "gewogen_gemiddelde",
         "beta": 0.623,
         "gamma_droog": 17,
         "gamma_sat": 17,
         "m": 0.1,
         "m_handmatig": false,
-        "m_regel": "fijne grond (F1–F8), E_def < 4 MPa, overconsolidatie niet aangetoond",
+        "m_regel": "fijne grond (F1–F8), E_def = 2,101 MPa < 4 MPa, overconsolidatie niet aangetoond",
         "nu": 0.35
       },
       "subtype": "leem, weinig vast",
@@ -183,7 +186,8 @@
         "phi": 33.2
       },
       "soilin": {
-        "E_def_MPa": 30.9,
+        "E_def_MPa": 30.937796,
+        "E_def_afleiding": "gewogen_gemiddelde",
         "beta": 0.655,
         "gamma_droog": 18,
         "gamma_sat": 20,
@@ -214,7 +218,8 @@
         "phi": 26.5
       },
       "soilin": {
-        "E_def_MPa": 14.5,
+        "E_def_MPa": 14.470517,
+        "E_def_afleiding": "gewogen_gemiddelde",
         "beta": 0.623,
         "gamma_droog": 17.3,
         "gamma_sat": 18,
@@ -244,13 +249,14 @@
         "phi": 20
       },
       "soilin": {
-        "E_def_MPa": 1.2,
+        "E_def_MPa": 1.22,
+        "E_def_afleiding": "gewogen_gemiddelde",
         "beta": 0.467,
         "gamma_droog": 16,
         "gamma_sat": 16,
         "m": 0.1,
         "m_handmatig": false,
-        "m_regel": "fijne grond (F1–F8), E_def < 4 MPa, overconsolidatie niet aangetoond",
+        "m_regel": "fijne grond (F1–F8), E_def = 1,220 MPa < 4 MPa, overconsolidatie niet aangetoond",
         "nu": 0.4
       },
       "subtype": "klei, weinig vast",
@@ -274,7 +280,8 @@
         "phi": 35
       },
       "soilin": {
-        "E_def_MPa": 37.6,
+        "E_def_MPa": 37.581,
+        "E_def_afleiding": "gewogen_gemiddelde",
         "beta": 0.623,
         "gamma_droog": 18,
         "gamma_sat": 20,
@@ -304,13 +311,14 @@
         "phi": 20
       },
       "soilin": {
-        "E_def_MPa": 1.3,
+        "E_def_MPa": 1.295,
+        "E_def_afleiding": "gewogen_gemiddelde",
         "beta": 0.467,
         "gamma_droog": 16,
         "gamma_sat": 16,
         "m": 0.1,
         "m_handmatig": false,
-        "m_regel": "fijne grond (F1–F8), E_def < 4 MPa, overconsolidatie niet aangetoond",
+        "m_regel": "fijne grond (F1–F8), E_def = 1,295 MPa < 4 MPa, overconsolidatie niet aangetoond",
         "nu": 0.4
       },
       "subtype": "klei, weinig vast",
@@ -334,13 +342,14 @@
         "phi": 20
       },
       "soilin": {
-        "E_def_MPa": 1.3,
+        "E_def_MPa": 1.292,
+        "E_def_afleiding": "gewogen_gemiddelde",
         "beta": 0.467,
         "gamma_droog": 16,
         "gamma_sat": 16,
         "m": 0.1,
         "m_handmatig": false,
-        "m_regel": "fijne grond (F1–F8), E_def < 4 MPa, overconsolidatie niet aangetoond",
+        "m_regel": "fijne grond (F1–F8), E_def = 1,292 MPa < 4 MPa, overconsolidatie niet aangetoond",
         "nu": 0.4
       },
       "subtype": "klei, weinig vast",
@@ -364,13 +373,14 @@
         "phi": 20
       },
       "soilin": {
-        "E_def_MPa": 1.3,
+        "E_def_MPa": 1.309,
+        "E_def_afleiding": "gewogen_gemiddelde",
         "beta": 0.467,
         "gamma_droog": 16,
         "gamma_sat": 16,
         "m": 0.1,
         "m_handmatig": false,
-        "m_regel": "fijne grond (F1–F8), E_def < 4 MPa, overconsolidatie niet aangetoond",
+        "m_regel": "fijne grond (F1–F8), E_def = 1,309 MPa < 4 MPa, overconsolidatie niet aangetoond",
         "nu": 0.4
       },
       "subtype": "klei, weinig vast",
@@ -394,13 +404,14 @@
         "phi": 22
       },
       "soilin": {
-        "E_def_MPa": 3.2,
+        "E_def_MPa": 3.249,
+        "E_def_afleiding": "gewogen_gemiddelde",
         "beta": 0.699,
         "gamma_droog": 19,
         "gamma_sat": 19,
         "m": 0.1,
         "m_handmatig": false,
-        "m_regel": "fijne grond (F1–F8), E_def < 4 MPa, overconsolidatie niet aangetoond",
+        "m_regel": "fijne grond (F1–F8), E_def = 3,249 MPa < 4 MPa, overconsolidatie niet aangetoond",
         "nu": 0.32
       },
       "subtype": "leem, vrij vast",
@@ -424,13 +435,14 @@
         "phi": 20
       },
       "soilin": {
-        "E_def_MPa": 1.3,
+        "E_def_MPa": 1.251,
+        "E_def_afleiding": "gewogen_gemiddelde",
         "beta": 0.467,
         "gamma_droog": 16,
         "gamma_sat": 16,
         "m": 0.1,
         "m_handmatig": false,
-        "m_regel": "fijne grond (F1–F8), E_def < 4 MPa, overconsolidatie niet aangetoond",
+        "m_regel": "fijne grond (F1–F8), E_def = 1,251 MPa < 4 MPa, overconsolidatie niet aangetoond",
         "nu": 0.4
       },
       "subtype": "klei, weinig vast",
@@ -454,13 +466,14 @@
         "phi": 22
       },
       "soilin": {
-        "E_def_MPa": 3.3,
+        "E_def_MPa": 3.309,
+        "E_def_afleiding": "gewogen_gemiddelde",
         "beta": 0.699,
         "gamma_droog": 19,
         "gamma_sat": 19,
         "m": 0.1,
         "m_handmatig": false,
-        "m_regel": "fijne grond (F1–F8), E_def < 4 MPa, overconsolidatie niet aangetoond",
+        "m_regel": "fijne grond (F1–F8), E_def = 3,309 MPa < 4 MPa, overconsolidatie niet aangetoond",
         "nu": 0.32
       },
       "subtype": "leem, vrij vast",
@@ -484,7 +497,8 @@
         "phi": 35
       },
       "soilin": {
-        "E_def_MPa": 38.1,
+        "E_def_MPa": 38.053,
+        "E_def_afleiding": "gewogen_gemiddelde",
         "beta": 0.623,
         "gamma_droog": 18,
         "gamma_sat": 20,
@@ -514,13 +528,14 @@
         "phi": 22
       },
       "soilin": {
-        "E_def_MPa": 3,
+        "E_def_MPa": 2.965,
+        "E_def_afleiding": "gewogen_gemiddelde",
         "beta": 0.675,
         "gamma_droog": 18,
         "gamma_sat": 18,
         "m": 0.1,
         "m_handmatig": false,
-        "m_regel": "fijne grond (F1–F8), E_def < 4 MPa, overconsolidatie niet aangetoond",
+        "m_regel": "fijne grond (F1–F8), E_def = 2,965 MPa < 4 MPa, overconsolidatie niet aangetoond",
         "nu": 0.33
       },
       "subtype": "klei (zh), vrij vast",
@@ -544,7 +559,8 @@
         "phi": 35
       },
       "soilin": {
-        "E_def_MPa": 33.4,
+        "E_def_MPa": 33.44,
+        "E_def_afleiding": "gewogen_gemiddelde",
         "beta": 0.623,
         "gamma_droog": 18,
         "gamma_sat": 20,
@@ -575,7 +591,8 @@
         "phi": 35
       },
       "soilin": {
-        "E_def_MPa": 34.6,
+        "E_def_MPa": 34.567448,
+        "E_def_afleiding": "gewogen_gemiddelde",
         "beta": 0.623,
         "gamma_droog": 18,
         "gamma_sat": 20,
@@ -605,13 +622,14 @@
         "phi": 20
       },
       "soilin": {
-        "E_def_MPa": 1.7,
+        "E_def_MPa": 1.711,
+        "E_def_afleiding": "gewogen_gemiddelde",
         "beta": 0.534,
         "gamma_droog": 17,
         "gamma_sat": 17,
         "m": 0.1,
         "m_handmatig": false,
-        "m_regel": "fijne grond (F1–F8), E_def < 4 MPa, overconsolidatie niet aangetoond",
+        "m_regel": "fijne grond (F1–F8), E_def = 1,711 MPa < 4 MPa, overconsolidatie niet aangetoond",
         "nu": 0.38
       },
       "subtype": "klei, matig vast",
@@ -635,7 +653,8 @@
         "phi": 35
       },
       "soilin": {
-        "E_def_MPa": 33.9,
+        "E_def_MPa": 33.859,
+        "E_def_afleiding": "gewogen_gemiddelde",
         "beta": 0.623,
         "gamma_droog": 18,
         "gamma_sat": 20,
@@ -665,13 +684,14 @@
         "phi": 20
       },
       "soilin": {
-        "E_def_MPa": 1.3,
+        "E_def_MPa": 1.334,
+        "E_def_afleiding": "gewogen_gemiddelde",
         "beta": 0.467,
         "gamma_droog": 16,
         "gamma_sat": 16,
         "m": 0.1,
         "m_handmatig": false,
-        "m_regel": "fijne grond (F1–F8), E_def < 4 MPa, overconsolidatie niet aangetoond",
+        "m_regel": "fijne grond (F1–F8), E_def = 1,334 MPa < 4 MPa, overconsolidatie niet aangetoond",
         "nu": 0.4
       },
       "subtype": "klei, weinig vast",
@@ -695,7 +715,8 @@
         "phi": 35
       },
       "soilin": {
-        "E_def_MPa": 35.4,
+        "E_def_MPa": 35.421,
+        "E_def_afleiding": "gewogen_gemiddelde",
         "beta": 0.623,
         "gamma_droog": 18,
         "gamma_sat": 20,
@@ -725,7 +746,8 @@
         "phi": 35
       },
       "soilin": {
-        "E_def_MPa": 33.8,
+        "E_def_MPa": 33.771,
+        "E_def_afleiding": "gewogen_gemiddelde",
         "beta": 0.623,
         "gamma_droog": 18,
         "gamma_sat": 20,
@@ -755,7 +777,8 @@
         "phi": 35
       },
       "soilin": {
-        "E_def_MPa": 36.1,
+        "E_def_MPa": 36.119,
+        "E_def_afleiding": "gewogen_gemiddelde",
         "beta": 0.623,
         "gamma_droog": 18,
         "gamma_sat": 20,
@@ -785,13 +808,14 @@
         "phi": 20
       },
       "soilin": {
-        "E_def_MPa": 2.3,
+        "E_def_MPa": 2.262,
+        "E_def_afleiding": "gewogen_gemiddelde",
         "beta": 0.534,
         "gamma_droog": 17,
         "gamma_sat": 17,
         "m": 0.1,
         "m_handmatig": false,
-        "m_regel": "fijne grond (F1–F8), E_def < 4 MPa, overconsolidatie niet aangetoond",
+        "m_regel": "fijne grond (F1–F8), E_def = 2,262 MPa < 4 MPa, overconsolidatie niet aangetoond",
         "nu": 0.38
       },
       "subtype": "klei, matig vast",
@@ -858,6 +882,7 @@
   },
   "uitgesloten": [],
   "waarschuwingen": [
+    {"code":"VERVORMINGSZONE_ONBEKEND","tekst":"Diepte van de vervormingszone niet opgegeven (vervormingszone) voor layered 18,00 m, sand-only 15,00 m, clay-only 12,00 m (onderkant van het profiel). SCIA vraagt het geologische profiel tot de diepte waar de funderingsdruk nog werkt, tot waar σz ≤ m·σor (SCIA Engineer 25-help, Soilin: Subsoil in the 3D model, p. 1; Defining a new geologic profile, p. 1); toets de profieldiepte aan de belasting."},
     {"code":"METHODE_LAND","tekst":"classificatie robertson2016 [INT] (layered, sand-only, clay-only): internationale vakliteratuur, geen Belgische methode."},
     {"code":"TABEL3_VERIFICATIE","tekst":"parameters sb260 [BE, verificatie lopend] (layered, sand-only, clay-only): buildwise-ec7-beschoeiingen-2022, Tabel 3, ANB:2022 via Buildwise 2022; de cel-per-celverificatie van de catalogus in madep-cp loopt nog."},
     {"code":"SOILIN_STIJFHEID","tekst":"SOILIN-stijfheid: E_def = β·E_oed,i met β = 1 − 2ν²/(1 − ν) volgt de ČSN 73 1001-conventie [CZ] en E_oed,i = α·qc met α volgens SB260-21-6.4.10; geen van beide is als Belgische methode vastgesteld."},

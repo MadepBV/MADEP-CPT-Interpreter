@@ -1,4 +1,16 @@
 {
+  "code-dubbel": {
+    "code": "EENHEID_CODE",
+    "redenen": ["B: U2, U4"],
+    "tekst": "twee eenheden dragen dezelfde naam in SCIA (code of letter)"
+  },
+  "code-ongeldig": {
+    "code": "INGREPEN_ONGELDIG",
+    "redenen": [
+      "stap 1: code is 1 tot 8 letters, cijfers, _ of - (de laagnaam in SCIA), of null: terug naar de letter"
+    ],
+    "tekst": "ongeldig --ingrepen-bestand"
+  },
   "een-sondering": {
     "code": "TE_WEINIG_SONDERINGEN",
     "redenen": ["S2: niet geselecteerd (--cpts)","S3: niet geselecteerd (--cpts)","S4: niet geselecteerd (--cpts)"],
@@ -38,7 +50,7 @@
     "code": "INGREPEN_ONGELDIG",
     "redenen": [
       "onbekende sleutel(s): extra",
-      "stap 1: actie moet toewijzen, samenvoegen, hernoemen of m_soilin zijn"
+      "stap 1: actie moet toewijzen, samenvoegen, hernoemen, m_soilin of code zijn"
     ],
     "tekst": "ongeldig --ingrepen-bestand"
   },
@@ -46,6 +58,39 @@
     "code": "GEWEIGERD",
     "redenen": ["geen positie voor S2","geen positie voor S3","geen positie voor S4"],
     "tekst": "--posities moet elke gekozen sondering bevatten (geen mengsel van bevestigde en snapshot-liggingen)"
+  },
+  "verlenging-hogere-eenheid": {
+    "code": "VERLENGING_ONGELDIG",
+    "redenen": [
+      "S1: eenheid B ligt in de SCIA-volgorde boven eenheid E van de onderste laag; enkel die eenheid of een lagere loopt door onder de sondering",
+      "S2: eenheid B ligt in de SCIA-volgorde boven eenheid E van de onderste laag; enkel die eenheid of een lagere loopt door onder de sondering",
+      "S3: eenheid B ligt in de SCIA-volgorde boven eenheid E van de onderste laag; enkel die eenheid of een lagere loopt door onder de sondering",
+      "S4: eenheid B ligt in de SCIA-volgorde boven eenheid E van de onderste laag; enkel die eenheid of een lagere loopt door onder de sondering"
+    ],
+    "tekst": "ongeldige verlengingen"
+  },
+  "verlenging-niet-dieper": {
+    "code": "VERLENGING_ONGELDIG",
+    "redenen": [
+      "S1: 12,00 m onder maaiveld ligt niet onder de onderkant van het profiel (15,01 m)",
+      "S2: 12,00 m onder maaiveld ligt niet onder de onderkant van het profiel (15,01 m)",
+      "S3: 12,00 m onder maaiveld ligt niet onder de onderkant van het profiel (15,02 m)",
+      "S4: 12,00 m onder maaiveld ligt niet onder de onderkant van het profiel (15,02 m)"
+    ],
+    "tekst": "ongeldige verlengingen"
+  },
+  "verlenging-onbekende-sondering": {
+    "code": "VERLENGING_ONGELDIG",
+    "redenen": ["verlengingen[0]: sondering S9 doet niet mee"],
+    "tekst": "ongeldige verlengingen of vervormingszone"
+  },
+  "verlenging-zonder-reden": {
+    "code": "INGREPEN_ONGELDIG",
+    "redenen": [
+      "verlengingen[0]: reden is verplicht (waarom de eenheid tot daar doorloopt)",
+      "verlengingen[1]: precies één van tot_m (m onder maaiveld) of tot_mTAW"
+    ],
+    "tekst": "ongeldig --ingrepen-bestand"
   },
   "zonder-grondwater": {
     "code": "GEGEVEN_ONTBREEKT",

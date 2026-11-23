@@ -26,14 +26,16 @@ Plaxis 2D / SCIA SOILIN exports.
    envelopes, lithology by thickness vote, Stage 4 stiffness parameters
    aggregated per member in its own CPT stress context, permeability as
    geometric mean. Strength characteristic: weighted mean or lower bound
-   (user setting).
+   (user setting); the same setting picks the SOILIN E_def (weighted mean or
+   smallest member E_def), tested unrounded against the ČSN m limit.
 4. **Geometry** (`geometry.js`) — unit polygons in (chainage, m TAW).
    Between sampled CPTs boundaries interpolate linearly; where a unit is
    absent at the neighbouring CPT it pinches to a point halfway (the
    half-distance rule). Absence at an interior CPT splits the unit into
    lobes — lenses. No extrapolation beyond the outer CPTs.
 5. **Interpretation** (`store.js`, `view.js`) — the engineer stays in
-   control: reassign any layer to another unit, merge units, rename them.
+   control: reassign any layer to another unit, merge units, rename them,
+   give a unit a short code that replaces its letter (SCIA layer name).
    Manual edits are preserved until an explicit re-run (with confirmation).
    Input changes (layers, elevations, CPT set) flag the result as stale
    instead of silently rendering outdated numbers.

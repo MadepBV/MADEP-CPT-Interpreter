@@ -6,7 +6,10 @@
 // Persisted on PROJECT.stratigraphy (so future project save/load carries it):
 //   { version, settings, result: { fingerprint, nextUnitSeq,
 //     units: [{ id, name|null, members: [{cptIdx, layerIdx}],
-//               soilinM?: {m, reden} }] } | null }
+//               soilinM?: {m, reden}, code?: string }] } | null }
+//
+// `code` is the engineer's short label of a unit (e.g. "C2"); it replaces the automatic letter
+// everywhere the letter appears (section, CSV, PLAXIS names, SOILIN layer names in the db4).
 //
 // Everything else — aggregated properties, ordering, names, colours, section
 // polygons — is derived on demand from the persisted members plus the live
@@ -22,6 +25,13 @@ import { SOIL_FILL_COLORS } from '../soil-styles.js';
 import { CSN_M_VALUES } from './soilin-m.js';
 
 const STATE_VERSION = 1;
+
+/**
+ * A unit code: 1–8 ASCII letters, digits, '_' or '-'. The SCIA geologic-profile library stores
+ * the layer name as a length-prefixed UTF-16 string (scia-db4.js); its own sample names its
+ * layers with single letters. A short ASCII code is kept as robust as that.
+ */
+export const UNIT_CODE_RE = /^[A-Za-z0-9_-]{1,8}$/;
 
 export const DEFAULT_SETTINGS = {
   minMatch: 0.45, // correlation sensitivity threshold
@@ -164,6 +174,25 @@ export function createStratigraphyStore(ctx) {
     return true;
   }
 
+  /**
+   * The engineer's code of one unit (UNIT_CODE_RE), or null to return to the automatic letter.
+   * Returns false (nothing changed) when the unit is unknown, the code is not valid, or there is
+   * no code to remove. Uniqueness against the other letters is the caller's check (derived()).
+   */
+  function setUnitCode(unitId, code) {
+    const unit = findUnit(unitId);
+    if (!unit) return false;
+    if (code == null) {
+      if (!unit.code) return false;
+      delete unit.code;
+    } else {
+      if (!UNIT_CODE_RE.test(String(code))) return false;
+      unit.code = String(code);
+    }
+    state().result.manual = true;
+    return true;
+  }
+
   // ── derivation ─────────────────────────────────────────────────────────
 
   function paramsFor(profiles) {
@@ -215,14 +244,20 @@ export function createStratigraphyStore(ctx) {
       .map((u) => {
         const props = deriveUnitProperties(u.members, lookup, getParams, { characteristic });
         if (!props) return null;
-        return { id: u.id, customName: u.name, ...(u.soilinM ? { soilinM: { ...u.soilinM } } : {}), ...props };
+        return {
+          id: u.id,
+          customName: u.name,
+          ...(u.soilinM ? { soilinM: { ...u.soilinM } } : {}),
+          ...(u.code ? { code: u.code } : {}),
+          ...props
+        };
       })
       .filter(Boolean);
 
     // Superposition order: thickness-weighted mean mid-elevation, top first.
     derivedUnits.sort((a, b) => midTaw(b, lookup) - midTaw(a, lookup));
     derivedUnits.forEach((u, i) => {
-      u.letter = unitLetter(i);
+      u.letter = u.code || unitLetter(i);
       u.name = u.customName || `${u.letter} — ${u.subtype || u.type}`;
       u.color = SOIL_FILL_COLORS[u.type] || '#D3D1C7';
     });
@@ -306,6 +341,7 @@ export function createStratigraphyStore(ctx) {
     mergeUnits,
     renameUnit,
     setUnitSoilinM,
+    setUnitCode,
     derived
   };
 }

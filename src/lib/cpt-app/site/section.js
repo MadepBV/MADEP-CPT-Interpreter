@@ -130,7 +130,7 @@ function storedInterpretation(original, working, profiles) {
   if (reasons.length) return { use: false, manual: true, reasons };
   const keep = new Set(chosen);
   const units = st.result.units
-    .map((u) => ({ id: u.id, name: u.name, members: u.members.filter((m) => keep.has(m.cptIdx)) }))
+    .map((u) => ({ id: u.id, name: u.name, ...(u.code ? { code: u.code } : {}), members: u.members.filter((m) => keep.has(m.cptIdx)) }))
     .filter((u) => u.members.length);
   return { use: true, manual: true, units, subset: chosen.length < appOrder.length };
 }
@@ -293,12 +293,12 @@ export function buildSection({ snapshotBytes, lijn, maxDwars, posities = null, c
     .map((u) => {
       const props = deriveUnitProperties(u.members, lookup, () => null, { characteristic });
       if (!props) return null;
-      return { id: u.id, customName: u.name, ...props };
+      return { id: u.id, customName: u.name, ...(u.code ? { code: u.code } : {}), ...props };
     })
     .filter(Boolean);
   derivedUnits.sort((a, b) => midTaw(b, lookup) - midTaw(a, lookup));
   derivedUnits.forEach((u, i) => {
-    u.letter = unitLetter(i);
+    u.letter = u.code || unitLetter(i); // store.js derived(): the engineer's code replaces the letter
     u.name = u.customName || `${u.letter} — ${u.subtype || u.type}`;
   });
   storeWarnings(derivedUnits, profiles, lookup).forEach((w) => waarschuwingen.push(w));

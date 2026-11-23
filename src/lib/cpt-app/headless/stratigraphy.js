@@ -25,13 +25,18 @@
 //   - CPTs supplied by a caller (`method` and `paramMethod` = 'aangeleverd': layers, soil types and
 //     parameters of the caller's confirmed interpretation): their soil types are checked against
 //     madep-cp's classes and a missing layer qc is the mean of the readings, as Stage 3 computes it;
+//   - the engineer's unit codes (`code`): the SCIA layer name of a unit instead of madep-cp's letter;
+//   - extensions (`verlengingen`): the lowest unit of a profile continued below the CPT to a depth
+//     the engineer states, with a mandatory reason, in the SOILIN rows and the report;
+//   - the deformation zone (`vervormingszone`): the depth the engineer states for the zone where
+//     σz > m·σor; a profile that ends above it is reported (VERVORMINGSZONE_DIEPER);
 //   - stratigrafie.json: units, members, SOILIN rows with the reason of each 0.01 m row,
 //     methods with their land, assumptions and warnings, hashes of every file.
 
 import { deflateSync } from 'node:zlib';
 import { validateProjectSnapshot } from '../project-io/snapshot.js';
 import { buildProfiles } from '../stratigraphy/profiles.js';
-import { createStratigraphyStore, DEFAULT_SETTINGS } from '../stratigraphy/store.js';
+import { createStratigraphyStore, DEFAULT_SETTINGS, UNIT_CODE_RE } from '../stratigraphy/store.js';
 import { buildUnitsCsv } from '../stratigraphy/exports.js';
 import { buildSoilinReportPayload, isSoilinPayload } from '../stratigraphy/soilin-report.js';
 import { buildGeologicProfilesPayload, wrapDb4Container } from '../stratigraphy/scia-db4.js';
@@ -66,8 +71,15 @@ const STEP_KEYS = {
   toewijzen: ['actie', 'cpt', 'laag', 'eenheid'],
   samenvoegen: ['actie', 'van', 'in'],
   hernoemen: ['actie', 'eenheid', 'naam'],
-  m_soilin: ['actie', 'eenheid', 'm', 'reden']
+  m_soilin: ['actie', 'eenheid', 'm', 'reden'],
+  code: ['actie', 'eenheid', 'code']
 };
+
+/* SCIA Engineer 25 help, Soilin: Subsoil in the 3D model (p. 1): "Geologic profile must be defined up
+   to such a depth where the bearing pressure is still active"; Defining a new geologic profile (p. 1):
+   s = Σ (σz,i − m_i·σor,i)/E_oed,i·h_i (ČSN 73 1001), the zone where σz exceeds m·σor. */
+const SCIA_PROFILE_DEPTH_SOURCE = 'SCIA Engineer 25-help, Soilin: Subsoil in the 3D model, p. 1; Defining a new geologic profile, p. 1';
+const DEPTH_KEYS = ['cpt', 'tot_m', 'tot_mTAW', 'eenheid', 'reden'];
 
 /** A warning of stratigrafie.json: a fixed code (for the caller's routing) and the text. */
 const melding = (code, tekst) => ({ code, tekst });
@@ -108,7 +120,7 @@ function checkPosities(posities, ids, chosen) {
 function checkIngrepen(ingrepen) {
   if (!isObj(ingrepen)) throw new Refusal('--ingrepen moet een JSON-object {"instellingen": {…}, "eenheden": […], "stappen": […]} zijn');
   const bad = [];
-  const extra = Object.keys(ingrepen).filter((k) => !['instellingen', 'eenheden', 'stappen'].includes(k));
+  const extra = Object.keys(ingrepen).filter((k) => !['instellingen', 'eenheden', 'stappen', 'verlengingen', 'vervormingszone'].includes(k));
   if (extra.length) bad.push(`onbekende sleutel(s): ${extra.join(', ')}`);
   const inst = ingrepen.instellingen;
   if (inst != null) {
@@ -131,9 +143,10 @@ function checkIngrepen(ingrepen) {
           bad.push(`${where}: geen object`);
           return;
         }
-        const ex = Object.keys(e).filter((k) => !['naam', 'leden'].includes(k));
+        const ex = Object.keys(e).filter((k) => !['naam', 'code', 'leden'].includes(k));
         if (ex.length) bad.push(`${where}: onbekende sleutel(s) ${ex.join(', ')}`);
         if (e.naam != null && typeof e.naam !== 'string') bad.push(`${where}: naam is tekst`);
+        if (e.code != null && !(typeof e.code === 'string' && UNIT_CODE_RE.test(e.code))) bad.push(`${where}: code is 1 tot 8 letters, cijfers, _ of - (de laagnaam in SCIA)`);
         if (!Array.isArray(e.leden) || !e.leden.length) bad.push(`${where}: leden moet een niet-lege lijst zijn`);
         else
           e.leden.forEach((l, k) => {
@@ -150,7 +163,7 @@ function checkIngrepen(ingrepen) {
     steps.forEach((s, n) => {
       const keys = isObj(s) ? STEP_KEYS[s.actie] : null;
       if (!keys) {
-        bad.push(`stap ${n + 1}: actie moet toewijzen, samenvoegen, hernoemen of m_soilin zijn`);
+        bad.push(`stap ${n + 1}: actie moet toewijzen, samenvoegen, hernoemen, m_soilin of code zijn`);
         return;
       }
       const ex = Object.keys(s).filter((k) => !keys.includes(k));
@@ -165,9 +178,46 @@ function checkIngrepen(ingrepen) {
       if (s.actie === 'm_soilin' && 'reden' in s && (typeof s.reden !== 'string' || (s.m !== null && !s.reden.trim()))) {
         bad.push(`stap ${n + 1}: reden is tekst; niet leeg als m gegeven is (bv. overgeconsolideerde korst, löss)`);
       }
+      if (s.actie === 'code' && 'code' in s && s.code !== null && !(typeof s.code === 'string' && UNIT_CODE_RE.test(s.code))) {
+        bad.push(`stap ${n + 1}: code is 1 tot 8 letters, cijfers, _ of - (de laagnaam in SCIA), of null: terug naar de letter`);
+      }
     });
+  checkDepths(ingrepen.verlengingen, 'verlengingen', true, bad);
+  checkDepths(ingrepen.vervormingszone, 'vervormingszone', false, bad);
   if (bad.length) throw new Refusal('ongeldig --ingrepen-bestand', bad, 'INGREPEN_ONGELDIG');
 }
+
+/* `verlengingen` and `vervormingszone`: [{cpt?, tot_m | tot_mTAW, eenheid? (verlengingen), reden}];
+   without cpt the entry holds for every profile without an entry of its own. */
+function checkDepths(list, key, withUnit, bad) {
+  if (list == null) return;
+  if (!Array.isArray(list) || !list.length) {
+    bad.push(`${key} moet een niet-lege lijst zijn`);
+    return;
+  }
+  const seen = new Set();
+  list.forEach((v, n) => {
+    const where = `${key}[${n}]`;
+    if (!isObj(v)) {
+      bad.push(`${where}: geen object`);
+      return;
+    }
+    const ex = Object.keys(v).filter((k) => !DEPTH_KEYS.includes(k) || (k === 'eenheid' && !withUnit));
+    if (ex.length) bad.push(`${where}: onbekende sleutel(s) ${ex.join(', ')}`);
+    if (v.cpt != null && typeof v.cpt !== 'string') bad.push(`${where}: cpt is de naam van een sondering`);
+    const target = v.cpt ?? '*';
+    if (seen.has(target)) bad.push(`${where}: ${v.cpt == null ? 'meer dan één regel zonder cpt' : `${v.cpt} staat er meer dan eens in`}`);
+    seen.add(target);
+    if (('tot_m' in v) === ('tot_mTAW' in v)) bad.push(`${where}: precies één van tot_m (m onder maaiveld) of tot_mTAW`);
+    if ('tot_m' in v && !(finite(v.tot_m) && v.tot_m > 0)) bad.push(`${where}: tot_m is een getal > 0 (m onder maaiveld)`);
+    if ('tot_mTAW' in v && !finite(v.tot_mTAW)) bad.push(`${where}: tot_mTAW is een getal (m TAW)`);
+    if (withUnit && v.eenheid != null && typeof v.eenheid !== 'string') bad.push(`${where}: eenheid is het id van een eenheid (U1, …)`);
+    if (typeof v.reden !== 'string' || !v.reden.trim()) bad.push(`${where}: reden is verplicht (waarom ${withUnit ? 'de eenheid tot daar doorloopt' : 'de vervormingszone tot daar reikt'})`);
+  });
+}
+
+/** The entry of `list` for profile `id`: its own, else the one without cpt, else null. */
+const depthEntry = (list, id) => (list || []).find((v) => v.cpt === id) || (list || []).find((v) => v.cpt == null) || null;
 
 /**
  * Can the snapshot's saved correlation be carried over to the working project, whose chainage
@@ -368,7 +418,7 @@ export function buildStratigraphy({
         }
       });
       members.sort((a, b) => a.cptIdx - b.cptIdx || a.layerIdx - b.layerIdx);
-      return { id: `u${n + 1}`, name: e.naam ? String(e.naam).trim() || null : null, members };
+      return { id: `u${n + 1}`, name: e.naam ? String(e.naam).trim() || null : null, ...(e.code ? { code: e.code } : {}), members };
     });
     profiles.cpts.forEach((c) =>
       c.layers.forEach((l) => {
@@ -443,6 +493,10 @@ export function buildStratigraphy({
       const u = unitByOut(s.eenheid);
       if (!u) fail(`onbekende eenheid ${s.eenheid}`);
       store.setUnitSoilinM(u.id, s.m, s.reden);
+    } else if (s.actie === 'code') {
+      const u = unitByOut(s.eenheid);
+      if (!u) fail(`onbekende eenheid ${s.eenheid}`);
+      store.setUnitCode(u.id, s.code);
     } else {
       const u = unitByOut(s.eenheid);
       if (!u) fail(`onbekende eenheid ${s.eenheid}`);
@@ -463,6 +517,16 @@ export function buildStratigraphy({
       );
     }
   }
+  const letterCount = new Map();
+  d.units.forEach((u) => letterCount.set(u.letter, (letterCount.get(u.letter) || 0) + 1));
+  const doubles = [...letterCount].filter(([, k]) => k > 1).map(([l]) => l);
+  if (doubles.length) {
+    throw new Refusal(
+      'twee eenheden dragen dezelfde naam in SCIA (code of letter)',
+      doubles.map((l) => `${l}: ${d.units.filter((u) => u.letter === l).map((u) => unitOutId(u.id)).join(', ')}`),
+      'EENHEID_CODE'
+    );
+  }
   const handmatig = !!st.result.manual;
   aannames.push(
     basis === 'ingrepen'
@@ -478,8 +542,11 @@ export function buildStratigraphy({
   }
   aannames.push(
     d.settings.characteristic === 'min'
-      ? "Parameters per eenheid: φ', c' en cu = kleinste waarde over de leden (ondergrens); γ, γsat en de stijfheid = diktegewogen gemiddelde."
-      : "Parameters per eenheid: diktegewogen gemiddelde over de leden (γ, γsat, φ', c', cu en de stijfheid). Een gemiddelde van tabelwaarden is geen voorzichtige karakteristieke waarde."
+      ? "Parameters per eenheid: φ', c', cu en E_def voor SOILIN = kleinste waarde over de leden (ondergrens); γ, γsat, ν en de overige stijfheden = diktegewogen gemiddelde."
+      : "Parameters per eenheid: diktegewogen gemiddelde over de leden (γ, γsat, φ', c', cu, ν en de stijfheid, ook E_def voor SOILIN). Een gemiddelde van tabelwaarden is geen voorzichtige karakteristieke waarde."
+  );
+  aannames.push(
+    'E_def voor SOILIN: onafgerond getoetst aan de grens van 4 MPa voor m (ČSN 73 1001); geschreven tot op 1 N/m², de opslag van het db4-formaat.'
   );
   aannames.push(
     `SOILIN-boorprofielen: elke boring bevat alle eenheden in dezelfde volgorde; een eenheid die in een sondering ontbreekt, staat er met ${nl(SOILIN_PLACEHOLDER_M, 2)} m (SOILIN aanvaardt geen dikte 0). Waterdiepte per profiel = de grondwaterstand van de sondering (m onder maaiveld).`
@@ -494,6 +561,78 @@ export function buildStratigraphy({
   if (lacking.length) {
     throw new Refusal('eenheden zonder volledige SOILIN-parameters', lacking.map((u) => `eenheid ${u.letter}`), 'GEGEVEN_ONTBREEKT');
   }
+
+  // ── extensions below the CPT and the deformation zone (the engineer's stated depths) ──
+  const outIds = d.units.map((u) => unitOutId(u.id));
+  const profileIds = d.profiles.cpts.map((c) => c.id);
+  const depthOf = (v, cpt) => ('tot_m' in v ? v.tot_m : cpt.elev - v.tot_mTAW);
+  const round2 = (v) => +v.toFixed(2);
+  const extBad = [];
+  ['verlengingen', 'vervormingszone'].forEach((key) =>
+    (ingrepen?.[key] || []).forEach((v, n) => {
+      if (v.cpt != null && !profileIds.includes(v.cpt)) extBad.push(`${key}[${n}]: sondering ${v.cpt} doet niet mee`);
+      if (v.eenheid != null && !outIds.includes(v.eenheid)) extBad.push(`${key}[${n}]: onbekende eenheid ${v.eenheid}`);
+    })
+  );
+  if (extBad.length) throw new Refusal('ongeldige verlengingen of vervormingszone', extBad, 'VERLENGING_ONGELDIG');
+  const lastMeasured = new Map(); // borehole id → index of its lowest unit before any extension
+  const bottomOf = new Map(); // borehole id → bottom of the layer model [m below surface]
+  soilin.boreholes.forEach((b) => {
+    const cpt = working.cpts[d.profiles.cpts.find((c) => c.id === b.id).cptIdx];
+    lastMeasured.set(b.id, b.rows.map((r) => !r.absent).lastIndexOf(true));
+    bottomOf.set(b.id, cpt.layers[cpt.layers.length - 1].bot);
+    const v = depthEntry(ingrepen?.verlengingen, b.id);
+    if (!v) return;
+    const last = lastMeasured.get(b.id);
+    const ui = v.eenheid != null ? outIds.indexOf(v.eenheid) : last;
+    const tot = depthOf(v, cpt);
+    // the SCIA profile stacks its rows in unit order: the extended row ends at the stated depth
+    const above = b.rows.slice(0, ui).reduce((sum, r) => sum + r.thickness, 0);
+    const row = b.rows[ui];
+    const sciaBottom = above + (row.absent ? 0 : row.thickness);
+    if (ui < last) {
+      extBad.push(`${b.id}: eenheid ${soilin.units[ui].letter} ligt in de SCIA-volgorde boven eenheid ${soilin.units[last].letter} van de onderste laag; enkel die eenheid of een lagere loopt door onder de sondering`);
+    } else if (!(tot > sciaBottom + 1e-6) || !(tot > bottomOf.get(b.id) + 1e-6)) {
+      extBad.push(`${b.id}: ${nl(tot, 2)} m onder maaiveld ligt niet onder de onderkant van het profiel (${nl(Math.max(sciaBottom, bottomOf.get(b.id)), 2)} m)`);
+    } else {
+      row.thickness = round2(tot - above);
+      row.absent = false;
+      row.extended = true;
+      b.extension = { unit: ui, fromDepth: r3(bottomOf.get(b.id)), toDepth: r3(tot), reason: v.reden.trim() };
+    }
+  });
+  if (extBad.length) throw new Refusal('ongeldige verlengingen', extBad, 'VERLENGING_ONGELDIG');
+  soilin.boreholes.forEach((b) => {
+    if (!b.extension) return;
+    const e = b.extension;
+    aannames.push(
+      `${b.id}: eenheid ${soilin.units[e.unit].letter} doorgetrokken van ${nl(e.fromDepth, 2)} m (onderkant van de laagindeling) tot ${nl(e.toDepth, 2)} m onder maaiveld, waar het SCIA-profiel eindigt (ingenieur: ${e.reason}).`
+    );
+  });
+  const zoneUnknown = [];
+  soilin.boreholes.forEach((b) => {
+    const cpt = working.cpts[d.profiles.cpts.find((c) => c.id === b.id).cptIdx];
+    const depth = b.extension ? b.extension.toDepth : bottomOf.get(b.id);
+    const z = depthEntry(ingrepen?.vervormingszone, b.id);
+    if (!z) {
+      zoneUnknown.push(`${b.id} ${nl(depth, 2)} m`);
+      return;
+    }
+    b.deformationZone = { toDepth: r3(depthOf(z, cpt)), reason: z.reden.trim() };
+    if (depth < b.deformationZone.toDepth - 1e-6) {
+      waarschuwingen.push(melding(
+        'VERVORMINGSZONE_DIEPER',
+        `${b.id}: het profiel reikt tot ${nl(depth, 2)} m onder maaiveld, de vervormingszone (σz > m·σor) tot ${nl(b.deformationZone.toDepth, 2)} m (${b.deformationZone.reason}). SCIA vraagt het geologische profiel tot de diepte waar de funderingsdruk nog werkt (${SCIA_PROFILE_DEPTH_SOURCE}): verleng de onderste eenheid (verlengingen) of verdiep het onderzoek.`
+      ));
+    }
+  });
+  if (zoneUnknown.length) {
+    waarschuwingen.push(melding(
+      'VERVORMINGSZONE_ONBEKEND',
+      `Diepte van de vervormingszone niet opgegeven (vervormingszone) voor ${zoneUnknown.join(', ')} (onderkant van het profiel). SCIA vraagt het geologische profiel tot de diepte waar de funderingsdruk nog werkt, tot waar σz ≤ m·σor (${SCIA_PROFILE_DEPTH_SOURCE}); toets de profieldiepte aan de belasting.`
+    ));
+  }
+
   const payload = buildGeologicProfilesPayload(soilin);
   const db4 = wrapDb4Container(payload, new Uint8Array(deflateSync(Buffer.from(payload))));
   const html = renderSoilinHtml(soilin);
@@ -547,14 +686,14 @@ export function buildStratigraphy({
   const letters = soilin.units.map((u) => u.letter);
   const unitIds = d.units.map((u) => unitOutId(u.id));
   const boorprofielen = soilin.boreholes.map((b) => {
-    const present = b.rows.map((r) => !r.absent);
-    const last = present.lastIndexOf(true);
+    const last = lastMeasured.get(b.id);
     const pc = d.profiles.cpts.find((c) => c.id === b.id);
     const cpt = working.cpts[pc.cptIdx];
     const end = cpt.data.length ? cpt.data[cpt.data.length - 1].z : cpt.layers[cpt.layers.length - 1].bot;
     const notReached = [];
     const lagen = b.rows.map((r, k) => {
       const row = { eenheid_id: unitIds[r.unit], letter: letters[r.unit], dikte_m: r3(r.thickness) };
+      if (r.extended) row.verlengd = true;
       if (r.absent) {
         row.afwezig = k > last ? 'niet_bereikt' : 'ontbreekt';
         if (k > last) notReached.push(letters[r.unit]);
@@ -567,7 +706,12 @@ export function buildStratigraphy({
         `${b.id} (einddiepte ${nl(end, 2)} m) bereikt eenheid ${notReached.join(', ')} niet: in het SCIA-profiel met ${nl(SOILIN_PLACEHOLDER_M, 2)} m; de grond onder de einddiepte is niet gemeten, niet afwezig.`
       ));
     }
-    return { sondering_id: b.id, waterdiepte_m: r3(b.waterDepth), lagen };
+    const out = { sondering_id: b.id, waterdiepte_m: r3(b.waterDepth), lagen };
+    if (b.extension) {
+      out.verlenging = { eenheid_id: unitIds[b.extension.unit], letter: letters[b.extension.unit], van_m: b.extension.fromDepth, tot_m: b.extension.toDepth, reden: b.extension.reason };
+    }
+    if (b.deformationZone) out.vervormingszone = { tot_m: b.deformationZone.toDepth, reden: b.deformationZone.reason };
+    return out;
   });
 
   const eenheden = d.units.map((u, k) => {
@@ -601,7 +745,8 @@ export function buildStratigraphy({
         gamma_sat: su.gammaSat,
         m: su.m,
         m_regel: su.mRule,
-        m_handmatig: su.mManual
+        m_handmatig: su.mManual,
+        E_def_afleiding: d.settings.characteristic === 'min' ? 'ondergrens' : 'gewogen_gemiddelde'
       },
       m_HS: su.mHS
     };

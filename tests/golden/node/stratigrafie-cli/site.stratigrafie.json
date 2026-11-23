@@ -3,15 +3,16 @@
     "Ligging van de sonderingen uit --posities (door de ingenieur bevestigd), in één vlak stelsel.",
     "Eenheden uit de automatische correlatie van madep-cp.",
     "Correlatie (madep-cp): ordebewarende uitlijning tussen naburige sonderingen langs de kleinstekwadratenlijn door de sonderingen, minMatch 0,45; eenheden geordend op diktegewogen gemiddeld peil.",
-    "Parameters per eenheid: diktegewogen gemiddelde over de leden (γ, γsat, φ', c', cu en de stijfheid). Een gemiddelde van tabelwaarden is geen voorzichtige karakteristieke waarde.",
+    "Parameters per eenheid: diktegewogen gemiddelde over de leden (γ, γsat, φ', c', cu, ν en de stijfheid, ook E_def voor SOILIN). Een gemiddelde van tabelwaarden is geen voorzichtige karakteristieke waarde.",
+    "E_def voor SOILIN: onafgerond getoetst aan de grens van 4 MPa voor m (ČSN 73 1001); geschreven tot op 1 N/m², de opslag van het db4-formaat.",
     "SOILIN-boorprofielen: elke boring bevat alle eenheden in dezelfde volgorde; een eenheid die in een sondering ontbreekt, staat er met 0,01 m (SOILIN aanvaardt geen dikte 0). Waterdiepte per profiel = de grondwaterstand van de sondering (m onder maaiveld)."
   ],
   "basis": "automatisch",
   "bestanden": {
-    "EP_GeologicProfile.db4": "ca50e5edbe55e7a916bf3377f54d75ff0ed12b33ac54982a3ef7adda768d51be",
+    "EP_GeologicProfile.db4": "333019e9970b4ec800fadebd36e7e07688df78824ad1d4fc671bad3628ed592a",
     "eenheden.csv": "f9a13f51d0664d8ae821b66e9a123dc85b046c0c1446bbd6d09394a00c2226e8",
-    "soilin.html": "d25b3c78810791e9ad711b9e202e8b8c8c55026e7d005a38ee730eb81805f3ed",
-    "soilin.json": "ae7bddc92201588dc9234a07729fbb6490b206761b78c417c604540ba50fb629"
+    "soilin.html": "8d7e2ebeba80165b738eafd3b120abcd66cd8b19d8fb2bb1d93b9555b7f6e24d",
+    "soilin.json": "e62f369aba6eac643170d531d5c056a913c0fea854ba317fab6d32c496f08dd9"
   },
   "boorprofielen": [
     {
@@ -78,13 +79,14 @@
         "phi": 17.5
       },
       "soilin": {
-        "E_def_MPa": 1.2,
+        "E_def_MPa": 1.168,
+        "E_def_afleiding": "gewogen_gemiddelde",
         "beta": 0.467,
         "gamma_droog": 14,
         "gamma_sat": 14,
         "m": 0.1,
         "m_handmatig": false,
-        "m_regel": "fijne grond (F1–F8), E_def < 4 MPa, overconsolidatie niet aangetoond",
+        "m_regel": "fijne grond (F1–F8), E_def = 1,168 MPa < 4 MPa, overconsolidatie niet aangetoond",
         "nu": 0.4
       },
       "subtype": "klei, weinig vast",
@@ -111,7 +113,8 @@
         "phi": 32
       },
       "soilin": {
-        "E_def_MPa": 32.7,
+        "E_def_MPa": 32.695,
+        "E_def_afleiding": "gewogen_gemiddelde",
         "beta": 0.743,
         "gamma_droog": 18,
         "gamma_sat": 20,
@@ -141,13 +144,14 @@
         "phi": 15
       },
       "soilin": {
-        "E_def_MPa": 0.8,
+        "E_def_MPa": 0.81,
+        "E_def_afleiding": "gewogen_gemiddelde",
         "beta": 0.9,
         "gamma_droog": 12,
         "gamma_sat": 12,
         "m": 0.1,
         "m_handmatig": false,
-        "m_regel": "fijne grond (F1–F8), E_def < 4 MPa, overconsolidatie niet aangetoond",
+        "m_regel": "fijne grond (F1–F8), E_def = 0,810 MPa < 4 MPa, overconsolidatie niet aangetoond",
         "nu": 0.2
       },
       "subtype": "veen, matig vast",
@@ -174,13 +178,14 @@
         "phi": 22
       },
       "soilin": {
-        "E_def_MPa": 1.9,
+        "E_def_MPa": 1.922,
+        "E_def_afleiding": "gewogen_gemiddelde",
         "beta": 0.534,
         "gamma_droog": 17,
         "gamma_sat": 17,
         "m": 0.1,
         "m_handmatig": false,
-        "m_regel": "fijne grond (F1–F8), E_def < 4 MPa, overconsolidatie niet aangetoond",
+        "m_regel": "fijne grond (F1–F8), E_def = 1,922 MPa < 4 MPa, overconsolidatie niet aangetoond",
         "nu": 0.38
       },
       "subtype": "klei, matig vast",
@@ -207,7 +212,8 @@
         "phi": 32
       },
       "soilin": {
-        "E_def_MPa": 37.1,
+        "E_def_MPa": 37.146,
+        "E_def_afleiding": "gewogen_gemiddelde",
         "beta": 0.743,
         "gamma_droog": 18,
         "gamma_sat": 20,
@@ -281,6 +287,7 @@
   },
   "uitgesloten": [],
   "waarschuwingen": [
+    {"code":"VERVORMINGSZONE_ONBEKEND","tekst":"Diepte van de vervormingszone niet opgegeven (vervormingszone) voor S1 15,00 m, S2 15,00 m, S3 15,00 m, S4 15,00 m (onderkant van het profiel). SCIA vraagt het geologische profiel tot de diepte waar de funderingsdruk nog werkt, tot waar σz ≤ m·σor (SCIA Engineer 25-help, Soilin: Subsoil in the 3D model, p. 1; Defining a new geologic profile, p. 1); toets de profieldiepte aan de belasting."},
     {"code":"METHODE_LAND","tekst":"classificatie robertson2016 [INT] (S1, S2, S3, S4): internationale vakliteratuur, geen Belgische methode."},
     {"code":"TABEL3_VERIFICATIE","tekst":"parameters sb260 [BE, verificatie lopend] (S1, S2, S3, S4): buildwise-ec7-beschoeiingen-2022, Tabel 3, ANB:2022 via Buildwise 2022; de cel-per-celverificatie van de catalogus in madep-cp loopt nog."},
     {"code":"PARAMETERS_DEF","tekst":"Parameters niet uit Tabel 3 maar uit de DEF-terugval van madep-cp (herkomst onbekend): S1 laag 1 (klei, weinig vast), S1 laag 2 (zand, matig), S2 laag 1 (zand, matig), S3 laag 1 (zand, matig), S4 laag 1 (zand, matig), S2 laag 2 (veen, matig vast), S1 laag 3 (klei, matig vast), S2 laag 3 (klei, matig vast), S3 laag 2 (klei, matig vast), S4 laag 2 (klei, matig vast), S1 laag 4 (zand, matig), S2 laag 4 (zand, matig), S3 laag 3 (zand, matig), S4 laag 3 (zand, matig)."},

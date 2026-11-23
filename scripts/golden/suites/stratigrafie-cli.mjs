@@ -17,7 +17,7 @@ import { POSITIES } from '../../fixtures/site/build.mjs';
 
 export const name = 'stratigrafie-cli';
 export const tolerance = 'pure';
-export const description = 'Headless stratigraphy (madep-cp stratigrafie): units, SOILIN, db4, edits, carry-over, refusals';
+export const description = 'Headless stratigraphy (madep-cp stratigrafie): units, SOILIN, db4, edits, codes, extensions, carry-over, refusals';
 
 const TOOL = { naam: 'madep-cp', versie: 'golden', commit: 'golden' };
 const DATUM = '2026-01-01T00:00:00.000Z';
@@ -83,6 +83,19 @@ export async function* cases(ctx) {
   const posities = Object.fromEntries(Object.entries(POSITIES).map(([id, p], i) => [id, { ...p, grondwater: 1.2 + 0.1 * i }]));
   r = await withPayload({ snapshotBytes: site, posities, positiesBytes: enc(posities) });
   yield* outputs('site', r.result);
+  // the engineer's code for a unit, the lowest unit continued below the CPTs to stated depths,
+  // the stated deformation zone, and E_def as the lower bound (karakteristiek min)
+  const verlengd = {
+    instellingen: { karakteristiek: 'min' },
+    stappen: [{ actie: 'code', eenheid: 'U4', code: 'K2' }],
+    verlengingen: [
+      { tot_m: 20, reden: 'zand tot 20 m volgens een diepere sondering' },
+      { cpt: 'S3', tot_mTAW: -15, reden: 'zand tot -15 m TAW' }
+    ],
+    vervormingszone: [{ tot_m: 22, reden: 'eigen berekening' }, { cpt: 'S3', tot_m: 25, reden: 'eigen berekening' }]
+  };
+  r = await withPayload({ snapshotBytes: site, posities, positiesBytes: enc(posities), ingrepen: verlengd, ingrepenBytes: enc(verlengd) });
+  yield* outputs('site.verlengd', r.result);
   // only x/y confirmed: the snapshot's surface level stays, groundwater still missing → refused
   const xyOnly = Object.fromEntries(Object.entries(POSITIES).map(([id, p]) => [id, { x: p.x, y: p.y }]));
   const refusals = {
@@ -96,7 +109,13 @@ export async function* cases(ctx) {
     'laag-buiten-bereik': attempt({ snapshotBytes: site, posities, ingrepen: { stappen: [{ actie: 'toewijzen', cpt: 'S3', laag: 4, eenheid: 'U1' }] } }),
     'minmatch-buiten-bereik': attempt({ snapshotBytes: site, posities, ingrepen: { instellingen: { minMatch: 0.95 } } }),
     'ongeldige-datum': attempt({ snapshotBytes: site, posities, datum: '22/11/2026' }),
-    'geen-snapshot': attempt({ snapshotBytes: new TextEncoder().encode('{"kind":"iets"}') })
+    'geen-snapshot': attempt({ snapshotBytes: new TextEncoder().encode('{"kind":"iets"}') }),
+    'verlenging-niet-dieper': attempt({ snapshotBytes: site, posities, ingrepen: { verlengingen: [{ tot_m: 12, reden: 'x' }] } }),
+    'verlenging-hogere-eenheid': attempt({ snapshotBytes: site, posities, ingrepen: { verlengingen: [{ tot_m: 20, eenheid: 'U2', reden: 'x' }] } }),
+    'verlenging-zonder-reden': attempt({ snapshotBytes: site, posities, ingrepen: { verlengingen: [{ tot_m: 20 }, { cpt: 'S1', tot_m: 20, tot_mTAW: 0, reden: 'x' }] } }),
+    'verlenging-onbekende-sondering': attempt({ snapshotBytes: site, posities, ingrepen: { verlengingen: [{ cpt: 'S9', tot_m: 20, reden: 'x' }] } }),
+    'code-dubbel': attempt({ snapshotBytes: site, posities, ingrepen: { stappen: [{ actie: 'code', eenheid: 'U4', code: 'B' }] } }),
+    'code-ongeldig': attempt({ snapshotBytes: site, posities, ingrepen: { stappen: [{ actie: 'code', eenheid: 'U4', code: 'C2: klei' }] } })
   };
   const noElev = JSON.parse(dec(site));
   noElev.project.cpts[1].elev = null;

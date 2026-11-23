@@ -68,14 +68,19 @@ const GROUP_LABEL = {
   S35G35: 'zand of grind met fijne fractie (S3–S5, G3–G5)'
 };
 
+/* E_def in the rule text to the kPa (the precision of the member values, hs-params.js). */
+const mpa = (v) => v.toFixed(3).replace('.', ',');
+
 function mOfMember(group, EdefMPa, belowWater) {
   if (group === 'F') {
+    // The test takes E_def unrounded (the unit's characteristic value, soilin-report.js): a value
+    // just under 4 MPa is in the first group even where the report shows it rounded.
     return EdefMPa < CSN_M_EDEF_LIMIT_MPA
       ? {
           m: 0.1,
-          regel: `${GROUP_LABEL.F}, E_def < 4 MPa, overconsolidatie niet aangetoond`
+          regel: `${GROUP_LABEL.F}, E_def = ${mpa(EdefMPa)} MPa < 4 MPa, overconsolidatie niet aangetoond`
         }
-      : { m: 0.2, regel: `${GROUP_LABEL.F}, E_def ≥ 4 MPa` };
+      : { m: 0.2, regel: `${GROUP_LABEL.F}, E_def = ${mpa(EdefMPa)} MPa ≥ 4 MPa` };
   }
   if (group === 'S12G12') {
     return belowWater
@@ -91,7 +96,8 @@ function mOfMember(group, EdefMPa, belowWater) {
  * @param {{members: Array<{type:string, subtype:string, belowWater:boolean}>, EdefMPa: number|null,
  *          override?: {m:number, reden:string}|null}} unit
  *   members: the unit's CPT layers with their class and whether the layer reaches below the
- *   groundwater level of its CPT; EdefMPa: the unit's E_def as written to SOILIN.
+ *   groundwater level of its CPT; EdefMPa: the unit's characteristic E_def (weighted mean or lower
+ *   bound, settings.characteristic), unrounded.
  * @returns {{m:number|null, regel:string, handmatig:boolean, bron:string}}
  */
 export function soilinCoefficientM({ members, EdefMPa, override = null }) {

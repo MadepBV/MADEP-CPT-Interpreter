@@ -12,7 +12,10 @@
 //   - Strength parameters (φ', c', cu) offer a characteristic choice:
 //     'wmean' (thickness-weighted mean) or 'min' (lower-bound member).
 //   - Stiffness moduli aggregate as thickness-weighted means; permeabilities
-//     as geometric means (log-normal convention for k).
+//     as geometric means (log-normal convention for k). E_def also keeps its
+//     unrounded mean and member envelope (EdefExact): SOILIN takes E_def by the
+//     characteristic choice and tests it against the ČSN m limit before any
+//     rounding (soilin-report.js).
 //   - Lithology (type/subtype) is decided by thickness vote.
 
 import { soilFamily } from './soil-knowledge.js';
@@ -128,6 +131,7 @@ export function deriveUnitProperties(members, layerLookup, paramsFor = () => nul
       Eur_ref: aggregate(hsOf((h) => h.Eur_ref), weightsArr, 0),
       Emc: aggregate(hsOf((h) => h.Emc), weightsArr, 0),
       Edef: aggregate(hsOf((h) => h.Edef), weightsArr, 0),
+      EdefExact: { wmean: weighted(hsOf((h) => h.Edef), weightsArr), ...envelope(hsOf((h) => h.Edef)) },
       nu: aggregate(hsOf((h) => h.nu), weightsArr, 2),
       beta: aggregate(hsOf((h) => h.beta), weightsArr, 3),
       psi: aggregate(hsOf((h) => h.psi), weightsArr, 1),

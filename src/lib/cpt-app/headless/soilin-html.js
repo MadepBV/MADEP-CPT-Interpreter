@@ -122,13 +122,16 @@ html,body{background:#fff;color:#111;font-size:8pt;-webkit-print-color-adjust:ex
 .soilin-borehole .soilin-chip{margin-right:4px}
 }`;
 
+/* The unit's own name (not madep-cp's "<letter> — <soil>"): listed next to the SCIA layer name. */
+const ownName = (unit) => !!unit.name && unit.name !== unit.letter && !unit.name.startsWith(`${unit.letter} — `);
+
 function unitRows(payload) {
   return payload.units
     .map(
       (unit) => `<tr>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:${esc(unit.color)}"></span><strong>${esc(unit.letter)}</strong></td>
-<td>${esc(unit.subtype)}</td>
-<td class="num">${fmt(unit.EdefMPa, 1)}</td>
+<td>${esc(unit.subtype)}${ownName(unit) ? `<span class="soilin-table__subtype">${esc(unit.name)}</span>` : ''}</td>
+<td class="num">${fmt(unit.EdefMPa, 2)}</td>
 <td class="num">${fmt(unit.nu, 2)}</td>
 <td class="num">${fmt(unit.gammaDry, 1)}</td>
 <td class="num">${fmt(unit.gammaSat, 1)}</td>
@@ -145,8 +148,8 @@ function borehole(payload, b) {
       const unit = payload.units[row.unit];
       return `<tr${row.absent ? ' class="soilin-row--absent"' : ''}>
 <td class="soilin-table__unit"><span class="soilin-chip" style="background:${esc(unit.color)}"></span><strong>${esc(unit.letter)}</strong><span class="soilin-table__subtype">${esc(unit.subtype)}</span></td>
-<td class="num soilin-table__thickness">${fmt(row.thickness, 2)}</td>
-<td class="num">${fmt(unit.EdefMPa, 1)}</td>
+<td class="num soilin-table__thickness">${fmt(row.thickness, 2)}${row.extended ? ' *' : ''}</td>
+<td class="num">${fmt(unit.EdefMPa, 2)}</td>
 <td class="num">${fmt(unit.nu, 2)}</td>
 <td class="num">${fmt(unit.gammaDry, 1)}</td>
 <td class="num">${fmt(unit.gammaSat, 1)}</td>
@@ -163,7 +166,20 @@ ${rows}
 <tr class="soilin-row--total"><td>Totale dikte</td><td class="num soilin-table__thickness">${fmt(boreholeDepth(b), 2)}</td><td colspan="5"></td></tr>
 </tbody>
 </table>
-</div>`;
+${notes(payload, b)}</div>`;
+}
+
+function notes(payload, b) {
+  const out = [];
+  if (b.extension) {
+    const e = b.extension;
+    out.push(`* Eenheid ${esc(payload.units[e.unit].letter)} doorgetrokken onder de sondering, van ${fmt(e.fromDepth, 2)} m tot ${fmt(e.toDepth, 2)} m onder maaiveld: ${esc(e.reason)}.`);
+  }
+  if (b.deformationZone) {
+    out.push(`Vervormingszone tot ${fmt(b.deformationZone.toDepth, 2)} m onder maaiveld: ${esc(b.deformationZone.reason)}.`);
+  }
+  return out.map((t) => `<p class="soilin-footnote">${t}</p>
+`).join('');
 }
 
 /**
@@ -179,7 +195,7 @@ export function renderSoilinHtml(payload) {
   ].join('\n');
   const date = fmtDateTime(payload.generatedAt);
   const name = esc(payload.project.name);
-  const characteristic = payload.characteristic === 'min' ? 'ondergrens' : 'gewogen gemiddelde';
+  const characteristic = payload.characteristic === 'min' ? 'ondergrens (kleinste waarde)' : 'dikte-gewogen gemiddelde';
   return `<!doctype html>
 <html lang="nl">
 <head>
@@ -217,7 +233,7 @@ ${STYLE}
 <section class="report-section">
 <div class="report-section__head">
 <h2>Grondeenheden — parameterlegenda</h2>
-<p>Dikte-gewogen gemiddelden over de deelnemende CPT-lagen; volumegewichten volgens karakteristieke keuze "${characteristic}".</p>
+<p>E_def per eenheid: ${characteristic} over de deelnemende CPT-lagen; ν en volumegewichten: dikte-gewogen gemiddelde. Eenheid = laagnaam in SCIA.</p>
 </div>
 <table class="soilin-table">
 <thead><tr><th class="soilin-table__unit">Eenheid</th><th>Grondsoort</th><th class="num">E_def [MN/m²]</th><th class="num">ν [-]</th><th class="num">γ_dry [kN/m³]</th><th class="num">γ_sat [kN/m³]</th><th class="num">m [-]</th><th>Grondslag m</th></tr></thead>

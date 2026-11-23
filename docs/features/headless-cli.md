@@ -139,8 +139,14 @@ unless `--opnieuw` (then a warning says the edits are not in the result). `basis
     { "actie": "toewijzen", "cpt": "S2", "laag": 4, "eenheid": "nieuw" },
     { "actie": "samenvoegen", "van": "U5", "in": "U3" },
     { "actie": "hernoemen", "eenheid": "U2", "naam": "Tertiaire klei" },
-    { "actie": "m_soilin", "eenheid": "U1", "m": 0.2, "reden": "overgeconsolideerde korst" }
-  ]
+    { "actie": "m_soilin", "eenheid": "U1", "m": 0.2, "reden": "overgeconsolideerde korst" },
+    { "actie": "code", "eenheid": "U4", "code": "C2" }
+  ],
+  "verlengingen": [
+    { "tot_m": 6.2, "reden": "klei van de onderste laag tot de weigering van een diepere sondering" },
+    { "cpt": "S3", "eenheid": "U5", "tot_mTAW": 98.5, "reden": "…" }
+  ],
+  "vervormingszone": [{ "tot_m": 8.0, "reden": "σz = m·σor onder de plaat, eigen berekening" }]
 }
 ```
 
@@ -148,7 +154,28 @@ Instead of correlating, the units can be given (`"eenheden"`, top to bottom, the
 correlation): `[{"naam": "Leem", "leden": [{"cpt": "S1", "laag": 1}, …]}, …]`. Every layer of every
 chosen CPT belongs to exactly one unit; the order by mean elevation must be the given order
 (`EENHEDEN_VOLGORDE` otherwise); `minMatch` is refused next to it; `basis` is `ingrepen`. Steps
-(`hernoemen`, `m_soilin`, …) follow on these units.
+(`hernoemen`, `m_soilin`, …) follow on these units. A unit of `eenheden` may carry its `code`.
+
+`code` gives a unit the engineer's short label (1–8 ASCII letters, digits, `_`, `-`; `null` returns
+to the letter). It replaces madep-cp's letter everywhere: the SCIA layer name in the db4 and the
+SOILIN report, the CSV, `letter` in `stratigrafie.json`. Two units with the same name in SCIA:
+`EENHEID_CODE`. The report lists every SCIA layer name with the unit's own name.
+
+`verlengingen` continues the lowest unit of a profile below the layer model to a stated depth
+(`tot_m` m below surface level, or `tot_mTAW`), with a mandatory `reden`; `cpt` chooses one profile,
+without it the entry holds for every profile without its own entry; `eenheid` chooses a unit lower
+in the SCIA order than the profile's lowest unit (default: that unit). The extended row is sized so
+that the SCIA profile ends at the stated depth (rows above, 0,01 m placeholders included); the row is
+`verlengd` in `boorprofielen`, the profile carries `verlenging {eenheid_id, letter, van_m, tot_m,
+reden}`, the report a footnote and `aannames` a line. A depth not below the profile or a unit above
+the lowest one: `VERLENGING_ONGELDIG`.
+
+`vervormingszone` states per profile (same form, no `eenheid`) the depth of the deformation zone,
+where σz still exceeds m·σor in the ČSN 73 1001 settlement s = Σ (σz,i − m_i·σor,i)/E_oed,i·h_i
+(SCIA Engineer 25 help, Defining a new geologic profile); SCIA needs the profile down to where the
+bearing pressure is still active (Soilin: Subsoil in the 3D model). madep-cp does not compute σz
+(it knows no load): a profile ending above the stated depth gives `VERVORMINGSZONE_DIEPER`, a
+profile without a stated depth `VERVORMINGSZONE_ONBEKEND`.
 
 **Supplied CPTs.** A caller (civiel) can write the snapshot itself from its confirmed
 interpretation: per CPT `method` and `paramMethod` = `"aangeleverd"`, `data` [{z, qc}], `layers`
@@ -159,18 +186,22 @@ its land stay with the caller (warning `METHODE_AANGELEVERD`, not `METHODE_LAND`
 
 `m_soilin` sets the SOILIN coefficient m of one unit to a value of the ČSN 73 1001 table (0,1 – 0,5)
 with its reason (required); `"m": null` returns to the derived value. The derived m (per unit,
-`eenheden[].soilin.m` with `m_regel`): fine soil 0,1 when E_def < 4 MPa, else 0,2; sand and gravel
+`eenheden[].soilin.m` with `m_regel`): fine soil 0,1 when E_def < 4 MPa (E_def of the unit by
+`karakteristiek`, unrounded), else 0,2; sand and gravel
 without fines 0,2 below / 0,3 above the groundwater level; with fines 0,3; the smallest member value
 for a mixed unit. It is NOT the Hardening Soil stress exponent, which stays in `eenheden[].m_HS`
 (PLAXIS). The edit makes the stratigraphy manual (`handmatig: true`).
 
 `minMatch` (0,2–0,8, the app's range) changes the correlation and follows the staleness rule above;
-`karakteristiek` (`wmean` | `min`) only the strength parameters. Unknown keys, steps, CPTs, layers
+`karakteristiek` (`wmean` | `min`) the strength parameters and the SOILIN E_def (weighted mean or the
+smallest member E_def; `eenheden[].soilin.E_def_afleiding`); ν, γ and the other stiffnesses stay
+weighted means. E_def is tested against the 4 MPa limit of m unrounded and written to the N/m² (the
+storage of the db4); the report shows it to 0,01 MPa. Unknown keys, steps, CPTs, layers
 or units: `INGREPEN_ONGELDIG`.
 
 **Warnings** (`waarschuwingen: [{code, tekst}]`, fixed codes for the caller: `METHODE_LAND`, `TABEL3_VERIFICATIE`,
 `PARAMETERS_DEF`, `PARAMETERS_HANDMATIG`, `METHODEN_GEMENGD`, `METHODE_AANGELEVERD`, `SOILIN_STIJFHEID`, `SOILIN_M`, `EENHEID_NIET_BEREIKT`,
-`EENHEID_GEMENGD`, `EENHEID_NIET_AANEENGESLOTEN`, `INGREPEN_VERVALLEN`) carried in every result: the classification and parameter methods with their land (as
+`EENHEID_GEMENGD`, `EENHEID_NIET_AANEENGESLOTEN`, `INGREPEN_VERVALLEN`, `VERVORMINGSZONE_DIEPER`, `VERVORMINGSZONE_ONBEKEND`) carried in every result: the classification and parameter methods with their land (as
 `doorsnede`), the SOILIN stiffness route (E_def by the ČSN 73 1001 convention, α per
 SB260-21-6.4.10, m = the ČSN 73 1001 coefficient of structural strength, both [CZ]), the
 store's unit warnings, and every CPT that does not reach a unit (`niet_bereikt`: in the SCIA profile

@@ -11,7 +11,8 @@
 // derived SOILIN parameters: E_def [MN/m²], ν, γ_dry, γ_sat and m.
 //
 // E_def = β·E_oed,i with β = 1 − 2ν²/(1 − ν) = (1 + ν)(1 − 2ν)/(1 − ν) (Stage 4, hs-params.js),
-// the Czech convention of SOILIN [CZ]. m is SOILIN's coefficient of structural strength of
+// the Czech convention of SOILIN [CZ]; per unit the weighted mean or the smallest member value
+// (settings.characteristic), unrounded for the m test, to the N/m² in the payload. m is SOILIN's coefficient of structural strength of
 // ČSN 73 1001 [CZ] (soilin-m.js) — not the Hardening Soil stress exponent, which stays in the
 // unit params (`mHS` here, PowerM in the PLAXIS export).
 //
@@ -24,6 +25,19 @@ export const SOILIN_REPORT_STORAGE_PREFIX = 'soilin-report:';
 export const SOILIN_REPORT_VERSION = 1;
 
 const round = (v, d) => (v == null || !Number.isFinite(v) ? null : +(+v).toFixed(d));
+
+/**
+ * The unit's E_def for SOILIN [MPa], unrounded: the characteristic choice of the stratigraphy
+ * (settings.characteristic: 'wmean' thickness-weighted mean, 'min' smallest member value) over
+ * the members' E_def = β·E_oed,i. The ČSN m test takes this value; it is rounded only where it is
+ * written (whole N/m², the storage of the db4 format, scia-db4.js).
+ */
+export function soilinEdefMPa(unit, characteristic) {
+  const e = unit.params?.EdefExact;
+  if (!e) return null;
+  const v = characteristic === 'min' ? e.min : e.wmean;
+  return v == null || !Number.isFinite(v) ? null : v / 1000;
+}
 
 /**
  * SOILIN coefficient m (ČSN 73 1001, soilin-m.js) of every unit of the view model, in unit order.
@@ -45,7 +59,7 @@ export function soilinMOfUnits(derived) {
   });
 
   return derived.units.map((u) => {
-    const EdefMPa = u.params ? round(u.params.Edef.wmean / 1000, 1) : null;
+    const EdefMPa = soilinEdefMPa(u, derived.settings.characteristic);
     const members = u.members.map((mem) => layerInfo.get(`${mem.cptIdx}:${mem.layerIdx}`)).filter(Boolean);
     return soilinCoefficientM({ members, EdefMPa, override: u.soilinM || null });
   });
@@ -58,9 +72,11 @@ export function soilinMOfUnits(derived) {
 export function buildSoilinReportPayload(derived, meta = {}) {
   const mOf = soilinMOfUnits(derived);
   const units = derived.units.map((u, ui) => {
-    const EdefMPa = u.params ? round(u.params.Edef.wmean / 1000, 1) : null;
+    // whole N/m², as the db4 stores it (scia-db4.js)
+    const EdefMPa = round(soilinEdefMPa(u, derived.settings.characteristic), 6);
     const csn = mOf[ui];
     return {
+      // the SCIA layer name: the unit's code when the engineer gave one, else its letter
       letter: u.letter,
       name: u.name,
       type: u.type,
@@ -68,6 +84,7 @@ export function buildSoilinReportPayload(derived, meta = {}) {
       color: u.color,
       // SOILIN layer parameters, unit-level (same values in every borehole —
       // that is the point of correlating the layers into shared units).
+      // E_def by the characteristic choice; ν and the unit weights are weighted means.
       EdefMPa,
       nu: u.params ? round(u.params.nu.wmean, 2) : null,
       beta: u.params ? round(u.params.beta.wmean, 3) : null,

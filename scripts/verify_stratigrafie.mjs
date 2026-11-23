@@ -233,6 +233,56 @@ console.log('\n[4c] supplied CPTs (method aangeleverd) and the units of --ingrep
   check('without units: madep-cp correlates the supplied layers', auto.doc.basis === 'automatisch' && auto.doc.eenheden.length >= 2);
 }
 
+// ── [4d] E_def by karakteristiek, codes, extensions, deformation zone ───────────────────────
+console.log('\n[4d] E_def by karakteristiek, unit codes, extensions below the CPT, deformation zone');
+{
+  const posities = Object.fromEntries(Object.entries(POSITIES).map(([id, p], i) => [id, { ...p, grondwater: 1.2 + 0.1 * i }]));
+  // karakteristiek min: E_def of each unit = the smallest E_def of its members (Stage 4 of each member)
+  const snapRaw = JSON.parse(dec(SITE));
+  const restored = restoreProject(snapRaw);
+  const minRun = run({ snapshotBytes: SITE, posities, ingrepen: { instellingen: { karakteristiek: 'min' } } });
+  const meanRun = run({ snapshotBytes: SITE, posities });
+  const memberEdef = (e) =>
+    e.leden.map((l) => {
+      const c = restored.cpts.find((x) => x.id === l.cpt_id);
+      c.wt = posities[c.id].grondwater;
+      c.x = posities[c.id].x;
+      c.y = posities[c.id].y;
+      if (posities[c.id].maaiveld != null) c.elev = posities[c.id].maaiveld;
+      return hsParams(c.layers[l.laag - 1], cptModelCtx(c)).Edef / 1000;
+    });
+  check('min: E_def = smallest member E_def for every unit', minRun.doc.eenheden.every((e) => e.soilin.E_def_MPa === Math.min(...memberEdef(e)) && e.soilin.E_def_afleiding === 'ondergrens'),
+    JSON.stringify(minRun.doc.eenheden.map((e) => [e.soilin.E_def_MPa, memberEdef(e)])));
+  check('min ≤ mean for every unit', minRun.doc.eenheden.every((e, k) => e.soilin.E_def_MPa <= meanRun.doc.eenheden[k].soilin.E_def_MPa + 1e-12));
+  // codes, extensions, deformation zone
+  const ingrepen = {
+    stappen: [{ actie: 'code', eenheid: 'U4', code: 'K2' }],
+    verlengingen: [
+      { tot_m: 20, reden: 'zand tot 20 m volgens een diepere sondering' },
+      { cpt: 'S3', tot_mTAW: -15, reden: 'zand tot -15 m TAW' }
+    ],
+    vervormingszone: [{ tot_m: 22, reden: 'eigen berekening' }, { cpt: 'S3', tot_m: 25, reden: 'eigen berekening' }]
+  };
+  const r = run({ snapshotBytes: SITE, posities, ingrepen });
+  const { profiles } = parseGeologicProfilesPayload(new Uint8Array(inflateSync(Buffer.from(r.files[OUTPUT_FILES.db4].slice(16)))));
+  check('code K2 is the SCIA layer name of U4 in every profile', profiles.every((p) => p.layers.map((l) => l.name).join(',') === 'A,B,C,K2,E'));
+  check('code in stratigrafie.json and in the report', r.doc.eenheden[3].letter === 'K2' && dec(r.files[OUTPUT_FILES.html]).includes('<strong>K2</strong>'));
+  const depth = (p) => p.layers.reduce((sum, l) => sum + l.thickness, 0);
+  const maaiveld = Object.fromEntries(r.doc.sonderingen.map((x) => [x.id, x.maaiveld_mTAW]));
+  check('every SCIA profile ends at its stated depth', profiles.every((p) => Math.abs(depth(p) - (p.name === 'S3' ? maaiveld.S3 + 15 : 20)) < 1e-9), profiles.map(depth).join(', '));
+  check('the extended row is the lowest unit, flagged, with its reason', r.doc.boorprofielen.every((b) => b.lagen[4].verlengd === true && b.verlenging.letter === 'E' && b.verlenging.van_m === 15 && b.verlenging.reden.length > 0));
+  check('the report carries the extension footnote', (dec(r.files[OUTPUT_FILES.html]).match(/doorgetrokken onder de sondering/g) || []).length === 4);
+  check('S1, S2, S4 end above the 22 m zone: VERVORMINGSZONE_DIEPER; S3 (26 m ≥ 25 m) does not',
+    r.doc.waarschuwingen.filter((w) => w.code === 'VERVORMINGSZONE_DIEPER').map((w) => w.tekst.slice(0, 2)).join() === 'S1,S2,S4');
+  check('without a stated zone: VERVORMINGSZONE_ONBEKEND', meanRun.doc.waarschuwingen.some((w) => w.code === 'VERVORMINGSZONE_ONBEKEND') && !r.doc.waarschuwingen.some((w) => w.code === 'VERVORMINGSZONE_ONBEKEND'));
+  const refused = (ing) => refusalOf({ snapshotBytes: SITE, posities, ingrepen: ing })?.code;
+  check('extension not below the profile: VERLENGING_ONGELDIG', refused({ verlengingen: [{ tot_m: 12, reden: 'x' }] }) === 'VERLENGING_ONGELDIG');
+  check('extension into a unit above the lowest one: VERLENGING_ONGELDIG', refused({ verlengingen: [{ tot_m: 20, eenheid: 'U2', reden: 'x' }] }) === 'VERLENGING_ONGELDIG');
+  check('extension without a reason: INGREPEN_ONGELDIG', refused({ verlengingen: [{ tot_m: 20, reden: ' ' }] }) === 'INGREPEN_ONGELDIG');
+  check('two units with the same SCIA name: EENHEID_CODE', refused({ stappen: [{ actie: 'code', eenheid: 'U4', code: 'B' }] }) === 'EENHEID_CODE');
+  check('a code SCIA might not take: INGREPEN_ONGELDIG', refused({ stappen: [{ actie: 'code', eenheid: 'U4', code: 'C2: klei' }] }) === 'INGREPEN_ONGELDIG');
+}
+
 // ── [5] CLI ───────────────────────────────────────────────────────────────────────────────────
 console.log('\n[5] CLI: files, exit codes, determinism');
 {

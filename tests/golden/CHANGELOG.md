@@ -3,6 +3,27 @@
 Every intentional golden update: date, commit, suite — reason — affected cases. CI requires an entry
 here whenever `tests/golden/**` changes in a pull request.
 
+## 2026-11-23 — SOILIN: E_def by karakteristiek and unrounded; unit codes; extensions; deformation zone
+
+E_def written to SOILIN followed the weighted mean whatever `karakteristiek` said, and was rounded to
+0,1 MPa before the ČSN m test (E_def < 4 MPa). Now E_def per unit is the weighted mean or, with
+`min`, the smallest member E_def (`units.js` EdefExact, `soilin-report.js` soilinEdefMPa), tested
+unrounded and written to the N/m² (the db4 storage); the m rule names the value. A unit may carry
+the engineer's `code` (SCIA layer name instead of the letter); headless `verlengingen` (lowest unit
+continued below the CPT to a stated depth, with its reason) and `vervormingszone` (warnings
+VERVORMINGSZONE_DIEPER / VERVORMINGSZONE_ONBEKEND); both reports list the unit's own name next to
+the SCIA layer name and show E_def to 0,01 MPa. Rewritten with `golden:update`: `stratigraphy`
+(4: `with-stage4-params` SOILIN payload, db4 payload and SHA-256 — E_def only, plus `EdefExact` in
+the derived units), `stratigrafie-cli` (15: the same data, the m rules, the report, the
+`ingrepen` case with karakteristiek min where E_def becomes the lower bound and two mixed units go
+from m 0,2 to 0,1, warning VERVORMINGSZONE_ONBEKEND, the edits refusal text naming `code`) and new
+cases `site.verlengd.*` (code, extensions, deformation zone, karakteristiek min) and six refusals in
+`site.weigeringen`. The db4 writer is unchanged: `with-stage4-params.db4-payload.txt` keeps its
+length (4 895 B), head and tail, names and water depths, and every field but E_def (69 layers),
+checked by parsing old and new payloads; `verify:scia-db4` stays byte-identical. Browser tier
+(`GOLDEN_MODE=update`, multi-cpt-journey): the SOILIN payload and report DOM, the db4 download;
+screenshots differed by local Chromium rendering alone and were restored.
+
 ## 2026-11-22 — SOILIN m = ČSN 73 1001 coefficient of structural strength
 
 SOILIN's layer m was written with the Hardening Soil stress exponent of Stage 4 (0,5 / 1,0, CUR
