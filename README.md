@@ -16,7 +16,7 @@ Production site: <https://cpt.madep.be/>
 
 - Imports CPT data from GEF, Excel, and reduced CSV files.
 - Classifies CPT measurements using Robertson, CUR-style broad zones, NEN 6740,
-  and NEN Tabel 3 / EC7 subtype routes.
+  and Tabel 3 EC7 België (ANB:2022) subtype routes.
 - Detects and edits interpreted soil layers.
 - Derives geotechnical model parameters, including unit weights, effective
   strength, undrained strength, stiffness, K0,nc, permeability, and PLAXIS-ready
@@ -195,7 +195,7 @@ static/                       public assets and bundled WASM/vendor files
 ## Search Keywords
 
 CPT interpretation, cone penetration test, geotechnical engineering, soil
-classification, Robertson CPT, NEN 6740, NEN Tabel 3, Eurocode 7, Belgian
+classification, Robertson CPT, NEN 6740, ANB Tabel 3, Eurocode 7, Belgian
 geotechnics, Dutch geotechnics, PLAXIS export, bearing capacity, settlement,
 dewatering, Bishop slope stability, Spencer slope stability, FEM seepage,
 Mohr-Coulomb deformation, T3 mesh, T6 mesh, Winkler foundation, Pasternak

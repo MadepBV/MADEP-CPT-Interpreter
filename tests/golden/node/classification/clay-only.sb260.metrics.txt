@@ -10,7 +10,7 @@ max depth (m)
 readings
 240
 method
-NEN Tabel 3 / EC7
+Tabel 3 EC7 België (ANB:2022)
 [#cmetricHead]
 Metric (-)
 [#classAssumedRfNote]

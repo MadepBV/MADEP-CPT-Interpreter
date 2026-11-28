@@ -5,7 +5,7 @@
 
 	const pageTitle = 'CPT Interpreter — MADEP';
 	const pageDescription =
-		'Webapp voor CPT-interpretatie, laagindeling, EC7/NEN Tabel 3 parameterafleiding, zettingsscreening, draagkracht, bemalingseffecten en Stage 5 m-tuning.';
+		'Webapp voor CPT-interpretatie, laagindeling, EC7/ANB Tabel 3 parameterafleiding, zettingsscreening, draagkracht, bemalingseffecten en Stage 5 m-tuning.';
 	const canonicalUrl = 'https://cpt.madep.be/';
 	const ogImageUrl = 'https://cpt.madep.be/logo.png';
 	const structuredData = {

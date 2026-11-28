@@ -290,7 +290,7 @@
 					<h3>3.2 Classification is not parameter assignment</h3>
 					<p>
 						This is one of the most important design choices in the app. Robertson, CUR,
-						NEN 6740, and NEN Tabel 3 all appear in the workflow, but they do not all serve
+						NEN 6740, and ANB Tabel 3 all appear in the workflow, but they do not all serve
 						the same purpose. The classification stage creates a rationalized soil
 						interpretation; the parameter stage maps the final layer to engineering
 						properties.
@@ -303,7 +303,7 @@
 						and therefore where soil-type changes occur with depth. Stage 3 parameter
 						assignment is independent of the chosen Stage 2 classification route: a layer
 						identified by Robertson, CUR 3 layers, or NEN 6740 may still be assigned a
-						NEN Tabel 3 subtype and its associated γ, γ<sub>sat</sub>, φ′, c′, and
+						ANB Tabel 3 subtype and its associated γ, γ<sub>sat</sub>, φ′, c′, and
 						c<sub>u</sub> values.
 					</div>
 
@@ -377,9 +377,9 @@
 						the graphical chart.
 					</p>
 
-					<h4 style="font-size:13px;color:var(--tx2);margin-top:12px">NEN Tabel 3 — direct subtype classification</h4>
+					<h4 style="font-size:13px;color:var(--tx2);margin-top:12px">ANB Tabel 3 — direct subtype classification</h4>
 					<p>
-						The NEN Tabel 3 route uses raw q<sub>c</sub> and R<sub>f</sub> and returns a
+						The ANB Tabel 3 route uses raw q<sub>c</sub> and R<sub>f</sub> and returns a
 						detailed subtype together with the characteristic parameter row used later in the
 						workflow. Because the table contains overlapping q<sub>c</sub>–R<sub>f</sub>
 						envelopes, the app evaluates rows deterministically in table order: grind, zand,

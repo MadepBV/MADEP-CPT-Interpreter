@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // @ts-nocheck
 //
-// layers/table.js — the Stage 3 layer table: the Eurocode / NEN Tabel 3 subtype dropdown, the
+// layers/table.js — the Stage 3 layer table: the Eurocode / ANB Tabel 3 subtype dropdown, the
 // row markup and the compatibility warning panel below it. 01-monolith-map.md §6.1 row `layers/`
 // (`table.js`), moved out of legacy-controller.js in PR 20 / refactor step 10.
 //
@@ -9,7 +9,7 @@
 //   - Stage 2 (classification): Robertson / CUR 3 / NEN 6740 / Eurocode Table 3 assigns a CPT
 //     soil type per depth reading, then layers are detected. This determines the BOUNDARY logic.
 //   - Stage 3 (parameter method): independently assigns geotechnical parameters (γ, φ', c', cu)
-//     to each layer — the generic DEF table (CPT-type defaults) or Eurocode / NEN Tabel 3 (the
+//     to each layer — the generic DEF table (CPT-type defaults) or Eurocode / ANB Tabel 3 (the
 //     full subtype catalogue with consistentie). Independent of the Stage 2 method.
 //   - Stage 4 (model): derives HS / MC params from the Stage 3 output.
 //

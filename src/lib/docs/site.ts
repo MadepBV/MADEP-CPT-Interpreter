@@ -30,7 +30,7 @@ export const docsGroups: DocsGroup[] = [
 				title: 'Stage 2 — Classification',
 				path: '/docs/workflow#stage2',
 				summary:
-					'Robertson 1990 / 2016, CUR broad zoning, NEN 6740, and direct NEN Tabel 3 subtype assignment.'
+					'Robertson 1990 / 2016, CUR broad zoning, NEN 6740, and direct ANB Tabel 3 subtype assignment.'
 			},
 			{
 				title: 'Stage 3 — Layers',
@@ -216,7 +216,7 @@ export const docsGroups: DocsGroup[] = [
 				title: 'Classification methods',
 				path: '/docs/workflow#stage2',
 				summary:
-					'The classification family in one place: Robertson, CUR zoning, NEN 6740, and NEN Tabel 3.'
+					'The classification family in one place: Robertson, CUR zoning, NEN 6740, and ANB Tabel 3.'
 			},
 			{
 				title: 'Parameter derivation',

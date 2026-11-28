@@ -480,9 +480,9 @@
 				},
 				{
 					id: 'stage2-ec7',
-					title: '2.5 NEN Tabel 3 — direct subtype classification',
+					title: '2.5 ANB Tabel 3 — direct subtype classification',
 					paragraphs: [
-						'The Table 3 route uses raw q<sub>c</sub> and R<sub>f</sub> and returns a detailed subtype together with the characteristic parameter row used later in the workflow. The direct source documented here is the implemented NEN Tabel 3 catalogue itself, not a separate Eurocode classification chart.',
+						'The Table 3 route uses raw q<sub>c</sub> and R<sub>f</sub> and returns a detailed subtype together with the characteristic parameter row used later in the workflow. The direct source documented here is the implemented ANB Tabel 3 catalogue itself, not a separate Eurocode classification chart.',
 						'Because the table contains overlapping q<sub>c</sub>–R<sub>f</sub> envelopes, the app evaluates the rows deterministically in table order rather than assuming the source is mutually exclusive. The implemented family order is grind, zand, leem, klei, then veen. Within each family, subrows are checked top-to-bottom, with q<sub>c</sub> lower bounds inclusive and upper bounds exclusive. For R<sub>f</sub>, the open bands R<sub>f</sub> &lt; 1 and R<sub>f</sub> &gt; 6 remain strict, while the bounded intervals are treated as closed.',
 						'For this method, the raw boundary logic follows the detailed subtype result rather than only the broad family. This means subtype changes such as density or consistency transitions inside one family can create provisional layer boundaries before smart merge and minimum-thickness correction simplify them.'
 					],
@@ -497,11 +497,11 @@
 					],
 					bullets: [
 						'If no table row matches, the app keeps a deterministic fallback so the workflow can continue, but that fallback is not itself part of Table 3.',
-						'The app UI may still show a legacy “EC7” label because the later parameter workflow is Eurocode-aligned. The direct q<sub>c</sub>–R<sub>f</sub> table documented in this section is the implemented NEN Tabel 3 source.'
+						'The app UI may still show a legacy “EC7” label because the later parameter workflow is Eurocode-aligned. The direct q<sub>c</sub>–R<sub>f</sub> table documented in this section is the implemented ANB Tabel 3 source.'
 					],
 					table: {
 						caption:
-							'Implemented NEN Tabel 3 rows used by the direct subtype classifier. The table below is rendered from the active subtype catalogue rather than shown as a synthetic chart.',
+							'Implemented ANB Tabel 3 rows used by the direct subtype classifier. The table below is rendered from the active subtype catalogue rather than shown as a synthetic chart.',
 						note:
 							'All q<sub>c</sub> limits are applied as lower-inclusive and upper-exclusive. For R<sub>f</sub>, the open conditions R<sub>f</sub> &lt; 1 and R<sub>f</sub> &gt; 6 remain strict; the bounded intervals are treated as closed.',
 						columns: [
@@ -547,12 +547,12 @@
 					id: 'stage3-boundaries',
 						title: '3.1 Raw segmentation and boundary placement',
 						paragraphs: [
-							'The first pass creates provisional raw segments directly from the pointwise Stage 2 classification sequence. For Robertson, CUR 3 layers, and NEN 6740, the raw segment key is the broad internal soil family. For NEN Tabel 3, the raw segment key is the pair {type, subtype}, so detailed subtype changes can create provisional layer boundaries before later simplification.',
+							'The first pass creates provisional raw segments directly from the pointwise Stage 2 classification sequence. For Robertson, CUR 3 layers, and NEN 6740, the raw segment key is the broad internal soil family. For ANB Tabel 3, the raw segment key is the pair {type, subtype}, so detailed subtype changes can create provisional layer boundaries before later simplification.',
 							'Boundary depths are then constructed from the retained CPT rows. The first raw segment starts at ground level. Other raw segments start at the midpoint between the last CPT row of the previous segment and the first CPT row of the new segment, unless a downward merge has already handed them an inherited top boundary. If that straddling sample pair is unavailable or degenerate, the app falls back to the legacy 20 mm offset from the first row of the new segment. Segment thickness is always evaluated on these active layer boundaries rather than on the bare difference between first and last CPT reading.'
 						],
 						equations: [
 							'k<sub>row</sub> = type &nbsp;&nbsp; for Robertson, CUR 3 layers, and NEN 6740',
-							'k<sub>row</sub> = type :: subtype &nbsp;&nbsp; for NEN Tabel 3',
+							'k<sub>row</sub> = type :: subtype &nbsp;&nbsp; for ANB Tabel 3',
 							'z<sub>top</sub> = 0 &nbsp;&nbsp; for the first raw segment',
 							'z<sub>top</sub> = 0.5(z<sub>last row,prev</sub> + z<sub>first row,curr</sub>) &nbsp;&nbsp; for a new raw segment without inherited top and with valid straddling samples',
 							'z<sub>top</sub> = z<sub>first row,curr</sub> − 0.02 &nbsp;&nbsp; fallback when the straddling samples are unavailable or degenerate',
@@ -566,7 +566,7 @@
 							{ term: 't', meaning: 'segment thickness from the active layer boundaries [m]' }
 						],
 						bullets: [
-							'This means the NEN Tabel 3 route is intrinsically finer than the other Stage 2 routes, because subtype transitions inside one soil family are preserved in the raw segmentation.',
+							'This means the ANB Tabel 3 route is intrinsically finer than the other Stage 2 routes, because subtype transitions inside one soil family are preserved in the raw segmentation.',
 							'NEN 6740 currently uses the internal family only for raw layer generation; its 14 detailed material labels remain available for interpretation but do not by themselves create raw boundaries.',
 							'The midpoint rule is self-calibrating to the actual CPT logging step and remains bounded by construction between the two samples that straddle the raw boundary.',
 							'For uniform 40 mm sampling, the midpoint rule collapses exactly to the earlier 20 mm offset.'
@@ -678,7 +678,7 @@
 					id: 'stage3-parameters',
 					title: '3.3 Subtype suggestion and parameter assignment',
 					paragraphs: [
-						'The final merged layer first inherits provisional parameters from the merged rows. For the NEN Tabel 3 classification route, the app can average the pointwise row parameters available from the table-matched CPT rows. For the other classification routes, it falls back initially to the generic family defaults.',
+						'The final merged layer first inherits provisional parameters from the merged rows. For the ANB Tabel 3 classification route, the app can average the pointwise row parameters available from the table-matched CPT rows. For the other classification routes, it falls back initially to the generic family defaults.',
 						'After that, the app auto-suggests the best Eurocode Table 3 subtype from the catalogue using the final layer average q<sub>c</sub>, average R<sub>f</sub>, and the compatibility matrix of the CPT family. If the active Stage 3 parameter method is the Eurocode Table 3 route, the suggested subtype also supplies the layer parameters. All assigned values remain editable, and manual overrides always take precedence over automatic assignment.'
 					],
 					equations: [
@@ -788,7 +788,7 @@
 						caption:
 							'Implemented α-reference table used by the current stiffness correlation logic for Method A and Method B.',
 						note:
-							'Method A is a behavioural-type default route. Method B is the SB260 family mapping currently driven by the selected NEN Tabel 3 subtype family in the app.',
+							'Method A is a behavioural-type default route. Method B is the SB260 family mapping currently driven by the selected ANB Tabel 3 subtype family in the app.',
 						collapsible: true,
 						summary: 'Show implemented α reference table',
 						columns: [

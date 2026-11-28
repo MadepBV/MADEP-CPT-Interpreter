@@ -94,7 +94,7 @@ check('classificationMethodLabel: the five methods, raw fallback, "Unknown" for 
   assert.equal(classificationMethodLabel('robertson2016'), 'Robertson (2016)');
   assert.equal(classificationMethodLabel('cur3'), 'CUR 3 layers');
   assert.equal(classificationMethodLabel('nen6740'), 'NEN 6740');
-  assert.equal(classificationMethodLabel('sb260'), 'NEN Tabel 3 / EC7');
+  assert.equal(classificationMethodLabel('sb260'), 'Tabel 3 EC7 België (ANB:2022)');
   assert.equal(classificationMethodLabel('x'), 'x');
   assert.equal(classificationMethodLabel(''), 'Unknown');
 });
@@ -167,7 +167,7 @@ check('metrics: avg qc / fs (kPa) / Rf, max depth, readings, method label — wi
   assert.equal(res.metrics[2].v, ((4 + 3.5 + 0.6 + 0.5 + 4.5 + 5) / 6).toFixed(2));
   assert.equal(res.metrics[3].v, '3.00');
   assert.equal(res.metrics[4].v, 6);
-  assert.equal(res.metrics[5].v, 'NEN Tabel 3 / EC7');
+  assert.equal(res.metrics[5].v, 'Tabel 3 EC7 België (ANB:2022)');
   assert.equal(res.metricLabel, 'Metric (-)');
   const qcOnly = classifyCpt(cptOf({ data: [row(0.5, 1, null), row(1, 2, null)], meta: { hasFs: false, hasRf: false } }));
   assert.equal(qcOnly.metrics[1].v, '—');

@@ -102,7 +102,7 @@ export function editNu(cpt, el, {renderModel}){
    cpt.paramMethod: 'sb260' | 'def'. Set from the segmented control rendered above the table;
    re-runs the detection so the new suggestions land, then re-renders. */
 export const PARAM_METHOD_DESCRIPTIONS = {
-  sb260:'Grondsoort en consistentie uit NEN Tabel 3 — aanbevolen',
+  sb260:'Grondsoort en consistentie uit ANB Tabel 3 — aanbevolen',
   def:'Generieke parameters op basis van CPT-type (DEF tabel)'
 };
 

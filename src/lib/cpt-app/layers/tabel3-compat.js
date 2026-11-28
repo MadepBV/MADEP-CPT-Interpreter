@@ -66,7 +66,7 @@ export function subtypeGroup(subtype){
    average values. 'match'=within range, 'close'=within 50% margin,
    'out'=clearly outside. Only applied within compatible groups. */
 export function qcRfFit(entry, avgQc, avgRf){
-  /* Strict matching against NEN Tabel 3 qc and Rf ranges.
+  /* Strict matching against ANB Tabel 3 qc and Rf ranges.
 
      BOUNDARY RULES from Tabel 3:
      - qc: lower bound inclusive, upper bound exclusive  (e.g. "2 ≤ qc < 4")

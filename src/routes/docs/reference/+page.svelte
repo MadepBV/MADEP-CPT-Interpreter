@@ -99,7 +99,7 @@
 	const csvFields = [
 		{ field: 'Layer', meaning: '1-based layer number in the exported CSV.', unit: '[-]', note: 'Administrative label only.' },
 		{ field: 'Type', meaning: 'Broad engineering soil type.', unit: 'text', note: 'Examples include Sand, Clay, and Gravel.' },
-		{ field: 'Subtype', meaning: 'Final subtype selection carried by the layer model.', unit: 'text', note: 'Usually the NEN Tabel 3 style subtype.' },
+		{ field: 'Subtype', meaning: 'Final subtype selection carried by the layer model.', unit: 'text', note: 'Usually the ANB Tabel 3 style subtype.' },
 		{ field: 'Top_m', meaning: 'Layer top depth below ground level.', unit: 'm', note: 'Depth in the CPT reference system.' },
 		{ field: 'Bot_m', meaning: 'Layer base depth below ground level.', unit: 'm', note: 'Depth in the CPT reference system.' },
 		{
@@ -489,7 +489,7 @@
 						<li><strong>Robertson (2016)</strong> — updated iterative normalized SBT formulation.</li>
 						<li><strong>Robertson and Wride (1998)</strong> — normalization background used widely in CPT interpretation practice.</li>
 						<li><strong>NEN 6740</strong> — stress-corrected Dutch classification route.</li>
-						<li><strong>NEN Tabel 3</strong> — characteristic subtype catalogue used for engineering parameter mapping.</li>
+						<li><strong>ANB Tabel 3</strong> — characteristic subtype catalogue used for engineering parameter mapping.</li>
 					</ul>
 				</section>
 

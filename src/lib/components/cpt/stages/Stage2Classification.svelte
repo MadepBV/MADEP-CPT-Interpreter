@@ -101,7 +101,7 @@
 					}
 				}}
 			>
-				<h3 class="card__title">NEN Tabel 3</h3>
+				<h3 class="card__title">ANB Tabel 3</h3>
 				<p class="card__text">
 					Direct subtype table from q<sub>c</sub> and R<sub>f</sub>. Fine-grained route that
 					often aligns well with later parameter assignment.

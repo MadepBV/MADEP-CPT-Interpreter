@@ -241,9 +241,9 @@ check('safeClone: JSON clone, null/undefined pass through, functions and undefin
   assert.notEqual(c.n, src.n);
 });
 check('label helpers', () => {
-  assert.equal(rep.stage7MethodLabel('sb260'), 'NEN Tabel 3 / EC7');
+  assert.equal(rep.stage7MethodLabel('sb260'), 'Tabel 3 EC7 België (ANB:2022)');
   assert.equal(rep.stage7ParamMethodLabel('def'), 'Generic (DEF)');
-  assert.equal(rep.stage7ParamMethodLabel('sb260'), 'NEN Tabel 3 / EC7');
+  assert.equal(rep.stage7ParamMethodLabel('sb260'), 'Tabel 3 EC7 België (ANB:2022)');
   assert.equal(rep.stage7AlphaMethodLabel('A'), 'A - Sanglerat (fixed)');
   assert.equal(rep.stage7AlphaMethodLabel('B'), 'B - SB260 qc-dependent');
   assert.equal(rep.stage7StiffMethodLabel('A'), 'A - CUR 2003-7 ratios');
@@ -492,7 +492,7 @@ check('buildStage7Payload: guard → null; deps order (ensure before workingLaye
   assert.deepEqual(p.project, { name: 'P', phase: 'analysis' });
   assert.deepEqual(p.cpt, { id: 'mini', displayId: 'S1', coordinates: { x: 12.5, y: -3 } });
   assert.deepEqual(p.metadata, { testid: 'S1', fname: 'a.gef', nRows: 4, depthMin: 0.5, depthMax: 9, hasFs: true, hasRf: true, sourceFile: 'a.gef', assumedRf: 3, rfAssumedCount: 2 });
-  assert.deepEqual(p.replication, { method: 'sb260', methodLabel: 'NEN Tabel 3 / EC7', smartMerge: true, smartMergeSensitivity: 1.235, minThickness: 0.5, parameterMethod: 'sb260', parameterMethodLabel: 'NEN Tabel 3 / EC7', alphaMethod: 'B', alphaMethodLabel: 'B - SB260 qc-dependent', stiffnessMethod: 'A', stiffnessMethodLabel: 'A - CUR 2003-7 ratios', waterTable: 1.5, waterTableTaw: 8.5, waterTableSource: 'GEF', surfaceElevation: 10, surfaceElevationSource: 'Manual' });
+  assert.deepEqual(p.replication, { method: 'sb260', methodLabel: 'Tabel 3 EC7 België (ANB:2022)', smartMerge: true, smartMergeSensitivity: 1.235, minThickness: 0.5, parameterMethod: 'sb260', parameterMethodLabel: 'Tabel 3 EC7 België (ANB:2022)', alphaMethod: 'B', alphaMethodLabel: 'B - SB260 qc-dependent', stiffnessMethod: 'A', stiffnessMethodLabel: 'A - CUR 2003-7 ratios', waterTable: 1.5, waterTableTaw: 8.5, waterTableSource: 'GEF', surfaceElevation: 10, surfaceElevationSource: 'Manual' });
   assert.deepEqual(p.summary, { layerCount: 2, depthMin: 0.5, depthMax: 9, acceptedTuningCount: 0, manualOverrideCount: 0, stage6Annexes: ['bearing'] });
   assert.deepEqual(p.chartInputs, { raw: { maxDepth: 9.5, maxQc: 8 * 1.15, maxFs: 40 * 1.15 } });
   assert.deepEqual(p.rawRows[1], { depth: 1.5, taw: 8.5, qc: 8, fsMPa: null, fsKPa: null, rf: null, u2: null });

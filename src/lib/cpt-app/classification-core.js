@@ -179,7 +179,7 @@ export function classifyNEN6740(r, {sigVeff, assumedRf = DEFAULT_ASSUMED_RF}){
 }
 
 /* ════════════════════════════════
-   CLASSIFICATION — Eurocode / NEN Tabel 3
+   CLASSIFICATION — Eurocode / ANB Tabel 3
    Checks the exact table rows in table order (grind → zand → leem → klei
    → veen). When the reading has no measured Rf, it is classified with the
    explicit assumed Rf rather than skipping the table entirely.

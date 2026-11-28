@@ -10,7 +10,7 @@ clay-only
 x
 ## .panel.active
 Layer identification Boundaries from soil-type changes + min-thickness filter. Edit any parameter — italic
-orange = manual override. Export PLAXIS CPT Parameter methode: NEN Tabel 3 / EC7 Generiek (DEF) Grondsoort en consistentie uit NEN Tabel 3 (EC7) — aanbevolen Thin-layer merging uses the minimum thickness set in Stage 2. Values with italic orange border are manually
+orange = manual override. Export PLAXIS CPT Parameter methode: Tabel 3 EC7 België (ANB:2022) Generiek (DEF) Grondsoort en consistentie uit Tabel 3 EC7 België (ANB:2022) — aanbevolen Thin-layer merging uses the minimum thickness set in Stage 2. Values with italic orange border are manually
 overridden and feed into Stage 4. Dropdown shows ✓ for best qc/Rf match — greyed entries are
 outside the expected range for this layer. #Top (m)Bot (m)Top (TAW)Bot (TAW)Thick.Soil type ▾ overrideavg qcavg fsavg Rf%γ (kN/m³)γ_satφ' (°)c' (kPa)cu (kPa)
 1

@@ -12,7 +12,7 @@ CUR 3 layers
 Broad practical layering chart using direct qc and Rf. Produces Sand, Silt, Clay, and Peat zones for layer generation.
 NEN 6740
 Stress-dependent qc,NEN and friction ratio. Uses the 14-area NEN material chart for more detailed CPT interpretation.
-NEN Tabel 3
+ANB Tabel 3
 Direct subtype table from qc and Rf. Fine-grained route that often aligns well with later parameter assignment.
 Smart layer merge
 ⓘ

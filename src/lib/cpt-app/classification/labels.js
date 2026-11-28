@@ -13,7 +13,7 @@ export function classificationMethodLabel(method){
     robertson2016:'Robertson (2016)',
     cur3:'CUR 3 layers',
     nen6740:'NEN 6740',
-    sb260:'NEN Tabel 3 / EC7'
+    sb260:'Tabel 3 EC7 België (ANB:2022)'
   }[method] || method || 'Unknown';
 }
 

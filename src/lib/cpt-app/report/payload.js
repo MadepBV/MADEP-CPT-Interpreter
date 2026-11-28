@@ -47,7 +47,7 @@ export function stage7MethodLabel(method){
 }
 
 export function stage7ParamMethodLabel(method){
-  return method === 'def' ? 'Generic (DEF)' : 'NEN Tabel 3 / EC7';
+  return method === 'def' ? 'Generic (DEF)' : 'Tabel 3 EC7 België (ANB:2022)';
 }
 
 export function stage7AlphaMethodLabel(method){

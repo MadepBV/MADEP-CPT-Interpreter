@@ -158,7 +158,7 @@ export function classNEN6740(cpt, r){
 }
 
 /* ════════════════════════════════
-   CLASSIFICATION — Eurocode / NEN Tabel 3
+   CLASSIFICATION — Eurocode / ANB Tabel 3
    "Karakteristieke grondparameters op basis van de resultaten
    uit een elektrische sondering"
 

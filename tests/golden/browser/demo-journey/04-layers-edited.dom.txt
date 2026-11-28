@@ -8,7 +8,7 @@ EXPORT PLAXIS CPT
 PARAMETER METHODE:
 NEN TABEL 3 / EC7
 GENERIEK (DEF)
-Grondsoort en consistentie uit NEN Tabel 3 (EC7) — aanbevolen
+Grondsoort en consistentie uit Tabel 3 EC7 België (ANB:2022) — aanbevolen
 Thin-layer merging uses the minimum thickness set in Stage 2. Values with italic orange border are manually overridden and feed into Stage 4. Dropdown shows ✓ for best qc/Rf match — greyed entries are outside the expected range for this layer.
 # TOP (M) BOT (M) TOP (TAW) BOT (TAW) THICK. SOIL TYPE ▾ OVERRIDE AVG QC AVG FS AVG RF% Γ (KN/M³) Γ_SAT Φ' (°) C' (KPA) CU (KPA)
 1 0.00 0.58 69.97 69.39 0.58 m Sandy clay

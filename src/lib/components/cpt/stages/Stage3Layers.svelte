@@ -23,14 +23,14 @@
 				<div class="field__row">
 					<div class="segmented" role="radiogroup" aria-label="Parameter methode">
 						<button id="pmSB260" class="segmented__btn active" onclick={() => call('setParamMethod', 'sb260')}>
-							NEN Tabel 3 / EC7
+							Tabel 3 EC7 België (ANB:2022)
 						</button>
 						<button id="pmDEF" class="segmented__btn" onclick={() => call('setParamMethod', 'def')}
 							>Generiek (DEF)</button
 						>
 					</div>
 					<span class="field__hint" id="pmDesc"
-						>Grondsoort en consistentie uit NEN Tabel 3 (EC7) — aanbevolen</span
+						>Grondsoort en consistentie uit Tabel 3 EC7 België (ANB:2022) — aanbevolen</span
 					>
 				</div>
 			</div>
