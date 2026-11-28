@@ -10,6 +10,8 @@ Recorded the ten existing GEF fixtures through `interpreteer` and their combined
 export digests cover the complete files. The stratigraphy golden masks the
 checkout fingerprint and compares the DB4 header and inflated payload.
 Run `npm run test:verify` to run the Node goldens and all `verify:*` scripts.
+The full baseline was exercised with the official Node 26 build and Playwright's
+full Chromium (`GPU_TEST_CHANNEL=chromium`) for the hardware smoke test.
 
 ## 2026-11-23 — SOILIN: E_def by karakteristiek and unrounded; unit codes; extensions; deformation zone
 
