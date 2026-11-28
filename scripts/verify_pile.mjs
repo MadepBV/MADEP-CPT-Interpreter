@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Verifier for refactor step 7 / PR 12b (worklog/refactor/15-pr12b-pile.md): the pile package
 // (src/lib/cpt-app/pile/**) must be a pure move out of legacy-controller.js. Pattern of
-// scripts/verify_stage6_shell.mjs: the controller of a base ref (default `integration-r`) and the
+// scripts/verify_stage6_shell.mjs: the controller of a base ref (default CPT L0 headless baseline) and the
 // working-tree controller are each loaded under Node through the Tier-B loader
 // (scripts/golden/lib/load-controller.mjs: Vite ssrLoadModule + DOM stub) in their own child
 // process, dump the same observations to JSON, and the parent compares the two dumps byte for
@@ -27,7 +27,7 @@
 //       retaining shape, STAGE6_APP_ORDER
 //
 // Usage
-//   node scripts/verify_pile.mjs                    compare against integration-r
+//   node scripts/verify_pile.mjs                    compare against the CPT L0 headless baseline
 //   node scripts/verify_pile.mjs --base <ref>       compare against another git ref
 //   node scripts/verify_pile.mjs --snapshot f.json  dump the working tree only
 //   node scripts/verify_pile.mjs --against f.json   compare the working tree with a dump
@@ -331,7 +331,7 @@ try {
   if (against) {
     oldDump = JSON.parse(readFileSync(against, 'utf8'));
   } else {
-    const base = opt('--base') || 'integration-r';
+    const base = opt('--base') || 'e1ad02086ac541d17797011b65c888617b54985a'; // CPT L0 headless baseline
     const show = (rel) => execFileSync('git', ['show', `${base}:${rel}`], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
     let text;
     try { text = show(CTRL_REL); }

@@ -47,7 +47,7 @@
 //       base.js-cpu.linear-elastic.t3.a0.5.{mesh,result,samples}.json
 //
 // Usage
-//   node scripts/verify_seepslope_geometry.mjs                 compare against integration-r
+//   node scripts/verify_seepslope_geometry.mjs                 compare against the CPT L0 headless baseline
 //   node scripts/verify_seepslope_geometry.mjs --base <ref>    compare against another git ref
 //   node scripts/verify_seepslope_geometry.mjs --snapshot f.json   dump the working tree only
 //   node scripts/verify_seepslope_geometry.mjs --against f.json    compare the working tree with a dump
@@ -950,7 +950,7 @@ try {
   if (against) {
     oldDump = JSON.parse(readFileSync(against, 'utf8'));
   } else {
-    const base = opt('--base') || 'integration-r';
+    const base = opt('--base') || 'e1ad02086ac541d17797011b65c888617b54985a'; // CPT L0 headless baseline
     let text;
     try { text = execFileSync('git', ['show', `${base}:${CTRL_REL}`], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }); }
     catch (e) { console.error(`cannot read ${CTRL_REL} at ${base} (${e.message.split('\n')[0]}); pass --base <ref> or --against <dump.json>`); process.exit(2); }

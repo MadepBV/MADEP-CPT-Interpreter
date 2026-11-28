@@ -3,7 +3,7 @@
 // Verifier for refactor step 7, first app (PR 12a, worklog/refactor/14-pr12a-bearing.md): the
 // bearing package (src/lib/cpt-app/bearing/**) must be a pure move out of legacy-controller.js.
 //
-// (A) Render parity, base vs working tree. The controller of a base ref (default `integration-r`,
+// (A) Render parity, base vs working tree. The controller of a base ref (default CPT L0 headless baseline,
 //     the last commit before the extraction) and the working-tree controller are each loaded under
 //     Node through the Tier-B loader (scripts/golden/lib/load-controller.mjs: Vite ssrLoadModule +
 //     DOM stub) in their own child process, dump the same observations, and the parent compares
@@ -24,7 +24,7 @@
 //     through the harness' normalize + compare (tolerance class `pure`) and as JSON text.
 //
 // Usage
-//   node scripts/verify_bearing.mjs                  compare against integration-r + goldens
+//   node scripts/verify_bearing.mjs                  compare against the CPT L0 headless baseline + goldens
 //   node scripts/verify_bearing.mjs --base <ref>     compare against another git ref
 //   node scripts/verify_bearing.mjs --snapshot f.json   dump the working tree only
 //   node scripts/verify_bearing.mjs --against f.json    compare the working tree with a dump
@@ -248,7 +248,7 @@ try {
   if (against) {
     oldDump = JSON.parse(readFileSync(against, 'utf8'));
   } else {
-    const base = opt('--base') || 'integration-r';
+    const base = opt('--base') || 'e1ad02086ac541d17797011b65c888617b54985a'; // CPT L0 headless baseline
     let text;
     try { text = execFileSync('git', ['show', `${base}:${CTRL_REL}`], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }); }
     catch (e) { console.error(`cannot read ${CTRL_REL} at ${base} (${e.message.split('\n')[0]}); pass --base <ref> or --against <dump.json>`); process.exit(2); }

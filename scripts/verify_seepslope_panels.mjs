@@ -6,7 +6,7 @@
 // panel, the header, and a layout.js that composes them over one pure view model.
 //
 // Pattern of scripts/verify_seepslope_{state,model,run,geometry,canvas}.mjs: the controller of a
-// base ref (default `integration-r`) and the working-tree controller are each loaded under Node
+// base ref (default CPT L0 headless baseline) and the working-tree controller are each loaded under Node
 // through the Tier-B loader in their own child process, dump the same observations to JSON, and
 // the parent compares the two dumps byte for byte. Both controllers are materialised as a copy
 // with the *same* appended `export { … }` block, so the moved functions — module-local in the
@@ -50,7 +50,7 @@
 //       host state, and every `data-st6details` key the HTML emits has a module that owns it.
 //
 // Usage
-//   node scripts/verify_seepslope_panels.mjs                    compare against integration-r
+//   node scripts/verify_seepslope_panels.mjs                    compare against the CPT L0 headless baseline
 //   node scripts/verify_seepslope_panels.mjs --base <ref>       compare against another git ref
 //   node scripts/verify_seepslope_panels.mjs --snapshot f.json  dump the working tree only
 //   node scripts/verify_seepslope_panels.mjs --against f.json   compare the working tree with a dump
@@ -934,7 +934,7 @@ try {
   if (against) {
     oldDump = JSON.parse(readFileSync(against, 'utf8'));
   } else {
-    const base = opt('--base') || 'integration-r';
+    const base = opt('--base') || 'e1ad02086ac541d17797011b65c888617b54985a'; // CPT L0 headless baseline
     let text;
     try { text = execFileSync('git', ['show', `${base}:${CTRL_REL}`], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }); }
     catch (e) { console.error(`cannot read ${CTRL_REL} at ${base} (${e.message.split('\n')[0]}); pass --base <ref> or --against <dump.json>`); process.exit(2); }

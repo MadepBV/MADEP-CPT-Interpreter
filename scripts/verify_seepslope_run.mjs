@@ -5,7 +5,7 @@
 // legacy-controller.js into src/lib/cpt-app/seepslope/run/** as pure request builders + pure
 // result reducers, with the worker lifecycle behind one adapter. Pattern of
 // scripts/verify_seepslope_state.mjs / verify_seepslope_model.mjs: the controller of a base ref
-// (default `integration-r`) and the working-tree controller are each loaded under Node through
+// (default CPT L0 headless baseline) and the working-tree controller are each loaded under Node through
 // the Tier-B loader in their own child process, dump the same observations to JSON, and the
 // parent compares the two dumps byte for byte (JSON text, key order included).
 //
@@ -46,7 +46,7 @@
 //       cooperative stop, monotonic run ids, no Worker → null, onerror terminates)
 //
 // Usage
-//   node scripts/verify_seepslope_run.mjs                    compare against integration-r
+//   node scripts/verify_seepslope_run.mjs                    compare against the CPT L0 headless baseline
 //   node scripts/verify_seepslope_run.mjs --base <ref>       compare against another git ref
 //   node scripts/verify_seepslope_run.mjs --snapshot f.json  dump the working tree only
 //   node scripts/verify_seepslope_run.mjs --against f.json   compare the working tree with a dump
@@ -834,7 +834,7 @@ try {
   if (against) {
     oldDump = JSON.parse(readFileSync(against, 'utf8'));
   } else {
-    const base = opt('--base') || 'integration-r';
+    const base = opt('--base') || 'e1ad02086ac541d17797011b65c888617b54985a'; // CPT L0 headless baseline
     let text;
     try { text = execFileSync('git', ['show', `${base}:${CTRL_REL}`], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }); }
     catch (e) { console.error(`cannot read ${CTRL_REL} at ${base} (${e.message.split('\n')[0]}); pass --base <ref> or --against <dump.json>`); process.exit(2); }

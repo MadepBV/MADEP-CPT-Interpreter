@@ -28,5 +28,5 @@ await test('verification and golden commands', { concurrency: 6 }, async (suite)
     }
   });
   await Promise.all(checks.filter((name) => !aggregates.includes(name)).map(runCheck));
-  for (const name of aggregates) await runCheck(name);
+  await Promise.all(aggregates.map(runCheck));
 });

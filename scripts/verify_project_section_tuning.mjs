@@ -5,7 +5,7 @@
 // tuning/ (Stage 5 fit, cards, charts) packages must be a pure move, and the controller's `S`
 // must keep tracking `setActive(idx)`.
 //
-// Like scripts/verify_stage6_shell.mjs: the controller of a base ref (default `integration-r`, the
+// Like scripts/verify_stage6_shell.mjs: the controller of a base ref (default CPT L0 headless baseline, the
 // last commit before the extraction) and the working-tree controller are each loaded under Node
 // through the Tier-B loader (scripts/golden/lib/load-controller.mjs: Vite ssrLoadModule + DOM
 // stub) in their own child process, dump the same observations to JSON, and the parent compares
@@ -33,7 +33,7 @@
 //       harness normalisation — the tuning suite's Tier-A migration (tests/golden/README.md step 8)
 //
 // Usage
-//   node scripts/verify_project_section_tuning.mjs                 compare against integration-r
+//   node scripts/verify_project_section_tuning.mjs                 compare against the CPT L0 headless baseline
 //   node scripts/verify_project_section_tuning.mjs --base <ref>    compare against another git ref
 //   node scripts/verify_project_section_tuning.mjs --snapshot f.json   dump the working tree only
 //   node scripts/verify_project_section_tuning.mjs --against f.json    compare the working tree with a dump
@@ -401,7 +401,7 @@ try {
   if (against) {
     oldDump = JSON.parse(readFileSync(against, 'utf8'));
   } else {
-    const base = opt('--base') || 'integration-r';
+    const base = opt('--base') || 'e1ad02086ac541d17797011b65c888617b54985a'; // CPT L0 headless baseline
     let text;
     try { text = execFileSync('git', ['show', `${base}:${CTRL_REL}`], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }); }
     catch (e) { console.error(`cannot read ${CTRL_REL} at ${base} (${e.message.split('\n')[0]}); pass --base <ref> or --against <dump.json>`); process.exit(2); }
