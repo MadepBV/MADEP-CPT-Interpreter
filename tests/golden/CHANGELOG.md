@@ -3,6 +3,14 @@
 Every intentional golden update: date, commit, suite — reason — affected cases. CI requires an entry
 here whenever `tests/golden/**` changes in a pull request.
 
+## 2026-11-28 — CPT L0 baseline (e1ad020)
+
+Recorded the ten existing GEF fixtures through `interpreteer` and their combined
+`stratigrafie` export with fixed positions, groundwater and date. Snapshot and
+export digests cover the complete files. The stratigraphy golden masks the
+checkout fingerprint and compares the DB4 header and inflated payload.
+Run `npm run test:verify` to run the Node goldens and all `verify:*` scripts.
+
 ## 2026-11-23 — SOILIN: E_def by karakteristiek and unrounded; unit codes; extensions; deformation zone
 
 E_def written to SOILIN followed the weighted mean whatever `karakteristiek` said, and was rounded to

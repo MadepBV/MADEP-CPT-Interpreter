@@ -19,6 +19,7 @@ export * as retaining from './retaining.mjs';
 export * as projectIo from './project-io.mjs';
 export * as stratigraphy from './stratigraphy.mjs';
 export * as stratigrafieCli from './stratigrafie-cli.mjs';
+export * as headlessGef from './headless-gef.mjs';
 export * as reportSvg from './report-svg.mjs';
 export * as chartConfigs from './chart-configs.mjs';
 export * as bishop from './bishop.mjs';

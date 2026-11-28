@@ -1,0 +1,1780 @@
+{
+  "aannames": [
+    "Ligging van de sonderingen uit --posities (door de ingenieur bevestigd), in één vlak stelsel.",
+    "Eenheden uit de automatische correlatie van madep-cp.",
+    "Correlatie (madep-cp): ordebewarende uitlijning tussen naburige sonderingen langs de kleinstekwadratenlijn door de sonderingen, minMatch 0,45; eenheden geordend op diktegewogen gemiddeld peil.",
+    "Parameters per eenheid: diktegewogen gemiddelde over de leden (γ, γsat, φ', c', cu, ν en de stijfheid, ook E_def voor SOILIN). Een gemiddelde van tabelwaarden is geen voorzichtige karakteristieke waarde.",
+    "E_def voor SOILIN: onafgerond getoetst aan de grens van 4 MPa voor m (ČSN 73 1001); geschreven tot op 1 N/m², de opslag van het db4-formaat.",
+    "SOILIN-boorprofielen: elke boring bevat alle eenheden in dezelfde volgorde; een eenheid die in een sondering ontbreekt, staat er met 0,01 m (SOILIN aanvaardt geen dikte 0). Waterdiepte per profiel = de grondwaterstand van de sondering (m onder maaiveld)."
+  ],
+  "basis": "automatisch",
+  "bestanden": {
+    "EP_GeologicProfile.db4": {
+      "header": "5a4550004d58386580590000",
+      "payloadSha256": "c9407bd8dfbb3f06a98bcf6967f292ff5cdcb5371ad2dec1eedcbaad5c0d8509"
+    },
+    "eenheden.csv": "54c95337b56d7ca05252ff4407233547c56f721d21ef20ad7e2e07017aa8476f",
+    "soilin.html": "859c286ba2962da7a93df20b896afad1696a030ccbde05ccd60b014143b9ce42",
+    "soilin.json": "a3a9aec51a11938d6a7b2d556db63cf95a2aaf607a3ac9bc36e8229c510f179b"
+  },
+  "boorprofielen": [
+    {
+      "lagen": [
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U1","letter":"A"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U2","letter":"B"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U3","letter":"C"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U4","letter":"D"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U5","letter":"E"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U6","letter":"F"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U7","letter":"G"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U8","letter":"H"},
+        {"dikte_m":1.05,"eenheid_id":"U9","letter":"I"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U10","letter":"J"},
+        {"dikte_m":3.8,"eenheid_id":"U11","letter":"K"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U12","letter":"L"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U13","letter":"M"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U14","letter":"N"},
+        {"dikte_m":1.95,"eenheid_id":"U15","letter":"O"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U16","letter":"P"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U17","letter":"Q"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U18","letter":"R"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U19","letter":"S"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U20","letter":"T"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U21","letter":"U"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U22","letter":"V"},
+        {"dikte_m":3.55,"eenheid_id":"U23","letter":"W"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U24","letter":"X"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U25","letter":"Y"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U26","letter":"Z"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U27","letter":"AA"},
+        {"dikte_m":0.7,"eenheid_id":"U28","letter":"AB"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U29","letter":"AC"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U30","letter":"AD"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U31","letter":"AE"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U32","letter":"AF"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U33","letter":"AG"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U34","letter":"AH"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U35","letter":"AI"},
+        {"dikte_m":0.95,"eenheid_id":"U36","letter":"AJ"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U37","letter":"AK"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U38","letter":"AL"}
+      ],
+      "sondering_id": "clay-only",
+      "waterdiepte_m": 1.5
+    },
+    {
+      "lagen": [
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U1","letter":"A"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U2","letter":"B"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U3","letter":"C"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U4","letter":"D"},
+        {"dikte_m":0.95,"eenheid_id":"U5","letter":"E"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U6","letter":"F"},
+        {"dikte_m":3,"eenheid_id":"U7","letter":"G"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U8","letter":"H"},
+        {"dikte_m":1,"eenheid_id":"U9","letter":"I"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U10","letter":"J"},
+        {"dikte_m":0.7,"eenheid_id":"U11","letter":"K"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U12","letter":"L"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U13","letter":"M"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U14","letter":"N"},
+        {"dikte_m":2.3,"eenheid_id":"U15","letter":"O"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U16","letter":"P"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U17","letter":"Q"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U18","letter":"R"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U19","letter":"S"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U20","letter":"T"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U21","letter":"U"},
+        {"dikte_m":0.7,"eenheid_id":"U22","letter":"V"},
+        {"dikte_m":2.3,"eenheid_id":"U23","letter":"W"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U24","letter":"X"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U25","letter":"Y"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U26","letter":"Z"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U27","letter":"AA"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U28","letter":"AB"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U29","letter":"AC"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U30","letter":"AD"},
+        {"dikte_m":4,"eenheid_id":"U31","letter":"AE"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U32","letter":"AF"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U33","letter":"AG"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U34","letter":"AH"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U35","letter":"AI"},
+        {"dikte_m":3.05,"eenheid_id":"U36","letter":"AJ"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U37","letter":"AK"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U38","letter":"AL"}
+      ],
+      "sondering_id": "corrected-depth",
+      "waterdiepte_m": 1.5
+    },
+    {
+      "lagen": [
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U1","letter":"A"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U2","letter":"B"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U3","letter":"C"},
+        {"dikte_m":0.58,"eenheid_id":"U4","letter":"D"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U5","letter":"E"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U6","letter":"F"},
+        {"dikte_m":2.4,"eenheid_id":"U7","letter":"G"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U8","letter":"H"},
+        {"dikte_m":1.74,"eenheid_id":"U9","letter":"I"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U10","letter":"J"},
+        {"dikte_m":2.26,"eenheid_id":"U11","letter":"K"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U12","letter":"L"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U13","letter":"M"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U14","letter":"N"},
+        {"dikte_m":1.5,"eenheid_id":"U15","letter":"O"},
+        {"dikte_m":0.78,"eenheid_id":"U16","letter":"P"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U17","letter":"Q"},
+        {"dikte_m":1.72,"eenheid_id":"U18","letter":"R"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U19","letter":"S"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U20","letter":"T"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U21","letter":"U"},
+        {"dikte_m":1.34,"eenheid_id":"U22","letter":"V"},
+        {"dikte_m":3.12,"eenheid_id":"U23","letter":"W"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U24","letter":"X"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U25","letter":"Y"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U26","letter":"Z"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U27","letter":"AA"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U28","letter":"AB"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U29","letter":"AC"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U30","letter":"AD"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U31","letter":"AE"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U32","letter":"AF"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U33","letter":"AG"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U34","letter":"AH"},
+        {"dikte_m":1.36,"eenheid_id":"U35","letter":"AI"},
+        {"dikte_m":2.74,"eenheid_id":"U36","letter":"AJ"},
+        {"dikte_m":0.58,"eenheid_id":"U37","letter":"AK"},
+        {"dikte_m":1.6,"eenheid_id":"U38","letter":"AL"}
+      ],
+      "sondering_id": "demo-anonymous",
+      "waterdiepte_m": 1.5
+    },
+    {
+      "lagen": [
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U1","letter":"A"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U2","letter":"B"},
+        {"dikte_m":0.95,"eenheid_id":"U3","letter":"C"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U4","letter":"D"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U5","letter":"E"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U6","letter":"F"},
+        {"dikte_m":3,"eenheid_id":"U7","letter":"G"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U8","letter":"H"},
+        {"dikte_m":1,"eenheid_id":"U9","letter":"I"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U10","letter":"J"},
+        {"dikte_m":0.7,"eenheid_id":"U11","letter":"K"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U12","letter":"L"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U13","letter":"M"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U14","letter":"N"},
+        {"dikte_m":2.3,"eenheid_id":"U15","letter":"O"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U16","letter":"P"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U17","letter":"Q"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U18","letter":"R"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U19","letter":"S"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U20","letter":"T"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U21","letter":"U"},
+        {"dikte_m":0.7,"eenheid_id":"U22","letter":"V"},
+        {"dikte_m":2.3,"eenheid_id":"U23","letter":"W"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U24","letter":"X"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U25","letter":"Y"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U26","letter":"Z"},
+        {"dikte_m":4,"eenheid_id":"U27","letter":"AA"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U28","letter":"AB"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U29","letter":"AC"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U30","letter":"AD"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U31","letter":"AE"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U32","letter":"AF"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U33","letter":"AG"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U34","letter":"AH"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U35","letter":"AI"},
+        {"dikte_m":3.05,"eenheid_id":"U36","letter":"AJ"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U37","letter":"AK"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U38","letter":"AL"}
+      ],
+      "sondering_id": "kpa-units",
+      "waterdiepte_m": 1.5
+    },
+    {
+      "lagen": [
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U1","letter":"A"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U2","letter":"B"},
+        {"dikte_m":0.95,"eenheid_id":"U3","letter":"C"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U4","letter":"D"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U5","letter":"E"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U6","letter":"F"},
+        {"dikte_m":3,"eenheid_id":"U7","letter":"G"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U8","letter":"H"},
+        {"dikte_m":1,"eenheid_id":"U9","letter":"I"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U10","letter":"J"},
+        {"dikte_m":0.7,"eenheid_id":"U11","letter":"K"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U12","letter":"L"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U13","letter":"M"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U14","letter":"N"},
+        {"dikte_m":2.3,"eenheid_id":"U15","letter":"O"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U16","letter":"P"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U17","letter":"Q"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U18","letter":"R"},
+        {"dikte_m":1.2,"eenheid_id":"U19","letter":"S"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U20","letter":"T"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U21","letter":"U"},
+        {"dikte_m":0.7,"eenheid_id":"U22","letter":"V"},
+        {"dikte_m":1.1,"eenheid_id":"U23","letter":"W"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U24","letter":"X"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U25","letter":"Y"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U26","letter":"Z"},
+        {"dikte_m":4,"eenheid_id":"U27","letter":"AA"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U28","letter":"AB"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U29","letter":"AC"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U30","letter":"AD"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U31","letter":"AE"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U32","letter":"AF"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U33","letter":"AG"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U34","letter":"AH"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U35","letter":"AI"},
+        {"dikte_m":3.05,"eenheid_id":"U36","letter":"AJ"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U37","letter":"AK"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U38","letter":"AL"}
+      ],
+      "sondering_id": "layered",
+      "waterdiepte_m": 1.5
+    },
+    {
+      "lagen": [
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U1","letter":"A"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U2","letter":"B"},
+        {"dikte_m":0.95,"eenheid_id":"U3","letter":"C"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U4","letter":"D"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U5","letter":"E"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U6","letter":"F"},
+        {"dikte_m":2,"eenheid_id":"U7","letter":"G"},
+        {"dikte_m":1,"eenheid_id":"U8","letter":"H"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U9","letter":"I"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U10","letter":"J"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U11","letter":"K"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U12","letter":"L"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U13","letter":"M"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U14","letter":"N"},
+        {"dikte_m":4,"eenheid_id":"U15","letter":"O"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U16","letter":"P"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U17","letter":"Q"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U18","letter":"R"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U19","letter":"S"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U20","letter":"T"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U21","letter":"U"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U22","letter":"V"},
+        {"dikte_m":3,"eenheid_id":"U23","letter":"W"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U24","letter":"X"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U25","letter":"Y"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U26","letter":"Z"},
+        {"dikte_m":4,"eenheid_id":"U27","letter":"AA"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U28","letter":"AB"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U29","letter":"AC"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U30","letter":"AD"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U31","letter":"AE"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U32","letter":"AF"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U33","letter":"AG"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U34","letter":"AH"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U35","letter":"AI"},
+        {"dikte_m":3.05,"eenheid_id":"U36","letter":"AJ"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U37","letter":"AK"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U38","letter":"AL"}
+      ],
+      "sondering_id": "qc-only",
+      "waterdiepte_m": 1.5
+    },
+    {
+      "lagen": [
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U1","letter":"A"},
+        {"dikte_m":1.05,"eenheid_id":"U2","letter":"B"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U3","letter":"C"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U4","letter":"D"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U5","letter":"E"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U6","letter":"F"},
+        {"dikte_m":1.9,"eenheid_id":"U7","letter":"G"},
+        {"dikte_m":2,"eenheid_id":"U8","letter":"H"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U9","letter":"I"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U10","letter":"J"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U11","letter":"K"},
+        {"dikte_m":1.35,"eenheid_id":"U12","letter":"L"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U13","letter":"M"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U14","letter":"N"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U15","letter":"O"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U16","letter":"P"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U17","letter":"Q"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U18","letter":"R"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U19","letter":"S"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U20","letter":"T"},
+        {"dikte_m":0.95,"eenheid_id":"U21","letter":"U"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U22","letter":"V"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U23","letter":"W"},
+        {"dikte_m":0.8,"eenheid_id":"U24","letter":"X"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U25","letter":"Y"},
+        {"dikte_m":1.15,"eenheid_id":"U26","letter":"Z"},
+        {"dikte_m":3.15,"eenheid_id":"U27","letter":"AA"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U28","letter":"AB"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U29","letter":"AC"},
+        {"dikte_m":1.15,"eenheid_id":"U30","letter":"AD"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U31","letter":"AE"},
+        {"dikte_m":0.6,"eenheid_id":"U32","letter":"AF"},
+        {"dikte_m":0.9,"eenheid_id":"U33","letter":"AG"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U34","letter":"AH"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U35","letter":"AI"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U36","letter":"AJ"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U37","letter":"AK"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U38","letter":"AL"}
+      ],
+      "sondering_id": "sand-only",
+      "waterdiepte_m": 1.5
+    },
+    {
+      "lagen": [
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U1","letter":"A"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U2","letter":"B"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U3","letter":"C"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U4","letter":"D"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U5","letter":"E"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U6","letter":"F"},
+        {"dikte_m":2,"eenheid_id":"U7","letter":"G"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U8","letter":"H"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U9","letter":"I"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U10","letter":"J"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U11","letter":"K"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U12","letter":"L"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U13","letter":"M"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U14","letter":"N"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U15","letter":"O"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U16","letter":"P"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U17","letter":"Q"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U18","letter":"R"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U19","letter":"S"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U20","letter":"T"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U21","letter":"U"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U22","letter":"V"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U23","letter":"W"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U24","letter":"X"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U25","letter":"Y"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U26","letter":"Z"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U27","letter":"AA"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U28","letter":"AB"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U29","letter":"AC"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U30","letter":"AD"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U31","letter":"AE"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U32","letter":"AF"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U33","letter":"AG"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U34","letter":"AH"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U35","letter":"AI"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U36","letter":"AJ"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U37","letter":"AK"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U38","letter":"AL"}
+      ],
+      "sondering_id": "short",
+      "waterdiepte_m": 1.5
+    },
+    {
+      "lagen": [
+        {"dikte_m":0.95,"eenheid_id":"U1","letter":"A"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U2","letter":"B"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U3","letter":"C"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U4","letter":"D"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U5","letter":"E"},
+        {"dikte_m":3,"eenheid_id":"U6","letter":"F"},
+        {"dikte_m":0.7,"eenheid_id":"U7","letter":"G"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U8","letter":"H"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U9","letter":"I"},
+        {"dikte_m":1,"eenheid_id":"U10","letter":"J"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U11","letter":"K"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U12","letter":"L"},
+        {"dikte_m":0.7,"eenheid_id":"U13","letter":"M"},
+        {"dikte_m":2.3,"eenheid_id":"U14","letter":"N"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U15","letter":"O"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U16","letter":"P"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U17","letter":"Q"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U18","letter":"R"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U19","letter":"S"},
+        {"dikte_m":2.3,"eenheid_id":"U20","letter":"T"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U21","letter":"U"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U22","letter":"V"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U23","letter":"W"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U24","letter":"X"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U25","letter":"Y"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U26","letter":"Z"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U27","letter":"AA"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U28","letter":"AB"},
+        {"dikte_m":4,"eenheid_id":"U29","letter":"AC"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U30","letter":"AD"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U31","letter":"AE"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U32","letter":"AF"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U33","letter":"AG"},
+        {"dikte_m":3.05,"eenheid_id":"U34","letter":"AH"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U35","letter":"AI"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U36","letter":"AJ"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U37","letter":"AK"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U38","letter":"AL"}
+      ],
+      "sondering_id": "trailing-qc-only",
+      "waterdiepte_m": 1.5
+    },
+    {
+      "lagen": [
+        {"dikte_m":0.95,"eenheid_id":"U1","letter":"A"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U2","letter":"B"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U3","letter":"C"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U4","letter":"D"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U5","letter":"E"},
+        {"dikte_m":3,"eenheid_id":"U6","letter":"F"},
+        {"dikte_m":0.55,"eenheid_id":"U7","letter":"G"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U8","letter":"H"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U9","letter":"I"},
+        {"dikte_m":1.15,"eenheid_id":"U10","letter":"J"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U11","letter":"K"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U12","letter":"L"},
+        {"dikte_m":2.1,"eenheid_id":"U13","letter":"M"},
+        {"dikte_m":0.75,"eenheid_id":"U14","letter":"N"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U15","letter":"O"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U16","letter":"P"},
+        {"dikte_m":1.65,"eenheid_id":"U17","letter":"Q"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U18","letter":"R"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U19","letter":"S"},
+        {"dikte_m":0.8,"eenheid_id":"U20","letter":"T"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U21","letter":"U"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U22","letter":"V"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U23","letter":"W"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U24","letter":"X"},
+        {"dikte_m":0.75,"eenheid_id":"U25","letter":"Y"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U26","letter":"Z"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U27","letter":"AA"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U28","letter":"AB"},
+        {"dikte_m":3.25,"eenheid_id":"U29","letter":"AC"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U30","letter":"AD"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U31","letter":"AE"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U32","letter":"AF"},
+        {"afwezig":"ontbreekt","dikte_m":0.01,"eenheid_id":"U33","letter":"AG"},
+        {"dikte_m":3.05,"eenheid_id":"U34","letter":"AH"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U35","letter":"AI"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U36","letter":"AJ"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U37","letter":"AK"},
+        {"afwezig":"niet_bereikt","dikte_m":0.01,"eenheid_id":"U38","letter":"AL"}
+      ],
+      "sondering_id": "wt-at-surface",
+      "waterdiepte_m": 1.5
+    }
+  ],
+  "datum": "2026-11-28",
+  "eenheden": [
+    {
+      "id": "U1",
+      "leden": [
+        {"cpt_id":"trailing-qc-only","laag":1,"tot_m":0.95,"van_m":0},
+        {"cpt_id":"wt-at-surface","laag":1,"tot_m":0.95,"van_m":0}
+      ],
+      "letter": "A",
+      "m_HS": 0.5,
+      "naam": "A — zand (lh), los",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 0,
+        "cu": 0,
+        "gamma": 16,
+        "gamma_sat": 18,
+        "phi": 25
+      },
+      "soilin": {
+        "E_def_MPa": 3.311,
+        "E_def_afleiding": "gewogen_gemiddelde",
+        "beta": 0.743,
+        "gamma_droog": 16,
+        "gamma_sat": 18,
+        "m": 0.3,
+        "m_handmatig": false,
+        "m_regel": "zand of grind met fijne fractie (S3–S5, G3–G5)",
+        "nu": 0.3
+      },
+      "subtype": "zand (lh), los",
+      "type": "Sand",
+      "volgorde": 0
+    },
+    {
+      "id": "U2",
+      "leden": [
+        {"cpt_id":"sand-only","laag":1,"tot_m":1.05,"van_m":0}
+      ],
+      "letter": "B",
+      "m_HS": 0.5,
+      "naam": "B — zand, zeer dicht",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 0,
+        "cu": 0,
+        "gamma": 18,
+        "gamma_sat": 20,
+        "phi": 35
+      },
+      "soilin": {
+        "E_def_MPa": 38.73,
+        "E_def_afleiding": "gewogen_gemiddelde",
+        "beta": 0.623,
+        "gamma_droog": 18,
+        "gamma_sat": 20,
+        "m": 0.3,
+        "m_handmatig": false,
+        "m_regel": "zand of grind zonder fijne fractie (S1, S2, G1, G2), boven de grondwaterstand",
+        "nu": 0.35
+      },
+      "subtype": "zand, zeer dicht",
+      "type": "Sand",
+      "volgorde": 1
+    },
+    {
+      "id": "U3",
+      "leden": [
+        {"cpt_id":"kpa-units","laag":1,"tot_m":0.95,"van_m":0},
+        {"cpt_id":"layered","laag":1,"tot_m":0.95,"van_m":0},
+        {"cpt_id":"qc-only","laag":1,"tot_m":0.95,"van_m":0}
+      ],
+      "letter": "C",
+      "m_HS": 0.5,
+      "naam": "C — zand (lh), los",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 1.3,
+        "cu": 16.7,
+        "gamma": 17,
+        "gamma_sat": 18.3,
+        "phi": 24
+      },
+      "soilin": {
+        "E_def_MPa": 3.245667,
+        "E_def_afleiding": "gewogen_gemiddelde",
+        "beta": 0.728,
+        "gamma_droog": 17,
+        "gamma_sat": 18.3,
+        "m": 0.1,
+        "m_handmatig": false,
+        "m_regel": "fijne grond (F1–F8), E_def = 3,246 MPa < 4 MPa, overconsolidatie niet aangetoond",
+        "nu": 0.31
+      },
+      "subtype": "zand (lh), los",
+      "type": "Sand",
+      "volgorde": 2
+    },
+    {
+      "id": "U4",
+      "leden": [
+        {"cpt_id":"demo-anonymous","laag":1,"tot_m":0.58,"van_m":0}
+      ],
+      "letter": "D",
+      "m_HS": 1,
+      "naam": "D — klei, weinig vast",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 2,
+        "cu": 20,
+        "gamma": 16,
+        "gamma_sat": 16,
+        "phi": 20
+      },
+      "soilin": {
+        "E_def_MPa": 0.495,
+        "E_def_afleiding": "gewogen_gemiddelde",
+        "beta": 0.467,
+        "gamma_droog": 16,
+        "gamma_sat": 16,
+        "m": 0.1,
+        "m_handmatig": false,
+        "m_regel": "fijne grond (F1–F8), E_def = 0,495 MPa < 4 MPa, overconsolidatie niet aangetoond",
+        "nu": 0.4
+      },
+      "subtype": "klei, weinig vast",
+      "type": "Sandy clay",
+      "volgorde": 3
+    },
+    {
+      "id": "U5",
+      "leden": [
+        {"cpt_id":"corrected-depth","laag":1,"tot_m":0.95,"van_m":0}
+      ],
+      "letter": "E",
+      "m_HS": 0.5,
+      "naam": "E — zand (lh), los",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 0,
+        "cu": 0,
+        "gamma": 16,
+        "gamma_sat": 18,
+        "phi": 25
+      },
+      "soilin": {
+        "E_def_MPa": 3.311,
+        "E_def_afleiding": "gewogen_gemiddelde",
+        "beta": 0.743,
+        "gamma_droog": 16,
+        "gamma_sat": 18,
+        "m": 0.3,
+        "m_handmatig": false,
+        "m_regel": "zand of grind met fijne fractie (S3–S5, G3–G5)",
+        "nu": 0.3
+      },
+      "subtype": "zand (lh), los",
+      "type": "Sand",
+      "volgorde": 4
+    },
+    {
+      "id": "U6",
+      "leden": [
+        {"cpt_id":"trailing-qc-only","laag":2,"tot_m":3.95,"van_m":0.95},
+        {"cpt_id":"wt-at-surface","laag":2,"tot_m":3.95,"van_m":0.95}
+      ],
+      "letter": "F",
+      "m_HS": 0.5,
+      "naam": "F — zand, dicht",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 0,
+        "cu": 0,
+        "gamma": 18,
+        "gamma_sat": 20,
+        "phi": 32
+      },
+      "soilin": {
+        "E_def_MPa": 28.341,
+        "E_def_afleiding": "gewogen_gemiddelde",
+        "beta": 0.675,
+        "gamma_droog": 18,
+        "gamma_sat": 20,
+        "m": 0.2,
+        "m_handmatig": false,
+        "m_regel": "zand of grind zonder fijne fractie (S1, S2, G1, G2), onder de grondwaterstand",
+        "nu": 0.33
+      },
+      "subtype": "zand, dicht",
+      "type": "Sand",
+      "volgorde": 5
+    },
+    {
+      "id": "U7",
+      "leden": [
+        {"cpt_id":"corrected-depth","laag":2,"tot_m":3.95,"van_m":0.95},
+        {"cpt_id":"demo-anonymous","laag":2,"tot_m":2.98,"van_m":0.58},
+        {"cpt_id":"kpa-units","laag":2,"tot_m":3.95,"van_m":0.95},
+        {"cpt_id":"layered","laag":2,"tot_m":3.95,"van_m":0.95},
+        {"cpt_id":"qc-only","laag":2,"tot_m":2.95,"van_m":0.95},
+        {"cpt_id":"sand-only","laag":2,"tot_m":2.95,"van_m":1.05},
+        {"cpt_id":"short","laag":1,"tot_m":2,"van_m":0},
+        {"cpt_id":"trailing-qc-only","laag":6,"tot_m":8.65,"van_m":7.95},
+        {"cpt_id":"wt-at-surface","laag":7,"tot_m":10.15,"van_m":9.6}
+      ],
+      "letter": "G",
+      "m_HS": 0.5,
+      "naam": "G — zand, dicht",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 0.7,
+        "cu": 8.8,
+        "gamma": 18,
+        "gamma_sat": 19.7,
+        "phi": 30.6
+      },
+      "soilin": {
+        "E_def_MPa": 23.987512,
+        "E_def_afleiding": "gewogen_gemiddelde",
+        "beta": 0.685,
+        "gamma_droog": 18,
+        "gamma_sat": 19.7,
+        "m": 0.2,
+        "m_handmatig": false,
+        "m_regel": "zand of grind zonder fijne fractie (S1, S2, G1, G2), onder de grondwaterstand",
+        "nu": 0.33
+      },
+      "subtype": "zand, dicht",
+      "type": "Sand",
+      "volgorde": 6
+    },
+    {
+      "id": "U8",
+      "leden": [
+        {"cpt_id":"qc-only","laag":3,"tot_m":3.95,"van_m":2.95},
+        {"cpt_id":"sand-only","laag":3,"tot_m":4.95,"van_m":2.95}
+      ],
+      "letter": "H",
+      "m_HS": 0.5,
+      "naam": "H — zand, zeer dicht",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 2.7,
+        "cu": 33.3,
+        "gamma": 18.7,
+        "gamma_sat": 20,
+        "phi": 30.7
+      },
+      "soilin": {
+        "E_def_MPa": 30.232,
+        "E_def_afleiding": "gewogen_gemiddelde",
+        "beta": 0.663,
+        "gamma_droog": 18.7,
+        "gamma_sat": 20,
+        "m": 0.2,
+        "m_handmatig": false,
+        "m_regel": "fijne grond (F1–F8), E_def = 30,232 MPa ≥ 4 MPa",
+        "nu": 0.33
+      },
+      "subtype": "zand, zeer dicht",
+      "type": "Sand",
+      "volgorde": 7
+    },
+    {
+      "id": "U9",
+      "leden": [
+        {"cpt_id":"clay-only","laag":1,"tot_m":1.05,"van_m":0},
+        {"cpt_id":"corrected-depth","laag":3,"tot_m":4.95,"van_m":3.95},
+        {"cpt_id":"demo-anonymous","laag":3,"tot_m":4.72,"van_m":2.98},
+        {"cpt_id":"kpa-units","laag":3,"tot_m":4.95,"van_m":3.95},
+        {"cpt_id":"layered","laag":3,"tot_m":4.95,"van_m":3.95}
+      ],
+      "letter": "I",
+      "m_HS": 1,
+      "naam": "I — klei, weinig vast",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 2.2,
+        "cu": 27.2,
+        "gamma": 16.5,
+        "gamma_sat": 16.5,
+        "phi": 20.4
+      },
+      "soilin": {
+        "E_def_MPa": 1.84557,
+        "E_def_afleiding": "gewogen_gemiddelde",
+        "beta": 0.515,
+        "gamma_droog": 16.5,
+        "gamma_sat": 16.5,
+        "m": 0.1,
+        "m_handmatig": false,
+        "m_regel": "fijne grond (F1–F8), E_def = 1,846 MPa < 4 MPa, overconsolidatie niet aangetoond",
+        "nu": 0.38
+      },
+      "subtype": "klei, weinig vast",
+      "type": "Clay",
+      "volgorde": 8
+    },
+    {
+      "id": "U10",
+      "leden": [
+        {"cpt_id":"trailing-qc-only","laag":3,"tot_m":4.95,"van_m":3.95},
+        {"cpt_id":"wt-at-surface","laag":3,"tot_m":5.1,"van_m":3.95}
+      ],
+      "letter": "J",
+      "m_HS": 1,
+      "naam": "J — klei, weinig vast",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 2,
+        "cu": 20,
+        "gamma": 16,
+        "gamma_sat": 16,
+        "phi": 20
+      },
+      "soilin": {
+        "E_def_MPa": 1.215721,
+        "E_def_afleiding": "gewogen_gemiddelde",
+        "beta": 0.467,
+        "gamma_droog": 16,
+        "gamma_sat": 16,
+        "m": 0.1,
+        "m_handmatig": false,
+        "m_regel": "fijne grond (F1–F8), E_def = 1,216 MPa < 4 MPa, overconsolidatie niet aangetoond",
+        "nu": 0.4
+      },
+      "subtype": "klei, weinig vast",
+      "type": "Clay",
+      "volgorde": 9
+    },
+    {
+      "id": "U11",
+      "leden": [
+        {"cpt_id":"clay-only","laag":2,"tot_m":4.85,"van_m":1.05},
+        {"cpt_id":"corrected-depth","laag":4,"tot_m":5.65,"van_m":4.95},
+        {"cpt_id":"demo-anonymous","laag":4,"tot_m":6.98,"van_m":4.72},
+        {"cpt_id":"kpa-units","laag":4,"tot_m":5.65,"van_m":4.95},
+        {"cpt_id":"layered","laag":4,"tot_m":5.65,"van_m":4.95}
+      ],
+      "letter": "K",
+      "m_HS": 1,
+      "naam": "K — leem, weinig vast",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 1.6,
+        "cu": 23.7,
+        "gamma": 16.7,
+        "gamma_sat": 16.7,
+        "phi": 20.9
+      },
+      "soilin": {
+        "E_def_MPa": 2.233426,
+        "E_def_afleiding": "gewogen_gemiddelde",
+        "beta": 0.558,
+        "gamma_droog": 16.7,
+        "gamma_sat": 16.7,
+        "m": 0.1,
+        "m_handmatig": false,
+        "m_regel": "fijne grond (F1–F8), E_def = 2,233 MPa < 4 MPa, overconsolidatie niet aangetoond",
+        "nu": 0.37
+      },
+      "subtype": "leem, weinig vast",
+      "type": "Sandy clay",
+      "volgorde": 10
+    },
+    {
+      "id": "U12",
+      "leden": [
+        {"cpt_id":"sand-only","laag":4,"tot_m":6.3,"van_m":4.95}
+      ],
+      "letter": "L",
+      "m_HS": 0.5,
+      "naam": "L — zand, zeer dicht",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 0,
+        "cu": 0,
+        "gamma": 18,
+        "gamma_sat": 20,
+        "phi": 35
+      },
+      "soilin": {
+        "E_def_MPa": 37.581,
+        "E_def_afleiding": "gewogen_gemiddelde",
+        "beta": 0.623,
+        "gamma_droog": 18,
+        "gamma_sat": 20,
+        "m": 0.2,
+        "m_handmatig": false,
+        "m_regel": "zand of grind zonder fijne fractie (S1, S2, G1, G2), onder de grondwaterstand",
+        "nu": 0.35
+      },
+      "subtype": "zand, zeer dicht",
+      "type": "Sand",
+      "volgorde": 11
+    },
+    {
+      "id": "U13",
+      "leden": [
+        {"cpt_id":"trailing-qc-only","laag":4,"tot_m":5.65,"van_m":4.95},
+        {"cpt_id":"wt-at-surface","laag":4,"tot_m":7.2,"van_m":5.1}
+      ],
+      "letter": "M",
+      "m_HS": 1,
+      "naam": "M — klei, weinig vast",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 2,
+        "cu": 20,
+        "gamma": 16,
+        "gamma_sat": 16,
+        "phi": 20
+      },
+      "soilin": {
+        "E_def_MPa": 1.30925,
+        "E_def_afleiding": "gewogen_gemiddelde",
+        "beta": 0.467,
+        "gamma_droog": 16,
+        "gamma_sat": 16,
+        "m": 0.1,
+        "m_handmatig": false,
+        "m_regel": "fijne grond (F1–F8), E_def = 1,309 MPa < 4 MPa, overconsolidatie niet aangetoond",
+        "nu": 0.4
+      },
+      "subtype": "klei, weinig vast",
+      "type": "Sandy clay",
+      "volgorde": 12
+    },
+    {
+      "id": "U14",
+      "leden": [
+        {"cpt_id":"trailing-qc-only","laag":5,"tot_m":7.95,"van_m":5.65},
+        {"cpt_id":"wt-at-surface","laag":5,"tot_m":7.95,"van_m":7.2}
+      ],
+      "letter": "N",
+      "m_HS": 1,
+      "naam": "N — klei, weinig vast",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 2,
+        "cu": 20,
+        "gamma": 16,
+        "gamma_sat": 16,
+        "phi": 20
+      },
+      "soilin": {
+        "E_def_MPa": 1.308508,
+        "E_def_afleiding": "gewogen_gemiddelde",
+        "beta": 0.467,
+        "gamma_droog": 16,
+        "gamma_sat": 16,
+        "m": 0.1,
+        "m_handmatig": false,
+        "m_regel": "fijne grond (F1–F8), E_def = 1,309 MPa < 4 MPa, overconsolidatie niet aangetoond",
+        "nu": 0.4
+      },
+      "subtype": "klei, weinig vast",
+      "type": "Clay",
+      "volgorde": 13
+    },
+    {
+      "id": "U15",
+      "leden": [
+        {"cpt_id":"clay-only","laag":3,"tot_m":6.8,"van_m":4.85},
+        {"cpt_id":"corrected-depth","laag":5,"tot_m":7.95,"van_m":5.65},
+        {"cpt_id":"demo-anonymous","laag":7,"tot_m":10.98,"van_m":9.48},
+        {"cpt_id":"kpa-units","laag":5,"tot_m":7.95,"van_m":5.65},
+        {"cpt_id":"layered","laag":5,"tot_m":7.95,"van_m":5.65},
+        {"cpt_id":"qc-only","laag":4,"tot_m":7.95,"van_m":3.95}
+      ],
+      "letter": "O",
+      "m_HS": 1,
+      "naam": "O — klei, weinig vast",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 2.6,
+        "cu": 28.4,
+        "gamma": 16.2,
+        "gamma_sat": 16.2,
+        "phi": 20
+      },
+      "soilin": {
+        "E_def_MPa": 1.395296,
+        "E_def_afleiding": "gewogen_gemiddelde",
+        "beta": 0.48,
+        "gamma_droog": 16.2,
+        "gamma_sat": 16.2,
+        "m": 0.1,
+        "m_handmatig": false,
+        "m_regel": "fijne grond (F1–F8), E_def = 1,395 MPa < 4 MPa, overconsolidatie niet aangetoond",
+        "nu": 0.4
+      },
+      "subtype": "klei, weinig vast",
+      "type": "Sandy clay",
+      "volgorde": 14
+    },
+    {
+      "id": "U16",
+      "leden": [
+        {"cpt_id":"demo-anonymous","laag":5,"tot_m":7.76,"van_m":6.98}
+      ],
+      "letter": "P",
+      "m_HS": 0.5,
+      "naam": "P — zand (lh), matig",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 0,
+        "cu": 0,
+        "gamma": 17,
+        "gamma_sat": 19,
+        "phi": 27
+      },
+      "soilin": {
+        "E_def_MPa": 8.146,
+        "E_def_afleiding": "gewogen_gemiddelde",
+        "beta": 0.699,
+        "gamma_droog": 17,
+        "gamma_sat": 19,
+        "m": 0.3,
+        "m_handmatig": false,
+        "m_regel": "zand of grind met fijne fractie (S3–S5, G3–G5)",
+        "nu": 0.32
+      },
+      "subtype": "zand (lh), matig",
+      "type": "Sand",
+      "volgorde": 15
+    },
+    {
+      "id": "U17",
+      "leden": [
+        {"cpt_id":"wt-at-surface","laag":6,"tot_m":9.6,"van_m":7.95}
+      ],
+      "letter": "Q",
+      "m_HS": 1,
+      "naam": "Q — klei (zh), vrij vast",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 8,
+        "cu": 100,
+        "gamma": 18,
+        "gamma_sat": 18,
+        "phi": 22
+      },
+      "soilin": {
+        "E_def_MPa": 3.114,
+        "E_def_afleiding": "gewogen_gemiddelde",
+        "beta": 0.675,
+        "gamma_droog": 18,
+        "gamma_sat": 18,
+        "m": 0.1,
+        "m_handmatig": false,
+        "m_regel": "fijne grond (F1–F8), E_def = 3,114 MPa < 4 MPa, overconsolidatie niet aangetoond",
+        "nu": 0.33
+      },
+      "subtype": "klei (zh), vrij vast",
+      "type": "Sandy clay",
+      "volgorde": 16
+    },
+    {
+      "id": "U18",
+      "leden": [
+        {"cpt_id":"demo-anonymous","laag":6,"tot_m":9.48,"van_m":7.76}
+      ],
+      "letter": "R",
+      "m_HS": 0.5,
+      "naam": "R — zand (lh), matig",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 0,
+        "cu": 0,
+        "gamma": 17,
+        "gamma_sat": 19,
+        "phi": 27
+      },
+      "soilin": {
+        "E_def_MPa": 8.448,
+        "E_def_afleiding": "gewogen_gemiddelde",
+        "beta": 0.699,
+        "gamma_droog": 17,
+        "gamma_sat": 19,
+        "m": 0.3,
+        "m_handmatig": false,
+        "m_regel": "zand of grind met fijne fractie (S3–S5, G3–G5)",
+        "nu": 0.32
+      },
+      "subtype": "zand (lh), matig",
+      "type": "Silty sand",
+      "volgorde": 17
+    },
+    {
+      "id": "U19",
+      "leden": [
+        {"cpt_id":"layered","laag":7,"tot_m":9.85,"van_m":8.65}
+      ],
+      "letter": "S",
+      "m_HS": 0.5,
+      "naam": "S — leem, vrij vast",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 4,
+        "cu": 50,
+        "gamma": 19,
+        "gamma_sat": 19,
+        "phi": 22
+      },
+      "soilin": {
+        "E_def_MPa": 3.309,
+        "E_def_afleiding": "gewogen_gemiddelde",
+        "beta": 0.699,
+        "gamma_droog": 19,
+        "gamma_sat": 19,
+        "m": 0.1,
+        "m_handmatig": false,
+        "m_regel": "fijne grond (F1–F8), E_def = 3,309 MPa < 4 MPa, overconsolidatie niet aangetoond",
+        "nu": 0.32
+      },
+      "subtype": "leem, vrij vast",
+      "type": "Silty sand",
+      "volgorde": 18
+    },
+    {
+      "id": "U20",
+      "leden": [
+        {"cpt_id":"trailing-qc-only","laag":7,"tot_m":10.95,"van_m":8.65},
+        {"cpt_id":"wt-at-surface","laag":8,"tot_m":10.95,"van_m":10.15}
+      ],
+      "letter": "T",
+      "m_HS": 1,
+      "naam": "T — klei (zh), vrij vast",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 8,
+        "cu": 100,
+        "gamma": 18,
+        "gamma_sat": 18,
+        "phi": 22
+      },
+      "soilin": {
+        "E_def_MPa": 3.011452,
+        "E_def_afleiding": "gewogen_gemiddelde",
+        "beta": 0.675,
+        "gamma_droog": 18,
+        "gamma_sat": 18,
+        "m": 0.1,
+        "m_handmatig": false,
+        "m_regel": "fijne grond (F1–F8), E_def = 3,011 MPa < 4 MPa, overconsolidatie niet aangetoond",
+        "nu": 0.33
+      },
+      "subtype": "klei (zh), vrij vast",
+      "type": "Sandy clay",
+      "volgorde": 19
+    },
+    {
+      "id": "U21",
+      "leden": [
+        {"cpt_id":"sand-only","laag":6,"tot_m":10.4,"van_m":9.45}
+      ],
+      "letter": "U",
+      "m_HS": 0.5,
+      "naam": "U — zand, zeer dicht",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 0,
+        "cu": 0,
+        "gamma": 18,
+        "gamma_sat": 20,
+        "phi": 35
+      },
+      "soilin": {
+        "E_def_MPa": 38.053,
+        "E_def_afleiding": "gewogen_gemiddelde",
+        "beta": 0.623,
+        "gamma_droog": 18,
+        "gamma_sat": 20,
+        "m": 0.2,
+        "m_handmatig": false,
+        "m_regel": "zand of grind zonder fijne fractie (S1, S2, G1, G2), onder de grondwaterstand",
+        "nu": 0.35
+      },
+      "subtype": "zand, zeer dicht",
+      "type": "Sand",
+      "volgorde": 20
+    },
+    {
+      "id": "U22",
+      "leden": [
+        {"cpt_id":"corrected-depth","laag":6,"tot_m":8.65,"van_m":7.95},
+        {"cpt_id":"demo-anonymous","laag":8,"tot_m":12.32,"van_m":10.98},
+        {"cpt_id":"kpa-units","laag":6,"tot_m":8.65,"van_m":7.95},
+        {"cpt_id":"layered","laag":6,"tot_m":8.65,"van_m":7.95}
+      ],
+      "letter": "V",
+      "m_HS": 0.5,
+      "naam": "V — leem, vrij vast",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 5.6,
+        "cu": 69.5,
+        "gamma": 19.4,
+        "gamma_sat": 19.4,
+        "phi": 22
+      },
+      "soilin": {
+        "E_def_MPa": 5.661,
+        "E_def_afleiding": "gewogen_gemiddelde",
+        "beta": 0.716,
+        "gamma_droog": 19.4,
+        "gamma_sat": 19.4,
+        "m": 0.2,
+        "m_handmatig": false,
+        "m_regel": "fijne grond (F1–F8), E_def = 5,661 MPa ≥ 4 MPa",
+        "nu": 0.31
+      },
+      "subtype": "leem, vrij vast",
+      "type": "Silty sand",
+      "volgorde": 21
+    },
+    {
+      "id": "U23",
+      "leden": [
+        {"cpt_id":"clay-only","laag":4,"tot_m":10.35,"van_m":6.8},
+        {"cpt_id":"corrected-depth","laag":7,"tot_m":10.95,"van_m":8.65},
+        {"cpt_id":"demo-anonymous","laag":9,"tot_m":15.44,"van_m":12.32},
+        {"cpt_id":"kpa-units","laag":7,"tot_m":10.95,"van_m":8.65},
+        {"cpt_id":"layered","laag":8,"tot_m":10.95,"van_m":9.85},
+        {"cpt_id":"qc-only","laag":5,"tot_m":10.95,"van_m":7.95}
+      ],
+      "letter": "W",
+      "m_HS": 1,
+      "naam": "W — klei (zh), vrij vast",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 8,
+        "cu": 101.8,
+        "gamma": 17.7,
+        "gamma_sat": 17.7,
+        "phi": 21.1
+      },
+      "soilin": {
+        "E_def_MPa": 3.542922,
+        "E_def_afleiding": "gewogen_gemiddelde",
+        "beta": 0.616,
+        "gamma_droog": 17.7,
+        "gamma_sat": 17.7,
+        "m": 0.1,
+        "m_handmatig": false,
+        "m_regel": "fijne grond (F1–F8), E_def = 3,543 MPa < 4 MPa, overconsolidatie niet aangetoond",
+        "nu": 0.35
+      },
+      "subtype": "klei (zh), vrij vast",
+      "type": "Sandy clay",
+      "volgorde": 22
+    },
+    {
+      "id": "U24",
+      "leden": [
+        {"cpt_id":"sand-only","laag":7,"tot_m":11.2,"van_m":10.4}
+      ],
+      "letter": "X",
+      "m_HS": 0.5,
+      "naam": "X — zand, zeer dicht",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 0,
+        "cu": 0,
+        "gamma": 18,
+        "gamma_sat": 20,
+        "phi": 35
+      },
+      "soilin": {
+        "E_def_MPa": 33.44,
+        "E_def_afleiding": "gewogen_gemiddelde",
+        "beta": 0.623,
+        "gamma_droog": 18,
+        "gamma_sat": 20,
+        "m": 0.2,
+        "m_handmatig": false,
+        "m_regel": "zand of grind zonder fijne fractie (S1, S2, G1, G2), onder de grondwaterstand",
+        "nu": 0.35
+      },
+      "subtype": "zand, zeer dicht",
+      "type": "Sand",
+      "volgorde": 23
+    },
+    {
+      "id": "U25",
+      "leden": [
+        {"cpt_id":"wt-at-surface","laag":9,"tot_m":11.7,"van_m":10.95}
+      ],
+      "letter": "Y",
+      "m_HS": 0.5,
+      "naam": "Y — zand, zeer dicht",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 0,
+        "cu": 0,
+        "gamma": 18,
+        "gamma_sat": 20,
+        "phi": 35
+      },
+      "soilin": {
+        "E_def_MPa": 34.269,
+        "E_def_afleiding": "gewogen_gemiddelde",
+        "beta": 0.623,
+        "gamma_droog": 18,
+        "gamma_sat": 20,
+        "m": 0.2,
+        "m_handmatig": false,
+        "m_regel": "zand of grind zonder fijne fractie (S1, S2, G1, G2), onder de grondwaterstand",
+        "nu": 0.35
+      },
+      "subtype": "zand, zeer dicht",
+      "type": "Sand",
+      "volgorde": 24
+    },
+    {
+      "id": "U26",
+      "leden": [
+        {"cpt_id":"sand-only","laag":8,"tot_m":12.35,"van_m":11.2}
+      ],
+      "letter": "Z",
+      "m_HS": 0.5,
+      "naam": "Z — zand, zeer dicht",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 0,
+        "cu": 0,
+        "gamma": 18,
+        "gamma_sat": 20,
+        "phi": 35
+      },
+      "soilin": {
+        "E_def_MPa": 33.859,
+        "E_def_afleiding": "gewogen_gemiddelde",
+        "beta": 0.623,
+        "gamma_droog": 18,
+        "gamma_sat": 20,
+        "m": 0.2,
+        "m_handmatig": false,
+        "m_regel": "zand of grind zonder fijne fractie (S1, S2, G1, G2), onder de grondwaterstand",
+        "nu": 0.35
+      },
+      "subtype": "zand, zeer dicht",
+      "type": "Sand",
+      "volgorde": 25
+    },
+    {
+      "id": "U27",
+      "leden": [
+        {"cpt_id":"kpa-units","laag":8,"tot_m":14.95,"van_m":10.95},
+        {"cpt_id":"layered","laag":9,"tot_m":14.95,"van_m":10.95},
+        {"cpt_id":"qc-only","laag":6,"tot_m":14.95,"van_m":10.95},
+        {"cpt_id":"sand-only","laag":5,"tot_m":9.45,"van_m":6.3}
+      ],
+      "letter": "AA",
+      "m_HS": 0.5,
+      "naam": "AA — zand, zeer dicht",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 0,
+        "cu": 0,
+        "gamma": 18,
+        "gamma_sat": 20,
+        "phi": 35
+      },
+      "soilin": {
+        "E_def_MPa": 33.982129,
+        "E_def_afleiding": "gewogen_gemiddelde",
+        "beta": 0.623,
+        "gamma_droog": 18,
+        "gamma_sat": 20,
+        "m": 0.2,
+        "m_handmatig": false,
+        "m_regel": "zand of grind zonder fijne fractie (S1, S2, G1, G2), onder de grondwaterstand",
+        "nu": 0.35
+      },
+      "subtype": "zand, zeer dicht",
+      "type": "Sand",
+      "volgorde": 26
+    },
+    {
+      "id": "U28",
+      "leden": [
+        {"cpt_id":"clay-only","laag":6,"tot_m":12,"van_m":11.3}
+      ],
+      "letter": "AB",
+      "m_HS": 1,
+      "naam": "AB — klei, weinig vast",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 2,
+        "cu": 20,
+        "gamma": 16,
+        "gamma_sat": 16,
+        "phi": 20
+      },
+      "soilin": {
+        "E_def_MPa": 1.334,
+        "E_def_afleiding": "gewogen_gemiddelde",
+        "beta": 0.467,
+        "gamma_droog": 16,
+        "gamma_sat": 16,
+        "m": 0.1,
+        "m_handmatig": false,
+        "m_regel": "fijne grond (F1–F8), E_def = 1,334 MPa < 4 MPa, overconsolidatie niet aangetoond",
+        "nu": 0.4
+      },
+      "subtype": "klei, weinig vast",
+      "type": "Clay",
+      "volgorde": 27
+    },
+    {
+      "id": "U29",
+      "leden": [
+        {"cpt_id":"trailing-qc-only","laag":8,"tot_m":14.95,"van_m":10.95},
+        {"cpt_id":"wt-at-surface","laag":10,"tot_m":14.95,"van_m":11.7}
+      ],
+      "letter": "AC",
+      "m_HS": 0.5,
+      "naam": "AC — zand, zeer dicht",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 0,
+        "cu": 0,
+        "gamma": 18,
+        "gamma_sat": 20,
+        "phi": 35
+      },
+      "soilin": {
+        "E_def_MPa": 33.376069,
+        "E_def_afleiding": "gewogen_gemiddelde",
+        "beta": 0.623,
+        "gamma_droog": 18,
+        "gamma_sat": 20,
+        "m": 0.2,
+        "m_handmatig": false,
+        "m_regel": "zand of grind zonder fijne fractie (S1, S2, G1, G2), onder de grondwaterstand",
+        "nu": 0.35
+      },
+      "subtype": "zand, zeer dicht",
+      "type": "Sand",
+      "volgorde": 28
+    },
+    {
+      "id": "U30",
+      "leden": [
+        {"cpt_id":"sand-only","laag":9,"tot_m":13.5,"van_m":12.35}
+      ],
+      "letter": "AD",
+      "m_HS": 0.5,
+      "naam": "AD — zand, zeer dicht",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 0,
+        "cu": 0,
+        "gamma": 18,
+        "gamma_sat": 20,
+        "phi": 35
+      },
+      "soilin": {
+        "E_def_MPa": 35.421,
+        "E_def_afleiding": "gewogen_gemiddelde",
+        "beta": 0.623,
+        "gamma_droog": 18,
+        "gamma_sat": 20,
+        "m": 0.2,
+        "m_handmatig": false,
+        "m_regel": "zand of grind zonder fijne fractie (S1, S2, G1, G2), onder de grondwaterstand",
+        "nu": 0.35
+      },
+      "subtype": "zand, zeer dicht",
+      "type": "Sand",
+      "volgorde": 29
+    },
+    {
+      "id": "U31",
+      "leden": [
+        {"cpt_id":"corrected-depth","laag":8,"tot_m":14.95,"van_m":10.95}
+      ],
+      "letter": "AE",
+      "m_HS": 0.5,
+      "naam": "AE — zand, zeer dicht",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 0,
+        "cu": 0,
+        "gamma": 18,
+        "gamma_sat": 20,
+        "phi": 35
+      },
+      "soilin": {
+        "E_def_MPa": 33.459,
+        "E_def_afleiding": "gewogen_gemiddelde",
+        "beta": 0.623,
+        "gamma_droog": 18,
+        "gamma_sat": 20,
+        "m": 0.2,
+        "m_handmatig": false,
+        "m_regel": "zand of grind zonder fijne fractie (S1, S2, G1, G2), onder de grondwaterstand",
+        "nu": 0.35
+      },
+      "subtype": "zand, zeer dicht",
+      "type": "Sand",
+      "volgorde": 30
+    },
+    {
+      "id": "U32",
+      "leden": [
+        {"cpt_id":"sand-only","laag":10,"tot_m":14.1,"van_m":13.5}
+      ],
+      "letter": "AF",
+      "m_HS": 0.5,
+      "naam": "AF — zand, zeer dicht",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 0,
+        "cu": 0,
+        "gamma": 18,
+        "gamma_sat": 20,
+        "phi": 35
+      },
+      "soilin": {
+        "E_def_MPa": 33.771,
+        "E_def_afleiding": "gewogen_gemiddelde",
+        "beta": 0.623,
+        "gamma_droog": 18,
+        "gamma_sat": 20,
+        "m": 0.2,
+        "m_handmatig": false,
+        "m_regel": "zand of grind zonder fijne fractie (S1, S2, G1, G2), onder de grondwaterstand",
+        "nu": 0.35
+      },
+      "subtype": "zand, zeer dicht",
+      "type": "Sand",
+      "volgorde": 31
+    },
+    {
+      "id": "U33",
+      "leden": [
+        {"cpt_id":"sand-only","laag":11,"tot_m":15,"van_m":14.1}
+      ],
+      "letter": "AG",
+      "m_HS": 0.5,
+      "naam": "AG — zand, zeer dicht",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 0,
+        "cu": 0,
+        "gamma": 18,
+        "gamma_sat": 20,
+        "phi": 35
+      },
+      "soilin": {
+        "E_def_MPa": 36.119,
+        "E_def_afleiding": "gewogen_gemiddelde",
+        "beta": 0.623,
+        "gamma_droog": 18,
+        "gamma_sat": 20,
+        "m": 0.2,
+        "m_handmatig": false,
+        "m_regel": "zand of grind zonder fijne fractie (S1, S2, G1, G2), onder de grondwaterstand",
+        "nu": 0.35
+      },
+      "subtype": "zand, zeer dicht",
+      "type": "Sand",
+      "volgorde": 32
+    },
+    {
+      "id": "U34",
+      "leden": [
+        {"cpt_id":"trailing-qc-only","laag":9,"tot_m":18,"van_m":14.95},
+        {"cpt_id":"wt-at-surface","laag":11,"tot_m":18,"van_m":14.95}
+      ],
+      "letter": "AH",
+      "m_HS": 1,
+      "naam": "AH — klei, matig vast",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 4,
+        "cu": 50,
+        "gamma": 17,
+        "gamma_sat": 17,
+        "phi": 20
+      },
+      "soilin": {
+        "E_def_MPa": 2.262,
+        "E_def_afleiding": "gewogen_gemiddelde",
+        "beta": 0.534,
+        "gamma_droog": 17,
+        "gamma_sat": 17,
+        "m": 0.1,
+        "m_handmatig": false,
+        "m_regel": "fijne grond (F1–F8), E_def = 2,262 MPa < 4 MPa, overconsolidatie niet aangetoond",
+        "nu": 0.38
+      },
+      "subtype": "klei, matig vast",
+      "type": "Clay",
+      "volgorde": 33
+    },
+    {
+      "id": "U35",
+      "leden": [
+        {"cpt_id":"demo-anonymous","laag":10,"tot_m":16.8,"van_m":15.44}
+      ],
+      "letter": "AI",
+      "m_HS": 1,
+      "naam": "AI — klei (zh), vast",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 15,
+        "cu": 200,
+        "gamma": 19,
+        "gamma_sat": 19,
+        "phi": 22
+      },
+      "soilin": {
+        "E_def_MPa": 7.967,
+        "E_def_afleiding": "gewogen_gemiddelde",
+        "beta": 0.699,
+        "gamma_droog": 19,
+        "gamma_sat": 19,
+        "m": 0.2,
+        "m_handmatig": false,
+        "m_regel": "fijne grond (F1–F8), E_def = 7,967 MPa ≥ 4 MPa",
+        "nu": 0.32
+      },
+      "subtype": "klei (zh), vast",
+      "type": "Sandy clay",
+      "volgorde": 34
+    },
+    {
+      "id": "U36",
+      "leden": [
+        {"cpt_id":"clay-only","laag":5,"tot_m":11.3,"van_m":10.35},
+        {"cpt_id":"corrected-depth","laag":9,"tot_m":18,"van_m":14.95},
+        {"cpt_id":"demo-anonymous","laag":11,"tot_m":19.54,"van_m":16.8},
+        {"cpt_id":"kpa-units","laag":9,"tot_m":18,"van_m":14.95},
+        {"cpt_id":"layered","laag":10,"tot_m":18,"van_m":14.95},
+        {"cpt_id":"qc-only","laag":7,"tot_m":18,"van_m":14.95}
+      ],
+      "letter": "AJ",
+      "m_HS": 1,
+      "naam": "AJ — klei, matig vast",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 5.9,
+        "cu": 75.9,
+        "gamma": 17.3,
+        "gamma_sat": 17.3,
+        "phi": 20.3
+      },
+      "soilin": {
+        "E_def_MPa": 3.283156,
+        "E_def_afleiding": "gewogen_gemiddelde",
+        "beta": 0.562,
+        "gamma_droog": 17.3,
+        "gamma_sat": 17.3,
+        "m": 0.1,
+        "m_handmatig": false,
+        "m_regel": "fijne grond (F1–F8), E_def = 3,283 MPa < 4 MPa, overconsolidatie niet aangetoond",
+        "nu": 0.37
+      },
+      "subtype": "klei, matig vast",
+      "type": "Clay",
+      "volgorde": 35
+    },
+    {
+      "id": "U37",
+      "leden": [
+        {"cpt_id":"demo-anonymous","laag":12,"tot_m":20.12,"van_m":19.54}
+      ],
+      "letter": "AK",
+      "m_HS": 0.5,
+      "naam": "AK — leem, vast",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 8,
+        "cu": 100,
+        "gamma": 20,
+        "gamma_sat": 20,
+        "phi": 22
+      },
+      "soilin": {
+        "E_def_MPa": 9.576,
+        "E_def_afleiding": "gewogen_gemiddelde",
+        "beta": 0.743,
+        "gamma_droog": 20,
+        "gamma_sat": 20,
+        "m": 0.2,
+        "m_handmatig": false,
+        "m_regel": "fijne grond (F1–F8), E_def = 9,576 MPa ≥ 4 MPa",
+        "nu": 0.3
+      },
+      "subtype": "leem, vast",
+      "type": "Silty sand",
+      "volgorde": 36
+    },
+    {
+      "id": "U38",
+      "leden": [
+        {"cpt_id":"demo-anonymous","laag":13,"tot_m":21.72,"van_m":20.12}
+      ],
+      "letter": "AL",
+      "m_HS": 1,
+      "naam": "AL — klei (zh), vast",
+      "parameters": {
+        "afleiding": "gewogen_gemiddelde",
+        "c": 15,
+        "cu": 200,
+        "gamma": 19,
+        "gamma_sat": 19,
+        "phi": 22
+      },
+      "soilin": {
+        "E_def_MPa": 8.543,
+        "E_def_afleiding": "gewogen_gemiddelde",
+        "beta": 0.699,
+        "gamma_droog": 19,
+        "gamma_sat": 19,
+        "m": 0.2,
+        "m_handmatig": false,
+        "m_regel": "fijne grond (F1–F8), E_def = 8,543 MPa ≥ 4 MPa",
+        "nu": 0.32
+      },
+      "subtype": "klei (zh), vast",
+      "type": "Sandy clay",
+      "volgorde": 37
+    }
+  ],
+  "handmatig": false,
+  "ingrepen_sha256": null,
+  "instellingen": {
+    "karakteristiek": "wmean",
+    "minMatch": 0.45
+  },
+  "methoden": {
+    "classificatie": [
+      {"id":"robertson2016","land":"INT"}
+    ],
+    "parameters": [
+      {"bron":"buildwise-ec7-beschoeiingen-2022, Tabel 3","editie":"ANB:2022 via Buildwise 2022","id":"sb260","land":"BE","verificatie":"lopend"}
+    ],
+    "stijfheid": {
+      "E50": [
+        {
+          "id": "B",
+          "land": "onbekend",
+          "naam": "E50 = Eoed",
+          "sonderingen": [
+            "clay-only", "corrected-depth", "demo-anonymous", "kpa-units", "layered", "qc-only", "sand-only",
+            "short", "trailing-qc-only", "wt-at-surface"
+          ]
+        }
+      ],
+      "E_def": {
+        "land": "CZ",
+        "naam": "E_def = β·E_oed,i, β = 1 − 2ν²/(1 − ν) = (1+ν)(1−2ν)/(1−ν) (ČSN 73 1001-conventie)"
+      },
+      "alpha": [
+        {
+          "id": "B",
+          "land": "onbekend",
+          "naam": "α volgens SB260-21-6.4.10 Tabel 21-6-5",
+          "sonderingen": [
+            "clay-only", "corrected-depth", "demo-anonymous", "kpa-units", "layered", "qc-only", "sand-only",
+            "short", "trailing-qc-only", "wt-at-surface"
+          ]
+        }
+      ],
+      "m": {
+        "land": "CZ",
+        "naam": "SOILIN-coëfficiënt m van de structurele sterkte volgens de tabel van ČSN 73 1001: fijne grond 0,1 (E_def < 4 MPa) of 0,2; zand en grind zonder fijne fractie 0,2 onder en 0,3 boven het grondwater; met fijne fractie 0,3; rots en löss enkel door de ingenieur"
+      },
+      "m_HS": {
+        "land": "NL",
+        "naam": "spanningsexponent m van Hardening Soil (PLAXIS-export): 0,5 granulair, 1,0 cohesief (CUR 2003-7), tenzij handmatig"
+      }
+    }
+  },
+  "posities_sha256": "438bddfb0783856447819cccd4d1f33a6f7658243a85da13ae2cfc9b6501eed1",
+  "project": "CPT Project",
+  "snapshot_sha256": "aac7d5dc97ccd674fffca880f869cfbfabf95d1316d72668e23ea76e932c1930",
+  "sonderingen": [
+    {"afstand_m":0,"einddiepte_m":12,"grondwater_bron":"--posities","grondwater_m":1.5,"id":"clay-only","maaiveld_bron":"--posities","maaiveld_mTAW":10,"x":104900,"y":193800},
+    {"afstand_m":15,"einddiepte_m":18,"grondwater_bron":"--posities","grondwater_m":1.5,"id":"corrected-depth","maaiveld_bron":"--posities","maaiveld_mTAW":10.1,"x":104915,"y":193800},
+    {"afstand_m":30,"einddiepte_m":21.72,"grondwater_bron":"--posities","grondwater_m":1.5,"id":"demo-anonymous","maaiveld_bron":"--posities","maaiveld_mTAW":10.2,"x":104930,"y":193800},
+    {"afstand_m":45,"einddiepte_m":18,"grondwater_bron":"--posities","grondwater_m":1.5,"id":"kpa-units","maaiveld_bron":"--posities","maaiveld_mTAW":10.3,"x":104945,"y":193800},
+    {"afstand_m":60,"einddiepte_m":18,"grondwater_bron":"--posities","grondwater_m":1.5,"id":"layered","maaiveld_bron":"--posities","maaiveld_mTAW":10.4,"x":104960,"y":193800},
+    {"afstand_m":75,"einddiepte_m":18,"grondwater_bron":"--posities","grondwater_m":1.5,"id":"qc-only","maaiveld_bron":"--posities","maaiveld_mTAW":10.5,"x":104975,"y":193800},
+    {"afstand_m":90,"einddiepte_m":15,"grondwater_bron":"--posities","grondwater_m":1.5,"id":"sand-only","maaiveld_bron":"--posities","maaiveld_mTAW":10.6,"x":104990,"y":193800},
+    {"afstand_m":105,"einddiepte_m":2,"grondwater_bron":"--posities","grondwater_m":1.5,"id":"short","maaiveld_bron":"--posities","maaiveld_mTAW":10.7,"x":105005,"y":193800},
+    {"afstand_m":120,"einddiepte_m":18,"grondwater_bron":"--posities","grondwater_m":1.5,"id":"trailing-qc-only","maaiveld_bron":"--posities","maaiveld_mTAW":10.8,"x":105020,"y":193800},
+    {"afstand_m":135,"einddiepte_m":18,"grondwater_bron":"--posities","grondwater_m":1.5,"id":"wt-at-surface","maaiveld_bron":"--posities","maaiveld_mTAW":10.9,"x":105035,"y":193800}
+  ],
+  "tool": {
+    "commit": "<checkout>",
+    "naam": "madep-cp",
+    "versie": "0.5.3"
+  },
+  "uitgesloten": [],
+  "waarschuwingen": [
+    {"code":"EENHEID_GEMENGD","tekst":"Eenheid I — klei, weinig vast: combineert cohesieve en granulaire lagen — controleer de toewijzing."},
+    {"code":"EENHEID_GEMENGD","tekst":"Eenheid K — leem, weinig vast: combineert cohesieve en granulaire lagen — controleer de toewijzing."},
+    {"code":"VERVORMINGSZONE_ONBEKEND","tekst":"Diepte van de vervormingszone niet opgegeven (vervormingszone) voor clay-only 12,00 m, corrected-depth 18,00 m, demo-anonymous 21,72 m, kpa-units 18,00 m, layered 18,00 m, qc-only 18,00 m, sand-only 15,00 m, short 2,00 m, trailing-qc-only 18,00 m, wt-at-surface 18,00 m (onderkant van het profiel). SCIA vraagt het geologische profiel tot de diepte waar de funderingsdruk nog werkt, tot waar σz ≤ m·σor (SCIA Engineer 25-help, Soilin: Subsoil in the 3D model, p. 1; Defining a new geologic profile, p. 1); toets de profieldiepte aan de belasting."},
+    {"code":"METHODE_LAND","tekst":"classificatie robertson2016 [INT] (clay-only, corrected-depth, demo-anonymous, kpa-units, layered, qc-only, sand-only, short, trailing-qc-only, wt-at-surface): internationale vakliteratuur, geen Belgische methode."},
+    {"code":"TABEL3_VERIFICATIE","tekst":"parameters sb260 [BE, verificatie lopend] (clay-only, corrected-depth, demo-anonymous, kpa-units, layered, qc-only, sand-only, short, trailing-qc-only, wt-at-surface): buildwise-ec7-beschoeiingen-2022, Tabel 3, ANB:2022 via Buildwise 2022; de cel-per-celverificatie van de catalogus in madep-cp loopt nog."},
+    {"code":"SOILIN_STIJFHEID","tekst":"SOILIN-stijfheid: E_def = β·E_oed,i met β = 1 − 2ν²/(1 − ν) volgt de ČSN 73 1001-conventie [CZ] en E_oed,i = α·qc met α volgens SB260-21-6.4.10; geen van beide is als Belgische methode vastgesteld."},
+    {"code":"SOILIN_M","tekst":"m in de SOILIN-profielen is de coëfficiënt van de structurele sterkte van ČSN 73 1001 [CZ], per eenheid afgeleid uit de grondsoort, E_def en de grondwaterstand; eenheid C, D, I, J, K, M, N, O, Q, S, T, W, AB, AH, AJ: fijne grond met E_def < 4 MPa, overconsolidatie niet aangetoond (m = 0,1). Rots en löss krijgen hun m enkel van de ingenieur (ingreep m_soilin)."},
+    {"code":"EENHEID_NIET_BEREIKT","tekst":"clay-only (einddiepte 12,00 m) bereikt eenheid AK, AL niet: in het SCIA-profiel met 0,01 m; de grond onder de einddiepte is niet gemeten, niet afwezig."},
+    {"code":"EENHEID_NIET_BEREIKT","tekst":"corrected-depth (einddiepte 18,00 m) bereikt eenheid AK, AL niet: in het SCIA-profiel met 0,01 m; de grond onder de einddiepte is niet gemeten, niet afwezig."},
+    {"code":"EENHEID_NIET_BEREIKT","tekst":"kpa-units (einddiepte 18,00 m) bereikt eenheid AK, AL niet: in het SCIA-profiel met 0,01 m; de grond onder de einddiepte is niet gemeten, niet afwezig."},
+    {"code":"EENHEID_NIET_BEREIKT","tekst":"layered (einddiepte 18,00 m) bereikt eenheid AK, AL niet: in het SCIA-profiel met 0,01 m; de grond onder de einddiepte is niet gemeten, niet afwezig."},
+    {"code":"EENHEID_NIET_BEREIKT","tekst":"qc-only (einddiepte 18,00 m) bereikt eenheid AK, AL niet: in het SCIA-profiel met 0,01 m; de grond onder de einddiepte is niet gemeten, niet afwezig."},
+    {"code":"EENHEID_NIET_BEREIKT","tekst":"sand-only (einddiepte 15,00 m) bereikt eenheid AH, AI, AJ, AK, AL niet: in het SCIA-profiel met 0,01 m; de grond onder de einddiepte is niet gemeten, niet afwezig."},
+    {"code":"EENHEID_NIET_BEREIKT","tekst":"short (einddiepte 2,00 m) bereikt eenheid H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z, AA, AB, AC, AD, AE, AF, AG, AH, AI, AJ, AK, AL niet: in het SCIA-profiel met 0,01 m; de grond onder de einddiepte is niet gemeten, niet afwezig."},
+    {"code":"EENHEID_NIET_BEREIKT","tekst":"trailing-qc-only (einddiepte 18,00 m) bereikt eenheid AI, AJ, AK, AL niet: in het SCIA-profiel met 0,01 m; de grond onder de einddiepte is niet gemeten, niet afwezig."},
+    {"code":"EENHEID_NIET_BEREIKT","tekst":"wt-at-surface (einddiepte 18,00 m) bereikt eenheid AI, AJ, AK, AL niet: in het SCIA-profiel met 0,01 m; de grond onder de einddiepte is niet gemeten, niet afwezig."}
+  ]
+}
