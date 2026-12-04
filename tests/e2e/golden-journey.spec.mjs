@@ -369,6 +369,8 @@ test('seep-slope-journey', async ({ page, context }) => {
     await clickWorld(page, sides[side].x, sides[side].y);
     await j.waitState((s) => s.active.stage6.bishop.seepage.selectedEdgeKey !== '');
     await page.evaluate((h) => { window.stage6BishopSetSeepageBcType('head'); window.stage6BishopSetSeepageBcHead(h); }, head);
+    // the setters re-render: the next click must not arrive before the canvas handlers are re-bound
+    await j.nextFrame();
   }
   // 1.0 m² mesh; runtime limit 60 s (the field is entered in seconds) so the free-surface
   // iteration ends on its flow-error criterion, never on the clock
