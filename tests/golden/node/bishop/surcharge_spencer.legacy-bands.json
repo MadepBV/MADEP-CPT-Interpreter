@@ -277,8 +277,7 @@
     }
   ],
   "rejectionCounts": {
-    "arc above terrain": 225,
-    "cannot identify base material": 12
+    "arc above terrain": 225
   },
   "resultCount": 4,
   "summary": {

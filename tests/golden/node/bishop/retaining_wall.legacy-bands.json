@@ -172,9 +172,8 @@
   ],
   "rejectionCounts": {
     "arc above terrain": 248,
-    "cannot identify base material": 23,
     "extra ground intersections": 1,
-    "stable by wall alone": 227,
+    "stable by wall alone": 250,
     "too shallow": 1
   },
   "resultCount": 0,

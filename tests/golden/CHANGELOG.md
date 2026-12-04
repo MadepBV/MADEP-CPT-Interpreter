@@ -3,6 +3,21 @@
 Every intentional golden update: date, commit, suite — reason — affected cases. CI requires an entry
 here whenever `tests/golden/**` changes in a pull request.
 
+## 2026-12-04 — slice base from the material at the base, crossings protected (IA-04, on 905b7e5)
+
+Intentional behaviour change of the slope-stability slicing (`worklog/07-layered-slice-base.md`): the base material
+is read at the base midpoint itself instead of 0.05 m above it, layer and phreatic crossings of the active arc are
+protected cuts, a base on a boundary takes the weaker side. Node tier, 17 cases of `bishop` rewritten with
+`golden:update -- --filter bishop`: every layered fixture (`benchmark_spencer`, `layered_phreatic`, `retaining_wall`,
+`steep_exit`, `surcharge_spencer`, each `.search` and `.legacy-bands`) and seven `cpt.*.search`. Critical F:
+`cpt.qc-only` 2.7281 → 2.6895 (two slices whose base lies in the weak layer below a boundary took the stronger layer
+above), `layered_phreatic` 1.5600 → 1.5541, `cpt.layered` / `cpt.wt-at-surface` 2.2075 → 2.2044, `steep_exit`
+1.4177 → 1.4209, `benchmark_spencer` 1.5361 → 1.5377, `cpt.demo-anonymous` 2.1383 → 2.1387, the others equal to
+four decimals (`retaining_wall`: every circle stable by the wall alone). The rejection reason "cannot identify base
+material" is gone in every case (the probe 0.05 m above a shallow end slice lay above the ground): those circles are
+now evaluated. Unrelated and not updated: the five `stratigraphy/*.db4` cases differ in their deflated container bytes
+under Node 26.13 (`.nvmrc` 22.12); their payloads are equal and no file of this change is involved.
+
 ## 2026-10-14 — bearing depth-factor toggle, strict Annex D default (v0.6.0)
 
 `stage6.bearing.depthFactors` added (`'none'` default = EN 1997-1:2004 Annex D, every d = 1; `'hansen'` = the

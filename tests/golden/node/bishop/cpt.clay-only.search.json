@@ -2740,8 +2740,7 @@
   "criticalThroughWall": null,
   "methodMode": "bishop_spencer",
   "rejectionCounts": {
-    "arc above terrain": 96,
-    "cannot identify base material": 6
+    "arc above terrain": 96
   },
   "spencerConverged": 2,
   "spencerRechecked": 2,
