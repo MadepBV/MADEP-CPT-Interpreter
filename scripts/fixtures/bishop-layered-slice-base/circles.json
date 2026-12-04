@@ -1,0 +1,562 @@
+{
+ "description": "IA-04 golden: 20 layered circles (Bishop on t3_two_layer #0-#11; Bishop and Spencer on layered_water_load_spencer #3, #5, #6, #8). reference = independent values of reviewer/ia04.py (Bishop: exact base, 2000 slices; Spencer: own Spencer, 2000 chord slices); madepCpV060 = madep-cp v0.6.0 (905b7e5) values, record only.",
+ "tolerance": 0.0005,
+ "cases": [
+  {
+   "name": "t3_two_layer",
+   "layers": [
+    {
+     "top": 0,
+     "bot": 4,
+     "c": 5,
+     "phi": 28,
+     "g": 17,
+     "gs": 19,
+     "type": "sand"
+    },
+    {
+     "top": 4,
+     "bot": 40,
+     "c": 20,
+     "phi": 32,
+     "g": 19,
+     "gs": 21,
+     "type": "sand"
+    }
+   ],
+   "bishopState": {
+    "terrain": [
+     {
+      "x": 0,
+      "y": 8
+     },
+     {
+      "x": 15,
+      "y": 8
+     },
+     {
+      "x": 27,
+      "y": 0
+     },
+     {
+      "x": 45,
+      "y": 0
+     }
+    ],
+    "phreatic": [],
+    "activeCptX": 5,
+    "analysisDepth": 40,
+    "strengthSet": "characteristic"
+   },
+   "searchConfig": {
+    "nEntry": 10,
+    "nExit": 10,
+    "nCenter": 15,
+    "centerOffsetMin": 0.5,
+    "centerOffsetMax": 3,
+    "minChordLength": 2,
+    "minSlipThickness": 0.75,
+    "maxExitAngleDeg": 45,
+    "validationSamples": 30,
+    "geomTol": 0.001,
+    "minSliceWidth": 0.15,
+    "targetSlices": 30,
+    "keepBest": 10
+   },
+   "solverConfig": {
+    "useOrdinarySeed": true,
+    "initialFS": 1,
+    "tolerance": 0.0001,
+    "maxIterations": 50,
+    "minMAlpha": 1e-06
+   },
+   "spencerConfig": {
+    "recheckCount": 10,
+    "lambdaLow": -0.6,
+    "lambdaHigh": 0.6,
+    "lambdaTolerance": 0.001,
+    "momentTolerance": 0.001,
+    "forceTolerance": 0.001,
+    "FBracketLow": 0.1,
+    "FBracketHigh": 10,
+    "maxOuterIter": 20,
+    "maxInnerIter": 30,
+    "useNewton": false,
+    "initialF": null,
+    "initialLambda": 0,
+    "fallbackBishop": true
+   },
+   "circles": [
+    {
+     "id": "t3_two_layer #0",
+     "center": {
+      "x": 25.833333333333332,
+      "y": 20.833333333333336
+     },
+     "radius": 17.914922395713706,
+     "entry": {
+      "x": 13.333333333333332,
+      "y": 8
+     },
+     "exit": {
+      "x": 22,
+      "y": 3.333333333333333
+     },
+     "reference": {
+      "bishop": 2.26401
+     },
+     "madepCpV060": {
+      "bishop": 2.1948837284374383
+     }
+    },
+    {
+     "id": "t3_two_layer #1",
+     "center": {
+      "x": 26.246031746031747,
+      "y": 17.238095238095237
+     },
+     "radius": 17.259788230031326,
+     "entry": {
+      "x": 11.666666666666666,
+      "y": 8
+     },
+     "exit": {
+      "x": 27.11111111111111,
+      "y": 0
+     },
+     "reference": {
+      "bishop": 2.21191
+     },
+     "madepCpV060": {
+      "bishop": 2.204765037240375
+     }
+    },
+    {
+     "id": "t3_two_layer #2",
+     "center": {
+      "x": 24.999999999999996,
+      "y": 19.285714285714285
+     },
+     "radius": 16.232019530849712,
+     "entry": {
+      "x": 13.333333333333332,
+      "y": 8
+     },
+     "exit": {
+      "x": 22,
+      "y": 3.333333333333333
+     },
+     "reference": {
+      "bishop": 2.24934
+     },
+     "madepCpV060": {
+      "bishop": 2.213276855480925
+     }
+    },
+    {
+     "id": "t3_two_layer #3",
+     "center": {
+      "x": 25.650793650793652,
+      "y": 13.34920634920635
+     },
+     "radius": 13.428843481052239,
+     "entry": {
+      "x": 13.333333333333332,
+      "y": 8
+     },
+     "exit": {
+      "x": 27.11111111111111,
+      "y": 0
+     },
+     "reference": {
+      "bishop": 2.22128
+     },
+     "madepCpV060": {
+      "bishop": 2.2149749912605547
+     }
+    },
+    {
+     "id": "t3_two_layer #4",
+     "center": {
+      "x": 24.166666666666664,
+      "y": 17.73809523809524
+     },
+     "radius": 14.566798206102956,
+     "entry": {
+      "x": 13.333333333333332,
+      "y": 8
+     },
+     "exit": {
+      "x": 22,
+      "y": 3.333333333333333
+     },
+     "reference": {
+      "bishop": 2.24201
+     },
+     "madepCpV060": {
+      "bishop": 2.2245733791216735
+     }
+    },
+    {
+     "id": "t3_two_layer #5",
+     "center": {
+      "x": 23.333333333333332,
+      "y": 16.19047619047619
+     },
+     "radius": 12.92609377293687,
+     "entry": {
+      "x": 13.333333333333332,
+      "y": 8
+     },
+     "exit": {
+      "x": 22,
+      "y": 3.333333333333333
+     },
+     "reference": {
+      "bishop": 2.24681
+     },
+     "madepCpV060": {
+      "bishop": 2.2303906717318527
+     }
+    },
+    {
+     "id": "t3_two_layer #6",
+     "center": {
+      "x": 22.499999999999996,
+      "y": 14.642857142857142
+     },
+     "radius": 11.320571045587139,
+     "entry": {
+      "x": 13.333333333333332,
+      "y": 8
+     },
+     "exit": {
+      "x": 22,
+      "y": 3.333333333333333
+     },
+     "reference": {
+      "bishop": 2.27134
+     },
+     "madepCpV060": {
+      "bishop": 2.234623160886737
+     }
+    },
+    {
+     "id": "t3_two_layer #7",
+     "center": {
+      "x": 26.666666666666664,
+      "y": 27.44047619047619
+     },
+     "radius": 24.55467602132986,
+     "entry": {
+      "x": 11.666666666666666,
+      "y": 8
+     },
+     "exit": {
+      "x": 22,
+      "y": 3.333333333333333
+     },
+     "reference": {
+      "bishop": 2.28893
+     },
+     "madepCpV060": {
+      "bishop": 2.2437281594017033
+     }
+    },
+    {
+     "id": "t3_two_layer #8",
+     "center": {
+      "x": 26.666666666666664,
+      "y": 22.38095238095238
+     },
+     "radius": 19.610955335245592,
+     "entry": {
+      "x": 13.333333333333332,
+      "y": 8
+     },
+     "exit": {
+      "x": 22,
+      "y": 3.333333333333333
+     },
+     "reference": {
+      "bishop": 2.28297
+     },
+     "madepCpV060": {
+      "bishop": 2.2444761579225525
+     }
+    },
+    {
+     "id": "t3_two_layer #9",
+     "center": {
+      "x": 29.166666666666664,
+      "y": 32.976190476190474
+     },
+     "radius": 30.496886573926652,
+     "entry": {
+      "x": 11.666666666666666,
+      "y": 8
+     },
+     "exit": {
+      "x": 22,
+      "y": 3.333333333333333
+     },
+     "reference": {
+      "bishop": 2.30441
+     },
+     "madepCpV060": {
+      "bishop": 2.247769363820814
+     }
+    },
+    {
+     "id": "t3_two_layer #10",
+     "center": {
+      "x": 25,
+      "y": 23.75
+     },
+     "radius": 20.6358977943238,
+     "entry": {
+      "x": 11.666666666666666,
+      "y": 8
+     },
+     "exit": {
+      "x": 22,
+      "y": 3.333333333333333
+     },
+     "reference": {
+      "bishop": 2.29192
+     },
+     "madepCpV060": {
+      "bishop": 2.2506543765222324
+     }
+    },
+    {
+     "id": "t3_two_layer #11",
+     "center": {
+      "x": 28.333333333333332,
+      "y": 25.47619047619048
+     },
+     "radius": 23.030788817582668,
+     "entry": {
+      "x": 13.333333333333332,
+      "y": 8
+     },
+     "exit": {
+      "x": 22,
+      "y": 3.333333333333333
+     },
+     "reference": {
+      "bishop": 2.3268
+     },
+     "madepCpV060": {
+      "bishop": 2.2561484188636998
+     }
+    }
+   ]
+  },
+  {
+   "name": "layered_water_load_spencer",
+   "layers": [
+    {
+     "top": 0,
+     "bot": 4,
+     "c": 5,
+     "phi": 28,
+     "g": 17,
+     "gs": 19,
+     "type": "sand"
+    },
+    {
+     "top": 4,
+     "bot": 40,
+     "c": 20,
+     "phi": 32,
+     "g": 19,
+     "gs": 21,
+     "type": "sand"
+    }
+   ],
+   "bishopState": {
+    "terrain": [
+     {
+      "x": 0,
+      "y": 8
+     },
+     {
+      "x": 15,
+      "y": 8
+     },
+     {
+      "x": 27,
+      "y": 0
+     },
+     {
+      "x": 45,
+      "y": 0
+     }
+    ],
+    "phreatic": [
+     {
+      "x": 0,
+      "y": 5
+     },
+     {
+      "x": 15,
+      "y": 5
+     },
+     {
+      "x": 27,
+      "y": 0
+     },
+     {
+      "x": 45,
+      "y": 0
+     }
+    ],
+    "activeCptX": 5,
+    "analysisDepth": 40,
+    "strengthSet": "characteristic",
+    "surfaceLoad": {
+     "xStart": 5,
+     "xEnd": 13,
+     "q": 15
+    }
+   },
+   "searchConfig": {
+    "nEntry": 10,
+    "nExit": 10,
+    "nCenter": 15,
+    "centerOffsetMin": 0.5,
+    "centerOffsetMax": 3,
+    "minChordLength": 2,
+    "minSlipThickness": 0.75,
+    "maxExitAngleDeg": 45,
+    "validationSamples": 30,
+    "geomTol": 0.001,
+    "minSliceWidth": 0.15,
+    "targetSlices": 30,
+    "keepBest": 10
+   },
+   "solverConfig": {
+    "useOrdinarySeed": true,
+    "initialFS": 1,
+    "tolerance": 0.0001,
+    "maxIterations": 50,
+    "minMAlpha": 1e-06
+   },
+   "spencerConfig": {
+    "recheckCount": 10,
+    "lambdaLow": -0.6,
+    "lambdaHigh": 0.6,
+    "lambdaTolerance": 0.001,
+    "momentTolerance": 0.001,
+    "forceTolerance": 0.001,
+    "FBracketLow": 0.1,
+    "FBracketHigh": 10,
+    "maxOuterIter": 20,
+    "maxInnerIter": 30,
+    "useNewton": false,
+    "initialF": null,
+    "initialLambda": 0,
+    "fallbackBishop": true
+   },
+   "circles": [
+    {
+     "id": "layered_water_load_spencer #3",
+     "center": {
+      "x": 26.246031746031747,
+      "y": 17.238095238095237
+     },
+     "radius": 17.259788230031326,
+     "entry": {
+      "x": 11.666666666666666,
+      "y": 8
+     },
+     "exit": {
+      "x": 27.11111111111111,
+      "y": 0
+     },
+     "reference": {
+      "bishop": 1.81064,
+      "spencer": 1.81144
+     },
+     "madepCpV060": {
+      "bishop": 1.8044481876350795,
+      "spencer": 1.805034668666373
+     }
+    },
+    {
+     "id": "layered_water_load_spencer #5",
+     "center": {
+      "x": 23.38888888888889,
+      "y": 11.722222222222221
+     },
+     "radius": 12.29900126428018,
+     "entry": {
+      "x": 11.666666666666666,
+      "y": 8
+     },
+     "exit": {
+      "x": 27.11111111111111,
+      "y": 0
+     },
+     "reference": {
+      "bishop": 1.82604,
+      "spencer": 1.82381
+     },
+     "madepCpV060": {
+      "bishop": 1.831416086049041,
+      "spencer": 1.8291243241392
+     }
+    },
+    {
+     "id": "layered_water_load_spencer #6",
+     "center": {
+      "x": 24.666666666666664,
+      "y": 13
+     },
+     "radius": 13.928388277184117,
+     "entry": {
+      "x": 11.666666666666666,
+      "y": 8
+     },
+     "exit": {
+      "x": 29.666666666666664,
+      "y": 0
+     },
+     "reference": {
+      "bishop": 1.85792,
+      "spencer": 1.85866
+     },
+     "madepCpV060": {
+      "bishop": 1.8564200857419713,
+      "spencer": 1.8568466530586767
+     }
+    },
+    {
+     "id": "layered_water_load_spencer #8",
+     "center": {
+      "x": 26.007936507936506,
+      "y": 23.4484126984127
+     },
+     "radius": 23.47434881482703,
+     "entry": {
+      "x": 8.333333333333334,
+      "y": 8
+     },
+     "exit": {
+      "x": 27.11111111111111,
+      "y": 0
+     },
+     "reference": {
+      "bishop": 1.86398,
+      "spencer": 1.86776
+     },
+     "madepCpV060": {
+      "bishop": 1.8571664978043325,
+      "spencer": 1.8606766578065346
+     }
+    }
+   ]
+  }
+ ]
+}

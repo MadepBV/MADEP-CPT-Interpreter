@@ -1,0 +1,24 @@
+t3_two_layer mats [(5, 28, 17, 19), (20, 32, 19, 21)] bands [(8, 4, 0), (4, -32, 1)] water None loads [] gw None
+  # 0 madep-cp bishop 2.19488 (bishop_simplified 2.19488) | own exact-base n=30 2.26401 n=2000 2.26401 | own 0.05-probe n=2000 2.24259 | own spencer 2.27141
+  # 1 madep-cp bishop 2.20477 (bishop_simplified 2.20477) | own exact-base n=30 2.21198 n=2000 2.21191 | own 0.05-probe n=2000 2.20930 | own spencer 2.21056
+  # 2 madep-cp bishop 2.21328 (bishop_simplified 2.21328) | own exact-base n=30 2.24935 n=2000 2.24934 | own 0.05-probe n=2000 2.22694 | own spencer 2.25665
+  # 3 madep-cp bishop 2.21497 (bishop_simplified 2.21497) | own exact-base n=30 2.22139 n=2000 2.22128 | own 0.05-probe n=2000 2.21887 | own spencer 2.21389
+  # 4 madep-cp bishop 2.22457 (bishop_simplified 2.22457) | own exact-base n=30 2.24202 n=2000 2.24201 | own 0.05-probe n=2000 2.21907 | own spencer 2.24918
+  # 5 madep-cp bishop 2.23039 (bishop_simplified 2.23039) | own exact-base n=30 2.24683 n=2000 2.24681 | own 0.05-probe n=2000 2.22460 | own spencer 2.25378
+  # 6 madep-cp bishop 2.23462 (bishop_simplified 2.23462) | own exact-base n=30 2.27138 n=2000 2.27134 | own 0.05-probe n=2000 2.24991 | own spencer 2.27789
+  # 7 madep-cp bishop 2.24373 (bishop_simplified 2.24373) | own exact-base n=30 2.28894 n=2000 2.28893 | own 0.05-probe n=2000 2.27053 | own spencer 2.29616
+  # 8 madep-cp bishop 2.24448 (bishop_simplified 2.24448) | own exact-base n=30 2.28297 n=2000 2.28297 | own 0.05-probe n=2000 2.26119 | own spencer 2.29046
+  # 9 madep-cp bishop 2.24777 (bishop_simplified 2.24777) | own exact-base n=30 2.30441 n=2000 2.30441 | own 0.05-probe n=2000 2.28756 | own spencer 2.31144
+  #10 madep-cp bishop 2.25065 (bishop_simplified 2.25065) | own exact-base n=30 2.29193 n=2000 2.29192 | own 0.05-probe n=2000 2.27173 | own spencer 2.29940
+  #11 madep-cp bishop 2.25615 (bishop_simplified 2.25615) | own exact-base n=30 2.32681 n=2000 2.32680 | own 0.05-probe n=2000 2.30654 | own spencer 2.33449
+layered_water_load_spencer mats [(5, 28, 17, 19), (20, 32, 19, 21)] bands [(8, 4, 0), (4, -32, 1)] water ('line', [(0, 5), (15, 5), (27, 0), (45, 0)], 9.81) loads [(5, 13, 15)] gw None
+  # 0 madep-cp bishop 1.79161 (spencer 1.79115) | own exact-base n=30 1.79127 n=2000 1.79124 | own 0.05-probe n=2000 1.78961 | own spencer 1.79057
+  # 1 madep-cp bishop 1.80100 (spencer 1.80316) | own exact-base n=30 1.80078 n=2000 1.80075 | own 0.05-probe n=2000 1.79900 | own spencer 1.80327
+  # 2 madep-cp bishop 1.80241 (spencer 1.80393) | own exact-base n=30 1.80217 n=2000 1.80213 | own 0.05-probe n=2000 1.80057 | own spencer 1.80391
+  # 3 madep-cp bishop 1.80445 (spencer 1.80503) | own exact-base n=30 1.81066 n=2000 1.81064 | own 0.05-probe n=2000 1.80850 | own spencer 1.81144
+  # 4 madep-cp bishop 1.82346 (spencer 1.82647) | own exact-base n=30 1.82315 n=2000 1.82313 | own 0.05-probe n=2000 1.82146 | own spencer 1.82634
+  # 5 madep-cp bishop 1.83142 (spencer 1.82912) | own exact-base n=30 1.82609 n=2000 1.82604 | own 0.05-probe n=2000 1.82461 | own spencer 1.82381
+  # 6 madep-cp bishop 1.85642 (spencer 1.85685) | own exact-base n=30 1.85796 n=2000 1.85792 | own 0.05-probe n=2000 1.85674 | own spencer 1.85866
+  # 7 madep-cp bishop 1.85424 (spencer 1.85768) | own exact-base n=30 1.85397 n=2000 1.85393 | own 0.05-probe n=2000 1.85229 | own spencer 1.85719
+  # 8 madep-cp bishop 1.85717 (spencer 1.86068) | own exact-base n=30 1.86400 n=2000 1.86398 | own 0.05-probe n=2000 1.86238 | own spencer 1.86776
+  # 9 madep-cp bishop 1.85800 (spencer 1.86104) | own exact-base n=30 1.85772 n=2000 1.85766 | own 0.05-probe n=2000 1.85638 | own spencer 1.86082
