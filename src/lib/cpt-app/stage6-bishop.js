@@ -249,15 +249,14 @@ function buildLegacyHorizontalBandPolygons(terrain, topY, botY, topFollowsTerrai
   return polygons;
 }
 
-function baseMaterialAtLegacy(model, x, yBase) {
-  const probeY = yBase + 0.05;
+function materialAtLegacy(model, x, y) {
   const terrainVal = terrainY(model.terrain, x);
-  if (probeY > terrainVal) return null;
+  if (y > terrainVal + GEOM_EPS) return null;
   for (let i = 0; i < model.legacyBands.length; i += 1) {
     const band = model.legacyBands[i];
     const upper = bandUpperYAt(x, model.terrain, band.topY, band.topFollowsTerrain);
     const lower = bandLowerYAt(x, model.terrain, band.botY);
-    if (probeY <= upper + GEOM_EPS && probeY >= lower - GEOM_EPS && upper > lower + GEOM_EPS) {
+    if (y <= upper + GEOM_EPS && y >= lower - GEOM_EPS && upper > lower + GEOM_EPS) {
       return band.material;
     }
   }
@@ -283,14 +282,48 @@ function deriveBandContributionAtXLegacy(model, band, x, yBase) {
   };
 }
 
-function baseMaterialAt(model, x, yBase, soilSource = 'regions') {
+function materialAtPoint(model, x, y, soilSource = 'regions') {
   if (soilSource === 'legacy-bands' && Array.isArray(model?.legacyBands)) {
-    return baseMaterialAtLegacy(model, x, yBase);
+    return materialAtLegacy(model, x, y);
   }
-  const probeY = yBase + 0.05;
-  const terrainVal = terrainY(model.terrain, x);
-  if (probeY > terrainVal) return null;
-  return regionMaterialAt(model.regions, x, probeY) || null;
+  if (y > terrainY(model.terrain, x) + GEOM_EPS) return null;
+  return regionMaterialAt(model.regions, x, y) || null;
+}
+
+// Half-height of the probe pair that tells whether a slice base lies on a material boundary [m].
+const BOUNDARY_PROBE_M = 1e-4;
+
+// The strength of a slice base comes from the material at the base itself: "c' and phi' = shear strength
+// parameters for the center of the base of the slice" [usace-em-1110-2-1902, p. 70] [US]. Layer crossings are
+// protected slice cuts (computeSliceBreaks), so a base never straddles a boundary and the material at its midpoint
+// is the material of the whole base [seequent-stability-2022, p. 109-110] [CA]; [deltares-d-stability-2024,
+// p. 101] [NL]. Returns the candidate materials at the base midpoint: one inside a material, the two sides when
+// the base runs along a boundary (resolved by weakerBaseMaterial), none outside the soil.
+function baseMaterialCandidates(model, x, yBase, soilSource = 'regions') {
+  const atBase = materialAtPoint(model, x, yBase, soilSource);
+  if (!atBase) return [];
+  const candidates = [atBase];
+  [yBase + BOUNDARY_PROBE_M, yBase - BOUNDARY_PROBE_M].forEach((y) => {
+    const side = materialAtPoint(model, x, y, soilSource);
+    if (side && !candidates.some((m) => m.id === side.id)) candidates.push(side);
+  });
+  return candidates;
+}
+
+// A base on a boundary takes the side with the lower c' + sigma'v tan(phi'), sigma'v the slice's vertical
+// effective stress at the base [deltares-d-stability-2024, p. 102-103] [NL]. D-Stability states it for slices with
+// an almost horizontal base, where sigma'n ~ sigma'v; with protected crossings a base midpoint lies on a boundary
+// only where the base runs along it, which for the horizontal bands of the CPT model is the bottom of the circle.
+// Adopted because the US and CA rules leave the material undefined there, and the weaker side is the safe choice.
+function weakerBaseMaterial(candidates, sigmaVEff) {
+  const s = Math.max(Number(sigmaVEff) || 0, 0);
+  const strength = (m) => (Number(m.cEff) || 0) + s * Math.tan(((Number(m.phiEffDeg) || 0) * Math.PI) / 180);
+  return candidates.reduce((best, m) => (strength(m) < strength(best) ? m : best));
+}
+
+export function debugBaseMaterialForTest(model, x, yBase, sigmaVEff, soilSource = 'regions') {
+  const candidates = baseMaterialCandidates(model, x, yBase, soilSource);
+  return candidates.length ? weakerBaseMaterial(candidates, sigmaVEff) : null;
 }
 
 function aggregateLayerAreas(model, contributions) {
@@ -939,29 +972,43 @@ function computeSliceBreaks(circle, entry, exit, model, searchConfig) {
     if (pt.x > xStart + GEOM_EPS && pt.x < xEnd - GEOM_EPS) cuts.push(pt.x);
   });
 
+  // Where the slip surface crosses a material boundary or the phreatic line the slice edge is a protected cut,
+  // never merged away, so each base lies in one material and on one side of the water line
+  // [seequent-stability-2022, p. 110] [CA]; [deltares-d-stability-2024, p. 101] [NL].
+  const onActiveArc = (x, y) => {
+    const activeY = circleYActive(circle, x);
+    return Number.isFinite(activeY) && Math.abs(activeY - y) <= Math.max(1e-4, circle.radius * 1e-7);
+  };
+  const pushCrossing = (pt) => {
+    if (!(pt.x > xStart + GEOM_EPS && pt.x < xEnd - GEOM_EPS)) return;
+    cuts.push(pt.x);
+    if (onActiveArc(pt.x, pt.y)) protectedCuts.push(pt.x);
+  };
+  const customRegions = model.regionMode === 'custom';
   model.boundaryYs.forEach((levelY) => {
     const delta = circle.radius * circle.radius - sqr(circle.center.y - levelY);
     if (delta < GEOM_EPS) return;
     const root = Math.sqrt(delta);
     [circle.center.x - root, circle.center.x + root].forEach((x) => {
-      if (x > xStart + GEOM_EPS && x < xEnd - GEOM_EPS) cuts.push(x);
+      // With custom regions the CPT levels are no material boundaries: plain cuts.
+      if (customRegions) {
+        if (x > xStart + GEOM_EPS && x < xEnd - GEOM_EPS) cuts.push(x);
+      } else {
+        pushCrossing({ x, y: levelY });
+      }
     });
   });
 
   if (model.phreatic?.vertices?.length) {
-    circlePolylineIntersections(circle, model.phreatic).forEach((pt) => {
-      if (pt.x > xStart + GEOM_EPS && pt.x < xEnd - GEOM_EPS) cuts.push(pt.x);
-    });
+    circlePolylineIntersections(circle, model.phreatic).forEach(pushCrossing);
   }
 
-  if (model.regionMode === 'custom') {
+  if (customRegions) {
     (model.regionBoundaryPolylines || []).forEach((polyline) => {
       (polyline.vertices || []).forEach((pt) => {
         if (pt.x > xStart + GEOM_EPS && pt.x < xEnd - GEOM_EPS) cuts.push(pt.x);
       });
-      circlePolylineIntersections(circle, polyline).forEach((pt) => {
-        if (pt.x > xStart + GEOM_EPS && pt.x < xEnd - GEOM_EPS) cuts.push(pt.x);
-      });
+      circlePolylineIntersections(circle, polyline).forEach(pushCrossing);
     });
   }
 
@@ -976,8 +1023,7 @@ function computeSliceBreaks(circle, entry, exit, model, searchConfig) {
     circleWallSegmentIntersections(circle, wall, GEOM_EPS).forEach((hit) => {
       const x = hit?.point?.x;
       if (!(x > xStart + GEOM_EPS && x < xEnd - GEOM_EPS)) return;
-      const activeY = circleYActive(circle, x);
-      if (!Number.isFinite(activeY) || Math.abs(activeY - hit.point.y) > Math.max(1e-4, circle.radius * 1e-7)) return;
+      if (!onActiveArc(x, hit.point.y)) return;
       cuts.push(x);
       protectedCuts.push(x);
     });
@@ -989,13 +1035,13 @@ function computeSliceBreaks(circle, entry, exit, model, searchConfig) {
 function buildSlicesForCircle(circle, entry, exit, model, searchConfig, soilSource = 'regions') {
   const xBreaks = computeSliceBreaks(circle, entry, exit, model, searchConfig);
   const slices = [];
-  const minSliceWidth = Math.max(searchConfig.minSliceWidth || Math.abs(exit.x - entry.x) / 300, 0.05);
 
+  // Every interval is a slice: one narrower than minSliceWidth lies between two protected cuts and carries its
+  // part of the sliding mass.
   for (let i = 0; i < xBreaks.length - 1; i += 1) {
     const xL = xBreaks[i];
     const xR = xBreaks[i + 1];
     const dx = xR - xL;
-    if (dx < minSliceWidth - GEOM_EPS) continue;
 
     const xMid = 0.5 * (xL + xR);
     const yTopL = terrainY(model.terrain, xL);
@@ -1011,8 +1057,8 @@ function buildSlicesForCircle(circle, entry, exit, model, searchConfig, soilSour
     if (alpha >= (89 * Math.PI) / 180) return { slices: null, reason: 'base angle too steep' };
     const baseLength = dx / Math.max(Math.cos(alpha), 1e-6);
 
-    const baseMaterial = baseMaterialAt(model, xMid, yBaseMid, soilSource);
-    if (!baseMaterial) return { slices: null, reason: 'cannot identify base material' };
+    const baseCandidates = baseMaterialCandidates(model, xMid, yBaseMid, soilSource);
+    if (!baseCandidates.length) return { slices: null, reason: 'cannot identify base material' };
 
     const rawContributions = sliceContributionsForSpan(
       model,
@@ -1036,6 +1082,8 @@ function buildSlicesForCircle(circle, entry, exit, model, searchConfig, soilSour
     const totalVertical = totalWeight + surcharge.force;
 
     const uBase = averagePorePressureOnBase(model, circle, xL, xR);
+    const baseMaterial =
+      baseCandidates.length > 1 ? weakerBaseMaterial(baseCandidates, totalVertical / dx - uBase) : baseCandidates[0];
 
     slices.push({
       index: slices.length,
@@ -2568,6 +2616,27 @@ function summarizeCritical(result, model) {
   };
 }
 
+/** One given circle through the search's own steps (slices, walls, Bishop, Spencer recheck), for verification. */
+export function debugAnalyzeCircleForTest(input) {
+  const { model, entry, exit, center } = input;
+  const search = input.searchConfig || {};
+  const solver = input.solverConfig || {};
+  const soilSource = input?.soilSource === 'legacy-bands' ? 'legacy-bands' : 'regions';
+  const circle = circleForEntryExit(entry, exit, center);
+  const built = buildSlicesForCircle(circle, entry, exit, model, search, soilSource);
+  if (!built.slices) return { slices: null, reason: built.reason };
+  const wallInteraction = computeWallIntersections(circle, model, entry, exit, soilSource);
+  const slices = applyWallInteractionsToSlices(built.slices, wallInteraction.intersections);
+  const bishop = solveBishopSimplified(slices, solver, wallInteraction.intersections);
+  const spencer = solveSpencerForSlices(
+    cloneSlicesForSolver(slices),
+    bishop,
+    normalizeSpencerConfig(input.spencerConfig, search),
+    solver
+  );
+  return { slices, bishop, spencer };
+}
+
 export function analyzeBishopSearch(input, emitProgress) {
   const started = Date.now();
   const model = input.model;
@@ -2967,10 +3036,11 @@ export function buildBishopModelFromStageLayers(layers, bishopState, options = {
     .filter(Boolean);
   const surfaceLoad = surfaceLoads.find((load) => load.active !== false && load.q > 0) || surfaceLoads[0] || null;
 
+  // The levels of the bands and auto regions above (cptTopY datum): the slice cuts at their crossings are protected.
   const boundaryYs = uniqueSorted(
     layers
       .slice(0, -1)
-      .map((layer) => yGround - (Number(layer.bot) || 0))
+      .map((layer) => cptTopY - (Number(layer.bot) || 0))
       .filter(Number.isFinite)
   );
 

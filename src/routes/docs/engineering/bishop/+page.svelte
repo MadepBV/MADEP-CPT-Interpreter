@@ -489,7 +489,10 @@
 						additional cut positions at every relevant x-location: terrain vertices, phreatic
 						vertices, slip-circle intersections with horizontal layer boundaries, and phreatic
 						intersections with the active slip branch. The resulting cut set is then cleaned
-						against a minimum slice width.
+						against a minimum slice width. The crossings of the active branch with a layer boundary
+						and with the phreatic line are protected cuts that the cleanup never removes, so every
+						slice base lies in one material and on one side of the water line (SLOPE/W theory
+						manual 2022, §5.3; D-Stability user manual 2024.01, §7.2.1).
 					</p>
 					<div class="equations">
 						<div class="formula">
@@ -528,8 +531,10 @@
 					<h3>5.2 Slice geometry and base material</h3>
 					<p>
 						For each slice, the top is the terrain, the base is the active circular branch, and the
-						base material is found by probing slightly into the sliding mass just above the base at
-						the slice midpoint.
+						base strength c′, φ′ is that of the material at the base midpoint (USACE EM 1110-2-1902,
+						2003, Appendix C). Where the base runs along a layer boundary, the side with the lower
+						c′ + σ′<sub>v</sub> tan φ′ at the slice's vertical effective stress is used (D-Stability
+						user manual 2024.01, §7.2.2).
 					</p>
 					<div class="equations">
 						<div class="formula">
