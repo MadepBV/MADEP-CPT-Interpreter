@@ -15,7 +15,16 @@ above), `layered_phreatic` 1.5600 → 1.5541, `cpt.layered` / `cpt.wt-at-surface
 1.4177 → 1.4209, `benchmark_spencer` 1.5361 → 1.5377, `cpt.demo-anonymous` 2.1383 → 2.1387, the others equal to
 four decimals (`retaining_wall`: every circle stable by the wall alone). The rejection reason "cannot identify base
 material" is gone in every case (the probe 0.05 m above a shallow end slice lay above the ground): those circles are
-now evaluated. Unrelated and not updated: the five `stratigraphy/*.db4` cases differ in their deflated container bytes
+now evaluated. Browser tier, the bishop-driven files only (taken from a check run's `.actual`): `demo-journey` and
+`gef-import-journey` `07-bishop-stability.{state.json,dom.txt}`, `11-saveproject.json`,
+`12-report.{payload.json,dom.txt}`, `13-final.state.json` (critical F 1.896 → 1.920 and 1.811 → 1.812;
+in the demo the old critical circle ends in two toe slices whose base lies 0–2 cm below a boundary in the
+stronger layer, which v0.6.0 gave the layer above); `seep-slope-journey` `08-stability.{state.json,dom.txt}`
+(1.674 → 1.666) and the results digest of `09-seepage-bcs` / `10-seepage`. No PNG updated (the canvas is masked).
+The seep-slope journey waits a frame after the BC setters (a lost click left one BC; see that commit). Still
+failing and not part of this change: `03-layers.dom.txt` / `04-layers-edited.dom.txt` of `demo-journey` and
+`gef-import-journey` carry the Tabel 3 label that 905b7e5 changed without a golden update.
+Unrelated and not updated: the five `stratigraphy/*.db4` cases differ in their deflated container bytes
 under Node 26.13 (`.nvmrc` 22.12); their payloads are equal and no file of this change is involved.
 
 ## 2026-10-14 — bearing depth-factor toggle, strict Annex D default (v0.6.0)

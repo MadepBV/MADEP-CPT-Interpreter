@@ -695,14 +695,13 @@
       "methodMode": "bishop_spencer",
       "rejectionCounts": {
         "arc above terrain": 1497,
-        "cannot identify base material": 43,
         "extra ground intersections": 3
       },
       "selected": {
-        "FS": 1.8113627198493192,
-        "F_bishop": 1.8106222388395634,
-        "F_f": 1.8109513415105658,
-        "F_m": 1.8117740981880723,
+        "FS": 1.8120195315061656,
+        "F_bishop": 1.8112804968641396,
+        "F_f": 1.81160895670504,
+        "F_m": 1.812430106307291,
         "circle": {
           "branch": "lower",
           "center": {
@@ -727,13 +726,13 @@
           "x": 19,
           "y": 0.3333333333333335
         },
-        "forceResidual": 0.00989087346944377,
+        "forceResidual": 0.010123687194049463,
         "intersectsWall": false,
-        "iterations": 1951,
+        "iterations": 1914,
         "lambda": 0.25,
         "method": "spencer",
         "methodLabel": "Spencer",
-        "momentResidual": 0.010547250419058685,
+        "momentResidual": 0.010310832748736232,
         "passesBelowWall": false,
         "spencerAttempted": true,
         "spencerConverged": true,
@@ -748,7 +747,7 @@
       "spencerConverged": 3,
       "spencerRechecked": 3,
       "summary": {
-        "FS": 1.8113627198493192,
+        "FS": 1.8120195315061656,
         "center": {
           "x": 23,
           "y": 44.166666666666664
@@ -771,10 +770,10 @@
       "timing": "<masked>",
       "topResults": [
         {
-          "FS": 1.8113627198493192,
-          "F_bishop": 1.8106222388395634,
-          "F_f": 1.8109513415105658,
-          "F_m": 1.8117740981880723,
+          "FS": 1.8120195315061656,
+          "F_bishop": 1.8112804968641396,
+          "F_f": 1.81160895670504,
+          "F_m": 1.812430106307291,
           "circle": {
             "branch": "lower",
             "center": {
@@ -791,13 +790,13 @@
             },
             "radius": 44.015464454111026
           },
-          "forceResidual": 0.00989087346944377,
+          "forceResidual": 0.010123687194049463,
           "intersectsWall": false,
-          "iterations": 1951,
+          "iterations": 1914,
           "lambda": 0.25,
           "method": "spencer",
           "methodLabel": "Spencer",
-          "momentResidual": 0.010547250419058685,
+          "momentResidual": 0.010310832748736232,
           "passesBelowWall": false,
           "rank": 1,
           "spencerAttempted": true,
@@ -808,10 +807,10 @@
           "wallIntersectionCount": 0
         },
         {
-          "FS": 1.8117532400293737,
-          "F_bishop": 1.8110136189857595,
-          "F_f": 1.811342339449588,
-          "F_m": 1.812164140609159,
+          "FS": 1.8140771786640097,
+          "F_bishop": 1.8133426751755,
+          "F_f": 1.8136691211703933,
+          "F_m": 1.8144852361576262,
           "circle": {
             "branch": "lower",
             "center": {
@@ -828,13 +827,13 @@
             },
             "radius": 41.46848275929897
           },
-          "forceResidual": 0.011282965329081268,
+          "forceResidual": 0.012214725940572366,
           "intersectsWall": false,
-          "iterations": 1938,
+          "iterations": 1951,
           "lambda": 0.25,
           "method": "spencer",
           "methodLabel": "Spencer",
-          "momentResidual": 0.01236564849320132,
+          "momentResidual": 0.011416377821689139,
           "passesBelowWall": false,
           "rank": 2,
           "spencerAttempted": true,
@@ -845,10 +844,10 @@
           "wallIntersectionCount": 0
         },
         {
-          "FS": 1.8135056481822214,
-          "F_bishop": 1.8118662088997686,
-          "F_f": 1.8136695921104669,
-          "F_m": 1.8133417042539761,
+          "FS": 1.8166494141189666,
+          "F_bishop": 1.8160017155674457,
+          "F_f": 1.816163640205326,
+          "F_m": 1.8171351880326072,
           "circle": {
             "branch": "lower",
             "center": {
@@ -865,19 +864,19 @@
             },
             "radius": 38.92642341532673
           },
-          "forceResidual": -0.0033994565765547158,
+          "forceResidual": 0.012706585768033116,
           "intersectsWall": false,
-          "iterations": 2037,
-          "lambda": 0.27499999999999997,
+          "iterations": 1977,
+          "lambda": 0.25,
           "method": "spencer",
           "methodLabel": "Spencer",
-          "momentResidual": -0.0046246766457684885,
+          "momentResidual": 0.014897096814621591,
           "passesBelowWall": false,
           "rank": 3,
           "spencerAttempted": true,
           "spencerConverged": true,
           "spencerRejectReason": "",
-          "thetaDeg": 15.376251248826186,
+          "thetaDeg": 14.036243467926477,
           "wallForceTotal": 0,
           "wallIntersectionCount": 0
         }
