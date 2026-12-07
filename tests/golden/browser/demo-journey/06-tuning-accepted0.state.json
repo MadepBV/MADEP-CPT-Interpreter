@@ -893,11 +893,11 @@
         "details": {}
       }
     },
-    "stiffMethod": "A",
+    "stiffMethod": "std",
     "tuning": {
       "<unchanged-since>": "06-tuning",
-      "<digest>": "affe9786a59de51e73e9f395",
-      "bytes": 106448,
+      "<digest>": "cde780ee7b3629174d7119aa",
+      "bytes": 106540,
       "n": 13
     },
     "useSB260params": false,

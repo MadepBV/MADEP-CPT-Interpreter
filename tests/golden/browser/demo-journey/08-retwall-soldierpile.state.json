@@ -2729,11 +2729,11 @@
         }
       }
     },
-    "stiffMethod": "A",
+    "stiffMethod": "std",
     "tuning": {
       "<unchanged-since>": "06-tuning",
-      "<digest>": "affe9786a59de51e73e9f395",
-      "bytes": 106448,
+      "<digest>": "cde780ee7b3629174d7119aa",
+      "bytes": 106540,
       "n": 13
     },
     "useSB260params": false,
@@ -2747,23 +2747,23 @@
   "cache": {
     "beam": {
       "<unchanged-since>": "07-beam-beam-l-8",
-      "<digest>": "7be32caad82acc130470f1ac",
-      "bytes": 206857
+      "<digest>": "0b879beb395038e9261f87d5",
+      "bytes": 210006
     },
     "bearing": {
       "<unchanged-since>": "07-bearing-bearing-b-2",
-      "<digest>": "ac4439a897b8bad4a0f5a64b",
-      "bytes": 123158
+      "<digest>": "207fb5e7434ec36a4cb657a7",
+      "bytes": 124231
     },
     "dewatering": {
       "<unchanged-since>": "07-dewatering-dewatering-targetwt-4",
-      "<digest>": "f3124335c6ebcd01f5260e6c",
-      "bytes": 124276
+      "<digest>": "672211d982699498e3e01b85",
+      "bytes": 124223
     },
     "pile": {
       "<unchanged-since>": "07-pile-pile-ztoe-12",
-      "<digest>": "547662dcffe15c57d817a84f",
-      "bytes": 35869
+      "<digest>": "80ac08754da1671d7427b67d",
+      "bytes": 35883
     },
     "pileCanvas": {
       "<unchanged-since>": "07-pile-pile-ztoe-12",
@@ -2772,8 +2772,8 @@
     },
     "settlement": {
       "<unchanged-since>": "07-settlement-settlement-gk-200",
-      "<digest>": "1b279a0da86cab593b8c2750",
-      "bytes": 90614
+      "<digest>": "2636dd13f3ff07e7e5d23b16",
+      "bytes": 90649
     }
   },
   "phase": "analysis",

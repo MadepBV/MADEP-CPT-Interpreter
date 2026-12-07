@@ -3,14 +3,14 @@ EMPTY
 CPT-1
 ## .panel.active
 Model parameters
-Mohr-Coulomb and Hardening Soil (p_ref = 100 kPa). Eoed,i = αE × qc (Sanglerat / SB260). E_def = β·Eoed,i for the Soilin subsoil input. Review m, Eoed,ref, and ν per layer.
+Mohr-Coulomb (Table 13) and Hardening Soil (p_ref = 100 kPa). Eoed,i = Es = αE × qc (SB 260 v3.0). E_def = β·Eoed,i for the Soilin subsoil input.
 EXPORT PLAXIS COMMANDS
 EXPORT CSV
 Α-METHOD:
-A — SANGLERAT
-B — SB260 Q_C
+A — FIXED PER TYPE
+B — SB 260 TABEL 31-6-5
 STIFFNESS:
-A — CUR 2003-7
+E₅₀ = R · E_OED
 B — E₅₀ = E_OED
 K_H/K_V:
 A — OVAM
@@ -18,73 +18,94 @@ B — BEAR (1979)
 Sandy clay
 Layer 1 — 0.00–0.58 m (69.97m TAW → 69.39m TAW) (0.58 m)
 klei, weinig vast
-σv0 4.6 − u 0 = σ'v0 4.6 kPa · αE 5
+σv0 4.6 − u 0 = σ'v0 4.6 kPa · αE 4
+plastic (MH/CH)
+overconsolidated
 MOHR-COULOMB
-E_REF (KPA) 1.060
-Ν 0.40
+E (KPA) E' 630
+Ν 0.30
 R_SHEAR 0.12
 Φ' (°) 20
 C' (KPA) 2
 Ψ (°) 0
 Γ / Γ_SAT 16 / 16 kN/m³
 SOILIN — DEFORMATION MODULUS
+Ν (-) 0.40
 Β (-) 0.467
-E_DEF (KPA) 495
+E_DEF (KPA) 396
 E_def = β·E_oed,i · β = (1+ν)(1−2ν)/(1−ν)
-ČSN 73 1001 / Soilin subsoil input · ν from Mohr-Coulomb column
+ČSN 73 1001 / Soilin subsoil input
 HARDENING SOIL — P_REF = 100 KPA
-ΑE (SB260)
-E_OED,I (KPA) 1.060
-E_OED,REF (KPA) 11.034
-E_50,REF (KPA) =E_OED 11.034
-E_UR,REF (KPA) 33.102
-M 1.00
+ΑE SB 260 V3.0, §31-6.4.10.1, TABEL 31-6-5
+E_OED,I (KPA) 848
+E_OED,REF (KPA) PLAXIS MATERIAL MODELS MANUAL 2024.1, VGL. [152] 8.827
+R = E_50,REF / E_OED,REF
+E_50,REF (KPA) KEUZE; BGGG TA20 (2018), WEINIG PLASTISCH 13.241
+E_UR,REF (KPA) PLAXIS, STANDAARD 39.723
+M
 K0_NC 0.658
 ΝUR 0.2
 R_F 0.90
+E_OED,REF / E_50,REF 0.67
+E_50,I / E_UR,I (KPA) 1.073 / 3.219
+TABLE 13, E NC —
 HYDRAULIC CONDUCTIVITY
 K_H (M/S) 5×10⁻7
 RANGE 1.2×10⁻7 – 1.2×10⁻6
 K_H/K_V 3
 K_V (M/S) 1.7e-7
 Ψ_UNSAT (M) 1
+DRAINAGE (PLAXIS)
+Drained
+Undrained A
 INFILTRATIE (EFFECTIEF)
 VMM §5.2 RICHTLIJN
 Ref: OVAM Tabel 2-44
 I/RA/11461/15.066/JSW
+qc below Table 3: Mohr-Coulomb with E'.
 Sand
 Layer 2 — 0.58–2.98 m (69.39m TAW → 66.99m TAW) (2.40 m)
 zand, los
 σv0 28.6 − u 0.8 = σ'v0 27.9 kPa · αE 4
+overconsolidated
 MOHR-COULOMB
-E_REF (KPA) 27.460
-Ν 0.28
+E (KPA) TABLE 13, E NC 12.000
+E' = 26/35 · E_S (KPA) 20.399
+Ν 0.30
 R_SHEAR 0.30
 Φ' (°) 27
 C' (KPA) 0
 Ψ (°) 0
 Γ / Γ_SAT 16 / 18 kN/m³
 SOILIN — DEFORMATION MODULUS
+Ν (-) 0.28
 Β (-) 0.782
 E_DEF (KPA) 21.474
 E_def = β·E_oed,i · β = (1+ν)(1−2ν)/(1−ν)
-ČSN 73 1001 / Soilin subsoil input · ν from Mohr-Coulomb column
+ČSN 73 1001 / Soilin subsoil input
 HARDENING SOIL — P_REF = 100 KPA
-ΑE (SB260)
+ΑE SB 260 V3.0, §31-6.4.10.1, TABEL 31-6-5
 E_OED,I (KPA) 27.460
-E_OED,REF (KPA) 52.029
-E_50,REF (KPA) =E_OED 52.029
-E_UR,REF (KPA) 156.087
-M 0.50
+E_OED,REF (KPA) PLAXIS MATERIAL MODELS MANUAL 2024.1, VGL. [152] 52.029
+R = E_50,REF / E_OED,REF
+E_50,REF (KPA) = E_OED 52.029
+E_UR,REF (KPA) PLAXIS, STANDAARD 156.087
+M
 K0_NC 0.546
 ΝUR 0.2
 R_F 0.90
+E_OED,REF / E_50,REF 1.00
+E_50,I / E_UR,I (KPA) 20.291 / 60.872
+TABLE 13, E NC 6–12 MPa
 HYDRAULIC CONDUCTIVITY
 K_H (M/S) 3×10⁻6
 RANGE 1.2×10⁻6 – 1.2×10⁻5
 K_H/K_V 1
 K_V (M/S) 3.0e-6
 Ψ_UNSAT (M) 0.1
+DRAINAGE (PLAXIS)
+Drained
+Undrained A
 INFILTRATIE (VOLLEDIG)
 VMM §5.2 RICHTLIJN
 Ref: OVAM Tabel 2-44
@@ -92,36 +113,47 @@ I/RA/11461/15.066/JSW
 Sandy clay
 Layer 3 — 2.98–4.72 m (66.99m TAW → 65.25m TAW) (1.74 m)
 klei, matig vast
-σv0 65.5 − u 21.1 = σ'v0 44.4 kPa · αE 3
+σv0 65 − u 21.1 = σ'v0 43.9 kPa · αE 3
+plastic (MH/CH)
+overconsolidated
 MOHR-COULOMB
-E_REF (KPA) 5.187
-Ν 0.38
+E (KPA) TABLE 13, E NC 4.187
+E' = 26/35 · E_S (KPA) 3.853
+Ν 0.30
 R_SHEAR 0.15
 Φ' (°) 20
 C' (KPA) 4
 Ψ (°) 0
 Γ / Γ_SAT 17 / 17 kN/m³
 SOILIN — DEFORMATION MODULUS
+Ν (-) 0.38
 Β (-) 0.534
 E_DEF (KPA) 2.770
 E_def = β·E_oed,i · β = (1+ν)(1−2ν)/(1−ν)
-ČSN 73 1001 / Soilin subsoil input · ν from Mohr-Coulomb column
+ČSN 73 1001 / Soilin subsoil input
 HARDENING SOIL — P_REF = 100 KPA
-ΑE (SB260)
+ΑE SB 260 V3.0, §31-6.4.10.1, TABEL 31-6-5
 E_OED,I (KPA) 5.187
-E_OED,REF (KPA) 10.401
-E_50,REF (KPA) =E_OED 10.401
-E_UR,REF (KPA) 31.203
-M 1.00
+E_OED,REF (KPA) PLAXIS MATERIAL MODELS MANUAL 2024.1, VGL. [152] 8.487
+R = E_50,REF / E_OED,REF
+E_50,REF (KPA) KEUZE; BGGG TA20 (2018), WEINIG PLASTISCH 12.731
+E_UR,REF (KPA) PLAXIS, STANDAARD 38.193
+M
 K0_NC 0.658
 ΝUR 0.2
 R_F 0.90
+E_OED,REF / E_50,REF 0.67
+E_50,I / E_UR,I (KPA) 6.221 / 18.663
+TABLE 13, E NC 2–5 MPa
 HYDRAULIC CONDUCTIVITY
 K_H (M/S) 5×10⁻7
 RANGE 1.2×10⁻7 – 1.2×10⁻6
 K_H/K_V 3
 K_V (M/S) 1.7e-7
 Ψ_UNSAT (M) 1
+DRAINAGE (PLAXIS)
+Drained
+Undrained A
 INFILTRATIE (EFFECTIEF)
 VMM §5.2 RICHTLIJN
 Ref: OVAM Tabel 2-44
@@ -129,73 +161,96 @@ I/RA/11461/15.066/JSW
 Sandy clay
 Layer 4 — 4.72–6.98 m (65.25m TAW → 62.99m TAW) (2.26 m)
 klei, matig vast
-σv0 99.5 − u 40.7 = σ'v0 58.7 kPa · αE 3
+σv0 99 − u 40.7 = σ'v0 58.3 kPa · αE 3
+plastic (MH/CH)
+overconsolidated
 MOHR-COULOMB
-E_REF (KPA) 5.433
-Ν 0.38
+E (KPA) TABLE 13, E NC 4.433
+E' = 26/35 · E_S (KPA) 4.036
+Ν 0.30
 R_SHEAR 0.15
 Φ' (°) 20
 C' (KPA) 4
 Ψ (°) 0
 Γ / Γ_SAT 17 / 17 kN/m³
 SOILIN — DEFORMATION MODULUS
+Ν (-) 0.38
 Β (-) 0.534
 E_DEF (KPA) 2.901
 E_def = β·E_oed,i · β = (1+ν)(1−2ν)/(1−ν)
-ČSN 73 1001 / Soilin subsoil input · ν from Mohr-Coulomb column
+ČSN 73 1001 / Soilin subsoil input
 HARDENING SOIL — P_REF = 100 KPA
-ΑE (SB260)
+ΑE SB 260 V3.0, §31-6.4.10.1, TABEL 31-6-5
 E_OED,I (KPA) 5.433
-E_OED,REF (KPA) 8.648
-E_50,REF (KPA) =E_OED 8.648
-E_UR,REF (KPA) 25.944
-M 1.00
+E_OED,REF (KPA) PLAXIS MATERIAL MODELS MANUAL 2024.1, VGL. [152] 7.554
+R = E_50,REF / E_OED,REF
+E_50,REF (KPA) KEUZE; BGGG TA20 (2018), WEINIG PLASTISCH 11.331
+E_UR,REF (KPA) PLAXIS, STANDAARD 33.993
+M
 K0_NC 0.658
 ΝUR 0.2
 R_F 0.90
+E_OED,REF / E_50,REF 0.67
+E_50,I / E_UR,I (KPA) 6.426 / 19.278
+TABLE 13, E NC 2–5 MPa
 HYDRAULIC CONDUCTIVITY
 K_H (M/S) 5×10⁻7
 RANGE 1.2×10⁻7 – 1.2×10⁻6
 K_H/K_V 3
 K_V (M/S) 1.7e-7
 Ψ_UNSAT (M) 1
+DRAINAGE (PLAXIS)
+Drained
+Undrained A
 INFILTRATIE (EFFECTIEF)
 VMM §5.2 RICHTLIJN
 Ref: OVAM Tabel 2-44
 I/RA/11461/15.066/JSW
+qc near the α class boundary 2 MPa: Es 5.43 or 2.72 MPa.
 Sand
 Layer 5 — 6.98–7.76 m (62.99m TAW → 62.21m TAW) (0.78 m)
 zand (lh), matig
-σv0 136.6 − u 55.6 = σ'v0 81 kPa · αE 2
+σv0 125.7 − u 55.6 = σ'v0 70 kPa · αE 3
+transition soil confirmed (boring, lab, map)
+overconsolidated
 MOHR-COULOMB
-E_REF (KPA) 11.654
-Ν 0.32
+E (KPA) TABLE 13, E NC 17.481
+E' = 26/35 · E_S (KPA) 12.986
+Ν 0.30
 R_SHEAR 0.30
 Φ' (°) 27
 C' (KPA) 0
 Ψ (°) 0
 Γ / Γ_SAT 17 / 19 kN/m³
 SOILIN — DEFORMATION MODULUS
+Ν (-) 0.32
 Β (-) 0.699
-E_DEF (KPA) 8.146
+E_DEF (KPA) 12.219
 E_def = β·E_oed,i · β = (1+ν)(1−2ν)/(1−ν)
-ČSN 73 1001 / Soilin subsoil input · ν from Mohr-Coulomb column
+ČSN 73 1001 / Soilin subsoil input
 HARDENING SOIL — P_REF = 100 KPA
-ΑE (SB260)
-E_OED,I (KPA) 11.654
-E_OED,REF (KPA) 12.948
-E_50,REF (KPA) =E_OED 12.948
-E_UR,REF (KPA) 38.844
-M 0.50
+ΑE SB 260 V3.0, §31-6.4.10.1, TABEL 31-6-5
+E_OED,I (KPA) 17.481
+E_OED,REF (KPA) PLAXIS MATERIAL MODELS MANUAL 2024.1, VGL. [152] 20.890
+R = E_50,REF / E_OED,REF
+E_50,REF (KPA) = E_OED 20.890
+E_UR,REF (KPA) PLAXIS, STANDAARD 62.670
+M
 K0_NC 0.546
 ΝUR 0.2
 R_F 0.90
+E_OED,REF / E_50,REF 1.00
+E_50,I / E_UR,I (KPA) 12.917 / 38.752
+TABLE 13, E NC 12–30 MPa
 HYDRAULIC CONDUCTIVITY
 K_H (M/S) 4×10⁻5
 RANGE 1.2×10⁻5 – 1.2×10⁻4
 K_H/K_V 1
 K_V (M/S) 4.0e-5
 Ψ_UNSAT (M) 0.1
+DRAINAGE (PLAXIS)
+Drained
+Undrained A
 INFILTRATIE (VOLLEDIG)
 VMM §5.2 RICHTLIJN
 Ref: OVAM Tabel 2-44
@@ -203,36 +258,47 @@ I/RA/11461/15.066/JSW
 Silty sand
 Layer 6 — 7.76–9.48 m (62.21m TAW → 60.49m TAW) (1.72 m)
 zand (lh), matig
-σv0 160.4 − u 67.9 = σ'v0 92.5 kPa · αE 2
+σv0 149.4 − u 67.9 = σ'v0 81.5 kPa · αE 3
+transition soil confirmed (boring, lab, map)
+overconsolidated
 MOHR-COULOMB
-E_REF (KPA) 12.086
-Ν 0.32
+E (KPA) TABLE 13, E NC 18.129
+E' = 26/35 · E_S (KPA) 13.467
+Ν 0.30
 R_SHEAR 0.30
 Φ' (°) 27
 C' (KPA) 0
 Ψ (°) 0
 Γ / Γ_SAT 17 / 19 kN/m³
 SOILIN — DEFORMATION MODULUS
+Ν (-) 0.32
 Β (-) 0.699
-E_DEF (KPA) 8.448
+E_DEF (KPA) 12.672
 E_def = β·E_oed,i · β = (1+ν)(1−2ν)/(1−ν)
-ČSN 73 1001 / Soilin subsoil input · ν from Mohr-Coulomb column
+ČSN 73 1001 / Soilin subsoil input
 HARDENING SOIL — P_REF = 100 KPA
-ΑE (SB260)
-E_OED,I (KPA) 12.086
-E_OED,REF (KPA) 12.567
-E_50,REF (KPA) =E_OED 12.567
-E_UR,REF (KPA) 37.701
-M 0.50
+ΑE SB 260 V3.0, §31-6.4.10.1, TABEL 31-6-5
+E_OED,I (KPA) 18.129
+E_OED,REF (KPA) PLAXIS MATERIAL MODELS MANUAL 2024.1, VGL. [152] 20.080
+R = E_50,REF / E_OED,REF
+E_50,REF (KPA) = E_OED 20.080
+E_UR,REF (KPA) PLAXIS, STANDAARD 60.240
+M
 K0_NC 0.546
 ΝUR 0.2
 R_F 0.90
+E_OED,REF / E_50,REF 1.00
+E_50,I / E_UR,I (KPA) 13.396 / 40.189
+TABLE 13, E NC 12–30 MPa
 HYDRAULIC CONDUCTIVITY
 K_H (M/S) 3×10⁻6
 RANGE 1.2×10⁻6 – 1.2×10⁻5
 K_H/K_V 3
 K_V (M/S) 1.0e-6
 Ψ_UNSAT (M) 0.1
+DRAINAGE (PLAXIS)
+Drained
+Undrained A
 INFILTRATIE (VOLLEDIG)
 VMM §5.2 RICHTLIJN
 Ref: OVAM Tabel 2-44
@@ -240,46 +306,61 @@ I/RA/11461/15.066/JSW
 Sandy clay
 Layer 7 — 9.48–10.98 m (60.49m TAW → 58.99m TAW) (1.50 m)
 klei, vrij vast
-σv0 184.1 − u 83.7 = σ'v0 100.5 kPa · αE 1.5
+σv0 179.2 − u 83.7 = σ'v0 95.6 kPa · αE 1.5
+plastic (MH/CH)
+overconsolidated
 MOHR-COULOMB
-E_REF (KPA) 3.741
-Ν 0.36
+E (KPA) TABLE 13, E NC 6.235
+E' = 26/35 · E_S (KPA) 2.779
+Ν 0.30
 R_SHEAR 0.18
 Φ' (°) 20
 C' (KPA) 8
 Ψ (°) 0
 Γ / Γ_SAT 18 / 18 kN/m³
 SOILIN — DEFORMATION MODULUS
+Ν (-) 0.36
 Β (-) 0.595
 E_DEF (KPA) 2.226
 E_def = β·E_oed,i · β = (1+ν)(1−2ν)/(1−ν)
-ČSN 73 1001 / Soilin subsoil input · ν from Mohr-Coulomb column
+ČSN 73 1001 / Soilin subsoil input
 HARDENING SOIL — P_REF = 100 KPA
-ΑE (SB260)
+ΑE SB 260 V3.0, §31-6.4.10.1, TABEL 31-6-5
 E_OED,I (KPA) 3.741
-E_OED,REF (KPA) 3.727
-E_50,REF (KPA) =E_OED 3.727
-E_UR,REF (KPA) 11.181
-M 1.00
+E_OED,REF (KPA) PLAXIS MATERIAL MODELS MANUAL 2024.1, VGL. [152] 3.839
+R = E_50,REF / E_OED,REF
+E_50,REF (KPA) KEUZE; BGGG TA20 (2018), WEINIG PLASTISCH 5.759
+E_UR,REF (KPA) PLAXIS, STANDAARD 17.277
+M
 K0_NC 0.658
 ΝUR 0.2
 R_F 0.90
+E_OED,REF / E_50,REF 0.67
+E_50,I / E_UR,I (KPA) 4.467 / 13.401
+TABLE 13, E NC 5–10 MPa
 HYDRAULIC CONDUCTIVITY
 K_H (M/S) 5×10⁻7
 RANGE 1.2×10⁻7 – 1.2×10⁻6
 K_H/K_V 3
 K_V (M/S) 1.7e-7
 Ψ_UNSAT (M) 1
+DRAINAGE (PLAXIS)
+Drained
+Undrained A
 INFILTRATIE (EFFECTIEF)
 VMM §5.2 RICHTLIJN
 Ref: OVAM Tabel 2-44
 I/RA/11461/15.066/JSW
+Table 13 gives E OC 10–20 MPa for this row.
 Silty sand
 Layer 8 — 10.98–12.32 m (58.99m TAW → 57.65m TAW) (1.34 m)
 leem, vast
-σv0 233 − u 97.6 = σ'v0 135.4 kPa · αE 2
+σv0 206.1 − u 97.6 = σ'v0 108.5 kPa · αE 1.5
+plastic (MH/CH)
+overconsolidated
 MOHR-COULOMB
-E_REF (KPA) 12.706
+E (KPA) TABLE 13, E NC 15.000
+E' = 26/35 · E_S (KPA) 7.079
 Ν 0.30
 R_SHEAR 0.25
 Φ' (°) 22
@@ -287,26 +368,34 @@ C' (KPA) 8
 Ψ (°) 0
 Γ / Γ_SAT 20 / 20 kN/m³
 SOILIN — DEFORMATION MODULUS
+Ν (-) 0.30
 Β (-) 0.743
-E_DEF (KPA) 9.441
+E_DEF (KPA) 7.080
 E_def = β·E_oed,i · β = (1+ν)(1−2ν)/(1−ν)
-ČSN 73 1001 / Soilin subsoil input · ν from Mohr-Coulomb column
+ČSN 73 1001 / Soilin subsoil input
 HARDENING SOIL — P_REF = 100 KPA
-ΑE (SB260)
-E_OED,I (KPA) 12.706
-E_OED,REF (KPA) 11.164
-E_50,REF (KPA) =E_OED 11.164
-E_UR,REF (KPA) 33.492
-M 0.50
+ΑE SB 260 V3.0, §31-6.4.10.1, TABEL 31-6-5
+E_OED,I (KPA) 9.529
+E_OED,REF (KPA) PLAXIS MATERIAL MODELS MANUAL 2024.1, VGL. [152] 9.112
+R = E_50,REF / E_OED,REF
+E_50,REF (KPA) KEUZE; BGGG TA20 (2018), WEINIG PLASTISCH 13.668
+E_UR,REF (KPA) PLAXIS, STANDAARD 41.004
+M
 K0_NC 0.625
 ΝUR 0.2
 R_F 0.90
+E_OED,REF / E_50,REF 0.67
+E_50,I / E_UR,I (KPA) 11.158 / 33.473
+TABLE 13, E NC 10–15 MPa
 HYDRAULIC CONDUCTIVITY
 K_H (M/S) 3×10⁻6
 RANGE 1.2×10⁻6 – 1.2×10⁻5
 K_H/K_V 3
 K_V (M/S) 1.0e-6
 Ψ_UNSAT (M) 0.1
+DRAINAGE (PLAXIS)
+Drained
+Undrained A
 INFILTRATIE (VOLLEDIG)
 VMM §5.2 RICHTLIJN
 Ref: OVAM Tabel 2-44
@@ -314,120 +403,159 @@ I/RA/11461/15.066/JSW
 Sandy clay
 Layer 9 — 12.32–15.44 m (57.65m TAW → 54.53m TAW) (3.12 m)
 klei (zh), vast
-σv0 263.7 − u 119.5 = σ'v0 144.2 kPa · αE 2
+σv0 249.2 − u 119.5 = σ'v0 129.7 kPa · αE 1.5
+transition soil confirmed (boring, lab, map)
+overconsolidated
 MOHR-COULOMB
-E_REF (KPA) 12.114
-Ν 0.32
+E (KPA) TABLE 13, E NC 16.000
+E' = 26/35 · E_S (KPA) 6.750
+Ν 0.30
 R_SHEAR 0.22
 Φ' (°) 22
 C' (KPA) 15
 Ψ (°) 0
 Γ / Γ_SAT 19 / 19 kN/m³
 SOILIN — DEFORMATION MODULUS
+Ν (-) 0.32
 Β (-) 0.699
-E_DEF (KPA) 8.468
+E_DEF (KPA) 6.351
 E_def = β·E_oed,i · β = (1+ν)(1−2ν)/(1−ν)
-ČSN 73 1001 / Soilin subsoil input · ν from Mohr-Coulomb column
+ČSN 73 1001 / Soilin subsoil input
 HARDENING SOIL — P_REF = 100 KPA
-ΑE (SB260)
-E_OED,I (KPA) 12.114
-E_OED,REF (KPA) 9.159
-E_50,REF (KPA) =E_OED 9.159
-E_UR,REF (KPA) 27.477
-M 1.00
+ΑE SB 260 V3.0, §31-6.4.10.1, TABEL 31-6-5
+E_OED,I (KPA) 9.086
+E_OED,REF (KPA) PLAXIS MATERIAL MODELS MANUAL 2024.1, VGL. [152] 7.921
+R = E_50,REF / E_OED,REF
+E_50,REF (KPA) KEUZE; BGGG TA20 (2018), WEINIG PLASTISCH 11.882
+E_UR,REF (KPA) PLAXIS, STANDAARD 35.646
+M
 K0_NC 0.625
 ΝUR 0.2
 R_F 0.90
+E_OED,REF / E_50,REF 0.67
+E_50,I / E_UR,I (KPA) 10.711 / 32.133
+TABLE 13, E NC 12–16 MPa
 HYDRAULIC CONDUCTIVITY
 K_H (M/S) 5×10⁻7
 RANGE 1.2×10⁻7 – 1.2×10⁻6
 K_H/K_V 3
 K_V (M/S) 1.7e-7
 Ψ_UNSAT (M) 1
+DRAINAGE (PLAXIS)
+Drained
+Undrained A
 INFILTRATIE (EFFECTIEF)
 VMM §5.2 RICHTLIJN
 Ref: OVAM Tabel 2-44
 I/RA/11461/15.066/JSW
+Table 13 gives E OC 24–32 MPa for this row.
 Sandy clay
 Layer 10 — 15.44–16.80 m (54.53m TAW → 53.17m TAW) (1.36 m)
 klei (zh), vast
-σv0 306.3 − u 141.5 = σ'v0 164.8 kPa · αE 2
+σv0 291.7 − u 141.5 = σ'v0 150.3 kPa · αE 1.5
+transition soil confirmed (boring, lab, map)
+overconsolidated
 MOHR-COULOMB
-E_REF (KPA) 11.398
-Ν 0.32
+E (KPA) TABLE 13, E NC 16.000
+E' = 26/35 · E_S (KPA) 6.351
+Ν 0.30
 R_SHEAR 0.22
 Φ' (°) 22
 C' (KPA) 15
 Ψ (°) 0
 Γ / Γ_SAT 19 / 19 kN/m³
 SOILIN — DEFORMATION MODULUS
+Ν (-) 0.32
 Β (-) 0.699
-E_DEF (KPA) 7.967
+E_DEF (KPA) 5.976
 E_def = β·E_oed,i · β = (1+ν)(1−2ν)/(1−ν)
-ČSN 73 1001 / Soilin subsoil input · ν from Mohr-Coulomb column
+ČSN 73 1001 / Soilin subsoil input
 HARDENING SOIL — P_REF = 100 KPA
-ΑE (SB260)
-E_OED,I (KPA) 11.398
-E_OED,REF (KPA) 7.740
-E_50,REF (KPA) =E_OED 7.740
-E_UR,REF (KPA) 23.220
-M 1.00
+ΑE SB 260 V3.0, §31-6.4.10.1, TABEL 31-6-5
+E_OED,I (KPA) 8.549
+E_OED,REF (KPA) PLAXIS MATERIAL MODELS MANUAL 2024.1, VGL. [152] 6.870
+R = E_50,REF / E_OED,REF
+E_50,REF (KPA) KEUZE; BGGG TA20 (2018), WEINIG PLASTISCH 10.305
+E_UR,REF (KPA) PLAXIS, STANDAARD 30.915
+M
 K0_NC 0.625
 ΝUR 0.2
 R_F 0.90
+E_OED,REF / E_50,REF 0.67
+E_50,I / E_UR,I (KPA) 9.986 / 29.959
+TABLE 13, E NC 12–16 MPa
 HYDRAULIC CONDUCTIVITY
 K_H (M/S) 5×10⁻7
 RANGE 1.2×10⁻7 – 1.2×10⁻6
 K_H/K_V 3
 K_V (M/S) 1.7e-7
 Ψ_UNSAT (M) 1
+DRAINAGE (PLAXIS)
+Drained
+Undrained A
 INFILTRATIE (EFFECTIEF)
 VMM §5.2 RICHTLIJN
 Ref: OVAM Tabel 2-44
 I/RA/11461/15.066/JSW
+Table 13 gives E OC 24–32 MPa for this row.
 Sandy clay
 Layer 11 — 16.80–19.54 m (53.17m TAW → 50.43m TAW) (2.74 m)
 klei (zh), vast
-σv0 345.2 − u 161.6 = σ'v0 183.7 kPa · αE 2
+σv0 330.7 − u 161.6 = σ'v0 169.1 kPa · αE 1.5
+transition soil confirmed (boring, lab, map)
+overconsolidated
 MOHR-COULOMB
-E_REF (KPA) 11.982
-Ν 0.32
+E (KPA) TABLE 13, E NC 16.000
+E' = 26/35 · E_S (KPA) 6.676
+Ν 0.30
 R_SHEAR 0.22
 Φ' (°) 22
 C' (KPA) 15
 Ψ (°) 0
 Γ / Γ_SAT 19 / 19 kN/m³
 SOILIN — DEFORMATION MODULUS
+Ν (-) 0.32
 Β (-) 0.699
-E_DEF (KPA) 8.375
+E_DEF (KPA) 6.282
 E_def = β·E_oed,i · β = (1+ν)(1−2ν)/(1−ν)
-ČSN 73 1001 / Soilin subsoil input · ν from Mohr-Coulomb column
+ČSN 73 1001 / Soilin subsoil input
 HARDENING SOIL — P_REF = 100 KPA
-ΑE (SB260)
-E_OED,I (KPA) 11.982
-E_OED,REF (KPA) 7.442
-E_50,REF (KPA) =E_OED 7.442
-E_UR,REF (KPA) 22.326
-M 1.00
+ΑE SB 260 V3.0, §31-6.4.10.1, TABEL 31-6-5
+E_OED,I (KPA) 8.987
+E_OED,REF (KPA) PLAXIS MATERIAL MODELS MANUAL 2024.1, VGL. [152] 6.754
+R = E_50,REF / E_OED,REF
+E_50,REF (KPA) KEUZE; BGGG TA20 (2018), WEINIG PLASTISCH 10.131
+E_UR,REF (KPA) PLAXIS, STANDAARD 30.393
+M
 K0_NC 0.625
 ΝUR 0.2
 R_F 0.90
+E_OED,REF / E_50,REF 0.67
+E_50,I / E_UR,I (KPA) 10.427 / 31.282
+TABLE 13, E NC 12–16 MPa
 HYDRAULIC CONDUCTIVITY
 K_H (M/S) 5×10⁻7
 RANGE 1.2×10⁻7 – 1.2×10⁻6
 K_H/K_V 3
 K_V (M/S) 1.7e-7
 Ψ_UNSAT (M) 1
+DRAINAGE (PLAXIS)
+Drained
+Undrained A
 INFILTRATIE (EFFECTIEF)
 VMM §5.2 RICHTLIJN
 Ref: OVAM Tabel 2-44
 I/RA/11461/15.066/JSW
+Table 13 gives E OC 24–32 MPa for this row.
 Silty sand
 Layer 12 — 19.54–20.12 m (50.43m TAW → 49.85m TAW) (0.58 m)
 leem, vast
-σv0 396.6 − u 177.9 = σ'v0 218.7 kPa · αE 2
+σv0 362.5 − u 177.9 = σ'v0 184.7 kPa · αE 1.5
+plastic (MH/CH)
+overconsolidated
 MOHR-COULOMB
-E_REF (KPA) 12.888
+E (KPA) TABLE 13, E NC 15.000
+E' = 26/35 · E_S (KPA) 7.180
 Ν 0.30
 R_SHEAR 0.25
 Φ' (°) 22
@@ -435,26 +563,34 @@ C' (KPA) 8
 Ψ (°) 0
 Γ / Γ_SAT 20 / 20 kN/m³
 SOILIN — DEFORMATION MODULUS
+Ν (-) 0.30
 Β (-) 0.743
-E_DEF (KPA) 9.576
+E_DEF (KPA) 7.182
 E_def = β·E_oed,i · β = (1+ν)(1−2ν)/(1−ν)
-ČSN 73 1001 / Soilin subsoil input · ν from Mohr-Coulomb column
+ČSN 73 1001 / Soilin subsoil input
 HARDENING SOIL — P_REF = 100 KPA
-ΑE (SB260)
-E_OED,I (KPA) 12.888
-E_OED,REF (KPA) 9.133
-E_50,REF (KPA) =E_OED 9.133
-E_UR,REF (KPA) 27.399
-M 0.50
+ΑE SB 260 V3.0, §31-6.4.10.1, TABEL 31-6-5
+E_OED,I (KPA) 9.666
+E_OED,REF (KPA) PLAXIS MATERIAL MODELS MANUAL 2024.1, VGL. [152] 6.829
+R = E_50,REF / E_OED,REF
+E_50,REF (KPA) KEUZE; BGGG TA20 (2018), WEINIG PLASTISCH 10.244
+E_UR,REF (KPA) PLAXIS, STANDAARD 30.732
+M
 K0_NC 0.625
 ΝUR 0.2
 R_F 0.90
+E_OED,REF / E_50,REF 0.67
+E_50,I / E_UR,I (KPA) 11.086 / 33.259
+TABLE 13, E NC 10–15 MPa
 HYDRAULIC CONDUCTIVITY
 K_H (M/S) 3×10⁻6
 RANGE 1.2×10⁻6 – 1.2×10⁻5
 K_H/K_V 3
 K_V (M/S) 1.0e-6
 Ψ_UNSAT (M) 0.1
+DRAINAGE (PLAXIS)
+Drained
+Undrained A
 INFILTRATIE (VOLLEDIG)
 VMM §5.2 RICHTLIJN
 Ref: OVAM Tabel 2-44
@@ -462,40 +598,52 @@ I/RA/11461/15.066/JSW
 Sandy clay
 Layer 13 — 20.12–21.72 m (49.85m TAW → 48.25m TAW) (1.60 m)
 klei (zh), vast
-σv0 397.5 − u 188.6 = σ'v0 208.9 kPa · αE 2
+σv0 383.5 − u 188.5 = σ'v0 195 kPa · αE 1.5
+transition soil confirmed (boring, lab, map)
+overconsolidated
 MOHR-COULOMB
-E_REF (KPA) 12.222
-Ν 0.32
+E (KPA) TABLE 13, E NC 16.000
+E' = 26/35 · E_S (KPA) 6.810
+Ν 0.30
 R_SHEAR 0.22
 Φ' (°) 22
 C' (KPA) 15
 Ψ (°) 0
 Γ / Γ_SAT 19 / 19 kN/m³
 SOILIN — DEFORMATION MODULUS
+Ν (-) 0.32
 Β (-) 0.699
-E_DEF (KPA) 8.543
+E_DEF (KPA) 6.408
 E_def = β·E_oed,i · β = (1+ν)(1−2ν)/(1−ν)
-ČSN 73 1001 / Soilin subsoil input · ν from Mohr-Coulomb column
+ČSN 73 1001 / Soilin subsoil input
 HARDENING SOIL — P_REF = 100 KPA
-ΑE (SB260)
-E_OED,I (KPA) 12.222
-E_OED,REF (KPA) 6.811
-E_50,REF (KPA) =E_OED 6.811
-E_UR,REF (KPA) 20.433
-M 1.00
+ΑE SB 260 V3.0, §31-6.4.10.1, TABEL 31-6-5
+E_OED,I (KPA) 9.167
+E_OED,REF (KPA) PLAXIS MATERIAL MODELS MANUAL 2024.1, VGL. [152] 6.342
+R = E_50,REF / E_OED,REF
+E_50,REF (KPA) KEUZE; BGGG TA20 (2018), WEINIG PLASTISCH 9.513
+E_UR,REF (KPA) PLAXIS, STANDAARD 28.539
+M
 K0_NC 0.625
 ΝUR 0.2
 R_F 0.90
+E_OED,REF / E_50,REF 0.67
+E_50,I / E_UR,I (KPA) 10.554 / 31.663
+TABLE 13, E NC 12–16 MPa
 HYDRAULIC CONDUCTIVITY
 K_H (M/S) 5×10⁻7
 RANGE 1.2×10⁻7 – 1.2×10⁻6
 K_H/K_V 3
 K_V (M/S) 1.7e-7
 Ψ_UNSAT (M) 1
+DRAINAGE (PLAXIS)
+Drained
+Undrained A
 INFILTRATIE (EFFECTIEF)
 VMM §5.2 RICHTLIJN
 Ref: OVAM Tabel 2-44
 I/RA/11461/15.066/JSW
+Table 13 gives E OC 24–32 MPa for this row.
 ← BACK
 Review m-values. Use Tuning (Stage 5) to fit m from CPT data.
 STAGE 7 REPORT

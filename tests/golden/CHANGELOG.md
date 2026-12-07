@@ -23,7 +23,14 @@ heads unchanged), `stratigraphy` (9: unit parameters, the new `nu_Soilin` units-
 PLAXIS export). Not updated: the five `stratigraphy/*.db4` cases, which already differ in their deflated container
 bytes under Node 26 (see the previous entry); `with-stage4-params.db4` also carries the intended SOILIN Edef/m change,
 visible in the updated `with-stage4-params.db4-payload` and `.soilin` goldens, and has to be re-recorded on the
-reference Node version.
+reference Node version. Browser tier, the 138 failing files of a check run taken from its `.actual` (no PNG): every
+journey's `*.state.json` (the active CPT's `stiffMethod` 'std', the HS mirror of the Bishop / deformation materials,
+the Stage 6 caches), the Stage 4–7 DOMs, `11-exportcsv.csv` / `11-exportplaxiscommands.txt` / `11-saveproject.json` /
+`11-dialogs.json` (the ν′ alert no longer fires), `12-report.*`, the multi-CPT SOILIN unit payload, and in
+`seep-slope-journey` the deformation screen (max settlement 22.3 → 28.4 mm: the Mohr-Coulomb E of Tabel 13 and ν 0.3
+feed the elastic part; critical F unchanged at 1.666). The `05-model-alphaA-stiffA` step now shows the standard (a
+saved or scripted `'A'` reads as the standard). Still failing and not part of this change, identical to the v0.6.0
+tip: `03-layers.dom.txt` / `04-layers-edited.dom.txt` of `demo-journey` and `gef-import-journey`.
 
 ## 2026-12-04 — slice base from the material at the base, crossings protected (IA-04, on 905b7e5)
 

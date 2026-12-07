@@ -122,7 +122,7 @@
     "warnings": [
       "Surface load \"Load 1\": out-of-plane length is less than 4 times the loaded width, so the plane-strain deformation result should be treated as a 2D screening approximation.",
       "The current domain is smaller than the recommended 5*B buffer (20.00 m) on one or more sides, so settlements and MC utilization near the boundaries may be optimistic.",
-      "Slope-aware K0 seed: recovered elastic gravity shear was clipped to the exact Mohr-Coulomb envelope at 62 integration point(s) and discarded at 0 point(s). The initial plastic self-weight phase will equilibrate only the remaining residual."
+      "Slope-aware K0 seed: recovered elastic gravity shear was clipped to the exact Mohr-Coulomb envelope at 114 integration point(s) and discarded at 0 point(s). The initial plastic self-weight phase will equilibrate only the remaining residual."
     ]
   },
   "seepSlope": null,

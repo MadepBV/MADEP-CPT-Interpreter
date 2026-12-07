@@ -8,10 +8,14 @@
       "savedLines": 100
     },
     "#ma": {
-      "firstDifference": null,
-      "identical": true,
-      "restoredLines": 393,
-      "savedLines": 393
+      "firstDifference": {
+        "line": 30,
+        "restored": "m ↺",
+        "saved": "m"
+      },
+      "identical": false,
+      "restoredLines": 465,
+      "savedLines": 465
     },
     "#stage6Area": {
       "firstDifference": null,

@@ -200,7 +200,7 @@ W — klei, matig vast
 22.0
 0.0
 0.0
-2.1
+1.6
 Voeg samen met…
 A — zand, zeer dicht
 C — zand, dicht
@@ -363,7 +363,7 @@ W — klei, matig vast
 22.0–35.0
 0.0
 0.0
-14.5
+14.1
 Voeg samen met…
 A — zand, zeer dicht
 B — leem, weinig vast
@@ -701,7 +701,7 @@ W — klei, matig vast
 22.0
 4.0
 4.0
-3.2
+2.4
 Voeg samen met…
 A — zand, zeer dicht
 B — leem, weinig vast
@@ -814,7 +814,7 @@ W — klei, matig vast
 22.0
 4.0
 4.0
-3.3
+2.5
 Voeg samen met…
 A — zand, zeer dicht
 B — leem, weinig vast
@@ -927,7 +927,7 @@ W — klei, matig vast
 22.0
 8.0
 8.0
-3.0
+2.2
 Voeg samen met…
 A — zand, zeer dicht
 B — leem, weinig vast

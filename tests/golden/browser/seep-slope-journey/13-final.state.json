@@ -397,8 +397,8 @@
           ],
           "mesh": {
             "<unchanged-since>": "12-deformation",
-            "<digest>": "6ea96b620d31e4062cd4e310",
-            "bytes": 95781
+            "<digest>": "c87ede5cc577233b1b01ab26",
+            "bytes": 95770
           },
           "options": {
             "allowStressOnlyGeostaticReference": false,
@@ -465,7 +465,7 @@
             "wasmRobustNonlinearMode": false
           },
           "progress": {
-            "message": "Deformation screen ready. Max settlement 22.3 mm; max MC eta 1.00.",
+            "message": "Deformation screen ready. Max settlement 28.4 mm; max MC eta 1.00.",
             "percent": 100,
             "runId": "<masked>",
             "running": false
@@ -473,15 +473,15 @@
           "rejectReason": "",
           "result": {
             "<unchanged-since>": "12-deformation",
-            "<digest>": "a08de442b4ac77653f8ec710",
-            "bytes": 115739
+            "<digest>": "17d413a15b03c36a60af5f7a",
+            "bytes": 115046
           },
           "stale": false,
           "status": "success",
           "warnings": [
             "Surface load \"Load 1\": out-of-plane length is less than 4 times the loaded width, so the plane-strain deformation result should be treated as a 2D screening approximation.",
             "The current domain is smaller than the recommended 5*B buffer (20.00 m) on one or more sides, so settlements and MC utilization near the boundaries may be optimistic.",
-            "Slope-aware K0 seed: recovered elastic gravity shear was clipped to the exact Mohr-Coulomb envelope at 62 integration point(s) and discarded at 0 point(s). The initial plastic self-weight phase will equilibrate only the remaining residual."
+            "Slope-aware K0 seed: recovered elastic gravity shear was clipped to the exact Mohr-Coulomb envelope at 114 integration point(s) and discarded at 0 point(s). The initial plastic self-weight phase will equilibrate only the remaining residual."
           ]
         },
         "display": {
@@ -528,10 +528,10 @@
         "materials": [
           {
             "E50_ref": 16164,
-            "Emc": 4456,
+            "Emc": 6684,
             "Eoed_ref": 16164,
             "Eur_ref": 48492,
-            "K0nc": 0.577,
+            "K0nc": 0.5773817382593005,
             "cEff": 0,
             "color": "#b68a60",
             "gamma": 16,
@@ -563,11 +563,11 @@
             "sourceType": "Sand"
           },
           {
-            "E50_ref": 67894,
-            "Emc": 41986,
-            "Eoed_ref": 67894,
-            "Eur_ref": 203682,
-            "K0nc": 0.47,
+            "E50_ref": 69640,
+            "Emc": 32973,
+            "Eoed_ref": 69640,
+            "Eur_ref": 208920,
+            "K0nc": 0.4700807357667951,
             "cEff": 0,
             "color": "#7aa6c2",
             "gamma": 18,
@@ -587,7 +587,7 @@
             "ky": 0.00015,
             "label": "Layer 2 - zand, dicht (Sand)",
             "m": 0.5,
-            "nu": 0.33,
+            "nu": 0.3,
             "nu_ur": 0.2,
             "phiEffDeg": 32,
             "psi": 2,
@@ -599,11 +599,11 @@
             "sourceType": "Sand"
           },
           {
-            "E50_ref": 5544,
-            "Emc": 2613,
-            "Eoed_ref": 5544,
-            "Eur_ref": 16632,
-            "K0nc": 0.658,
+            "E50_ref": 6867,
+            "Emc": 1785,
+            "Eoed_ref": 4578,
+            "Eur_ref": 20601,
+            "K0nc": 0.6579798566743313,
             "cEff": 2,
             "color": "#a67bbd",
             "gamma": 16,
@@ -623,7 +623,7 @@
             "ky": 1.7e-8,
             "label": "Layer 3 - klei, weinig vast (Clay)",
             "m": 1,
-            "nu": 0.4,
+            "nu": 0.3,
             "nu_ur": 0.2,
             "phiEffDeg": 20,
             "psi": 0,
@@ -635,11 +635,11 @@
             "sourceType": "Clay"
           },
           {
-            "E50_ref": 5319,
-            "Emc": 2772,
-            "Eoed_ref": 5319,
-            "Eur_ref": 15957,
-            "K0nc": 0.658,
+            "E50_ref": 6699,
+            "Emc": 1873,
+            "Eoed_ref": 4466,
+            "Eur_ref": 20097,
+            "K0nc": 0.6579798566743313,
             "cEff": 2,
             "color": "#d6b26f",
             "gamma": 16,
@@ -659,7 +659,7 @@
             "ky": 1.7e-7,
             "label": "Layer 4 - klei, weinig vast (Sandy clay)",
             "m": 1,
-            "nu": 0.4,
+            "nu": 0.3,
             "nu_ur": 0.2,
             "phiEffDeg": 20,
             "psi": 0,
@@ -671,11 +671,11 @@
             "sourceType": "Sandy clay"
           },
           {
-            "E50_ref": 4600,
-            "Emc": 2802,
-            "Eoed_ref": 4600,
-            "Eur_ref": 13800,
-            "K0nc": 0.658,
+            "E50_ref": 5931,
+            "Emc": 1890,
+            "Eoed_ref": 3954,
+            "Eur_ref": 17793,
+            "K0nc": 0.6579798566743313,
             "cEff": 2,
             "color": "#94b47b",
             "gamma": 16,
@@ -695,7 +695,7 @@
             "ky": 1.7e-8,
             "label": "Layer 5 - klei, weinig vast (Clay)",
             "m": 1,
-            "nu": 0.4,
+            "nu": 0.3,
             "nu_ur": 0.2,
             "phiEffDeg": 20,
             "psi": 0,
@@ -707,11 +707,11 @@
             "sourceType": "Clay"
           },
           {
-            "E50_ref": 4805,
-            "Emc": 4648,
-            "Eoed_ref": 4805,
-            "Eur_ref": 14415,
-            "K0nc": 0.625,
+            "E50_ref": 5976,
+            "Emc": 5810,
+            "Eoed_ref": 3984,
+            "Eur_ref": 17928,
+            "K0nc": 0.625393406584088,
             "cEff": 4,
             "color": "#d38d8d",
             "gamma": 19,
@@ -730,8 +730,8 @@
             "kx": 0.000003,
             "ky": 0.000001,
             "label": "Layer 6 - leem, vrij vast (Silty sand)",
-            "m": 0.5,
-            "nu": 0.32,
+            "m": 0.65,
+            "nu": 0.3,
             "nu_ur": 0.2,
             "phiEffDeg": 22,
             "psi": 0,
@@ -743,11 +743,11 @@
             "sourceType": "Silty sand"
           },
           {
-            "E50_ref": 4698,
-            "Emc": 4734,
-            "Eoed_ref": 4698,
-            "Eur_ref": 14094,
-            "K0nc": 0.625,
+            "E50_ref": 5730,
+            "Emc": 5918,
+            "Eoed_ref": 3820,
+            "Eur_ref": 17190,
+            "K0nc": 0.625393406584088,
             "cEff": 4,
             "color": "#8f9aa7",
             "gamma": 19,
@@ -766,8 +766,8 @@
             "kx": 0.000003,
             "ky": 0.000001,
             "label": "Layer 7 - leem, vrij vast (Silty sand)",
-            "m": 0.5,
-            "nu": 0.32,
+            "m": 0.65,
+            "nu": 0.3,
             "nu_ur": 0.2,
             "phiEffDeg": 22,
             "psi": 0,
@@ -779,11 +779,11 @@
             "sourceType": "Silty sand"
           },
           {
-            "E50_ref": 4325,
-            "Emc": 4392,
-            "Eoed_ref": 4325,
-            "Eur_ref": 12975,
-            "K0nc": 0.625,
+            "E50_ref": 4989,
+            "Emc": 6588,
+            "Eoed_ref": 3326,
+            "Eur_ref": 14967,
+            "K0nc": 0.625393406584088,
             "cEff": 8,
             "color": "#b7a27c",
             "gamma": 18,
@@ -802,8 +802,8 @@
             "kx": 5e-7,
             "ky": 1.7e-7,
             "label": "Layer 8 - klei (zh), vrij vast (Sandy clay)",
-            "m": 1,
-            "nu": 0.33,
+            "m": 0.7,
+            "nu": 0.3,
             "nu_ur": 0.2,
             "phiEffDeg": 22,
             "psi": 0,
@@ -815,11 +815,11 @@
             "sourceType": "Sandy clay"
           },
           {
-            "E50_ref": 44565,
-            "Emc": 53707,
-            "Eoed_ref": 44565,
-            "Eur_ref": 133695,
-            "K0nc": 0.426,
+            "E50_ref": 48377,
+            "Emc": 50556,
+            "Eoed_ref": 48377,
+            "Eur_ref": 145131,
+            "K0nc": 0.42642356364895395,
             "cEff": 0,
             "color": "#b68a60",
             "gamma": 18,
@@ -839,7 +839,7 @@
             "ky": 0.0002,
             "label": "Layer 9 - zand, zeer dicht (Sand)",
             "m": 0.5,
-            "nu": 0.35,
+            "nu": 0.3,
             "nu_ur": 0.2,
             "phiEffDeg": 35,
             "psi": 5,
@@ -851,11 +851,11 @@
             "sourceType": "Sand"
           },
           {
-            "E50_ref": 3218,
-            "Emc": 4236,
-            "Eoed_ref": 3218,
-            "Eur_ref": 9654,
-            "K0nc": 0.658,
+            "E50_ref": 4803,
+            "Emc": 3236,
+            "Eoed_ref": 3202,
+            "Eur_ref": 14409,
+            "K0nc": 0.6579798566743313,
             "cEff": 4,
             "color": "#7aa6c2",
             "gamma": 17,
@@ -874,8 +874,8 @@
             "kx": 5e-8,
             "ky": 1.7e-8,
             "label": "Layer 10 - klei, matig vast (Clay)",
-            "m": 1,
-            "nu": 0.38,
+            "m": 0.7,
+            "nu": 0.3,
             "nu_ur": 0.2,
             "phiEffDeg": 20,
             "psi": 0,
@@ -989,7 +989,7 @@
           "lastAppliedBcType": "head",
           "mesh": {
             "<unchanged-since>": "10-seepage",
-            "<digest>": "225d18f134980fa203d63842",
+            "<digest>": "51209e73608bc4bb81a77221",
             "bytes": 195047
           },
           "options": {
@@ -1455,7 +1455,7 @@
         }
       }
     },
-    "stiffMethod": "B",
+    "stiffMethod": "std",
     "tuning": null,
     "useSB260params": false,
     "wt": 1.7,
@@ -1468,23 +1468,23 @@
   "cache": {
     "bearing": {
       "<unchanged-since>": "01-bishop-empty",
-      "<digest>": "12269d7c25f43807efcec748",
-      "bytes": 102811
+      "<digest>": "7b1ade9880b2ded892a0ac47",
+      "bytes": 103739
     },
     "bishopDeformationContourDerived": {
       "<unchanged-since>": "12-deformation",
-      "<digest>": "1d94e335a3706af51d235877",
+      "<digest>": "03265548e3f652f7306176c4",
       "bytes": 55
     },
     "bishopLineProbe": {
       "<unchanged-since>": "12-deformation",
-      "<digest>": "66e361814e9cc056b406fd40",
-      "bytes": 11206
+      "<digest>": "376a71f2ac6023200add13d0",
+      "bytes": 11192
     },
     "bishopModel": {
       "<unchanged-since>": "12-deformation",
-      "<digest>": "5ebdad0c3723d8ebeac548c0",
-      "bytes": 24103
+      "<digest>": "bc1ab053db1f8d3187cc7297",
+      "bytes": 24493
     },
     "bishopSeepageBoundary": {
       "<unchanged-since>": "02-terrain",
@@ -1494,7 +1494,7 @@
     },
     "bishopSeepageContourDerived": {
       "<unchanged-since>": "10-seepage",
-      "<digest>": "5995598b06f05fbe6ef679fc",
+      "<digest>": "cf0cd3557f2d7d8cc28c519b",
       "bytes": 55
     }
   },

@@ -31,8 +31,8 @@ SMART MERGE On
 SENSITIVITY (-) 1.1
 MINIMUM THICKNESS (M) 0.5
 PARAMETER METHOD Tabel 3 EC7 België (ANB:2022)
-ALPHA METHOD A - Sanglerat (fixed)
-STIFFNESS METHOD A - CUR 2003-7 ratios
+ALPHA METHOD A - fixed per type
+STIFFNESS METHOD Standard - E50,ref = r·Eoed,ref (r 1.0 granular, 1.5 cohesive), Eur,ref = 3·E50,ref
 ACCEPTED TUNING (LAYERS) 1
 Executive Summary
 Core interpretation outcomes for the selected CPT.
@@ -153,20 +153,34 @@ CU
 13 20.12 21.72 49.85 48.25 1.6 Sandy clay klei (zh), vast 6.111 156.3 2.56 19 19 22 15 200
 Model Parameters
 Hardening Soil and hydraulic parameters carried into engineering work.
-# ΑE (-) EOED,I (KPA) EOED,REF (KPA) E50,REF (KPA) EUR,REF (KPA) M (-) K0,NC (-) Ν (-) ΝUR (-) Β (-) EDEF (KPA) KH (M/S) KV (M/S) KH/KV (-) ΨUNSAT (M) INFILTRATION OVERRIDES
-1 8 1.696 17.654 22.068 66.204 1 0.658 0.4 0.2 0.467 792 5.0E-7 1.7E-7 3 1 Infiltratie (effectief) m
-2 13 89.245 169.095 169.095 507.285 0.5 0.546 0.28 0.2 0.782 69.790 3.0E-6 3.0E-6 1 0.1 Infiltratie (volledig) type, subtype
-3 8 13.832 27.737 34.671 104.013 1 0.658 0.38 0.2 0.534 7.386 5.0E-7 1.7E-7 3 1 Infiltratie (effectief) —
-4 8 14.488 23.061 28.826 86.478 1 0.658 0.38 0.2 0.534 7.737 5.0E-7 1.7E-7 3 1 Infiltratie (effectief) —
-5 13 75.751 84.164 84.164 252.492 0.5 0.546 0.32 0.2 0.699 52.950 4.0E-5 4.0E-5 1 0.1 Infiltratie (volledig) —
-6 10 60.430 62.834 62.834 188.502 0.5 0.546 0.32 0.2 0.699 42.241 3.0E-6 1.0E-6 3 0.1 Infiltratie (volledig) —
-7 8 19.952 19.877 24.846 74.538 1 0.658 0.36 0.2 0.595 11.871 5.0E-7 1.7E-7 3 1 Infiltratie (effectief) —
-8 10 63.530 55.818 55.818 167.454 0.5 0.625 0.3 0.2 0.743 47.203 3.0E-6 1.0E-6 3 0.1 Infiltratie (volledig) —
-9 8 48.456 36.637 45.796 137.388 1 0.625 0.32 0.2 0.699 33.871 5.0E-7 1.7E-7 3 1 Infiltratie (effectief) —
-10 8 45.592 30.958 38.698 116.094 1 0.625 0.32 0.2 0.699 31.869 5.0E-7 1.7E-7 3 1 Infiltratie (effectief) —
-11 8 47.928 29.767 37.209 111.627 1 0.625 0.32 0.2 0.699 33.502 5.0E-7 1.7E-7 3 1 Infiltratie (effectief) —
-12 10 64.440 45.667 45.667 137.001 0.5 0.625 0.3 0.2 0.743 47.879 3.0E-6 1.0E-6 3 0.1 Infiltratie (volledig) —
-13 8 48.888 27.245 34.056 102.168 1 0.625 0.32 0.2 0.699 34.173 5.0E-7 1.7E-7 3 1 Infiltratie (effectief) —
+# ΑE (-) EOED,I (KPA) EOED,REF (KPA) R (-) E50,REF (KPA) EUR,REF (KPA) M (-) K0,NC (-) Ν (-) ΝUR (-) ΝSOILIN (-) Β (-) EDEF (KPA) KH (M/S) KV (M/S) KH/KV (-) ΨUNSAT (M) INFILTRATION OVERRIDES
+1 8 1.696 17.654 1.5 26.481 79.443 1 0.658 0.3 0.2 0.4 0.467 792 5.0E-7 1.7E-7 3 1 Infiltratie (effectief) m
+2 13 89.245 169.095 1 169.095 507.285 0.5 0.546 0.3 0.2 0.28 0.782 69.790 3.0E-6 3.0E-6 1 0.1 Infiltratie (volledig) type, subtype
+3 8 13.832 22.632 1.5 33.948 101.844 0.7 0.658 0.3 0.2 0.38 0.534 7.386 5.0E-7 1.7E-7 3 1 Infiltratie (effectief) —
+4 8 14.488 20.145 1.5 30.218 90.654 0.7 0.658 0.3 0.2 0.38 0.534 7.737 5.0E-7 1.7E-7 3 1 Infiltratie (effectief) —
+5 13 75.751 90.522 1 90.522 271.566 0.5 0.546 0.3 0.2 0.32 0.699 52.950 4.0E-5 4.0E-5 1 0.1 Infiltratie (volledig) —
+6 10 60.430 66.932 1 66.932 200.796 0.5 0.546 0.3 0.2 0.32 0.699 42.241 3.0E-6 1.0E-6 3 0.1 Infiltratie (volledig) —
+7 8 19.952 20.477 1.5 30.716 92.148 0.7 0.658 0.3 0.2 0.36 0.595 11.871 5.0E-7 1.7E-7 3 1 Infiltratie (effectief) —
+8 10 63.530 60.752 1.5 91.128 273.384 0.65 0.625 0.3 0.2 0.3 0.743 47.203 3.0E-6 1.0E-6 3 0.1 Infiltratie (volledig) —
+9 8 48.456 42.243 1.5 63.365 190.095 0.7 0.625 0.3 0.2 0.32 0.699 33.871 5.0E-7 1.7E-7 3 1 Infiltratie (effectief) —
+10 8 45.592 36.637 1.5 54.956 164.868 0.7 0.625 0.3 0.2 0.32 0.699 31.869 5.0E-7 1.7E-7 3 1 Infiltratie (effectief) —
+11 8 47.928 36.017 1.5 54.026 162.078 0.7 0.625 0.3 0.2 0.32 0.699 33.502 5.0E-7 1.7E-7 3 1 Infiltratie (effectief) —
+12 10 64.440 45.525 1.5 68.288 204.864 0.65 0.625 0.3 0.2 0.3 0.743 47.879 3.0E-6 1.0E-6 3 0.1 Infiltratie (volledig) —
+13 8 48.888 33.823 1.5 50.735 152.205 0.7 0.625 0.3 0.2 0.32 0.699 34.173 5.0E-7 1.7E-7 3 1 Infiltratie (effectief) —
+# PLASTIC (MH/CH) TRANSITION CONFIRMED OCR / POP Σ′V0 (KPA) E50,I (KPA) EUR,I (KPA) DRAINAGE EMC (KPA) EMC SOURCE ΝMC (-)
+1 — — — 4.6 2.146 6.437 Undrained A 1.260 E' 0.3
+2 — — — 27.9 65.945 197.836 Drained 12.000 Table 13, E NC 0.3
+3 — — — 43.9 16.588 49.765 Undrained A 4.187 Table 13, E NC 0.3
+4 — — — 58.3 17.137 51.412 Undrained A 4.433 Table 13, E NC 0.3
+5 — — — 70 55.974 167.923 Undrained A 17.481 Table 13, E NC 0.3
+6 — — — 81.5 44.653 133.959 Undrained A 18.129 Table 13, E NC 0.3
+7 — — — 95.6 23.826 71.477 Undrained A 6.235 Table 13, E NC 0.3
+8 — — — 108.5 74.391 223.174 Undrained A 15.000 Table 13, E NC 0.3
+9 — — — 129.7 57.120 171.361 Undrained A 16.000 Table 13, E NC 0.3
+10 — — — 150.3 53.257 159.771 Undrained A 16.000 Table 13, E NC 0.3
+11 — — — 169.1 55.606 166.819 Undrained A 16.000 Table 13, E NC 0.3
+12 — — — 184.7 73.904 221.711 Undrained A 15.000 Table 13, E NC 0.3
+13 — — — 195 56.288 168.864 Undrained A 16.000 Table 13, E NC 0.3
 Stage 5 Tuning
 Per-layer regression output and accepted m updates, if tuning was run.
 Sandy clay Layer 1 0 - 0.58 m
@@ -191,113 +205,113 @@ STRESS RANGE FACTOR (-) x4.06
 STATUS Acceptabel (R²=0.585)
 Sandy clay Layer 3 2.98 - 4.72 m
 Preview only
-AUTO-FIT M (-) -0.599
-PREVIEW / ACCEPTED M (-) 1
-AUTO-FIT EOED,REF (KPA) 9.124 kPa
-DEFAULT M (-) 1
+AUTO-FIT M (-) -0.595
+PREVIEW / ACCEPTED M (-) 0.7
+AUTO-FIT EOED,REF (KPA) 9.108 kPa
+DEFAULT M (-) 0.7
 R² (-) 0.026
 N (-) 88
 STRESS RANGE FACTOR (-) x1.33
 STATUS Spanningsbereik te klein (factor 1.3)
 Sandy clay Layer 4 4.72 - 6.98 m
 Preview only
-AUTO-FIT M (-) 0.819
-PREVIEW / ACCEPTED M (-) 0.819
-AUTO-FIT EOED,REF (KPA) 20.942 kPa
-DEFAULT M (-) 1
+AUTO-FIT M (-) 0.814
+PREVIEW / ACCEPTED M (-) 0.814
+AUTO-FIT EOED,REF (KPA) 20.997 kPa
+DEFAULT M (-) 0.7
 R² (-) 0.134
 N (-) 114
 STRESS RANGE FACTOR (-) x1.32
 STATUS Spanningsbereik te klein (factor 1.3)
 Sand Layer 5 6.98 - 7.76 m
 Preview only
-AUTO-FIT M (-) 2.368
-PREVIEW / ACCEPTED M (-) 2.368
-AUTO-FIT EOED,REF (KPA) 119.838 kPa
+AUTO-FIT M (-) 2.049
+PREVIEW / ACCEPTED M (-) 2.049
+AUTO-FIT EOED,REF (KPA) 151.037 kPa
 DEFAULT M (-) 0.5
 R² (-) 0.069
 N (-) 40
-STRESS RANGE FACTOR (-) x1.09
+STRESS RANGE FACTOR (-) x1.11
 STATUS Spanningsbereik te klein (factor 1.1)
 Silty sand Layer 6 7.76 - 9.48 m
 Preview only
-AUTO-FIT M (-) 0.431
-PREVIEW / ACCEPTED M (-) 0.431
-AUTO-FIT EOED,REF (KPA) 61.517 kPa
+AUTO-FIT M (-) 0.381
+PREVIEW / ACCEPTED M (-) 0.381
+AUTO-FIT EOED,REF (KPA) 64.305 kPa
 DEFAULT M (-) 0.5
 R² (-) 0.012
 N (-) 87
-STRESS RANGE FACTOR (-) x1.19
+STRESS RANGE FACTOR (-) x1.21
 STATUS Spanningsbereik te klein (factor 1.2)
 Sandy clay Layer 7 9.48 - 10.98 m
 Preview only
-AUTO-FIT M (-) -1.058
-PREVIEW / ACCEPTED M (-) 1
-AUTO-FIT EOED,REF (KPA) 20.154 kPa
-DEFAULT M (-) 1
+AUTO-FIT M (-) -1.016
+PREVIEW / ACCEPTED M (-) 0.7
+AUTO-FIT EOED,REF (KPA) 19.332 kPa
+DEFAULT M (-) 0.7
 R² (-) 0.041
 N (-) 76
-STRESS RANGE FACTOR (-) x1.13
+STRESS RANGE FACTOR (-) x1.14
 STATUS Spanningsbereik te klein (factor 1.1)
 Silty sand Layer 8 10.98 - 12.32 m
 Preview only
-AUTO-FIT M (-) 1.372
-PREVIEW / ACCEPTED M (-) 1.372
-AUTO-FIT EOED,REF (KPA) 42.558 kPa
-DEFAULT M (-) 0.5
+AUTO-FIT M (-) 1.133
+PREVIEW / ACCEPTED M (-) 1.133
+AUTO-FIT EOED,REF (KPA) 56.157 kPa
+DEFAULT M (-) 0.65
 R² (-) 0.016
 N (-) 68
-STRESS RANGE FACTOR (-) x1.11
+STRESS RANGE FACTOR (-) x1.13
 STATUS Spanningsbereik te klein (factor 1.1)
 Sandy clay Layer 9 12.32 - 15.44 m
 Preview only
-AUTO-FIT M (-) 0.31
-PREVIEW / ACCEPTED M (-) 0.31
-AUTO-FIT EOED,REF (KPA) 43.209 kPa
-DEFAULT M (-) 1
+AUTO-FIT M (-) 0.285
+PREVIEW / ACCEPTED M (-) 0.285
+AUTO-FIT EOED,REF (KPA) 44.562 kPa
+DEFAULT M (-) 0.7
 R² (-) 0.003
 N (-) 157
-STRESS RANGE FACTOR (-) x1.22
+STRESS RANGE FACTOR (-) x1.25
 STATUS Spanningsbereik te klein (factor 1.2)
 Sandy clay Layer 10 15.44 - 16.8 m
 Preview only
-AUTO-FIT M (-) -4.93
-PREVIEW / ACCEPTED M (-) 1
-AUTO-FIT EOED,REF (KPA) 298.453 kPa
-DEFAULT M (-) 1
+AUTO-FIT M (-) -4.575
+PREVIEW / ACCEPTED M (-) 0.7
+AUTO-FIT EOED,REF (KPA) 184.799 kPa
+DEFAULT M (-) 0.7
 R² (-) 0.12
 N (-) 69
-STRESS RANGE FACTOR (-) x1.08
+STRESS RANGE FACTOR (-) x1.09
 STATUS Spanningsbereik te klein (factor 1.1)
 Sandy clay Layer 11 16.8 - 19.54 m
 Preview only
-AUTO-FIT M (-) -1.093
-PREVIEW / ACCEPTED M (-) 1
-AUTO-FIT EOED,REF (KPA) 78.004 kPa
-DEFAULT M (-) 1
+AUTO-FIT M (-) -1.021
+PREVIEW / ACCEPTED M (-) 0.7
+AUTO-FIT EOED,REF (KPA) 70.307 kPa
+DEFAULT M (-) 0.7
 R² (-) 0.021
 N (-) 138
-STRESS RANGE FACTOR (-) x1.15
-STATUS Spanningsbereik te klein (factor 1.1)
+STRESS RANGE FACTOR (-) x1.16
+STATUS Spanningsbereik te klein (factor 1.2)
 Silty sand Layer 12 19.54 - 20.12 m
 Preview only
-AUTO-FIT M (-) 6.535
-PREVIEW / ACCEPTED M (-) 6.535
-AUTO-FIT EOED,REF (KPA) 690 kPa
-DEFAULT M (-) 0.5
+AUTO-FIT M (-) 5.603
+PREVIEW / ACCEPTED M (-) 5.603
+AUTO-FIT EOED,REF (KPA) 3.111 kPa
+DEFAULT M (-) 0.65
 R² (-) 0.05
 N (-) 30
 STRESS RANGE FACTOR (-) x1.03
 STATUS Spanningsbereik te klein (factor 1.0)
 Sandy clay Layer 13 20.12 - 21.72 m
 Preview only
-AUTO-FIT M (-) 0.782
-PREVIEW / ACCEPTED M (-) 0.782
-AUTO-FIT EOED,REF (KPA) 30.213 kPa
-DEFAULT M (-) 1
+AUTO-FIT M (-) 0.738
+PREVIEW / ACCEPTED M (-) 0.738
+AUTO-FIT EOED,REF (KPA) 32.366 kPa
+DEFAULT M (-) 0.7
 R² (-) 0.003
 N (-) 81
-STRESS RANGE FACTOR (-) x1.07
+STRESS RANGE FACTOR (-) x1.08
 STATUS Spanningsbereik te klein (factor 1.1)
 Stage 6 Annexes
 Optional engineering annexes included only for analyses available in the frozen payload.
@@ -317,7 +331,7 @@ UNDRAINED QD (KPA) 16 kPa
 This bearing annex uses the EC7 Annex D rough-base Nγ = 2(Nq − 1)tanφ′ formulation. Shape factors follow EN 1997-1 Annex D . Shape factors follow the effective-dimension ratio r = B′/L′. Depth factors: None (EN 1997-1 Annex D, d = 1).
 SETTLEMENT
 TOTAL SETTLEMENT
-8.58 mm
+8.91 mm
 Q GROSS
 212 kPa
 Q NET
@@ -330,12 +344,12 @@ WT AT CPT
 DRAWDOWN AT CPT
 2.3 m
 TOTAL SETTLEMENT
-12.66 mm
+12.49 mm
 BEAM / SLAB STRIP
 K_S
-31935 kN/m³
+31983 kN/m³
 G_P
-101171 kN/m
+10131 kN/m
 MAX DEFLECTION
 1.24 mm
 MAX MOMENT
@@ -406,7 +420,7 @@ RC,CAL 1.303 kN
 RC,K 987 kN
 ΓB / ΓS 1 / 1
 RC,D 987 kN
-SHEAD (SLS) 1.42 mm
+SHEAD (SLS) 1.31 mm
 SALLOW 10 mm
 PER-LAYER SHAFT RESISTANCE
 I TOP (M) BOT (M) CAT. QC,M (MPA) Η*P QS (KPA) ΑS H (M) STATUS RS (KN)

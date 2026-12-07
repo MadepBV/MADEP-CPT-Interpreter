@@ -836,7 +836,7 @@
         "details": {}
       }
     },
-    "stiffMethod": "B",
+    "stiffMethod": "std",
     "tuning": null,
     "useSB260params": false,
     "wt": 1.7,
@@ -2300,7 +2300,7 @@
             "details": {}
           }
         },
-        "stiffMethod": "B",
+        "stiffMethod": "std",
         "tuning": null,
         "useSB260params": false,
         "wt": 2.5,
@@ -3550,7 +3550,7 @@
             "details": {}
           }
         },
-        "stiffMethod": "B",
+        "stiffMethod": "std",
         "tuning": null,
         "useSB260params": false,
         "wt": 1,
