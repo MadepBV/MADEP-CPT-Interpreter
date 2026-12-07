@@ -7,7 +7,10 @@
 // The only change: the water-table depth is read from the explicit `cpt` argument
 // (`cpt.wt`, m below surface) instead of the module-level active-CPT `S`. Any object
 // with a numeric `wt` works (a CPT state or a model-params ctx). Returns
-// { sigV, u, sigVeff } in kPa with the same rounding as before.
+// { sigV, u, sigVeff } in kPa with the same rounding as before. stressAt stays the Stage 2
+// classification stress (one weight to the surface); hsParams and fitLayer use layeredStressAt.
+
+import { verticalStressAt } from './hs-stiffness.js';
 
 export function stressAt(cpt, z, gamma_sat, gamma_unsat){
   /* Correct effective stress accounting for water table position.
@@ -25,4 +28,15 @@ export function stressAt(cpt, z, gamma_sat, gamma_unsat){
   }
   const u = z > wt ? 9.81 * (z - wt) : 0;
   return{sigV: +sigV.toFixed(2), u: +u.toFixed(2), sigVeff: Math.max(sigV - u, 1)};
+}
+
+/**
+ * Stress at depth z from the weights of every overlying layer of the CPT (`ctx.layers`, each
+ * {top, bot, g, gs}); the first layer reaches up to the surface. When `ctx.layers` does not hold
+ * `layer` (a detached layer object), the layer's own weights reach up to the surface. Unrounded.
+ */
+export function layeredStressAt(ctx, z, layer){
+  const all = Array.isArray(ctx.layers) ? ctx.layers : [];
+  const holds = layer == null || all.includes(layer) || all.some((x) => x.top === layer.top && x.bot === layer.bot);
+  return verticalStressAt(z, ctx.wt, holds && all.length ? all : [layer]);
 }

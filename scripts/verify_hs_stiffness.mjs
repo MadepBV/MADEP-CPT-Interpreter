@@ -1,0 +1,160 @@
+#!/usr/bin/env node
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// Worked examples V1–V13 of the CPT → Hardening Soil stiffness standard
+// (civiel kb/verificatie/2026-12-07-hs-stijfheid-standaard.md §3; reference
+// script output uitvoer.json). Expected values are copied from the memo and
+// never adjusted to the code. Moduli to 1 kPa, σ'v0 to 0.001 kPa.
+
+import { CAT } from '../src/lib/cpt-app/eurocode-tabel3.js';
+import {
+	clampOcValue,
+	elasticFromOedometer,
+	hsChain,
+	mohrCoulombE,
+	ocExportPair,
+	ocrAt,
+	roundKpa,
+	sb260Es,
+	stiffnessClass,
+	table13E,
+	table3RowFor,
+	verticalStressAt
+} from '../src/lib/cpt-app/model-params/hs-stiffness.js';
+
+// case: [subtype, qc MPa, top, bot, water table, options]
+// above: Tabel 3 rows of the overlying layers [subtype, top, bot]
+const CASES = {
+	V1: ['zand, matig', 8.0, 4, 8, 2.0, {}],
+	V2: ['klei, matig vast', 1.2, 2, 6, 1.0, {}],
+	V3: ['leem, matig vast', 1.5, 1, 5, 2.0, {}],
+	V4: ['zand (lh), matig', 6.0, 3, 7, 1.5, { transitionConfirmed: true }],
+	V4b: ['zand (lh), matig', 6.0, 3, 7, 1.5, { transitionConfirmed: false }],
+	V5: ['veen, matig vast', 0.6, 2, 4, 0.5, {}],
+	V6: ['klei (zh), vrij vast', 3.0, 6, 10, 2.0, { transitionConfirmed: true }],
+	V6b: ['klei (zh), vrij vast', 3.0, 6, 10, 2.0, { transitionConfirmed: false }],
+	V7: ['zand, dicht', 12.5, 8, 12, 3.0, {}],
+	V8: ['klei, weinig vast', 0.5, 3, 7, 1.0, { above: [['zand, los', 0, 3]] }],
+	V9: ['leem, vrij vast', 2.5, 1, 3, 6.0, {}],
+	V10: ['grind, matig', 15.0, 5, 9, 2.0, { above: [['zand, matig', 0, 5]] }],
+	V11: ['zand, zeer dicht', 60.0, 10, 14, 2.0, {}],
+	V12: ['klei, vrij vast', 2.0, 4, 8, 1.0, {}],
+	V13: ['leem (zh), vast', 5.0, 2, 4, 3.0, { transitionConfirmed: true }]
+};
+
+// memo §3 table (σ'v0, α, a, m, Eoed,i, Eoed,ref, E50,ref, Eur,ref, E50,i, Eur,i, E T13, E');
+// V4b from uitvoer.json ("V4b zand (lh) zonder bevestiging")
+const EXPECTED = {
+	V1: [70.76, 4, 0, 0.5, 32000, 38041, 38041, 114123, 22627, 67882, 24000, 23771],
+	V2: [38.57, 3, 10.99, 0.7, 3600, 6330, 9495, 28485, 4348, 13044, 2600, 2674],
+	V3: [44.19, 3, 4.95, 0.65, 4500, 7369, 11054, 33162, 5168, 15505, 3500, 3343],
+	V4: [57.665, 3, 0, 0.5, 18000, 23704, 23704, 71112, 13301, 39902, 18000, 13371],
+	V4b: [57.665, 3, 0, 0.5, 18000, 23704, 23704, 71112, 13301, 39902, 18000, 13371],
+	V5: [11.475, 1.5, 18.66, 1.0, 900, 3544, 5316, 15948, 1217, 3651, 1640, 669],
+	V6: [85.14, 2.333, 19.801, 0.7, 7000, 7680, 11520, 34560, 8148, 24444, 9000, 5200],
+	V6b: [85.14, 1.5, 19.801, 0.7, 4500, 4937, 7406, 22218, 5238, 15715, 9000, 3343],
+	V7: [125.33, 3.6, 0, 0.5, 45000, 40196, 40196, 120588, 30853, 92559, 37500, 33429],
+	V8: [44.76, 4, 5.495, 1.0, 2000, 4198, 6297, 18891, 2086, 6258, 1167, 1486],
+	V9: [38.0, 1.5, 9.9, 0.65, 3750, 6434, 9651, 28953, 4473, 13419, 6250, 2786],
+	V10: [81.95, 3.333, 0, 0.5, 50000, 55233, 55233, 165699, 32651, 97952, 50000, 37143],
+	V11: [137.9, 2.0, 0, 0.5, 120000, 102188, 102188, 306564, 78361, 235084, 75000, 89143],
+	V12: [58.95, 1.5, 21.98, 0.7, 3000, 3998, 5997, 17991, 3682, 11047, 5000, 2229],
+	V13: [60.0, 3, 17.156, 0.65, 15000, 19679, 29519, 88557, 17367, 52100, 15000, 11143]
+};
+
+const FIELDS = ['sigVeff', 'alpha', 'a', 'm', 'Eoed_i', 'Eoed_ref', 'E50_ref', 'Eur_ref', 'E50_i', 'Eur_i', 'E_T13', 'E_el'];
+const TOL = { sigVeff: 0.0005, alpha: 0.0005, a: 0.0005, m: 1e-9 };
+
+function row(subtype){
+	const r = CAT.find((x) => x.subtype === subtype);
+	if(!r) throw new Error(`Tabel 3 row not found: ${subtype}`);
+	return r;
+}
+
+function run(name){
+	const [subtype, qc, top, bot, wt, opts] = CASES[name];
+	const r = row(subtype);
+	const layers = [...(opts.above || []).map(([s, t, b]) => ({ top: t, bot: b, g: row(s).g, gs: row(s).gs })),
+		{ top, bot, g: r.g, gs: r.gs }];
+	const { sigVeff } = verticalStressAt((top + bot) / 2, wt, layers);
+	const es = sb260Es({ type: r.type, subtype, qc, transitionConfirmed: !!opts.transitionConfirmed });
+	const cls = stiffnessClass(r.type, subtype);
+	const hs = hsChain({ EsMPa: es.Es, sigVeff, c: r.c, phi: r.phi, m: cls.m, r: cls.r });
+	const t13 = table13E(table3RowFor(subtype, qc, CAT), qc);
+	return {
+		sigVeff, alpha: es.alpha, a: hs.a, m: cls.m,
+		Eoed_i: hs.Eoed_i, Eoed_ref: hs.Eoed_ref, E50_ref: hs.E50_ref, Eur_ref: hs.Eur_ref,
+		E50_i: hs.E50_i, Eur_i: hs.Eur_i,
+		E_T13: roundKpa(t13 * 1000), E_el: elasticFromOedometer(hs.Eoed_i)
+	};
+}
+
+let pass = 0;
+let fail = 0;
+function check(label, got, want, tol = 0){
+	const ok = Math.abs(got - want) <= tol;
+	if(ok) pass += 1;
+	else{
+		fail += 1;
+		console.log(`FAIL ${label}: got ${got}, expected ${want}`);
+	}
+}
+
+for(const name of Object.keys(CASES)){
+	const got = run(name);
+	FIELDS.forEach((f, i) => check(`${name} ${f}`, got[f], EXPECTED[name][i], TOL[f] ?? 0));
+}
+
+// Overconsolidated branch (V6, klei (zh) vrij vast, with confirmation): E50 at initial stress for
+// OCR 1.5 / 2 / 3 with K0 = (1 − sin φ')·√OCR (NBN EN 1997-1 eq. (9.1), civiel decision B-EC7-086)
+// and σ'3 = min(K0, 1)·σ'v0. These replace the earlier memo §10 vectors 9 358 / 10 505 / 12 652 kPa,
+// which followed PLAXIS eq. [68]; values as recomputed by civiel's independent checker.
+const V6_OC = { 1.5: 9061, 2.0: 9801, 3.0: 10500 };
+{
+	const r = row('klei (zh), vrij vast');
+	const { sigVeff } = verticalStressAt(8, 2.0, [{ top: 6, bot: 10, g: r.g, gs: r.gs }]);
+	const es = sb260Es({ type: r.type, subtype: r.subtype, qc: 3.0, transitionConfirmed: true });
+	const cls = stiffnessClass(r.type, r.subtype);
+	for(const [ocrTxt, e50i] of Object.entries(V6_OC)){
+		const ocr = +ocrTxt;
+		const hs = hsChain({ EsMPa: es.Es, sigVeff, c: r.c, phi: r.phi, m: cls.m, r: cls.r, ocr });
+		check(`V6 OCR ${ocr} E50_i`, hs.E50_i, e50i);
+		check(`V6 OCR ${ocr} Eoed_ref unchanged`, hs.Eoed_ref, 7680);
+	}
+	// POP gives OCR = (σ'v0 + POP)/σ'v0 at mid-layer: POP = σ'v0 must equal OCR 2
+	const ocrPop = ocrAt({ kind: 'POP', value: sigVeff }, sigVeff);
+	check('POP = sigma_v0 -> OCR 2', ocrPop, 2, 1e-12);
+	// Mohr-Coulomb E: memo §10 "In een Mohr-Coulomb-model geldt E OC van Tabel 13", band E OC 12–24 MPa for
+	// this row. The memo gives no E value for OCR 2; 18 000 kPa is derived here from that band with the §9
+	// interpolation: 12 + (3 − 2)/(4 − 2)·(24 − 12) = 18 MPa.
+	const t3 = table3RowFor(r.subtype, 3.0, CAT);
+	const mcOc = mohrCoulombE({ row: t3, qc: 3.0, ocr: 2.0, Eoed_i: 7000 });
+	check('V6 OCR 2 MC E (Table 13 E OC)', mcOc.E, 18000);
+	check('V6 OCR 2 MC source is E OC', mcOc.source === 'Table 13, E OC' ? 1 : 0, 1);
+	check('V6 NC MC E (Table 13 E NC)', mohrCoulombE({ row: t3, qc: 3.0, ocr: null, Eoed_i: 7000 }).E, 9000);
+	// a row without an E OC band keeps E NC (V2, klei matig vast)
+	const t2 = table3RowFor('klei, matig vast', 1.2, CAT);
+	check('V2 OCR 2 MC E stays E NC', mohrCoulombE({ row: t2, qc: 1.2, ocr: 2.0, Eoed_i: 3600 }).E, 2600);
+}
+
+// Water table above the surface (not covered by the memo; mechanics): free water adds γw·|wt| to σv0,
+// so σ'v0 = (γsat − γw)·z. wt = −1 m, γsat 18, z = 2 m → (18 − 9.81)·2 = 16.38 kPa.
+check('ponded water: sigma_v0_eff', verticalStressAt(2, -1, [{ top: 0, bot: 4, g: 17, gs: 18 }]).sigVeff, 16.38, 1e-9);
+
+// OCR / POP limits: OCR >= 1 (PLAXIS rejects OCR < 1), POP >= 0; export only OCR > 1 or POP > 0
+check('clamp OCR 0.5 -> 1', clampOcValue('OCR', 0.5), 1);
+check('clamp POP -10 -> 0', clampOcValue('POP', -10), 0);
+check('clamp OCR 2 kept', clampOcValue('OCR', 2), 2);
+check('export OCR 1 omitted', ocExportPair({ kind: 'OCR', value: 1 }) === null ? 1 : 0, 1);
+check('export OCR 0.5 omitted', ocExportPair({ kind: 'OCR', value: 0.5 }) === null ? 1 : 0, 1);
+check('export POP 0 omitted', ocExportPair({ kind: 'POP', value: 0 }) === null ? 1 : 0, 1);
+check('export OCR 2', ocExportPair({ kind: 'OCR', value: 2 })?.[1] ?? -1, 2);
+check('export POP 50', ocExportPair({ kind: 'POP', value: 50 })?.[1] ?? -1, 50);
+check('OCR 0.5 is not overconsolidated', ocrAt({ kind: 'OCR', value: 0.5 }, 85.14) === null ? 1 : 0, 1);
+
+// Rounding half up: 1,25·8 066 = 10 082,5 → 10 083 (memo §3)
+check('round 1.25*8066', roundKpa(1.25 * 8066), 10083);
+check('round 1.25*8062', roundKpa(1.25 * 8062), 10078);
+
+console.log(`verify:hs — ${pass} passed, ${fail} failed (${Object.keys(CASES).length} cases × ${FIELDS.length} values, OC branch, OCR/POP limits, rounding)`);
+if(fail) process.exit(1);

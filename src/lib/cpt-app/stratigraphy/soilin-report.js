@@ -32,7 +32,7 @@ export function buildSoilinReportPayload(derived, meta = {}) {
     // SOILIN layer parameters, unit-level (same values in every borehole —
     // that is the point of correlating the layers into shared units).
     EdefMPa: u.params ? round(u.params.Edef.wmean / 1000, 1) : null,
-    nu: u.params ? round(u.params.nu.wmean, 2) : null,
+    nu: u.params ? round((u.params.nuSoilin ?? u.params.nu).wmean, 2) : null,
     beta: u.params ? round(u.params.beta.wmean, 3) : null,
     gammaDry: round(u.characteristic.g, 1),
     gammaSat: round(u.characteristic.gs, 1),

@@ -14,9 +14,11 @@
 // the active CPT `S` became the explicit `ctx` of `tuningCtx(cpt)`:
 //   S.classified → ctx.classified · S.alphaMethod → ctx.alphaMethod ·
 //   assumedRfValue() → ctx.assumedRf (classification/classify.js, pure) ·
-//   stressAt(z, gs, g) → ctx.stressAt (model-params/stress.js bound to the CPT).
+//   stress → layeredStressAt(ctx, z, l) over ctx.layers / ctx.wt (the HS stiffness standard:
+//   weights of every overlying layer); α and m follow model-params (layerEs, stiffnessClass).
 
-import { AE, alphaEB, stressAt as stressAtPure } from '../model-params/index.js';
+import { layerEs, layeredStressAt } from '../model-params/index.js';
+import { stiffnessClass } from '../model-params/hs-stiffness.js';
 import { assumedRfValue } from '../classification/index.js';
 
 /** Everything fitLayer reads from a CPT state. */
@@ -25,7 +27,8 @@ export function tuningCtx(cpt){
     classified: cpt.classified,
     alphaMethod: cpt.alphaMethod,
     assumedRf: assumedRfValue(cpt),
-    stressAt: (z, gamma_sat, gamma_unsat) => stressAtPure(cpt, z, gamma_sat, gamma_unsat)
+    wt: cpt.wt,
+    layers: cpt.layers
   };
 }
 
@@ -37,36 +40,28 @@ export function fitLayer(l, ctx){
   if(rows.length < 5) return null; // insufficient data
 
   const pref = 100;
-  const cotphi = l.phi > 0
-    ? Math.cos(l.phi*Math.PI/180) / Math.sin(l.phi*Math.PI/180)
-    : 0;
-  const cCotPhi = l.c * cotphi;
+  const cCotPhi = l.phi > 0 ? l.c / Math.tan(l.phi*Math.PI/180) : 0;
 
-  // CUR 2003-7 binary default — must match hsParams().
-  const mDefault =
-      (l.type==='Clay'||l.type==='Soft clay'||l.type==='Peat / organic'||l.type==='Sandy clay')
-        ? 1.0
-        : 0.50;
-  const alphaDefault = (l.ovr.aE ? l.aE_ovr
-    : ctx.alphaMethod==='B' ? alphaEB(l.type, l.avgQc, l.subtype, l.avgRf ?? ctx.assumedRf)
-    : (AE[l.type] || 10));
+  // Class default of the HS stiffness standard — the same m as hsParams().
+  const mDefault = stiffnessClass(l.type, l.subtype).m;
+  const esDefault = layerEs(l, l.avgQc, l.avgRf ?? ctx.assumedRf, ctx);
+  const alphaDefault = esDefault.alpha;
 
   // Build the point cloud directly from CPT rows in the layer.
-  // Stage 5 only: Method B uses the row qc for pointwise Eoed,i reconstruction.
+  // Stage 5 only: SB 260 uses the row qc for pointwise Eoed,i reconstruction, so the cloud
+  // steps at an α class boundary (Stage 4 notes a layer qc near such a boundary).
   const pts = [];
   for(const r of rows){
-    const {sigVeff} = ctx.stressAt(r.z, l.gs, l.g);
+    const {sigVeff} = layeredStressAt(ctx, r.z, l);
     const denom = pref + cCotPhi;
     const numer = sigVeff + cCotPhi;
     if(numer <= 0 || denom <= 0) continue;
 
-    const ratio = numer / denom;
-    if(ratio <= 0) continue;
+    const ratio = Math.max(numer / denom, 0.05);  // same floor as hsParams
 
-    const aE_row = l.ovr.aE ? l.aE_ovr
-      : ctx.alphaMethod==='B' ? alphaEB(l.type, r.qc, l.subtype, r.rf ?? l.avgRf ?? ctx.assumedRf)
-      : (AE[l.type] || 10);
-    const Eoed_i_row = aE_row * r.qc * 1000;
+    const esRow = layerEs(l, r.qc, r.rf ?? l.avgRf ?? ctx.assumedRf, ctx);
+    const aE_row = esRow.alpha;
+    const Eoed_i_row = esRow.Es * 1000;
     if(Eoed_i_row <= 0) continue;
 
     pts.push({
@@ -136,9 +131,9 @@ export function fitLayer(l, ctx){
 
   // For default m: recompute Eoed_ref at midZ with default m
   const midZ2 = (l.top+l.bot)/2;
-  const {sigVeff: sv_mid2} = ctx.stressAt(midZ2, l.gs, l.g);
+  const {sigVeff: sv_mid2} = layeredStressAt(ctx, midZ2, l);
   const ratioMid = Math.max((sv_mid2+cCotPhi)/(pref+cCotPhi), 0.05);
-  const Eoed_ref_default = (alphaDefault * l.avgQc * 1000) / Math.pow(ratioMid, mDefault);
+  const Eoed_ref_default = (esDefault.Es * 1000) / Math.pow(ratioMid, mDefault);
 
   const hsDefault_pts = makeHScurve(Eoed_ref_default, mDefault);
   const hsFit_pts     = makeHScurve(Eoed_ref_fit, m_fit);

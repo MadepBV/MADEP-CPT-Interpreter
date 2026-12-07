@@ -13,8 +13,9 @@ import { normalizeAssumedRf } from '../classification-core.js';
 
 /**
  * @param {object} cpt  CPT state (newCptState shape): wt, elev, alphaMethod, stiffMethod,
- *                      khKvMethod, assumedRf are read; nothing else.
- * @returns {{wt:number, elev:number|null, alphaMethod:string, stiffMethod:string, khKvMethod:string, assumedRf:number}}
+ *                      khKvMethod, paramMethod, layers, assumedRf are read; nothing else.
+ *                      `layers` gives hsParams the weights of the overlying layers.
+ * @returns {{wt:number, elev:number|null, alphaMethod:string, stiffMethod:string, khKvMethod:string, paramMethod:string, layers:object[], assumedRf:number}}
  */
 export function cptModelCtx(cpt){
   return {
@@ -23,6 +24,8 @@ export function cptModelCtx(cpt){
     alphaMethod: cpt.alphaMethod,
     stiffMethod: cpt.stiffMethod,
     khKvMethod: cpt.khKvMethod,
+    paramMethod: cpt.paramMethod,
+    layers: cpt.layers,
     assumedRf: normalizeAssumedRf(cpt.assumedRf)
   };
 }

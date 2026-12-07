@@ -5,16 +5,19 @@
 //
 // Moved verbatim out of src/lib/cpt-app/legacy-controller.js (PR 5, refactor step 2), lines 821-1035:
 //   DEF                        821-829   generic per-type γ/γsat/φ/c/cu defaults
-//   AE                         831-834   α Method A (SB260-21-6.4.10 fixed Sanglerat values)
+//   AE                         831-834   α method A (fixed α per CPT type)
 //   MC_NU_BY_TYPE / _SUBTYPE   858-903   drained Poisson ratio ν' defaults (CSN 73 1001 / SCIA)
 //   MC_RSHEAR_BY_TYPE/_SUBTYPE 906-951   interface shear ratio defaults
 //   mohrCoulombNuDefault       954-958
 //   mohrCoulombRShearDefault   960-964
-//   sb260GranularAlpha         987-991   α Method B — SB260-21-6.4.10 Tabel 21-6-5
+//   sb260GranularAlpha         987-991   α method B — SB 260 v3.0 tabel 31-6-5 (now via hs-stiffness.js)
 //   sb260TransitionAlpha       993-997
 //   sb260AlphaFamily           999-1022
 //   alphaEB                    1024-1035
-// Pure constants and functions: no state, no DOM, no imports — safe under plain Node.
+// Pure constants and functions: no state, no DOM — safe under plain Node. The SB 260 α helpers
+// delegate to hs-stiffness.js (the CPT → HS stiffness standard).
+
+import { granularEs, sb260AlphaFamily, sb260Es, transitionEs } from './hs-stiffness.js';
 
 export const DEF={
   'Peat / organic':{g:11,gs:12,phi:17,c:0,cu:10},
@@ -25,14 +28,15 @@ export const DEF={
   'Sand':          {g:19,gs:20,phi:34,c:0,cu:0},
   'Gravel':        {g:20,gs:21,phi:38,c:0,cu:0}
 };
-/* Alpha Method A — fixed Sanglerat values (SB260-21-6.4.10) */
+/* Alpha method A — fixed α per CPT type (not part of SB 260 tabel 31-6-5). */
 export const AE={
   'Peat / organic':1.5,'Soft clay':3.0,'Clay':5.0,
   'Sandy clay':8.0,'Silty sand':10.0,'Sand':13.0,'Gravel':15.0
 };
 
-/* Default drained Poisson ratios nu' for the Mohr-Coulomb deformation export
-   and for Edef = beta*Eoed,i (beta = (1+nu)(1-2nu)/(1-nu), SCIA / CSN 73 1001).
+/* Default drained Poisson ratios nu' for Edef = beta*Eoed,i (beta = (1+nu)(1-2nu)/(1-nu),
+   SCIA / CSN 73 1001). The Mohr-Coulomb set uses nu = 0.3 with E of Tabel 13 (Richtlijnen
+   beschoeiingen 2022, p. 23; hs-params.js); an engineer nu override applies to both.
    Priority: selected EC7 subtype first, then broad CPT soil family fallback.
    Provenance (full derivation + bibliography in /docs/workflow#stage4-scia-edef):
    - Mineral soils are anchored to the CSN 73 1001 directive normative
@@ -161,73 +165,30 @@ export function mohrCoulombRShearDefault(type, subtype){
   return MC_RSHEAR_BY_TYPE[type] ?? 0.25;
 }
 
-/* Alpha Method B — SB260 family mapping driven by the selected EC7 subtype.
-   Stage 4 uses layer avgQc; Stage 5 may pass row qc for pointwise fitting.
-   Peat water content w is not available in the app, so veen defaults to α=1.5. */
 /* ════════════════════════════════
-   ALPHA METHOD B — SB260-21-6.4.10 Tabel 21-6-5
-   
-   Definitive subtype→rule-family mapping. Priority: subtype string first, then type.
-   
-   Cohesive:
-   - veen, ...      → α=1.5 (w unknown in app)
-   - klei, ...      → qc<0.7 => 5 ; 0.7-2 => 3 ; >=2 => 1.5
-   - leem, ...      → qc<2 => 4 ; >=2 => 2
+   ALPHA METHOD B — SB 260 v3.0 §31-6.4.10.1, tabel 31-6-5 (./hs-stiffness.js)
 
-   Transition:
-   - klei (zh), ... / leem (zh), ... / zand (lh), ...
-     qc<2.5 => α=2 ; 2.5-5 => Es=4qc-5 ; >=5 => α=2
-
-   Granular:
-   - zand, ... / grind, ... / grind (kh), ...
-     qc<=10 => Es=4qc ; 10-50 => Es=2qc+20 ; >50 => Es=120
+   Family from the Tabel 3 subtype, else from the CPT type.
+   - zand, grind, grind (kh): Es = 4qc (qc <= 10); 2qc + 20 (10-50); 120 MPa (> 50)
+   - klei, leem (CPT only): smaller α of CL and ML: 4 (qc < 0.7); 3 (< 2); 1.5 (>= 2)
+     layer option plastic (MH/CH): 3 (qc < 2); 2 (>= 2)
+   - veen: α = 1.5 (water content unknown)
+   - zand (lh), leem (zh), klei (zh): α = 2 (qc < 2.5); Es = 4qc - 5 (< 5); α = 3 (>= 5)
+     only with the layer option "transition soil confirmed"; otherwise the smaller
+     of the transition value and the value of the base soil.
+   Es comes from the formula of each family; α = Es/qc (unrounded) is for display.
 ════════════════════════════════ */
+export { sb260AlphaFamily };
+
 export function sb260GranularAlpha(qc){
-  if(qc <= 10) return 4.0;
-  if(qc <= 50) return +(((2*qc) + 20) / qc).toFixed(3);
-  return +(120 / qc).toFixed(3);
+  return granularEs(qc) / qc;
 }
 
 export function sb260TransitionAlpha(qc){
-  if(qc < 2.5) return 2.0;
-  if(qc < 5.0) return +(((4*qc) - 5) / qc).toFixed(3);
-  return 2.0;
+  return transitionEs(qc) / qc;
 }
 
-export function sb260AlphaFamily(type, subtype, rf){
-  const sub=(subtype||'').toLowerCase();
-
-  if(sub.includes('veen')) return 'cohesive-peat';
-  if(sub.includes('klei (zh)')) return 'transition';
-  if(sub.includes('leem (zh)')) return 'transition';
-  if(sub.includes('zand (lh)')) return 'transition';
-  if(sub.includes('grind (kh)')) return 'granular';
-  if(sub.includes('grind')) return 'granular';
-  if(sub.includes('zand')) return 'granular';
-  if(sub.includes('klei')) return 'cohesive-clay';
-  if(sub.includes('leem')) return 'cohesive-loam';
-
-  // Fallback by type if no EC7 subtype is available.
-  if(type==='Peat / organic') return 'cohesive-peat';
-  if(type==='Gravel') return 'granular';
-  if(type==='Sand'||type==='Silty sand'){
-    if(rf != null && rf >= 1 && rf <= 2) return 'transition';
-    return 'granular';
-  }
-  if(type==='Clay'||type==='Soft clay') return 'cohesive-clay';
-  if(type==='Sandy clay') return 'cohesive-loam';
-  return 'cohesive-clay';
-}
-
-export function alphaEB(type, avgQc, subtype, avgRf){
-  const qc = Math.max(avgQc||0.1, 0.01);
-  const family = sb260AlphaFamily(type, subtype, avgRf);
-
-  if(family==='transition') return sb260TransitionAlpha(qc);
-  if(family==='granular') return sb260GranularAlpha(qc);
-  if(family==='cohesive-peat') return 1.5;
-  if(family==='cohesive-loam') return qc < 2.0 ? 4.0 : 2.0;
-  if(family==='cohesive-clay') return qc < 0.7 ? 5.0 : (qc < 2.0 ? 3.0 : 1.5);
-
-  return AE[type]||5.0;  // fallback Method A
+/** α = Es/qc by SB 260; flags: {plastic, transitionConfirmed} (both off by default). */
+export function alphaEB(type, avgQc, subtype, avgRf, flags = {}){
+  return sb260Es({type, subtype, rf:avgRf, qc:avgQc, ...flags}).alpha;
 }

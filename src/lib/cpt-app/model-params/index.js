@@ -6,6 +6,8 @@
 //
 //   soil-defaults.js   DEF, AE, MC_*, mohrCoulomb*, sb260*, alphaEB      (pure tables + α)
 //   stress.js          stressAt(cpt, z, gammaSat, gammaUnsat)           (reads cpt.wt)
+//                      layeredStressAt(ctx, z, layer)                  (weights of overlying layers)
+//   hs-stiffness.js    the CPT → HS stiffness standard, pure (SB 260 Es, classes, chain, Tabel 13)
 //   context.js         cptModelCtx(cpt) → ctx                          (explicit S replacement)
 //   hs-params.js       hsParams(layer, ctx)
 //   kh-params.js       khParams(layer, ctx)
@@ -23,9 +25,12 @@ export {
   mohrCoulombNuDefault, mohrCoulombRShearDefault,
   sb260GranularAlpha, sb260TransitionAlpha, sb260AlphaFamily, alphaEB
 } from './soil-defaults.js';
-export { stressAt } from './stress.js';
+export { stressAt, layeredStressAt } from './stress.js';
 export { cptModelCtx } from './context.js';
-export { hsParams } from './hs-params.js';
+export {
+  hsParams, layerEs, layerOptionsInEffect, plaxisDrainageType, plaxisDefaultDrainageType
+} from './hs-params.js';
+export * as hsStiffness from './hs-stiffness.js';
 export { khParams } from './kh-params.js';
 export { workingLayers } from './working-layers.js';
 

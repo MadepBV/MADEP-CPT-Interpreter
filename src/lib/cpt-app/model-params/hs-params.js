@@ -2,104 +2,135 @@
 // @ts-nocheck
 //
 // model-params/hs-params.js — Hardening-Soil / Mohr-Coulomb stiffness set of one layer
-// (E_oed,i / E_oed,ref / E_50 / E_ur, m, K0nc, ν, β, E_def, ψ, R_inter, stresses, TAW levels).
+// (E_oed,i / E_oed,ref / E_50 / E_ur, m, r, K0nc, E_50,i / E_ur,i, ν, β, E_def, ψ, R_inter,
+// stresses, TAW levels, per-layer notes).
 //
-// Moved out of src/lib/cpt-app/legacy-controller.js (PR 5, refactor step 2), lines 3074-3157.
-// Every read of the module-level active CPT `S` became an explicit field of `ctx`:
-//   S.alphaMethod        → ctx.alphaMethod   'A' fixed Sanglerat α (AE) | 'B' SB260 Tabel 21-6-5 (alphaEB)
-//   S.stiffMethod        → ctx.stiffMethod   'A' CUR 2003-7 (E50 = 1.25·Eoed cohesive) | 'B' E50 = Eoed
-//   S.elev               → ctx.elev          surface level m TAW (null → '—' in topTAW/botTAW)
-//   assumedRfValue()     → ctx.assumedRf     normalised assumed R_f (%) for layers without measured R_f
-//   stressAt(z, gs, g)   → (ctx.stressAt || stressAt)(ctx, z, gs, g) — reads ctx.wt (m below surface);
-//                          ctx.stressAt is an optional override hook, unused by the app today.
-// Layer overrides (l.ovr.aE/m/nu/rShear with l.aE_ovr/m_ovr/nu_ovr/rShear_ovr) are read
-// from the layer as before. cptModelCtx(cpt) in ./context.js builds the ctx from a CPT state.
+// The chain is the CPT → HS stiffness standard (model-params/hs-stiffness.js; worked
+// examples in scripts/verify_hs_stiffness.mjs). Everything read from the CPT is in `ctx`
+// (cptModelCtx, ./context.js):
+//   ctx.layers       all layers of the CPT: σ'v0 from the weights of every overlying layer
+//                    (without it the layer's own weights reach up to the surface)
+//   ctx.wt           water table, m below surface
+//   ctx.alphaMethod  'A' fixed α per CPT type (AE) | 'B' SB 260 v3.0 tabel 31-6-5
+//   ctx.stiffMethod  'B' E50,ref = Eoed,ref | anything else: the standard E50,ref = r·Eoed,ref
+//   ctx.paramMethod  'def' → strength not from Tabel 3 unless the subtype was chosen by hand
+//   ctx.assumedRf    R_f (%) for layers without measured R_f (family fallback by type)
+//   ctx.elev         surface level m TAW (null → '—' in topTAW/botTAW)
+// Layer overrides: l.ovr.aE/m/r/nu/rShear with l.aE_ovr/m_ovr/r_ovr/nu_ovr/rShear_ovr; layer
+// options: l.plastic, l.transitionConfirmed, l.oc {kind:'OCR'|'POP', value}, l.drainage.
 // Pure: no DOM, no module state.
 
-import { AE, alphaEB, mohrCoulombNuDefault, mohrCoulombRShearDefault } from './soil-defaults.js';
-import { stressAt } from './stress.js';
+import { CAT } from '../eurocode-tabel3.js';
+import { AE, mohrCoulombNuDefault, mohrCoulombRShearDefault } from './soil-defaults.js';
+import {
+  HS_NU_UR, HS_PREF, HS_RF, MC_NU, TABLE13,
+  alphaBoundariesNear, hsChain, mohrCoulombE, ocrAt, sb260Es, stiffnessClass, table3RowFor
+} from './hs-stiffness.js';
+import { layeredStressAt } from './stress.js';
+
+/** Default PLAXIS drainage type: clean sand and gravel Drained, all other soils Undrained A. */
+export function plaxisDefaultDrainageType(layer){
+  const sub=(layer.subtype||'').toLowerCase();
+  if(sub.includes('(lh)') || sub.includes('(kh)') || sub.includes('leemhoudend') || sub.includes('klei-/leemhoudend')){
+    return 'Undrained A';
+  }
+  return layer.type==='Sand' || layer.type==='Gravel' ? 'Drained' : 'Undrained A';
+}
+
+/** Drainage type chosen per layer in Stage 4, else the default rule. */
+export function plaxisDrainageType(layer){
+  return layer.drainage || plaxisDefaultDrainageType(layer);
+}
+
+/** Es [MPa] of a layer at one qc: engineer α, method A (fixed per type) or SB 260. */
+export function layerEs(l, qc, rf, ctx){
+  if(l.ovr?.aE) return {Es:l.aE_ovr*qc, alpha:l.aE_ovr, family:null};
+  if(ctx.alphaMethod==='A'){
+    const a=AE[l.type]||10;
+    return {Es:a*qc, alpha:a, family:null};
+  }
+  return sb260Es({type:l.type, subtype:l.subtype, rf, qc,
+    plastic:!!l.plastic, transitionConfirmed:!!l.transitionConfirmed});
+}
+
+/** Which per-layer α options act on this layer: SB 260 α (method B, no engineer α) and the family. */
+export function layerOptionsInEffect(l, family, ctx){
+  const sb=ctx.alphaMethod!=='A' && !l.ovr?.aE;
+  return{
+    plastic:sb && (family==='cohesive-clay' || family==='cohesive-loam'),
+    transitionConfirmed:sb && family==='transition'
+  };
+}
+
+function fmtMPa(v){
+  return (+v).toFixed(v<10?2:1).replace(/\.?0+$/,'');
+}
 
 export function hsParams(l, ctx){
-  const pref=100;
   const midZ=(l.top+l.bot)/2;
-  /* Pass both gamma_sat (l.gs) and gamma_unsat (l.g) so that stress
-     above the water table uses the unsaturated unit weight. */
-  const {sigV, u, sigVeff}=(ctx.stressAt||stressAt)(ctx, midZ, l.gs, l.g);
-  const cohesive=l.type==='Clay'||l.type==='Soft clay'||l.type==='Peat / organic';
+  const {sigV, u, sigVeff}=layeredStressAt(ctx, midZ, l);
+  const rf=l.avgRf ?? ctx.assumedRf;
+  const es=layerEs(l, l.avgQc, rf, ctx);
+  const cls=stiffnessClass(l.type, l.subtype);
 
-  /* ── Alpha selection ── */
-  let aE;
-  if(l.ovr.aE){
-    aE=l.aE_ovr;  // engineer override takes absolute priority
-  } else if(ctx.alphaMethod==='B'){
-    // Fall back to the explicit assumed Rf when the CPT has no measured Rf,
-    // so the sand/transition α-family split stays consistent with Stage 2.
-    aE=alphaEB(l.type, l.avgQc, l.subtype, l.avgRf ?? ctx.assumedRf);
-  } else {
-    aE=AE[l.type]||10;
-  }
+  const mDefault=cls.m;
+  const m=l.ovr.m ? l.m_ovr : mDefault;
+  const rDefault=ctx.stiffMethod==='B' ? 1 : cls.r;
+  const r=l.ovr.r ? l.r_ovr : rDefault;
+  const ocr=ocrAt(l.oc, sigVeff);
 
-  /* ── Eoed,i ── */
-  const Eoed_i=+(aE*l.avgQc*1000).toFixed(0);
+  const hs=hsChain({EsMPa:es.Es, sigVeff, c:l.c, phi:l.phi, m, r, ocr});
 
-  /* ── m (type default, engineer can override) ──
-     CUR 2003-7 binary stress-exponent convention: m = 0.5 for granular soils
-     (sand, silty sand, gravel) and m = 1.0 for cohesive soils (clay, soft
-     clay, sandy clay / leem, peat).  This is the documented method's
-     conservative default — Stage 5 m-fitting is available per layer when
-     site-specific evidence supports a different value.
-     References: CUR 2003-7; Schanz, Vermeer & Bonnier (1999). */
-  const m=l.ovr.m ? l.m_ovr
-          : (cohesive || l.type==='Sandy clay') ? 1.0
-          : 0.50;
+  /* Mohr-Coulomb: Tabel 13 at the layer qc (E OC when overconsolidated and the row has one);
+     outside Tabel 3 only E'. ν = 0.3 (Richtlijnen beschoeiingen 2022, p. 23) unless overridden. */
+  const row=table3RowFor(l.subtype, l.avgQc, CAT);
+  const t13=row ? TABLE13[row.subtype] : null;
+  const mc=mohrCoulombE({row, qc:l.avgQc, ocr, Eoed_i:hs.Eoed_i});
+  const E_T13=row ? mc.E : null;
+  const band=mc.band ? {kind:mc.source.endsWith('OC')?'OC':'NC', range:mc.band} : null;
 
-  /* ── Eoed,ref (full cohesion-corrected formula per SB260-21-6.4.10) ── */
-  const cotphi = l.phi>0 ? Math.cos(l.phi*Math.PI/180)/Math.sin(l.phi*Math.PI/180) : 0;
-  const cCotPhi = l.c * cotphi;
-  const ratio = Math.max((sigVeff + cCotPhi) / (pref + cCotPhi), 0.05);
-  const Eoed_ref = +(Eoed_i / Math.pow(ratio, m)).toFixed(0);
+  const nuOvr = l.ovr && l.ovr.nu ? Math.max(Math.min(Number(l.nu_ovr) || 0.30, 0.49), 0.05) : null;
+  const nu = nuOvr ?? MC_NU;
 
-  /* ── Stiffness Method A (CUR 2003-7) or B (E50 = Eoed) ──
-     CUR 2003-7 treats klei AND leem (Sandy clay) as the cohesive set for
-     the E50/Eoed = 1.25 ratio.  The earlier code excluded Sandy clay,
-     which disagreed with the documented method. */
-  const cohesiveForE50 = cohesive || l.type==='Sandy clay';
-  let E50_i, E50_ref, Eur_ref;
-  if(ctx.stiffMethod==='B'){
-    E50_i = Eoed_i;
-    E50_ref = Eoed_ref;
-    Eur_ref = +(3*Eoed_ref).toFixed(0);
-  } else {
-    // Method A: CUR 2003-7
-    E50_i = cohesiveForE50 ? +(1.25*Eoed_i).toFixed(0) : Eoed_i;
-    E50_ref = cohesiveForE50 ? +(1.25*Eoed_ref).toFixed(0) : Eoed_ref;
-    Eur_ref = +(3*E50_ref).toFixed(0);
-  }
+  /* ── SCIA Engineer deformation modulus (Soilin) ──
+     Edef = beta * Eoed,i with beta = (1+nu)(1-2nu)/(1-nu), CSN 73 1001 convention, with the
+     Soilin ν proposal per soil type (soil-defaults.js) unless the engineer overrides ν.
+     Edef is computed from the ROUNDED beta so beta x Eoed,i reproduces by hand. */
+  const nuSoilin = nuOvr ?? mohrCoulombNuDefault(l.type, l.subtype);
+  const beta=+(((1+nuSoilin)*(1-2*nuSoilin))/(1-nuSoilin)).toFixed(3);
+  const Edef=+(beta*hs.Eoed_i).toFixed(0);
 
-  const K0nc=+(1-Math.sin(l.phi*Math.PI/180)).toFixed(3);
-  const nu = l.ovr && l.ovr.nu
-    ? Math.max(Math.min(Number(l.nu_ovr) || 0.30, 0.49), 0.05)
-    : mohrCoulombNuDefault(l.type, l.subtype);
   const rShear = l.ovr && l.ovr.rShear
     ? Math.max(Math.min(Number(l.rShear_ovr) || 0.25, 1), 0.01)
     : mohrCoulombRShearDefault(l.type, l.subtype);
-  const nu_ur=0.20;
-  /* ── SCIA Engineer deformation modulus ──
-     Edef = beta * Eoed,i with beta = (1+nu)(1-2nu)/(1-nu): the isotropic-
-     elasticity link between the constrained (oedometric) modulus and the
-     Young-type deformation modulus that SCIA's subsoil input (Soilin)
-     expects, following the CSN 73 1001 convention (Eoed = Edef / beta).
-     Edef uses the in-situ Eoed,i, not the p_ref-normalised Eoed,ref.
-     Edef is computed from the ROUNDED beta so the reported numbers
-     reproduce exactly when the engineer checks beta x Eoed,i by hand. */
-  const beta=+(((1+nu)*(1-2*nu))/(1-nu)).toFixed(3);
-  const Edef=+(beta*Eoed_i).toFixed(0);
+
+  const notes=[];
+  const strengthFromDef=ctx.paramMethod==='def' && !l.ovr.subtype;
+  if(!cls.fromTable3 || strengthFromDef) notes.push('Strength not from Table 3.');
+  else if(!row) notes.push('qc below Table 3: Mohr-Coulomb with E\'.');
+  if(cls.id===8) notes.push('Peat: HS is not suited to highly compressible soil; PLAXIS HS rejects this set with m = 1.0 (Invalid material); Soft Soil (Creep) is the indicated model.');
+  if(hs.eoedOverE50!=null && hs.eoedOverE50<0.5) notes.push('Eoed,ref/E50,ref < 0.5: outside the HS model.');
+  if(es.family){
+    alphaBoundariesNear({type:l.type, subtype:l.subtype, rf, qc:l.avgQc,
+      plastic:!!l.plastic, transitionConfirmed:!!l.transitionConfirmed})
+      .forEach(b=>notes.push(`qc near the α class boundary ${b.bound} MPa: Es ${fmtMPa(b.EsBelow)} or ${fmtMPa(b.EsAbove)} MPa.`));
+  }
+  if(t13?.oc && !(ocr>1)) notes.push(`Table 13 gives E OC ${t13.oc[0]}–${t13.oc[1]} MPa for this row.`);
+
   const psi=Math.max(0,l.phi>30?Math.round(l.phi-30):0);
-  /* MC export uses the current-stress loading stiffness E50,i.
-     The earlier x1.5 conversion from Eoed,i had no retained source basis. */
-  const Emc=E50_i;
   const taw=z=>ctx.elev!=null?(ctx.elev-z).toFixed(2)+'m TAW':'—';
-  return{Eoed_i,E50_i,Eoed_ref,E50_ref,Eur_ref,m,K0nc,nu,nu_ur,beta,Edef,aE:+aE.toFixed(2),
-    sigV:+sigV.toFixed(1),u:+u.toFixed(1),sigVeff:+sigVeff.toFixed(1),psi,Emc,rShear,
-    topTAW:taw(l.top),botTAW:taw(l.bot)};
+  return{
+    Eoed_i:hs.Eoed_i, Eoed_ref:hs.Eoed_ref, E50_ref:hs.E50_ref, Eur_ref:hs.Eur_ref,
+    E50_i:hs.E50_i, Eur_i:hs.Eur_i, eoedOverE50:hs.eoedOverE50,
+    m, mDefault, r, rDefault, stiffClass:cls.id,
+    K0nc:hs.K0nc, K0:hs.K0, ocr,
+    nu, nuSoilin, nu_ur:HS_NU_UR, Rf:HS_RF, pref:HS_PREF, beta, Edef, rShear,
+    aE:+es.alpha.toFixed(3), family:es.family,
+    sigV:+sigV.toFixed(1), u:+u.toFixed(1), sigVeff:+sigVeff.toFixed(1),
+    psi, Emc:mc.E, EmcSource:mc.source, E_T13, E_el:mc.E_el, band,
+    options:layerOptionsInEffect(l, es.family, ctx),
+    drainage:plaxisDrainageType(l),
+    notes,
+    topTAW:taw(l.top), botTAW:taw(l.bot)
+  };
 }

@@ -128,7 +128,8 @@ export function deriveUnitProperties(members, layerLookup, paramsFor = () => nul
       Eur_ref: aggregate(hsOf((h) => h.Eur_ref), weightsArr, 0),
       Emc: aggregate(hsOf((h) => h.Emc), weightsArr, 0),
       Edef: aggregate(hsOf((h) => h.Edef), weightsArr, 0),
-      nu: aggregate(hsOf((h) => h.nu), weightsArr, 2),
+      nu: aggregate(hsOf((h) => h.nu), weightsArr, 2),              // Mohr-Coulomb ν
+      nuSoilin: aggregate(hsOf((h) => h.nuSoilin ?? h.nu), weightsArr, 2), // Soilin ν (with β, Edef)
       beta: aggregate(hsOf((h) => h.beta), weightsArr, 3),
       psi: aggregate(hsOf((h) => h.psi), weightsArr, 1),
       m: mVote,
