@@ -46,10 +46,10 @@ Hydraulic model Transmissivity-based Dupuit screening
 T far field 5.12e-5 m²/s
 T at well 1.00e-8 m²/s
 k_eff,h 3.41e-5 m/s
-Conservative settlement 28.39 mm
-Realistic settlement 22.91 mm
+Conservative settlement 30.87 mm
+Realistic settlement 24.86 mm
 Max Δσv mode effect 0.0 kPa
-Total settlement 28.4 mm
+Total settlement 30.9 mm
 Dewatering impact is treated as an SLS deformation screening tool. Use the expected drawdown directly; this module does not apply DA1/1 or DA1/2 style load factoring.
 Hydraulics are screened with a transmissivity-based model. The app combines the active layer conductivities into T = Σ(k_h · b) through the pumped interval and uses that profile in the radial or line-flow estimate.
 Important: settlement is driven by the drawdown at the CPT location, not by the target level at the well or excavation itself. If the CPT sits outside the computed screening influence radius, the module will show little or no settlement.
@@ -71,12 +71,12 @@ Per layer settlement contribution
 Layer Type Top-Bot (m) Settlement (mm)
 1 Sandy clay 0.00-0.58 0.00
 2 Sand 0.58-2.98 0.25
-3 Clay 2.98-5.44 5.36
-4 Clay 5.44-6.98 3.14
-5 Sand 6.98-9.48 2.71
-6 Clay 9.48-10.98 4.96
-7 Sand 10.98-21.72 11.97
+3 Clay 2.98-5.44 5.70
+4 Clay 5.44-6.98 3.30
+5 Sand 6.98-9.48 1.72
+6 Clay 9.48-10.98 4.93
+7 Sand 10.98-21.72 14.97
 Sichardt radius of influence is shown as a screening estimate only. It is not a permit-grade hydrogeological prediction.
 Hydraulic screening uses a transmissivity profile through the pumped interval: T = Σ(k_h · b). For unconfined flow, the radial drawdown is solved from the cumulative transmissivity moment rather than from one lumped k_h value.
 Aquifer base was not provided, so the CPT bottom depth is used as a first-pass aquifer base. Verify this against geology or pumping-test data.
-Total-stress mode does change the result here: conservative = 28.39 mm, realistic = 22.91 mm.
+Total-stress mode does change the result here: conservative = 30.87 mm, realistic = 24.86 mm.

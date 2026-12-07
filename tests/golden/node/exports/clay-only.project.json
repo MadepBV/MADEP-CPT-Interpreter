@@ -687,7 +687,7 @@
             "details": {}
           }
         },
-        "stiffMethod": "B",
+        "stiffMethod": "std",
         "tuning": null,
         "useSB260params": true,
         "wt": 1,

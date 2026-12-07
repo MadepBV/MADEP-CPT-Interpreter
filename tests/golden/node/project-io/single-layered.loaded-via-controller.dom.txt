@@ -356,9 +356,12 @@ Grind klei-/leemhoudend — dicht (qc ≥20, Rf 1–2%)
 Sand
 Layer 1 — 0.00–0.95 m (10.00m TAW → 9.05m TAW) (0.95 m)
 zand (lh), los
-&sigma;v0 8.6 − u 4.7 = &sigma;'v0 3.9 kPa · &alpha;E 2
+&sigma;v0 8.5 − u 4.7 = &sigma;'v0 3.9 kPa · &alpha;E 2
+transition soil confirmed (boring, lab, map)
+overconsolidated
 Mohr-Coulomb
-E_ref (kPa) 4,456
+E (kPa) Table 13, E NC 6,684
+E' = 26/35 · E_s (kPa) 3,310
 &nu;
 0.30
 r_shear
@@ -368,27 +371,33 @@ c' (kPa) 0
 &psi; (°) 0
 &gamma; / &gamma;_sat 16 / 18 kN/m³
 Soilin — deformation modulus
+&nu; (-) 0.30
 &beta; (-) 0.743
 E_def (kPa) 3,311
 E_def = &beta;·E_oed,i · &beta; = (1+&nu;)(1−2&nu;)/(1−&nu;)
-ČSN 73 1001 / Soilin subsoil input · &nu; from Mohr-Coulomb column
+ČSN 73 1001 / Soilin subsoil input
 Hardening Soil — p_ref = 100 kPa
-&alpha;E (SB260)
+&alpha;E SB 260 v3.0, §31-6.4.10.1, tabel 31-6-5
 E_oed,i (kPa) 4,456
-E_oed,ref (kPa) 19,928
-E_50,ref (kPa) =E_oed 19,928
-E_ur,ref (kPa) 59,784
+E_oed,ref (kPa) PLAXIS Material Models Manual 2024.1, vgl. [152] 19,928
+r = E_50,ref / E_oed,ref
+E_50,ref (kPa) = E_oed 19,928
+E_ur,ref (kPa) PLAXIS, standaard 59,784
 m
-0.50
 K0_nc 0.577
 &nu;ur 0.2
 R_f 0.90
+E_oed,ref / E_50,ref 1.00
+E_50,i / E_ur,i (kPa) 2,987 / 8,960
+Table 13, E NC 6–12 MPa
 Hydraulic conductivity
 k_h (m/s) 3×10⁻6
 range 1.2×10⁻6 – 1.2×10⁻5
 k_h/k_v 1
 k_v (m/s) 3.0e-6
 &psi;_unsat (m) 0.1
+Drainage (PLAXIS) Drained
+Undrained A
 Infiltratie (volledig)
 VMM §5.2 richtlijn
 Ref: OVAM Tabel 2-44
@@ -396,11 +405,13 @@ I/RA/11461/15.066/JSW
 Sand
 Layer 2 — 0.95–1.95 m (9.05m TAW → 8.05m TAW) (1.00 m)
 zand, dicht
-&sigma;v0 29 − u 14.2 = &sigma;'v0 14.8 kPa · &alpha;E 3.79
+&sigma;v0 27.1 − u 14.2 = &sigma;'v0 12.9 kPa · &alpha;E 3.793
+overconsolidated
 Mohr-Coulomb
-E_ref (kPa) 42,307
+E (kPa) Table 13, E NC 33,462
+E' = 26/35 · E_s (kPa) 31,429
 &nu;
-0.33
+0.30
 r_shear
 0.35
 &phi;' (°) 32
@@ -408,27 +419,33 @@ c' (kPa) 0
 &psi; (°) 2
 &gamma; / &gamma;_sat 18 / 20 kN/m³
 Soilin — deformation modulus
+&nu; (-) 0.33
 &beta; (-) 0.675
-E_def (kPa) 28,557
+E_def (kPa) 28,558
 E_def = &beta;·E_oed,i · &beta; = (1+&nu;)(1−2&nu;)/(1−&nu;)
-ČSN 73 1001 / Soilin subsoil input · &nu; from Mohr-Coulomb column
+ČSN 73 1001 / Soilin subsoil input
 Hardening Soil — p_ref = 100 kPa
-&alpha;E (SB260)
-E_oed,i (kPa) 42,307
-E_oed,ref (kPa) 110,063
-E_50,ref (kPa) =E_oed 110,063
-E_ur,ref (kPa) 330,189
+&alpha;E SB 260 v3.0, §31-6.4.10.1, tabel 31-6-5
+E_oed,i (kPa) 42,308
+E_oed,ref (kPa) PLAXIS Material Models Manual 2024.1, vgl. [152] 117,907
+r = E_50,ref / E_oed,ref
+E_50,ref (kPa) = E_oed 117,907
+E_ur,ref (kPa) PLAXIS, standaard 353,721
 m
-0.50
-K0_nc 0.47
+K0_nc 0.470
 &nu;ur 0.2
 R_f 0.90
+E_oed,ref / E_50,ref 1.00
+E_50,i / E_ur,i (kPa) 29,007 / 87,022
+Table 13, E NC 30–45 MPa
 Hydraulic conductivity
 k_h (m/s) 1.5×10⁻4
 range 1.2×10⁻4 – 2.3×10⁻4
 k_h/k_v 1
 k_v (m/s) 1.5e-4
 &psi;_unsat (m) 0.1
+Drainage (PLAXIS) Drained
+Undrained A
 Infiltratie (volledig)
 VMM §5.2 richtlijn
 Ref: OVAM Tabel 2-44
@@ -436,11 +453,13 @@ I/RA/11461/15.066/JSW
 Gravel
 Layer 3 — 1.95–3.95 m (8.05m TAW → 6.05m TAW) (2.00 m)
 grind, matig
-&sigma;v0 59 − u 28.9 = &sigma;'v0 30.1 kPa · &alpha;E 3.83
+&sigma;v0 57.1 − u 28.9 = &sigma;'v0 28.2 kPa · &alpha;E 3.833
+overconsolidated
 Mohr-Coulomb
-E_ref (kPa) 41,814
+E (kPa) Table 13, E NC 41,818
+E' = 26/35 · E_s (kPa) 31,065
 &nu;
-0.28
+0.30
 r_shear
 0.33
 &phi;' (°) 35
@@ -448,27 +467,33 @@ c' (kPa) 0
 &psi; (°) 5
 &gamma; / &gamma;_sat 18 / 20 kN/m³
 Soilin — deformation modulus
+&nu; (-) 0.28
 &beta; (-) 0.782
-E_def (kPa) 32,699
+E_def (kPa) 32,702
 E_def = &beta;·E_oed,i · &beta; = (1+&nu;)(1−2&nu;)/(1−&nu;)
-ČSN 73 1001 / Soilin subsoil input · &nu; from Mohr-Coulomb column
+ČSN 73 1001 / Soilin subsoil input
 Hardening Soil — p_ref = 100 kPa
-&alpha;E (SB260)
-E_oed,i (kPa) 41,814
-E_oed,ref (kPa) 76,265
-E_50,ref (kPa) =E_oed 76,265
-E_ur,ref (kPa) 228,795
+&alpha;E SB 260 v3.0, §31-6.4.10.1, tabel 31-6-5
+E_oed,i (kPa) 41,818
+E_oed,ref (kPa) PLAXIS Material Models Manual 2024.1, vgl. [152] 78,803
+r = E_50,ref / E_oed,ref
+E_50,ref (kPa) = E_oed 78,803
+E_ur,ref (kPa) PLAXIS, standaard 236,409
 m
-0.50
 K0_nc 0.426
 &nu;ur 0.2
 R_f 0.90
+E_oed,ref / E_50,ref 1.00
+E_50,i / E_ur,i (kPa) 27,308 / 81,923
+Table 13, E NC 40–60 MPa
 Hydraulic conductivity
 k_h (m/s) 1×10⁻3
 range 2.3×10⁻4 – 1.2×10⁻2
 k_h/k_v 1
 k_v (m/s) 1.0e-3
 &psi;_unsat (m) 0.1
+Drainage (PLAXIS) Drained
+Undrained A
 Infiltratie (volledig)
 VMM §5.2 richtlijn
 Ref: OVAM Tabel 2-44
@@ -476,11 +501,14 @@ I/RA/11461/15.066/JSW
 Clay
 Layer 4 — 3.95–7.95 m (6.05m TAW → 2.05m TAW) (4.00 m)
 klei, weinig vast
-&sigma;v0 95.2 − u 58.4 = &sigma;'v0 36.8 kPa · &alpha;E 3
+&sigma;v0 109.1 − u 58.4 = &sigma;'v0 50.7 kPa · &alpha;E 3
+plastic (MH/CH)
+overconsolidated
 Mohr-Coulomb
-E_ref (kPa) 2,748
+E (kPa) Table 13, E NC 1,860
+E' = 26/35 · E_s (kPa) 2,041
 &nu;
-0.40
+0.30
 r_shear
 0.12
 &phi;' (°) 20
@@ -489,27 +517,33 @@ c' (kPa) 2
 &gamma; / &gamma;_sat 16 / 16 kN/m³
 c_u (kPa) 20
 Soilin — deformation modulus
+&nu; (-) 0.40
 &beta; (-) 0.467
 E_def (kPa) 1,283
 E_def = &beta;·E_oed,i · &beta; = (1+&nu;)(1−2&nu;)/(1−&nu;)
-ČSN 73 1001 / Soilin subsoil input · &nu; from Mohr-Coulomb column
+ČSN 73 1001 / Soilin subsoil input
 Hardening Soil — p_ref = 100 kPa
-&alpha;E (SB260)
+&alpha;E SB 260 v3.0, §31-6.4.10.1, tabel 31-6-5
 E_oed,i (kPa) 2,748
-E_oed,ref (kPa) 6,849
-E_50,ref (kPa) =E_oed 6,849
-E_ur,ref (kPa) 20,547
+E_oed,ref (kPa) PLAXIS Material Models Manual 2024.1, vgl. [152] 5,156
+r = E_50,ref / E_oed,ref
+E_50,ref (kPa) = E_oed 5,156
+E_ur,ref (kPa) PLAXIS, standaard 15,468
 m
-1.00
 K0_nc 0.658
 &nu;ur 0.2
 R_f 0.90
+E_oed,ref / E_50,ref 1.00
+E_50,i / E_ur,i (kPa) 1,900 / 5,700
+Table 13, E NC 1–2 MPa
 Hydraulic conductivity
 k_h (m/s) 5×10⁻8
 range 1×10⁻9 – 1.2×10⁻7
 k_h/k_v 3
 k_v (m/s) 1.7e-8
 &psi;_unsat (m) 3
+Drainage (PLAXIS) Drained
+Undrained A
 Infiltratie + buffer
 VMM §5.2 richtlijn
 Ref: OVAM Tabel 2-44
@@ -517,11 +551,14 @@ I/RA/11461/15.066/JSW
 Sandy clay
 Layer 5 — 7.95–10.95 m (2.05m TAW → -0.95m TAW) (3.00 m)
 klei (zh), vrij vast
-&sigma;v0 170.1 − u 92.7 = &sigma;'v0 77.4 kPa · &alpha;E 2
+&sigma;v0 168.1 − u 92.7 = &sigma;'v0 75.4 kPa · &alpha;E 1.5
+transition soil confirmed (boring, lab, map)
+overconsolidated
 Mohr-Coulomb
-E_ref (kPa) 4,588
+E (kPa) Table 13, E NC 6,882
+E' = 26/35 · E_s (kPa) 2,556
 &nu;
-0.33
+0.30
 r_shear
 0.20
 &phi;' (°) 22
@@ -529,39 +566,48 @@ c' (kPa) 8
 &psi; (°) 0
 &gamma; / &gamma;_sat 18 / 18 kN/m³
 Soilin — deformation modulus
+&nu; (-) 0.33
 &beta; (-) 0.675
-E_def (kPa) 3,097
+E_def (kPa) 2,323
 E_def = &beta;·E_oed,i · &beta; = (1+&nu;)(1−2&nu;)/(1−&nu;)
-ČSN 73 1001 / Soilin subsoil input · &nu; from Mohr-Coulomb column
+ČSN 73 1001 / Soilin subsoil input
 Hardening Soil — p_ref = 100 kPa
-&alpha;E (SB260)
-E_oed,i (kPa) 4,588
-E_oed,ref (kPa) 5,655
-E_50,ref (kPa) =E_oed 5,655
-E_ur,ref (kPa) 16,965
+&alpha;E SB 260 v3.0, §31-6.4.10.1, tabel 31-6-5
+E_oed,i (kPa) 3,441
+E_oed,ref (kPa) PLAXIS Material Models Manual 2024.1, vgl. [152] 4,042
+r = E_50,ref / E_oed,ref
+E_50,ref (kPa) = E_oed 4,042
+E_ur,ref (kPa) PLAXIS, standaard 12,126
 m
-1.00
 K0_nc 0.625
 &nu;ur 0.2
 R_f 0.90
+E_oed,ref / E_50,ref 1.00
+E_50,i / E_ur,i (kPa) 2,690 / 8,069
+Table 13, E NC 6–12 MPa
 Hydraulic conductivity
 k_h (m/s) 5×10⁻7
 range 1.2×10⁻7 – 1.2×10⁻6
 k_h/k_v 3
 k_v (m/s) 1.7e-7
 &psi;_unsat (m) 1
+Drainage (PLAXIS) Drained
+Undrained A
 Infiltratie (effectief)
 VMM §5.2 richtlijn
 Ref: OVAM Tabel 2-44
 I/RA/11461/15.066/JSW
+Table 13 gives E OC 12–24 MPa for this row.
 Gravel
 Layer 6 — 10.95–14.95 m (-0.95m TAW → -4.95m TAW) (4.00 m)
 grind, matig
-&sigma;v0 259 − u 127 = &sigma;'v0 132 kPa · &alpha;E 3.19
+&sigma;v0 235.1 − u 127 = &sigma;'v0 108.1 kPa · &alpha;E 3.187
+overconsolidated
 Mohr-Coulomb
-E_ref (kPa) 53,707
+E (kPa) Table 13, E NC 53,704
+E' = 26/35 · E_s (kPa) 39,894
 &nu;
-0.28
+0.30
 r_shear
 0.33
 &phi;' (°) 35
@@ -569,27 +615,33 @@ c' (kPa) 0
 &psi; (°) 5
 &gamma; / &gamma;_sat 18 / 20 kN/m³
 Soilin — deformation modulus
+&nu; (-) 0.28
 &beta; (-) 0.782
-E_def (kPa) 41,999
+E_def (kPa) 41,997
 E_def = &beta;·E_oed,i · &beta; = (1+&nu;)(1−2&nu;)/(1−&nu;)
-ČSN 73 1001 / Soilin subsoil input · &nu; from Mohr-Coulomb column
+ČSN 73 1001 / Soilin subsoil input
 Hardening Soil — p_ref = 100 kPa
-&alpha;E (SB260)
-E_oed,i (kPa) 53,707
-E_oed,ref (kPa) 46,753
-E_50,ref (kPa) =E_oed 46,753
-E_ur,ref (kPa) 140,259
+&alpha;E SB 260 v3.0, §31-6.4.10.1, tabel 31-6-5
+E_oed,i (kPa) 53,704
+E_oed,ref (kPa) PLAXIS Material Models Manual 2024.1, vgl. [152] 51,662
+r = E_50,ref / E_oed,ref
+E_50,ref (kPa) = E_oed 51,662
+E_ur,ref (kPa) PLAXIS, standaard 154,986
 m
-0.50
 K0_nc 0.426
 &nu;ur 0.2
 R_f 0.90
+E_oed,ref / E_50,ref 1.00
+E_50,i / E_ur,i (kPa) 35,069 / 105,207
+Table 13, E NC 40–60 MPa
 Hydraulic conductivity
 k_h (m/s) 1×10⁻3
 range 2.3×10⁻4 – 1.2×10⁻2
 k_h/k_v 1
 k_v (m/s) 1.0e-3
 &psi;_unsat (m) 0.1
+Drainage (PLAXIS) Drained
+Undrained A
 Infiltratie (volledig)
 VMM §5.2 richtlijn
 Ref: OVAM Tabel 2-44
@@ -597,11 +649,14 @@ I/RA/11461/15.066/JSW
 Clay
 Layer 7 — 14.95–18.00 m (-4.95m TAW → -8.00m TAW) (3.05 m)
 klei, matig vast
-&sigma;v0 280.1 − u 161.6 = &sigma;'v0 118.5 kPa · &alpha;E 3
+&sigma;v0 301 − u 161.6 = &sigma;'v0 139.4 kPa · &alpha;E 3
+plastic (MH/CH)
+overconsolidated
 Mohr-Coulomb
-E_ref (kPa) 4,236
+E (kPa) Table 13, E NC 3,236
+E' = 26/35 · E_s (kPa) 3,147
 &nu;
-0.38
+0.30
 r_shear
 0.15
 &phi;' (°) 20
@@ -610,27 +665,33 @@ c' (kPa) 4
 &gamma; / &gamma;_sat 17 / 17 kN/m³
 c_u (kPa) 50
 Soilin — deformation modulus
+&nu; (-) 0.38
 &beta; (-) 0.534
 E_def (kPa) 2,262
 E_def = &beta;·E_oed,i · &beta; = (1+&nu;)(1−2&nu;)/(1−&nu;)
-ČSN 73 1001 / Soilin subsoil input · &nu; from Mohr-Coulomb column
+ČSN 73 1001 / Soilin subsoil input
 Hardening Soil — p_ref = 100 kPa
-&alpha;E (SB260)
+&alpha;E SB 260 v3.0, §31-6.4.10.1, tabel 31-6-5
 E_oed,i (kPa) 4,236
-E_oed,ref (kPa) 3,632
-E_50,ref (kPa) =E_oed 3,632
-E_ur,ref (kPa) 10,896
+E_oed,ref (kPa) PLAXIS Material Models Manual 2024.1, vgl. [152] 3,424
+r = E_50,ref / E_oed,ref
+E_50,ref (kPa) = E_oed 3,424
+E_ur,ref (kPa) PLAXIS, standaard 10,272
 m
-1.00
 K0_nc 0.658
 &nu;ur 0.2
 R_f 0.90
+E_oed,ref / E_50,ref 1.00
+E_50,i / E_ur,i (kPa) 3,243 / 9,730
+Table 13, E NC 2–5 MPa
 Hydraulic conductivity
 k_h (m/s) 5×10⁻8
 range 1×10⁻9 – 1.2×10⁻7
 k_h/k_v 3
 k_v (m/s) 1.7e-8
 &psi;_unsat (m) 3
+Drainage (PLAXIS) Drained
+Undrained A
 Infiltratie + buffer
 VMM §5.2 richtlijn
 Ref: OVAM Tabel 2-44
@@ -844,7 +905,7 @@ W — klei, matig vast
 0.840.8
 22.022.0
 0.00.0
-2.1
+1.6
 Voeg samen met…
 A — zand, zeer dicht
 C — zand, dicht
@@ -1004,7 +1065,7 @@ W — klei, matig vast
 7.550.9–20.1
 26.522.0–35.0
 0.00.0
-14.5
+14.1
 Voeg samen met…
 A — zand, zeer dicht
 B — leem, weinig vast
@@ -1335,7 +1396,7 @@ W — klei, matig vast
 2.322.3
 22.022.0
 4.04.0
-3.2
+2.4
 Voeg samen met…
 A — zand, zeer dicht
 B — leem, weinig vast
@@ -1445,7 +1506,7 @@ W — klei, matig vast
 2.372.4
 22.022.0
 4.04.0
-3.3
+2.5
 Voeg samen met…
 A — zand, zeer dicht
 B — leem, weinig vast
@@ -1556,7 +1617,7 @@ W — klei, matig vast
 2.202.2
 22.022.0
 8.08.0
-3.0
+2.2
 Voeg samen met…
 A — zand, zeer dicht
 B — leem, weinig vast

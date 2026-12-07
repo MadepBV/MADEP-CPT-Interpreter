@@ -46,10 +46,10 @@ Hydraulic model Transmissivity-based Dupuit screening
 T far field 1.40e-3 m²/s
 T at well 2.00e-4 m²/s
 k_eff,h 4.38e-4 m/s
-Conservative settlement 64.02 mm
-Realistic settlement 52.61 mm
+Conservative settlement 81.63 mm
+Realistic settlement 66.87 mm
 Max Δσv mode effect 0.0 kPa
-Total settlement 64.0 mm
+Total settlement 81.6 mm
 Dewatering impact is treated as an SLS deformation screening tool. Use the expected drawdown directly; this module does not apply DA1/1 or DA1/2 style load factoring.
 Hydraulics are screened with a transmissivity-based model. The app combines the active layer conductivities into T = Σ(k_h · b) through the pumped interval and uses that profile in the radial or line-flow estimate.
 Important: settlement is driven by the drawdown at the CPT location, not by the target level at the well or excavation itself. If the CPT sits outside the computed screening influence radius, the module will show little or no settlement.
@@ -70,13 +70,13 @@ Combination route = Characteristic drawdown, no γ factors
 Per layer settlement contribution
 Layer Type Top-Bot (m) Settlement (mm)
 1 Sand 0.00-0.95 0.81
-2 Sand 0.95-1.95 0.29
-3 Gravel 1.95-3.95 1.09
-4 Clay 3.95-7.95 25.82
-5 Sandy clay 7.95-10.95 17.09
-6 Gravel 10.95-14.95 2.28
-7 Clay 14.95-18.00 16.64
+2 Sand 0.95-1.95 0.27
+3 Gravel 1.95-3.95 1.05
+4 Clay 3.95-7.95 34.30
+5 Sandy clay 7.95-10.95 23.26
+6 Gravel 10.95-14.95 2.06
+7 Clay 14.95-18.00 19.87
 Sichardt radius of influence is shown as a screening estimate only. It is not a permit-grade hydrogeological prediction.
 Hydraulic screening uses a transmissivity profile through the pumped interval: T = Σ(k_h · b). For unconfined flow, the radial drawdown is solved from the cumulative transmissivity moment rather than from one lumped k_h value.
 Aquifer base was not provided, so the CPT bottom depth is used as a first-pass aquifer base. Verify this against geology or pumping-test data.
-Total-stress mode does change the result here: conservative = 64.02 mm, realistic = 52.61 mm.
+Total-stress mode does change the result here: conservative = 81.63 mm, realistic = 66.87 mm.

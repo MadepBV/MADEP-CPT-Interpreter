@@ -1,26 +1,51 @@
 [
   {
     "hs": {
-      "E50_i": 2781,
+      "E50_i": 1929,
       "E50_ref": 5594,
+      "E_T13": 1878,
+      "E_el": 2066,
       "Edef": 1299,
-      "Emc": 2781,
+      "Emc": 1878,
+      "EmcSource": "Table 13, E NC",
       "Eoed_i": 2781,
       "Eoed_ref": 5594,
+      "Eur_i": 5788,
       "Eur_ref": 16782,
-      "K0nc": 0.658,
+      "K0": 0.6579798566743313,
+      "K0nc": 0.6579798566743313,
+      "Rf": 0.9,
       "aE": 3,
+      "band": {
+        "kind": "NC",
+        "range": [1,2]
+      },
       "beta": 0.467,
       "botTAW": "-6.80m TAW",
+      "drainage": "Undrained A",
+      "eoedOverE50": 1,
+      "family": "cohesive-clay",
       "m": 1,
-      "nu": 0.4,
+      "mDefault": 1,
+      "notes": [],
+      "nu": 0.3,
+      "nuSoilin": 0.4,
       "nu_ur": 0.2,
+      "ocr": null,
+      "options": {
+        "plastic": true,
+        "transitionConfirmed": false
+      },
+      "pref": 100,
       "psi": 0,
+      "r": 1,
+      "rDefault": 1,
       "rShear": 0.12,
       "sigV": 96,
       "sigVeff": 46.9,
+      "stiffClass": 7,
       "topTAW": "5.20m TAW",
-      "u": 49
+      "u": 49.1
     },
     "kh": {
       "infClass": "Infiltratie + buffer",

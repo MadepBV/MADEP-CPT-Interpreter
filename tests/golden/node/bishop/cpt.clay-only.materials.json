@@ -1,10 +1,10 @@
 [
   {
-    "E50_ref": 5594,
-    "Emc": 2781,
+    "E50_ref": 8391,
+    "Emc": 1878,
     "Eoed_ref": 5594,
-    "Eur_ref": 16782,
-    "K0nc": 0.658,
+    "Eur_ref": 25173,
+    "K0nc": 0.6579798566743313,
     "cEff": 2,
     "color": "#b68a60",
     "gamma": 16,
@@ -24,7 +24,7 @@
     "ky": 1.7e-8,
     "label": "Layer 1 - klei, weinig vast (Clay)",
     "m": 1,
-    "nu": 0.4,
+    "nu": 0.3,
     "nu_ur": 0.2,
     "phiEffDeg": 20,
     "psi": 0,

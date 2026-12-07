@@ -1,26 +1,51 @@
 [
   {
     "hs": {
-      "E50_i": 5794,
-      "E50_ref": 10701,
+      "E50_i": 4689,
+      "E50_ref": 12842,
+      "E_T13": 1878,
+      "E_el": 3443,
       "Edef": 2165,
-      "Emc": 5794,
+      "Emc": 1878,
+      "EmcSource": "Table 13, E NC",
       "Eoed_i": 4635,
       "Eoed_ref": 8561,
-      "Eur_ref": 32103,
-      "K0nc": 0.642,
+      "Eur_i": 14067,
+      "Eur_ref": 38526,
+      "K0": 0.6416320504546997,
+      "K0nc": 0.6416320504546997,
+      "Rf": 0.9,
       "aE": 5,
+      "band": {
+        "kind": "NC",
+        "range": [1,2]
+      },
       "beta": 0.467,
       "botTAW": "-6.80m TAW",
+      "drainage": "Undrained A",
+      "eoedOverE50": 0.6666407101697555,
+      "family": null,
       "m": 1,
-      "nu": 0.4,
+      "mDefault": 1,
+      "notes": ["Strength not from Table 3."],
+      "nu": 0.3,
+      "nuSoilin": 0.4,
       "nu_ur": 0.2,
+      "ocr": null,
+      "options": {
+        "plastic": false,
+        "transitionConfirmed": false
+      },
+      "pref": 100,
       "psi": 0,
+      "r": 1.5,
+      "rDefault": 1.5,
       "rShear": 0.12,
       "sigV": 100.8,
       "sigVeff": 51.7,
+      "stiffClass": 7,
       "topTAW": "5.20m TAW",
-      "u": 49
+      "u": 49.1
     },
     "kh": {
       "infClass": "Infiltratie + buffer",

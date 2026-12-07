@@ -11,12 +11,12 @@ ln(E_oed,i) vs ln(σ'v0 stress ratio) — regressionvlak
 ─ preview m=0.50
 Type-default
 m 0.50
-E_oed,ref 23,489.216 kPa
+E_oed,ref 23,485.837 kPa
 &alpha;E basis puntgewijs qc-afhankelijk (2.56)
 Auto-fit
-m -0.111
-E_oed,ref 6,597 kPa
-R² 0.023
+m -0.105
+E_oed,ref 6,706 kPa
+R² 0.015
 n 94 punten
 σ' bereik ×10.1
 Preview / engineer tweak
@@ -25,6 +25,6 @@ m
 0.90
 Auto-fit was ongeldig; slider start vanaf default m
 Preview m 0.500
-Preview E_oed,ref 23,576 kPa
+Preview E_oed,ref 23,151 kPa
 Standaard m actief tot je expliciet accepteert
 ⚠ Accepteer fit

@@ -152,14 +152,16 @@ check('buildLayersCsv: header + one row per layer, LF-joined, TAW from elev, hs/
   const ctx = cptModelCtx(cpt);
   const h = hsParams(cpt.layers[0], ctx), k = khParams(cpt.layers[0], ctx);
   assert.ok(lines[1].startsWith('1,Sand,"zand (lh), los",0.000,1.000,10.00,9.00,1.000,2.228,1.9,16,18,25,0,0,'));
-  assert.ok(lines[1].includes(`,${h.aE.toFixed(2)},B,${h.Eoed_i},`), 'alphaE + alphaMethod columns');
-  assert.ok(lines[1].endsWith(`,${k.kh_rep.toExponential(2)},${k.kv_rep.toExponential(2)},${k.khkv},${k.psi_unsat},"${k.infClass}"`), 'kh columns');
+  assert.ok(lines[1].includes(`,${h.aE.toFixed(3)},B,${h.Eoed_i},`), 'alphaE + alphaMethod columns');   // α to 3 decimals (HS stiffness standard)
+  assert.ok(lines[1].includes(`,${k.kh_rep.toExponential(2)},${k.kv_rep.toExponential(2)},${k.khkv},${k.psi_unsat},"${k.infClass}",`), 'kh columns');
+  // HS stiffness standard: the per-layer choices and the initial-stress / Mohr-Coulomb values close the row
+  assert.ok(lines[1].endsWith(`,${h.sigVeff},${h.r},${h.E50_i},${h.Eur_i},"${h.EmcSource}",${h.E_el},${h.nuSoilin},,0,,,"${h.drainage}"`), 'stiffness-standard columns');
   assert.ok(lines[2].startsWith('2,Clay,"klei, weinig vast",1.000,3.000,9.00,7.00,2.000,0.916,,'), 'avgRf null → empty cell');
   assert.ok(!csv.endsWith('\n'));
   // no elev → empty TAW cells; a ctx override drives both the derivation and the printed method
   assert.ok(exp.buildLayersCsv({ ...cpt, elev: null }).split('\n')[1].startsWith('1,Sand,"zand (lh), los",0.000,1.000,,,1.000'));
   const csvA = exp.buildLayersCsv(cpt, { ...ctx, alphaMethod: 'A' });
-  assert.ok(csvA.split('\n')[1].includes(`,${hsParams(cpt.layers[0], { ...ctx, alphaMethod: 'A' }).aE.toFixed(2)},A,`));
+  assert.ok(csvA.split('\n')[1].includes(`,${hsParams(cpt.layers[0], { ...ctx, alphaMethod: 'A' }).aE.toFixed(3)},A,`));
   assert.equal(exp.layersCsvFilename(cpt), 'CPT_S1 (a)_layers.csv');
   assert.equal(exp.layersCsvFilename({ meta: {} }), 'CPT_export_layers.csv');
 });
@@ -188,14 +190,20 @@ check('plaxisNuDrainageConflicts / plaxisNuDrainageAlertMessage: undrained layer
   const conflicts = exp.plaxisNuDrainageConflicts(cpt);
   const expected = cpt.layers.map((l, i) => ({ i: i + 1, dr: exp.plaxisDrainageType(l), nu: hsParams(l, ctx).nu, subtype: l.subtype })).filter((x) => x.dr !== 'Drained' && x.nu >= 0.35);
   assert.deepEqual(conflicts, expected);
-  assert.ok(conflicts.length >= 1, 'the soft clay layer conflicts');
-  const msg = exp.plaxisNuDrainageAlertMessage(conflicts);
+  // HS stiffness standard: the Mohr-Coulomb ν is 0.3 (Tabel 13 set), so no layer conflicts by default;
+  // an engineer ν >= 0.35 on an Undrained A layer still does.
+  assert.equal(conflicts.length, 0, 'MC ν = 0.3: no conflict by default');
+  const nuOvr = (l) => ({ ...l, ovr: { ...(l.ovr || {}), nu: true }, nu_ovr: 0.4 });
+  const withNu = { ...cpt, layers: cpt.layers.map((l, i) => (i === 1 ? nuOvr(l) : l)) };
+  const c2 = exp.plaxisNuDrainageConflicts(withNu);
+  assert.ok(c2.length >= 1, 'the soft clay layer with ν 0.40 conflicts');
+  const msg = exp.plaxisNuDrainageAlertMessage(c2);
   assert.ok(msg.startsWith('PLAXIS note: nu′ >= 0.35 combined with Undrained A will be flagged by PLAXIS (Material Models Manual 3.3.2).\n\n'));
-  assert.ok(msg.includes(`Layer ${conflicts[0].i} (${conflicts[0].subtype}): nu = ${conflicts[0].nu}`));
+  assert.ok(msg.includes(`Layer ${c2[0].i} (${c2[0].subtype}): nu = ${c2[0].nu}`));
   assert.ok(msg.endsWith('\n\nThe export is unchanged; review nu or the drainage type in PLAXIS.'));
-  // drained sand at nu 0.3 never conflicts; a subtype-less layer reports its type
-  assert.deepEqual(exp.plaxisNuDrainageConflicts({ ...cpt, layers: [{ ...cpt.layers[0], subtype: 'zand, dicht' }] }), []);
-  assert.equal(exp.plaxisNuDrainageConflicts({ ...cpt, layers: [{ ...cpt.layers[1], subtype: '' }] })[0]?.subtype, 'Clay');
+  // drained sand never conflicts; a subtype-less layer reports its type
+  assert.deepEqual(exp.plaxisNuDrainageConflicts({ ...cpt, layers: [nuOvr({ ...cpt.layers[0], subtype: 'zand, dicht' })] }), []);
+  assert.equal(exp.plaxisNuDrainageConflicts({ ...cpt, layers: [nuOvr({ ...cpt.layers[1], subtype: '' })] })[0]?.subtype, 'Clay');
 });
 check('simulatedCptRows / buildPlaxisCptText: rows inside layers, fs synthesised from the ctx assumed Rf, CRLF, note counts synthetic layers', () => {
   const cpt = miniCpt();
@@ -244,10 +252,11 @@ check('label helpers', () => {
   assert.equal(rep.stage7MethodLabel('sb260'), 'Tabel 3 EC7 België (ANB:2022)');
   assert.equal(rep.stage7ParamMethodLabel('def'), 'Generic (DEF)');
   assert.equal(rep.stage7ParamMethodLabel('sb260'), 'Tabel 3 EC7 België (ANB:2022)');
-  assert.equal(rep.stage7AlphaMethodLabel('A'), 'A - Sanglerat (fixed)');
-  assert.equal(rep.stage7AlphaMethodLabel('B'), 'B - SB260 qc-dependent');
-  assert.equal(rep.stage7StiffMethodLabel('A'), 'A - CUR 2003-7 ratios');
-  assert.equal(rep.stage7StiffMethodLabel('B'), 'B - E50 = Eoed');
+  assert.equal(rep.stage7AlphaMethodLabel('A'), 'A - fixed per type');
+  assert.equal(rep.stage7AlphaMethodLabel('B'), 'B - SB 260 v3.0 §31-6.4.10.1, tabel 31-6-5');
+  assert.equal(rep.stage7StiffMethodLabel('std'), 'Standard - E50,ref = r·Eoed,ref (r 1.0 granular, 1.5 cohesive), Eur,ref = 3·E50,ref');
+  assert.equal(rep.stage7StiffMethodLabel('A'), rep.stage7StiffMethodLabel('std'));   // a saved 'A' (CUR ratios, removed) reads as the standard
+  assert.equal(rep.stage7StiffMethodLabel('B'), 'B - E50,ref = Eoed,ref');
   assert.equal(rep.stage7WtSourceLabel({ wtFromFile: true, wtSource: 'GEF' }), 'GEF');
   assert.equal(rep.stage7WtSourceLabel({ wtFromFile: true, wtSource: null }), 'File');
   assert.equal(rep.stage7WtSourceLabel({ wtFromFile: false, wtSource: 'x' }), 'Manual / default');
@@ -293,12 +302,14 @@ check('stage7WorkingLayerPayload: deps.hsParams / khParams drive the hs & hydrau
   const cpt = miniCpt();
   cpt.layers[0].ovr = { m: 0.7 };
   cpt.tuning = [{ i: 0, fit: { m_fit: 0.7 } }];
-  const hs = { aE: 1, Eoed_i: 2, Eoed_ref: 3, E50_ref: 4, Eur_ref: 5, m: 6, K0nc: 7, nu: 8, nu_ur: 9, beta: 10, Edef: 11, rShear: 12, psi: 13, Emc: 14, sigV: 15, u: 16, sigVeff: 17 };
+  const hs = { aE: 1, Eoed_i: 2, Eoed_ref: 3, E50_ref: 4, Eur_ref: 5, m: 6, K0nc: 7, nu: 8, nu_ur: 9, beta: 10, Edef: 11, rShear: 12, psi: 13, Emc: 14, sigV: 15, u: 16, sigVeff: 17,
+    r: 18, E50_i: 19, Eur_i: 20, ocr: null, nuSoilin: 21, EmcSource: 'S', E_el: 22, band: null, drainage: 'D', notes: [], options: { plastic: false, transitionConfirmed: false } };
   const kh = { kh_rep: 1e-5, kv_rep: 2e-6, khkv: 5, psi_unsat: 0.1, infClass: 'X' };
   const calls = [];
   const p = rep.stage7WorkingLayerPayload(cpt, cpt.layers[0], 0, { hsParams: (l) => { calls.push(['hs', l]); return hs; }, khParams: (l) => { calls.push(['kh', l]); return kh; } });
   assert.deepEqual(calls, [['hs', cpt.layers[0]], ['kh', cpt.layers[0]]]);
-  assert.deepEqual(p.hs, { alphaE: 1, eOedI: 2, eOedRef: 3, e50Ref: 4, eurRef: 5, m: 6, k0nc: 7, nu: 8, nuUr: 9, beta: 10, eDef: 11, rShear: 12, psi: 13, eMc: 14, sigmaV: 15, porePressure: 16, sigmaVEff: 17 });
+  assert.deepEqual(p.hs, { alphaE: 1, eOedI: 2, eOedRef: 3, r: 18, e50Ref: 4, eurRef: 5, e50I: 19, eurI: 20, m: 6, k0nc: 7, ocr: null, nu: 8, nuSoilin: 21, nuUr: 9, beta: 10, eDef: 11, rShear: 12, psi: 13, eMc: 14, eMcSource: 'S', eEl: 22, band: null, drainage: 'D', notes: [], sigmaV: 15, porePressure: 16, sigmaVEff: 17 });
+  assert.deepEqual(p.options, { plastic: null, transitionConfirmed: null, overconsolidation: null });
   assert.deepEqual(p.hydraulic, { kh: 1e-5, kv: 2e-6, khkv: 5, psiUnsat: 0.1, infiltrationClass: 'X' });
   assert.equal(p.index, 1); assert.equal(p.topTaw, 10); assert.equal(p.botTaw, 9); assert.equal(p.thickness, 1); assert.equal(p.avgFsKPa, 42);
   assert.equal(p.hasAcceptedTuning, true); assert.equal(p.manualMOverride, false);
@@ -492,7 +503,7 @@ check('buildStage7Payload: guard → null; deps order (ensure before workingLaye
   assert.deepEqual(p.project, { name: 'P', phase: 'analysis' });
   assert.deepEqual(p.cpt, { id: 'mini', displayId: 'S1', coordinates: { x: 12.5, y: -3 } });
   assert.deepEqual(p.metadata, { testid: 'S1', fname: 'a.gef', nRows: 4, depthMin: 0.5, depthMax: 9, hasFs: true, hasRf: true, sourceFile: 'a.gef', assumedRf: 3, rfAssumedCount: 2 });
-  assert.deepEqual(p.replication, { method: 'sb260', methodLabel: 'Tabel 3 EC7 België (ANB:2022)', smartMerge: true, smartMergeSensitivity: 1.235, minThickness: 0.5, parameterMethod: 'sb260', parameterMethodLabel: 'Tabel 3 EC7 België (ANB:2022)', alphaMethod: 'B', alphaMethodLabel: 'B - SB260 qc-dependent', stiffnessMethod: 'A', stiffnessMethodLabel: 'A - CUR 2003-7 ratios', waterTable: 1.5, waterTableTaw: 8.5, waterTableSource: 'GEF', surfaceElevation: 10, surfaceElevationSource: 'Manual' });
+  assert.deepEqual(p.replication, { method: 'sb260', methodLabel: 'Tabel 3 EC7 België (ANB:2022)', smartMerge: true, smartMergeSensitivity: 1.235, minThickness: 0.5, parameterMethod: 'sb260', parameterMethodLabel: 'Tabel 3 EC7 België (ANB:2022)', alphaMethod: 'B', alphaMethodLabel: 'B - SB 260 v3.0 §31-6.4.10.1, tabel 31-6-5', stiffnessMethod: 'A', stiffnessMethodLabel: 'Standard - E50,ref = r·Eoed,ref (r 1.0 granular, 1.5 cohesive), Eur,ref = 3·E50,ref', waterTable: 1.5, waterTableTaw: 8.5, waterTableSource: 'GEF', surfaceElevation: 10, surfaceElevationSource: 'Manual' });
   assert.deepEqual(p.summary, { layerCount: 2, depthMin: 0.5, depthMax: 9, acceptedTuningCount: 0, manualOverrideCount: 0, stage6Annexes: ['bearing'] });
   assert.deepEqual(p.chartInputs, { raw: { maxDepth: 9.5, maxQc: 8 * 1.15, maxFs: 40 * 1.15 } });
   assert.deepEqual(p.rawRows[1], { depth: 1.5, taw: 8.5, qc: 8, fsMPa: null, fsKPa: null, rf: null, u2: null });

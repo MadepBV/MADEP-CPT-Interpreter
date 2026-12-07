@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // Worked examples V1–V13 of the CPT → Hardening Soil stiffness standard
-// (civiel kb/verificatie/2026-12-07-hs-stijfheid-standaard.md §3; reference
+// (civiel memo "Hardening Soil-stijfheid uit de sondering", 2026-12-07, §3; reference
 // script output uitvoer.json). Expected values are copied from the memo and
 // never adjusted to the code. Moduli to 1 kPa, σ'v0 to 0.001 kPa.
 

@@ -1,11 +1,14 @@
 Clay
 Layer 1 — 0.00–12.00 m (5.20m TAW → -6.80m TAW) (12.00 m)
 klei, weinig vast
-&sigma;v0 96 − u 49 = &sigma;'v0 46.9 kPa · &alpha;E 3
+&sigma;v0 96 − u 49.1 = &sigma;'v0 46.9 kPa · &alpha;E 3
+plastic (MH/CH)
+overconsolidated
 Mohr-Coulomb
-E_ref (kPa) 2,781
+E (kPa) Table 13, E NC 1,878
+E' = 26/35 · E_s (kPa) 2,066
 &nu;
-0.40
+0.30
 r_shear
 0.12
 &phi;' (°) 20
@@ -14,27 +17,33 @@ c' (kPa) 2
 &gamma; / &gamma;_sat 16 / 16 kN/m³
 c_u (kPa) 20
 Soilin — deformation modulus
+&nu; (-) 0.40
 &beta; (-) 0.467
 E_def (kPa) 1,299
 E_def = &beta;·E_oed,i · &beta; = (1+&nu;)(1−2&nu;)/(1−&nu;)
-ČSN 73 1001 / Soilin subsoil input · &nu; from Mohr-Coulomb column
+ČSN 73 1001 / Soilin subsoil input
 Hardening Soil — p_ref = 100 kPa
-&alpha;E (SB260)
+&alpha;E SB 260 v3.0, §31-6.4.10.1, tabel 31-6-5
 E_oed,i (kPa) 2,781
-E_oed,ref (kPa) 5,594
-E_50,ref (kPa) =E_oed 5,594
-E_ur,ref (kPa) 16,782
+E_oed,ref (kPa) PLAXIS Material Models Manual 2024.1, vgl. [152] 5,594
+r = E_50,ref / E_oed,ref
+E_50,ref (kPa) = E_oed 5,594
+E_ur,ref (kPa) PLAXIS, standaard 16,782
 m
-1.00
 K0_nc 0.658
 &nu;ur 0.2
 R_f 0.90
+E_oed,ref / E_50,ref 1.00
+E_50,i / E_ur,i (kPa) 1,929 / 5,788
+Table 13, E NC 1–2 MPa
 Hydraulic conductivity
 k_h (m/s) 5×10⁻8
 range 1×10⁻9 – 1.2×10⁻7
 k_h/k_v 3
 k_v (m/s) 1.7e-8
 &psi;_unsat (m) 3
+Drainage (PLAXIS) Drained
+Undrained A
 Infiltratie + buffer
 VMM §5.2 richtlijn
 Ref: OVAM Tabel 2-44

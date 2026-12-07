@@ -7,11 +7,11 @@ E_oed vs diepte (kPa)
 ─ preview
 · CPT
 ln(E_oed,i) vs ln(σ'v0 stress ratio) — regressionvlak
-─ default m=1.00
+─ default m=0.70
 ─ preview m=0.30
 Type-default
-m 1.00
-E_oed,ref 13,352.734 kPa
+m 0.70
+E_oed,ref 8,812.539 kPa
 &alpha;E basis puntgewijs qc-afhankelijk (1.50)
 Auto-fit
 m 0.298
@@ -22,7 +22,7 @@ n 19 punten
 Preview / engineer tweak
 m
 0.01
-1.40
+1.10
 Preview volgt de auto-fit
 Preview m 0.298
 Preview E_oed,ref 6,413 kPa
@@ -31,37 +31,37 @@ Standaard m actief tot je expliciet accepteert
 Sandy clay
 Laag 2 — 0.95–3.95 m
 klei, vast
-Lage R²=0.026 — heterogene laag?
+Lage R²=0.027 — heterogene laag?
 E_oed vs diepte (kPa)
 ─ default
 ─ preview
 · CPT
 ln(E_oed,i) vs ln(σ'v0 stress ratio) — regressionvlak
-─ default m=1.00
+─ default m=0.70
 ─ preview m=0.31
 Type-default
-m 1.00
-E_oed,ref 28,954.718 kPa
+m 0.70
+E_oed,ref 24,657.859 kPa
 &alpha;E basis puntgewijs qc-afhankelijk (1.50)
 Auto-fit
-m 0.310
-E_oed,ref 19,053 kPa
-R² 0.026
+m 0.307
+E_oed,ref 19,092 kPa
+R² 0.027
 n 61 punten
-σ' bereik ×2.94
+σ' bereik ×3.04
 Preview / engineer tweak
 m
 0.01
-1.40
+1.10
 Preview volgt de auto-fit
-Preview m 0.310
-Preview E_oed,ref 19,053 kPa
+Preview m 0.307
+Preview E_oed,ref 19,092 kPa
 Standaard m actief tot je expliciet accepteert
 ⚠ Accepteer fit
 Sandy clay
 Laag 3 — 3.95–7.95 m
 klei, weinig vast
-Negatieve of nul-helling gevonden — fit ongeldig
+Spanningsbereik te klein (factor 1.5)
 E_oed vs diepte (kPa)
 ─ default
 ─ preview
@@ -71,23 +71,23 @@ ln(E_oed,i) vs ln(σ'v0 stress ratio) — regressionvlak
 ─ preview m=1.00
 Type-default
 m 1.00
-E_oed,ref 4,913.357 kPa
+E_oed,ref 4,147.21 kPa
 &alpha;E basis puntgewijs qc-afhankelijk (3.00)
 Auto-fit
-m -0.060
-E_oed,ref 2,881 kPa
-R² 0.001
+m -0.129
+E_oed,ref 2,729 kPa
+R² 0.004
 n 81 punten
-σ' bereik ×1.6
+σ' bereik ×1.48
 Preview / engineer tweak
 m
 0.01
 1.40
 Auto-fit was ongeldig; slider start vanaf default m
 Preview m 1.000
-Preview E_oed,ref 5,377 kPa
+Preview E_oed,ref 4,369 kPa
 Standaard m actief tot je expliciet accepteert
-Accepteer fit
+⚠ Accepteer fit
 Sandy clay
 Laag 4 — 7.95–10.95 m
 klei, vrij vast
@@ -97,55 +97,55 @@ E_oed vs diepte (kPa)
 ─ preview
 · CPT
 ln(E_oed,i) vs ln(σ'v0 stress ratio) — regressionvlak
-─ default m=1.00
-─ preview m=0.95
+─ default m=0.70
+─ preview m=1.01
 Type-default
-m 1.00
-E_oed,ref 3,616.753 kPa
+m 0.70
+E_oed,ref 3,674.658 kPa
 &alpha;E basis puntgewijs qc-afhankelijk (1.50)
 Auto-fit
-m 0.952
-E_oed,ref 4,401 kPa
-R² 0.099
+m 1.009
+E_oed,ref 4,598 kPa
+R² 0.114
 n 61 punten
-σ' bereik ×1.3
+σ' bereik ×1.32
 Preview / engineer tweak
 m
 0.01
-1.40
+1.41
 Preview volgt de auto-fit
-Preview m 0.952
-Preview E_oed,ref 4,401 kPa
+Preview m 1.009
+Preview E_oed,ref 4,598 kPa
 Standaard m actief tot je expliciet accepteert
 ⚠ Accepteer fit
 Sandy clay
 Laag 5 — 10.95–14.95 m
 klei, vast
-Spanningsbereik te klein (factor 1.3)
+Spanningsbereik te klein (factor 1.4)
 E_oed vs diepte (kPa)
 ─ default
 ─ preview
 · CPT
 ln(E_oed,i) vs ln(σ'v0 stress ratio) — regressionvlak
-─ default m=1.00
-─ preview m=0.51
+─ default m=0.70
+─ preview m=0.47
 Type-default
-m 1.00
-E_oed,ref 20,178.45 kPa
+m 0.70
+E_oed,ref 23,065.886 kPa
 &alpha;E basis puntgewijs qc-afhankelijk (1.50)
 Auto-fit
-m 0.513
-E_oed,ref 21,712 kPa
+m 0.468
+E_oed,ref 22,927 kPa
 R² 0.014
 n 81 punten
-σ' bereik ×1.31
+σ' bereik ×1.36
 Preview / engineer tweak
 m
 0.01
-1.40
+1.10
 Preview volgt de auto-fit
-Preview m 0.513
-Preview E_oed,ref 21,712 kPa
+Preview m 0.468
+Preview E_oed,ref 22,927 kPa
 Standaard m actief tot je expliciet accepteert
 ⚠ Accepteer fit
 Sandy clay
@@ -157,24 +157,24 @@ E_oed vs diepte (kPa)
 ─ preview
 · CPT
 ln(E_oed,i) vs ln(σ'v0 stress ratio) — regressionvlak
-─ default m=1.00
-─ preview m=1.00
+─ default m=0.70
+─ preview m=0.70
 Type-default
-m 1.00
-E_oed,ref 3,217.536 kPa
+m 0.70
+E_oed,ref 3,278.184 kPa
 &alpha;E basis puntgewijs qc-afhankelijk (3.00)
 Auto-fit
-m -1.216
-E_oed,ref 5,994 kPa
+m -1.330
+E_oed,ref 6,983 kPa
 R² 0.045
 n 62 punten
-σ' bereik ×1.18
+σ' bereik ×1.16
 Preview / engineer tweak
 m
 0.01
-1.40
+1.10
 Auto-fit was ongeldig; slider start vanaf default m
-Preview m 1.000
-Preview E_oed,ref 3,266 kPa
+Preview m 0.700
+Preview E_oed,ref 3,326 kPa
 Standaard m actief tot je expliciet accepteert
 ⚠ Accepteer fit

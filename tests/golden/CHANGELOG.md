@@ -3,6 +3,28 @@
 Every intentional golden update: date, commit, suite — reason — affected cases. CI requires an entry
 here whenever `tests/golden/**` changes in a pull request.
 
+## 2026-12-08 — Hardening Soil stiffness standard (Stage 4, on a823a09 / 7c374c2)
+
+Intentional behaviour change of the Stage 4 stiffness chain (`worklog/08-hs-stiffness-standard.md`): σ′v0 from the
+weights of every overlying layer (free water above the surface adds γw·|wt|); SB 260 v3.0 tabel 31-6-5 with the
+smaller α of CL and ML for clay and loam, α = 3 from 5 MPa and the smaller of transition and base-soil value for
+unconfirmed transition soil, α unrounded (shown to 3 decimals); m and r = E50,ref/Eoed,ref per stiffness class,
+E50,ref = r·Eoed,ref the new default (`stiffMethod` 'std'; method B kept); K0nc unrounded; Mohr-Coulomb E from Tabel 13
+with ν = 0.3 (Soilin keeps its per-subtype ν as `nuSoilin`); new hsParams keys (r, E50_i, Eur_i, notes, band, options,
+drainage, …). Node tier, `golden:check --update` (a full run, so the cross-suite DOM state of the `project-io`
+controller DOMs is the recorded one), 541 cases: `model` (153), `tuning` (63; `wt-above-surface.preview-slider` is
+produced again because the ponded-water term gives the top layer a stress gradient), `chart-configs` (118: tuning
+regression/depth charts, Stage 6 settlement / dewatering / pile / beam charts), `exports` (34: CSV and PLAXIS text, the
+saved `stiffMethod`, an empty ν′/Undrained A alert list), `stage6-bearing` (35), `stage6-beam` (34), `stage6-dewatering`
+(23), `stage6-pile` (22), `stage6-settlement` (17) (Eoed,ref and m of the working layers), `bishop` (21: the mirrored
+E50_ref / Eur_ref / Emc / ν / K0nc and the slice digests that carry them; every critical F unchanged), `report` (7),
+`project-io` (4), `seepage` (1: `cpt.layered.mesh` cell digest, the cells carry the region materials; nodes, elements,
+heads unchanged), `stratigraphy` (9: unit parameters, the new `nu_Soilin` units-CSV column, SOILIN Edef and m, unit
+PLAXIS export). Not updated: the five `stratigraphy/*.db4` cases, which already differ in their deflated container
+bytes under Node 26 (see the previous entry); `with-stage4-params.db4` also carries the intended SOILIN Edef/m change,
+visible in the updated `with-stage4-params.db4-payload` and `.soilin` goldens, and has to be re-recorded on the
+reference Node version.
+
 ## 2026-12-04 — slice base from the material at the base, crossings protected (IA-04, on 905b7e5)
 
 Intentional behaviour change of the slope-stability slicing (`worklog/07-layered-slice-base.md`): the base material

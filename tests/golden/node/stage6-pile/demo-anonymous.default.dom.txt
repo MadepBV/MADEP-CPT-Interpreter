@@ -93,10 +93,10 @@ Rc,k 832 kN
 Rc,d 832 kN
 Effective ULS load 500 kN
 ULS utilisation 0.601
-shead (SLS) 1.35 mm
-zb (base) 0.83 mm
+shead (SLS) 1.41 mm
+zb (base) 0.89 mm
 sallow 10.0 mm
-SLS utilisation 0.135
+SLS utilisation 0.141
 PASS · ULS
 PASS · SLS
 Per-layer shaft resistance

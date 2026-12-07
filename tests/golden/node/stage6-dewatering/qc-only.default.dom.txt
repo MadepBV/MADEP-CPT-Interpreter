@@ -46,10 +46,10 @@ Hydraulic model Transmissivity-based Dupuit screening
 T far field 7.50e-7 m²/s
 T at well 1.00e-7 m²/s
 k_eff,h 5.00e-7 m/s
-Conservative settlement 36.83 mm
-Realistic settlement 36.83 mm
+Conservative settlement 39.92 mm
+Realistic settlement 39.92 mm
 Max Δσv mode effect 0.0 kPa
-Total settlement 36.8 mm
+Total settlement 39.9 mm
 Dewatering impact is treated as an SLS deformation screening tool. Use the expected drawdown directly; this module does not apply DA1/1 or DA1/2 style load factoring.
 Hydraulics are screened with a transmissivity-based model. The app combines the active layer conductivities into T = Σ(k_h · b) through the pumped interval and uses that profile in the radial or line-flow estimate.
 Important: settlement is driven by the drawdown at the CPT location, not by the target level at the well or excavation itself. If the CPT sits outside the computed screening influence radius, the module will show little or no settlement.
@@ -70,12 +70,12 @@ Combination route = Characteristic drawdown, no γ factors
 Per layer settlement contribution
 Layer Type Top-Bot (m) Settlement (mm)
 1 Sandy clay 0.00-0.95 0.00
-2 Sandy clay 0.95-3.95 1.10
-3 Sandy clay 3.95-7.95 14.49
-4 Sandy clay 7.95-10.95 11.03
-5 Sandy clay 10.95-14.95 2.14
-6 Sandy clay 14.95-18.00 8.07
+2 Sandy clay 0.95-3.95 1.13
+3 Sandy clay 3.95-7.95 17.16
+4 Sandy clay 7.95-10.95 10.71
+5 Sandy clay 10.95-14.95 1.97
+6 Sandy clay 14.95-18.00 8.94
 Sichardt radius of influence is shown as a screening estimate only. It is not a permit-grade hydrogeological prediction.
 Hydraulic screening uses a transmissivity profile through the pumped interval: T = Σ(k_h · b). For unconfined flow, the radial drawdown is solved from the cumulative transmissivity moment rather than from one lumped k_h value.
 Aquifer base was not provided, so the CPT bottom depth is used as a first-pass aquifer base. Verify this against geology or pumping-test data.
-Total-stress mode sensitivity is negligible for this case: conservative = 36.83 mm, realistic = 36.83 mm. The pore-pressure reduction dominates the result here.
+Total-stress mode sensitivity is negligible for this case: conservative = 39.92 mm, realistic = 39.92 mm. The pore-pressure reduction dominates the result here.

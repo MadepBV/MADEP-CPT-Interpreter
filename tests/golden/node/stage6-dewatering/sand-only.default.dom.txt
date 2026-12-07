@@ -73,11 +73,11 @@ Layer Type Top-Bot (m) Settlement (mm)
 2 Gravel 1.45-2.65 0.00
 3 Gravel 2.65-3.70 0.08
 4 Gravel 3.70-5.20 0.12
-5 Gravel 5.20-7.25 0.17
+5 Gravel 5.20-7.25 0.16
 6 Gravel 7.25-8.70 0.12
 7 Gravel 8.70-12.75 0.35
 8 Gravel 12.75-13.55 0.07
-9 Gravel 13.55-15.00 0.12
+9 Gravel 13.55-15.00 0.13
 Sichardt radius of influence is shown as a screening estimate only. It is not a permit-grade hydrogeological prediction.
 Hydraulic screening uses a transmissivity profile through the pumped interval: T = Σ(k_h · b). For unconfined flow, the radial drawdown is solved from the cumulative transmissivity moment rather than from one lumped k_h value.
 Aquifer base was not provided, so the CPT bottom depth is used as a first-pass aquifer base. Verify this against geology or pumping-test data.

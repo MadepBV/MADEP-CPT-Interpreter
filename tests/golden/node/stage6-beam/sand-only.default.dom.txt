@@ -103,9 +103,9 @@ SLS deflection line w(x)
 ULS bending moment M(x)
 Geometry preview (view only)
 Summary
-Es avg 60129 kPa
-ks 28199 kN/m³
-G_p 90193 kN/m
+Es avg 60177 kPa
+ks 28223 kN/m³
+G_p 90266 kN/m
 lambda_ref 2.02 m
 beta·L ref 2.97
 Classification Intermediate beam
@@ -124,7 +124,7 @@ Full-length uniform loading is mainly a settlement case in this 1D model; longit
 k_s is not a fixed soil material constant. It depends on the interpreted CPT stiffness, the loaded width B, the averaging depth, and the strip stiffness. As a rough order of magnitude only: very soft support may be around 5,000-20,000 kN/m³, medium support 20,000-80,000 kN/m³, and stiff/dense support 80,000-200,000+ kN/m³. Use these only as a sanity check, not as target values.
 Vesic / load audit
 Analysis direction Foundation model SLS route ULS route SLS load ULS load Es mode Es avg ks G_s,avg G_p eta beta*L
-x = checked slab strip direction Pasternak (two-parameter) SLS qp uniform line load ULS Eq. 6.10 A1 uniform line load 39.50 kN/m 69.75 kN/m Oedometric 60129 kPa 28199 kN/m³ 30064 kPa 90193 kN/m 1.00 2.97
+x = checked slab strip direction Pasternak (two-parameter) SLS qp uniform line load ULS Eq. 6.10 A1 uniform line load 39.50 kN/m 69.75 kN/m Oedometric 60177 kPa 28223 kN/m³ 30089 kPa 90266 kN/m 1.00 2.97
 Formula route
 k_s = 0.65·E_s / [B·(1-nu²)] · (E_s·B^4 / (E_b·I_b))^(1/12)
 G_p = eta·G_s,avg·H_p (or engineer override)
@@ -155,5 +155,5 @@ Model interpretation is 1 m slab strip: x is the checked slab direction, b is no
 beta*L is below pi, so finite-beam behaviour matters. A numerical beam-on-Winkler solve is therefore used instead of relying on the infinite-beam shortcut.
 Default ks derivation uses Es = E_oed and ν = 0 for consistency with the oedometric stiffness route. Switch to drained Young modulus mode if a project-specific conversion is preferred.
 Pasternak shear coupling is inferred from the CPT stiffness profile as G_p ≈ eta·G_s,avg·H_p. This is a screening approximation, not a calibrated Belgian design value.
-Current Pasternak inputs: G_p = 90193 kN/m, G_s,avg = 30064 kPa, H_p = 3.00 m, eta = 1.00.
+Current Pasternak inputs: G_p = 90266 kN/m, G_s,avg = 30089 kPa, H_p = 3.00 m, eta = 1.00.
 Uniform full-length load on a free Winkler beam can legitimately give nearly constant settlement w ≈ q/k and almost zero bending moment. If you want edge-driven or local bending, use a patch / point load case or a 2D plate model.

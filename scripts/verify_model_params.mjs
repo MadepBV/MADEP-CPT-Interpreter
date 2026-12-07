@@ -83,10 +83,11 @@ check('sb260GranularAlpha: 4 below 10 MPa, (2qc+20)/qc to 50 MPa, 120/qc above',
   assert.equal(sb260GranularAlpha(50), 2.4);
   assert.equal(sb260GranularAlpha(60), 2);
 });
-check('sb260TransitionAlpha: 2 below 2.5 MPa, (4qc-5)/qc to 5 MPa, 2 above', () => {
+// HS stiffness standard (SB 260 v3.0 tabel 31-6-5): α = 3 from 5 MPa in transition soil (was 2).
+check('sb260TransitionAlpha: 2 below 2.5 MPa, (4qc-5)/qc to 5 MPa, 3 from 5 MPa', () => {
   assert.equal(sb260TransitionAlpha(1), 2);
   assert.equal(sb260TransitionAlpha(4), 2.75);
-  assert.equal(sb260TransitionAlpha(5), 2);
+  assert.equal(sb260TransitionAlpha(5), 3);
 });
 check('sb260AlphaFamily: subtype wins over type, Rf 1-2 % sends untyped sand to transition', () => {
   assert.equal(sb260AlphaFamily('Sand', 'veen, matig vast'), 'cohesive-peat');
@@ -103,17 +104,23 @@ check('sb260AlphaFamily: subtype wins over type, Rf 1-2 % sends untyped sand to 
   assert.equal(sb260AlphaFamily('Gravel', ''), 'granular');
   assert.equal(sb260AlphaFamily('Peat / organic', ''), 'cohesive-peat');
 });
-check('alphaEB per family (clay 5/3/1.5, loam 4/2, peat 1.5, granular, transition), qc floor 0.01', () => {
-  assert.equal(alphaEB('Clay', 0.5, 'klei, weinig vast'), 5);
+// HS stiffness standard: with CPT data only clay and loam take the smaller α of CL and ML (4 / 3 / 1.5);
+// the plastic option gives MH/CH (3 / 2); transition soil without confirmation takes the smaller of the
+// transition and base-soil values.
+check('alphaEB per family (clay/loam smaller of CL and ML 4/3/1.5, plastic 3/2, peat 1.5, granular, transition), qc floor 0.01', () => {
+  assert.equal(alphaEB('Clay', 0.5, 'klei, weinig vast'), 4);
   assert.equal(alphaEB('Clay', 1.0, 'klei, matig vast'), 3);
   assert.equal(alphaEB('Clay', 2.0, 'klei, vast'), 1.5);
-  assert.equal(alphaEB('Sandy clay', 1.5, 'leem, matig vast'), 4);
-  assert.equal(alphaEB('Sandy clay', 2.5, 'leem, vast'), 2);
+  assert.equal(alphaEB('Sandy clay', 1.5, 'leem, matig vast'), 3);
+  assert.equal(alphaEB('Sandy clay', 2.5, 'leem, vast'), 1.5);
+  assert.equal(alphaEB('Clay', 1.0, 'klei, matig vast', null, { plastic: true }), 3);
+  assert.equal(alphaEB('Clay', 2.0, 'klei, vast', null, { plastic: true }), 2);
   assert.equal(alphaEB('Peat / organic', 0.3, 'veen, matig vast'), 1.5);
   assert.equal(alphaEB('Sand', 20, 'zand, dicht'), 3);
-  assert.equal(alphaEB('Sandy clay', 4, 'klei (zh), vrij vast'), 2.75);
-  assert.equal(alphaEB('Clay', 0, 'klei, vast'), 5);          // qc 0 → floor 0.01 → < 0.7
-  assert.equal(alphaEB('Clay', null, 'klei, vast'), 5);       // null → 0.1
+  assert.equal(alphaEB('Sandy clay', 4, 'klei (zh), vrij vast'), 1.5);                                   // min(11, 1.5·4) / 4
+  assert.equal(alphaEB('Sandy clay', 4, 'klei (zh), vrij vast', null, { transitionConfirmed: true }), 2.75);
+  assert.equal(alphaEB('Clay', 0, 'klei, vast'), 4);          // qc 0 → floor 0.01 → < 0.7
+  assert.equal(alphaEB('Clay', null, 'klei, vast'), 4);       // null → floor 0.01
 });
 check('mohrCoulombNuDefault / RShearDefault: subtype (case-insensitive, trimmed) first, type fallback, then 0.30 / 0.25', () => {
   assert.equal(mohrCoulombNuDefault('Sand', ' Zand, Dicht '), MC_NU_BY_SUBTYPE['zand, dicht']);
@@ -144,9 +151,10 @@ check('reads only cpt.wt — a model ctx works as the first argument', () => {
 });
 
 console.log('\n[3] cptModelCtx(cpt)');
-check('copies wt/elev/alphaMethod/stiffMethod/khKvMethod and normalises assumedRf', () => {
-  const cpt = { wt: 2.1, elev: 12.5, alphaMethod: 'A', stiffMethod: 'B', khKvMethod: 'B', assumedRf: 4.2, layers: [], data: [] };
-  assert.deepEqual(cptModelCtx(cpt), { wt: 2.1, elev: 12.5, alphaMethod: 'A', stiffMethod: 'B', khKvMethod: 'B', assumedRf: 4.2 });
+check('copies wt/elev/alphaMethod/stiffMethod/khKvMethod/paramMethod/layers and normalises assumedRf', () => {
+  const cpt = { wt: 2.1, elev: 12.5, alphaMethod: 'A', stiffMethod: 'B', khKvMethod: 'B', paramMethod: 'def', assumedRf: 4.2, layers: [], data: [] };
+  assert.deepEqual(cptModelCtx(cpt), { wt: 2.1, elev: 12.5, alphaMethod: 'A', stiffMethod: 'B', khKvMethod: 'B', paramMethod: 'def', layers: [], assumedRf: 4.2 });
+  assert.equal(cptModelCtx(cpt).layers, cpt.layers);   // the overlying layers for σ′v0 (HS stiffness standard)
   assert.equal(cptModelCtx({ assumedRf: null }).assumedRf, DEFAULT_ASSUMED_RF);
   assert.equal(cptModelCtx({ assumedRf: 0 }).assumedRf, DEFAULT_ASSUMED_RF);
   assert.equal(cptModelCtx({ assumedRf: 50 }).assumedRf, 10);
@@ -181,29 +189,34 @@ check('ψ_unsat, infiltration class and the ×10⁻ⁿ formatting', () => {
 console.log('\n[5] hsParams(layer, ctx)');
 check('α: method A table, method B SB260, engineer override wins', () => {
   assert.equal(hsParams(layer(), ctxOf({ alphaMethod: 'A' })).aE, 13);
-  assert.equal(hsParams(layer(), ctxOf({ alphaMethod: 'B' })).aE, 3.67);
+  assert.equal(hsParams(layer(), ctxOf({ alphaMethod: 'B' })).aE, 3.667);   // α shown to 3 decimals
   assert.equal(hsParams(layer({ ovr: { aE: true }, aE_ovr: 7.25 }), ctxOf()).aE, 7.25);
 });
 check('method B uses ctx.assumedRf only when the layer has no measured Rf (qc-only CPTs)', () => {
   const untyped = layer({ subtype: '', avgRf: null, avgQc: 12 });
-  assert.equal(hsParams(untyped, ctxOf({ assumedRf: 1.5 })).aE, 2);      // Rf 1-2 % → transition family → α = 2 at qc ≥ 5 MPa
-  assert.equal(hsParams(untyped, ctxOf({ assumedRf: 3 })).aE, 3.67);     // Rf 3 % → granular → (2·12+20)/12
-  assert.equal(hsParams(layer({ subtype: '', avgRf: 0.7 }), ctxOf({ assumedRf: 1.5 })).aE, 3.67); // measured Rf wins
+  assert.equal(hsParams(untyped, ctxOf({ assumedRf: 1.5 })).aE, 3);      // Rf 1-2 % → transition family → α = 3 at qc ≥ 5 MPa (min with sand 44/12)
+  assert.equal(hsParams(untyped, ctxOf({ assumedRf: 3 })).aE, 3.667);    // Rf 3 % → granular → (2·12+20)/12
+  assert.equal(hsParams(layer({ subtype: '', avgRf: 0.7 }), ctxOf({ assumedRf: 1.5 })).aE, 3.667); // measured Rf wins
 });
-check('stiffness A (CUR 2003-7: cohesive incl. leem ×1.25) vs B (E50 = Eoed), Eur = 3·E50_ref', () => {
+// HS stiffness standard: E50,ref = r·Eoed,ref (r 1.0 granular, 1.5 cohesive) by default; method B E50 = Eoed;
+// Eur,ref = 3·E50,ref; m per class (0.5 granular, 0.65 leem, 0.70 klei matig vast and stiffer).
+check('stiffness standard (r·Eoed, any stiffMethod but B) vs B (E50 = Eoed), Eur = 3·E50_ref, m per class', () => {
   const clay = layer({ type: 'Clay', subtype: 'klei, matig vast', avgQc: 1.2, phi: 22, c: 10, g: 17, gs: 18 });
-  const a = hsParams(clay, ctxOf({ stiffMethod: 'A' }));
+  const std = hsParams(clay, ctxOf({ stiffMethod: 'std' }));
   const b = hsParams(clay, ctxOf({ stiffMethod: 'B' }));
-  assert.equal(a.Eoed_i, b.Eoed_i);
-  assert.equal(a.E50_i, +(1.25 * a.Eoed_i).toFixed(0));
-  assert.equal(b.E50_i, b.Eoed_i);
-  assert.equal(a.Eur_ref, +(3 * a.E50_ref).toFixed(0));
+  assert.equal(std.Eoed_i, b.Eoed_i);
+  assert.equal(std.r, 1.5); assert.equal(b.r, 1);
+  assert.equal(std.E50_ref, +(1.5 * std.Eoed_ref).toFixed(0));
+  assert.equal(b.E50_ref, b.Eoed_ref);
+  assert.equal(std.Eur_ref, +(3 * std.E50_ref).toFixed(0));
   assert.equal(b.Eur_ref, +(3 * b.Eoed_ref).toFixed(0));
-  const leem = hsParams(layer({ type: 'Sandy clay', subtype: 'leem, vast', avgQc: 3, phi: 28, c: 2 }), ctxOf({ stiffMethod: 'A' }));
-  assert.equal(leem.E50_i, +(1.25 * leem.Eoed_i).toFixed(0));
-  assert.equal(leem.m, 1.0);
-  const sand = hsParams(layer(), ctxOf({ stiffMethod: 'A' }));
-  assert.equal(sand.E50_i, sand.Eoed_i);
+  assert.equal(std.m, 0.7);
+  assert.deepEqual(hsParams(clay, ctxOf({ stiffMethod: 'A' })), std);   // a saved 'A' (removed CUR ratios) reads as the standard
+  const leem = hsParams(layer({ type: 'Sandy clay', subtype: 'leem, vast', avgQc: 3, phi: 28, c: 2 }), ctxOf({ stiffMethod: 'std' }));
+  assert.equal(leem.E50_ref, +(1.5 * leem.Eoed_ref).toFixed(0));
+  assert.equal(leem.m, 0.65);
+  const sand = hsParams(layer(), ctxOf({ stiffMethod: 'std' }));
+  assert.equal(sand.E50_ref, sand.Eoed_ref);
   assert.equal(sand.m, 0.5);
 });
 check('m / ν / R_inter overrides with clamping; β and E_def from the rounded β; ψ = φ−30', () => {
@@ -215,11 +228,15 @@ check('m / ν / R_inter overrides with clamping; β and E_def from the rounded �
   assert.equal(h.Edef, +(h.beta * h.Eoed_i).toFixed(0));
   assert.equal(h.psi, 4);
   assert.equal(h.nu_ur, 0.20);
-  assert.equal(h.Emc, h.E50_i);
+  assert.equal(h.nuSoilin, 0.49);   // an engineer ν applies to the Mohr-Coulomb set and the Soilin β alike
+  // Mohr-Coulomb E from Tabel 13: zand, matig is the class 4–10 MPa; qc 12 lies above → nearest bound 30 MPa
+  assert.equal(h.Emc, 30000); assert.equal(h.EmcSource, 'Table 13, E NC');
   const d = hsParams(layer(), ctxOf());
-  assert.equal(d.nu, MC_NU_BY_SUBTYPE['zand, matig']);
+  assert.equal(d.nu, 0.3);                                     // MC ν with Tabel 13 (Richtlijnen p. 23)
+  assert.equal(d.nuSoilin, MC_NU_BY_SUBTYPE['zand, matig']);   // Soilin ν proposal per subtype
+  assert.equal(d.beta, +(((1 + d.nuSoilin) * (1 - 2 * d.nuSoilin)) / (1 - d.nuSoilin)).toFixed(3));
   assert.equal(d.rShear, MC_RSHEAR_BY_SUBTYPE['zand, matig']);
-  assert.equal(d.K0nc, +(1 - Math.sin(34 * Math.PI / 180)).toFixed(3));
+  assert.equal(d.K0nc, 1 - Math.sin(34 * Math.PI / 180));    // unrounded (HS stiffness standard)
 });
 check('TAW levels from ctx.elev, "—" without a surface level; stresses from ctx.wt at mid-depth', () => {
   const h = hsParams(layer(), ctxOf({ elev: 10, wt: 1.7 }));
@@ -268,7 +285,7 @@ console.log('\n[7] tests/golden/node/model/* recomputed from the golden layer ta
     const layers = readJson(join(modelDir, `${fx}.layers.${pm}.json`));
     const expected = readJson(join(modelDir, f));
     const base = fixtureCtx(fx);
-    const ctx = { wt: base.wt, elev: base.elev, alphaMethod: combo[0], stiffMethod: combo[1], khKvMethod: combo[2], assumedRf: normalizeAssumedRf(base.assumedRf) };
+    const ctx = { wt: base.wt, elev: base.elev, alphaMethod: combo[0], stiffMethod: combo[1], khKvMethod: combo[2], paramMethod: pm, layers, assumedRf: normalizeAssumedRf(base.assumedRf) };
     check(`model/${f} (${layers.length} layers, wt ${base.wt}, elev ${base.elev})`, () => {
       const actual = canon(layers.map((l) => ({ hs: hsParams(l, ctx), kh: khParams(l, ctx) })));
       assert.deepStrictEqual(actual, canon(expected));
@@ -296,7 +313,8 @@ if (PURE_ONLY) {
     await checkAsync('demo fixture classified with layers', async () => { assert.ok(S.layers.length >= 3, `layers: ${S.layers.length}`); });
     for (const p of ['sb260', 'def']) {
       api.setParamMethod(p);
-      for (const a of ['A', 'B']) for (const s of ['A', 'B']) for (const k of ['A', 'B']) {
+      // stiffness: 'std' (E50 = r·Eoed, the HS stiffness standard; replaces 'A' CUR 2003-7) or 'B' (E50 = Eoed)
+      for (const a of ['A', 'B']) for (const s of ['std', 'B']) for (const k of ['A', 'B']) {
         api.setAlphaMethod(a); api.setStiffMethod(s); api.setKhKvMethod(k);
         check(`${a}${s}${k}.${p}: hsParams / khParams wrappers == pure(layer, cptModelCtx(S))`, () => {
           const ctx = cptModelCtx(S);
@@ -383,7 +401,7 @@ check('legacy-controller.js no longer declares the moved bodies and imports mode
 check('model-params modules carry the SPDX header and @ts-nocheck', () => {
   const dir = join(ROOT, 'src/lib/cpt-app/model-params');
   const files = readdirSync(dir).filter((f) => f.endsWith('.js'));
-  assert.deepEqual(files.sort(), ['context.js', 'hs-params.js', 'index.js', 'kh-params.js', 'panel.js', 'soil-defaults.js', 'stress.js', 'working-layers.js']);
+  assert.deepEqual(files.sort(), ['context.js', 'hs-params.js', 'hs-stiffness.js', 'index.js', 'kh-params.js', 'panel.js', 'soil-defaults.js', 'stress.js', 'working-layers.js']);
   for (const f of files) {
     const head = readFileSync(join(dir, f), 'utf8').split('\n').slice(0, 2);
     assert.equal(head[0], '// SPDX-License-Identifier: AGPL-3.0-or-later', f);
