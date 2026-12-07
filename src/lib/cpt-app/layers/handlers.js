@@ -10,6 +10,8 @@
 // `el` they take is the `<input>` / `<select>` the inline `on*=` attribute fired on.
 
 import { CAT } from '../eurocode-tabel3.js';
+import { plaxisDefaultDrainageType } from '../model-params/hs-params.js';
+import { clampOcValue } from '../model-params/hs-stiffness.js';
 
 /** Stage 3 table cell (γ, γ_sat, φ', c', c_u): store the value and flag the override. */
 export function editL(cpt, el){
@@ -61,6 +63,64 @@ export function editM(cpt, el, {renderModel}){
   const i=+el.dataset.i;
   cpt.layers[i].m_ovr=+el.value; cpt.layers[i].ovr.m=true;
   el.classList.add('ovr');
+  renderModel();
+}
+
+/** Stage 4 E50,ref/Eoed,ref (r) override. */
+export function editR(cpt, el, {renderModel}){
+  const i=+el.dataset.i;
+  const numeric=Number(el.value);
+  if(!Number.isFinite(numeric) || numeric<=0) return;
+  cpt.layers[i].r_ovr=numeric; cpt.layers[i].ovr.r=true;
+  el.classList.add('ovr');
+  renderModel();
+}
+
+/** Remove a Stage 4 override (aE, m or r): back to the default of the stiffness chain. */
+export function resetLayerOvr(cpt, i, f, {renderModel}){
+  const l=cpt.layers[i];
+  if(!l || !['aE','m','r'].includes(f)) return;
+  delete l[f+'_ovr'];
+  l.ovr[f]=false;
+  renderModel();
+}
+
+/** Per-layer α options plastic (MH/CH) and transitionConfirmed; off by default. */
+export function setLayerFlag(cpt, i, flag, on, {renderModel}){
+  const l=cpt.layers[i];
+  if(!l || !['plastic','transitionConfirmed'].includes(flag)) return;
+  if(on) l[flag]=true; else delete l[flag];
+  renderModel();
+}
+
+/** Overconsolidation (off by default): {kind:'OCR'|'POP', value}. */
+export function setLayerOc(cpt, i, on, {renderModel}){
+  const l=cpt.layers[i];
+  if(!l) return;
+  if(on) l.oc=l.oc||{kind:'OCR', value:1};
+  else delete l.oc;
+  renderModel();
+}
+
+/** OCR (>= 1) or POP (>= 0 kPa) of an overconsolidated layer; a kind switch resets the value. */
+export function editLayerOc(cpt, i, field, value, {renderModel}){
+  const l=cpt.layers[i];
+  if(!l || !l.oc) return;
+  if(field==='kind' && (value==='OCR' || value==='POP')){
+    l.oc.kind=value;
+    l.oc.value=value==='OCR' ? 1 : 0;
+  } else if(field==='value'){
+    l.oc.value=clampOcValue(l.oc.kind, value);
+  }
+  renderModel();
+}
+
+/** PLAXIS drainage type per layer; choosing the default rule's value removes the choice. */
+export function setLayerDrainage(cpt, i, value, {renderModel}){
+  const l=cpt.layers[i];
+  if(!l || !['Drained','Undrained A'].includes(value)) return;
+  if(value===plaxisDefaultDrainageType(l)) delete l.drainage;
+  else l.drainage=value;
   renderModel();
 }
 

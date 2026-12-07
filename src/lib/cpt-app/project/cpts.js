@@ -59,8 +59,8 @@ export function syncCptControls(document, cpt, {syncClassificationMethodCards}){
   renderElevationSource(document, cpt); renderWaterTableDisplay(document, cpt); renderAssumedRfControls(document, cpt);
   document.getElementById('btnAlphaA').classList.toggle('active',cpt.alphaMethod==='A');
   document.getElementById('btnAlphaB').classList.toggle('active',cpt.alphaMethod==='B');
-  document.getElementById('btnStiffA').classList.toggle('active',cpt.stiffMethod==='A');
-  document.getElementById('btnStiffB').classList.toggle('active',cpt.stiffMethod==='B');
+  document.getElementById('btnStiffStd')?.classList.toggle('active',cpt.stiffMethod!=='B');
+  document.getElementById('btnStiffB')?.classList.toggle('active',cpt.stiffMethod==='B');
   // khKvMethod buttons are added in Stage 4; tolerate missing nodes during early init.
   const btnKhKvA = document.getElementById('btnKhKvA');
   const btnKhKvB = document.getElementById('btnKhKvB');

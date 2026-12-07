@@ -12,21 +12,17 @@
 // controller wrapper (it calls buildPlaxisCommandsText → plaxisNuDrainageConflicts →
 // alert → download, in the old order).
 
-import { cptModelCtx, hsParams, khParams } from '../model-params/index.js';
+import { cptModelCtx, hsParams, khParams, plaxisDrainageType } from '../model-params/index.js';
+import { HS_PREF, ocExportPair } from '../model-params/hs-stiffness.js';
+
+// The drainage type is chosen per layer in Stage 4 (model-params/hs-params.js); re-exported here.
+export { plaxisDrainageType };
 
 export function safeMaterialToken(value){
   let txt=String(value??'').trim();
   if(txt.normalize) txt=txt.normalize('NFKD').replace(/[\u0300-\u036f]/g,'');
   txt=txt.replace(/[(),]/g,'').replace(/\s+/g,'_').replace(/[^A-Za-z0-9_.-]/g,'');
   return txt || 'Layer';
-}
-
-export function plaxisDrainageType(layer){
-  const sub=(layer.subtype||'').toLowerCase();
-  if(sub.includes('(lh)') || sub.includes('(kh)') || sub.includes('leemhoudend') || sub.includes('klei-/leemhoudend')){
-    return 'Undrained A';
-  }
-  return layer.type==='Sand' || layer.type==='Gravel' ? 'Drained' : 'Undrained A';
 }
 
 export function plaxisDisplayName(value){
@@ -104,10 +100,11 @@ export function buildPlaxisCommandsText(cpt, ctx = cptModelCtx(cpt)){
         ['EOedRef', h.Eoed_ref],
         ['EURRef', h.Eur_ref],
         ['PowerM', h.m],
-        ['pRef', 100],
+        ['pRef', HS_PREF],
         ['cRef', cohesion],
         ['phi', l.phi],
         ['psi', h.psi],
+        ...(ocExportPair(l.oc) ? [ocExportPair(l.oc)] : []),
         ['PermHorizontalPrimary', khMday],
         ['PermVertical', kvMday]
       ])

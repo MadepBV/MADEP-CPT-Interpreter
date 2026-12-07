@@ -57,6 +57,12 @@ import {
   editM as editMOf,
   editRShear as editRShearOf,
   editNu as editNuOf,
+  editR as editROf,
+  resetLayerOvr as resetLayerOvrOf,
+  setLayerFlag as setLayerFlagOf,
+  setLayerOc as setLayerOcOf,
+  editLayerOc as editLayerOcOf,
+  setLayerDrainage as setLayerDrainageOf,
   setParamMethod as setParamMethodOf
 } from './handlers.js';
 
@@ -66,6 +72,7 @@ export {
 } from './table.js';
 export {
   editL, changeSubtype, editAlpha, editM, editRShear, editNu,
+  editR, resetLayerOvr, setLayerFlag, setLayerOc, editLayerOc, setLayerDrainage,
   setParamMethod, PARAM_METHOD_DESCRIPTIONS
 } from './handlers.js';
 
@@ -98,6 +105,12 @@ export function installLayersApp(ctx){
     editM: (el) => editMOf(getActive(), el, { renderModel: ctx.renderModel }),
     editRShear: (el) => editRShearOf(getActive(), el, { renderModel: ctx.renderModel }),
     editNu: (el) => editNuOf(getActive(), el, { renderModel: ctx.renderModel }),
+    editR: (el) => editROf(getActive(), el, { renderModel: ctx.renderModel }),
+    resetLayerOvr: (i, f) => resetLayerOvrOf(getActive(), i, f, { renderModel: ctx.renderModel }),
+    setLayerFlag: (i, flag, on) => setLayerFlagOf(getActive(), i, flag, on, { renderModel: ctx.renderModel }),
+    setLayerOc: (i, on) => setLayerOcOf(getActive(), i, on, { renderModel: ctx.renderModel }),
+    editLayerOc: (i, field, value) => editLayerOcOf(getActive(), i, field, value, { renderModel: ctx.renderModel }),
+    setLayerDrainage: (i, value) => setLayerDrainageOf(getActive(), i, value, { renderModel: ctx.renderModel }),
     setParamMethod: (v) => setParamMethodOf(document, getActive(), v, {
       detectLayers: app.detectLayers,
       renderLayers: app.renderLayers
@@ -131,6 +144,12 @@ export function installLayersApp(ctx){
     editM: app.editM,
     editRShear: app.editRShear,
     editNu: app.editNu,
+    editR: app.editR,
+    resetLayerOvr: app.resetLayerOvr,
+    setLayerFlag: app.setLayerFlag,
+    setLayerOc: app.setLayerOc,
+    editLayerOc: app.editLayerOc,
+    setLayerDrainage: app.setLayerDrainage,
     setParamMethod: app.setParamMethod
   };
   return app;

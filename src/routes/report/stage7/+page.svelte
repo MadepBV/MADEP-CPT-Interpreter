@@ -907,12 +907,14 @@
                 <th>&alpha;<sub>E</sub> (-)</th>
                 <th>E<sub>oed,i</sub> (kPa)</th>
                 <th>E<sub>oed,ref</sub> (kPa)</th>
+                <th>r (-)</th>
                 <th>E<sub>50,ref</sub> (kPa)</th>
                 <th>E<sub>ur,ref</sub> (kPa)</th>
                 <th>m (-)</th>
                 <th>K<sub>0,nc</sub> (-)</th>
                 <th>&nu; (-)</th>
                 <th>&nu;<sub>ur</sub> (-)</th>
+                <th>&nu;<sub>Soilin</sub> (-)</th>
                 <th>&beta; (-)</th>
                 <th>E<sub>def</sub> (kPa)</th>
                 <th>k<sub>h</sub> (m/s)</th>
@@ -927,15 +929,17 @@
               {#each payload.layers as layer}
                 <tr>
                   <td>{layer.index}</td>
-                  <td>{fmt(layer.hs.alphaE, 2)}</td>
+                  <td>{fmt(layer.hs.alphaE, 3)}</td>
                   <td>{fmtInt(layer.hs.eOedI)}</td>
                   <td>{fmtInt(layer.hs.eOedRef)}</td>
+                  <td>{fmt(layer.hs.r, 2)}</td>
                   <td>{fmtInt(layer.hs.e50Ref)}</td>
                   <td>{fmtInt(layer.hs.eurRef)}</td>
                   <td>{fmt(layer.hs.m, 3)}</td>
                   <td>{fmt(layer.hs.k0nc, 3)}</td>
                   <td>{fmt(layer.hs.nu, 2)}</td>
                   <td>{fmt(layer.hs.nuUr, 2)}</td>
+                  <td>{fmt(layer.hs.nuSoilin, 2)}</td>
                   <td>{fmt(layer.hs.beta, 3)}</td>
                   <td>{fmtInt(layer.hs.eDef)}</td>
                   <td>{compactNumber(layer.hydraulic.kh)}</td>
@@ -953,6 +957,42 @@
                       —
                     {/if}
                   </td>
+                </tr>
+              {/each}
+            </tbody>
+          </table>
+        </div>
+        <div class="report-card">
+          <table class="tbl report-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th class="txt">Plastic (MH/CH)</th>
+                <th class="txt">Transition confirmed</th>
+                <th class="txt">OCR / POP</th>
+                <th>&sigma;&prime;<sub>v0</sub> (kPa)</th>
+                <th>E<sub>50,i</sub> (kPa)</th>
+                <th>E<sub>ur,i</sub> (kPa)</th>
+                <th class="txt">Drainage</th>
+                <th>E<sub>MC</sub> (kPa)</th>
+                <th class="txt">E<sub>MC</sub> source</th>
+                <th>&nu;<sub>MC</sub> (-)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {#each payload.layers as layer}
+                <tr>
+                  <td>{layer.index}</td>
+                  <td class="txt">{layer.options?.plastic == null ? '—' : layer.options.plastic ? 'yes' : 'no'}</td>
+                  <td class="txt">{layer.options?.transitionConfirmed == null ? '—' : layer.options.transitionConfirmed ? 'yes' : 'no'}</td>
+                  <td class="txt">{layer.options?.overconsolidation ? `${layer.options.overconsolidation[0]} ${layer.options.overconsolidation[1]}` : '—'}</td>
+                  <td>{fmt(layer.hs.sigmaVEff, 1)}</td>
+                  <td>{fmtInt(layer.hs.e50I)}</td>
+                  <td>{fmtInt(layer.hs.eurI)}</td>
+                  <td class="txt">{layer.hs.drainage ?? '—'}</td>
+                  <td>{fmtInt(layer.hs.eMc)}</td>
+                  <td class="txt">{layer.hs.eMcSource ?? '—'}</td>
+                  <td>{fmt(layer.hs.nu, 2)}</td>
                 </tr>
               {/each}
             </tbody>

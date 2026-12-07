@@ -32,6 +32,7 @@ import { buildLayerColumnSvgMarkup, buildLayerPreviewSvgMarkup } from './svg.js'
 import { safeClone } from './clone.js';
 import { stage7Deps } from './deps.js';
 import { stage7Stage6Payload } from './payload-stage6.js';
+import { ocExportPair } from '../model-params/hs-stiffness.js';
 
 /** The controller's guard message when the CPT has no layers or no readings yet. */
 export const STAGE7_GUARD_MESSAGE = 'Run the CPT through layers and model parameters before opening the Stage 7 report.';
@@ -51,11 +52,11 @@ export function stage7ParamMethodLabel(method){
 }
 
 export function stage7AlphaMethodLabel(method){
-  return method === 'A' ? 'A - Sanglerat (fixed)' : 'B - SB260 qc-dependent';
+  return method === 'A' ? 'A - fixed per type' : 'B - SB 260 v3.0 §31-6.4.10.1, tabel 31-6-5';
 }
 
 export function stage7StiffMethodLabel(method){
-  return method === 'A' ? 'A - CUR 2003-7 ratios' : 'B - E50 = Eoed';
+  return method === 'B' ? 'B - E50,ref = Eoed,ref' : 'Standard - E50,ref = r·Eoed,ref (r 1.0 granular, 1.5 cohesive), Eur,ref = 3·E50,ref';
 }
 
 export function stage7WtSourceLabel(cpt){
@@ -159,23 +160,38 @@ export function stage7WorkingLayerPayload(cpt, layer, index, deps){
     c:layer.c,
     cu:layer.cu,
     overrides:safeClone(layer.ovr || {}),
+    options:{
+      plastic:hs.options.plastic ? !!layer.plastic : null,
+      transitionConfirmed:hs.options.transitionConfirmed ? !!layer.transitionConfirmed : null,
+      overconsolidation:ocExportPair(layer.oc)
+    },
     hasAcceptedTuning:!!layer.ovr?.m && !!tuningFit,
     manualMOverride:!!layer.ovr?.m && !tuningFit,
     hs:{
       alphaE:hs.aE,
       eOedI:hs.Eoed_i,
       eOedRef:hs.Eoed_ref,
+      r:hs.r,
       e50Ref:hs.E50_ref,
       eurRef:hs.Eur_ref,
+      e50I:hs.E50_i,
+      eurI:hs.Eur_i,
       m:hs.m,
       k0nc:hs.K0nc,
+      ocr:hs.ocr,
       nu:hs.nu,
+      nuSoilin:hs.nuSoilin,
       nuUr:hs.nu_ur,
       beta:hs.beta,
       eDef:hs.Edef,
       rShear:hs.rShear,
       psi:hs.psi,
       eMc:hs.Emc,
+      eMcSource:hs.EmcSource,
+      eEl:hs.E_el,
+      band:hs.band,
+      drainage:hs.drainage,
+      notes:hs.notes,
       sigmaV:hs.sigV,
       porePressure:hs.u,
       sigmaVEff:hs.sigVeff

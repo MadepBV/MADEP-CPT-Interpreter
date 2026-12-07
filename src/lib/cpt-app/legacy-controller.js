@@ -293,7 +293,7 @@ function newCptState(id){
     assumedRf:DEFAULT_ASSUMED_RF,
     method:'robertson2016',
     alphaMethod:'B',
-    stiffMethod:'B',
+    stiffMethod:'std',  // 'std' = E50,ref = r·Eoed,ref (HS stiffness standard); 'B' = E50,ref = Eoed,ref
     khKvMethod:'A',  // 'A' = OVAM / I/RA/11461 (default); 'B' = Bear (1979) academic
     paramMethod:'sb260',
     stage6: stage6Defaults(),
@@ -648,7 +648,7 @@ const handlers = {
   // the seven stages
   ...loadApp.handlers,           // 21 — Stage 1
   ...classificationApp.handlers, //  5 — Stage 2
-  ...layersApp.handlers,         // 27 — Stage 3
+  ...layersApp.handlers,         // 33 — Stage 3 and the Stage 4 per-layer editors
   ...modelParamsApp.handlers,    // 11 — Stage 4
   ...tuningApp.handlers,         // 11 — Stage 5
   ...stage6App.handlers,         //  5 — the Stage 6 shell

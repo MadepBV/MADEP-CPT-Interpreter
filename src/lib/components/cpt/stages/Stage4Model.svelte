@@ -8,8 +8,8 @@
 		<div>
 			<div class="panel__title">Model parameters</div>
 			<div class="panel__sub">
-				Mohr-Coulomb and Hardening Soil (p_ref = 100 kPa). Eoed,i = αE × qc (Sanglerat /
-				SB260). E_def = β·Eoed,i for the Soilin subsoil input. Review m, Eoed,ref, and ν per layer.
+				Mohr-Coulomb (Table 13) and Hardening Soil (p_ref = 100 kPa). Eoed,i = Es = αE × qc
+				(SB 260 v3.0). E_def = β·Eoed,i for the Soilin subsoil input.
 			</div>
 		</div>
 		<div class="panel__actions">
@@ -29,17 +29,17 @@
 							id="btnAlphaA"
 							class="segmented__btn"
 							onclick={() => call('setAlphaMethod', 'A')}
-							title="Sanglerat — fixed α per behavioural soil type, applied uniformly across the layer. Conservative default."
+							title="Fixed α per behavioural soil type, applied uniformly across the layer. Not part of SB 260 tabel 31-6-5."
 						>
-							A — Sanglerat
+							A — fixed per type
 						</button>
 						<button
 							id="btnAlphaB"
 							class="segmented__btn active"
 							onclick={() => call('setAlphaMethod', 'B')}
-							title="SB260 qc-dependent — α varies with qc within the layer following the SB260 family rules. More representative when qc spans multiple ranges."
+							title="SB 260 v3.0 §31-6.4.10.1, tabel 31-6-5 — Es from q_c per family; clay and loam with CPT data only take the smaller α of CL and ML."
 						>
-							B — SB260 q_c
+							B — SB 260 tabel 31-6-5
 						</button>
 					</div>
 				</div>
@@ -49,18 +49,18 @@
 				<div class="field__row">
 					<div class="segmented" role="radiogroup" aria-label="Stiffness">
 						<button
-							id="btnStiffA"
-							class="segmented__btn"
-							onclick={() => call('setStiffMethod', 'A')}
-							title="CUR 2003-7 ratios — granular: E₅₀,ref = E_oed,ref; cohesive (klei en leem incl. Sandy clay): E₅₀,ref = 1.25·E_oed,ref; E_ur,ref = 3·E₅₀,ref."
+							id="btnStiffStd"
+							class="segmented__btn active"
+							onclick={() => call('setStiffMethod', 'std')}
+							title="E₅₀,ref = r·E_oed,ref with r = 1.0 (granular) and 1.5 (cohesive); E_ur,ref = 3·E₅₀,ref. r per layer can be overridden."
 						>
-							A — CUR 2003-7
+							E₅₀ = r · E_oed
 						</button>
 						<button
 							id="btnStiffB"
-							class="segmented__btn active"
+							class="segmented__btn"
 							onclick={() => call('setStiffMethod', 'B')}
-							title="E₅₀,ref = E_oed,ref for all soils; E_ur,ref = 3·E_oed,ref. Single consistent reference stiffness."
+							title="E₅₀,ref = E_oed,ref for all soils (PLAXIS default setting); E_ur,ref = 3·E₅₀,ref."
 						>
 							B — E₅₀ = E_oed
 						</button>
