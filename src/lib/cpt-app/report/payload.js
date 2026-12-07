@@ -161,8 +161,8 @@ export function stage7WorkingLayerPayload(cpt, layer, index, deps){
     cu:layer.cu,
     overrides:safeClone(layer.ovr || {}),
     options:{
-      plastic:hs.options.plastic ? !!layer.plastic : null,
-      transitionConfirmed:hs.options.transitionConfirmed ? !!layer.transitionConfirmed : null,
+      plastic:hs.options?.plastic ? !!layer.plastic : null,
+      transitionConfirmed:hs.options?.transitionConfirmed ? !!layer.transitionConfirmed : null,
       overconsolidation:ocExportPair(layer.oc)
     },
     hasAcceptedTuning:!!layer.ovr?.m && !!tuningFit,

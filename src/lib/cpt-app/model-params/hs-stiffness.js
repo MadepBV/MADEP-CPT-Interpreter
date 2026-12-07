@@ -1,4 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+// @ts-nocheck
+//
+// model-params/hs-stiffness.js — the CPT → Hardening Soil stiffness standard, pure (JSDoc types kept).
 
 /* ════════════════════════════════════════════════════════════════════════
    Hardening Soil stiffness from the CPT — pure functions (no DOM)

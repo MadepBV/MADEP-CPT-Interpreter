@@ -68,7 +68,8 @@ function fmtMPa(v){
 
 export function hsParams(l, ctx){
   const midZ=(l.top+l.bot)/2;
-  const {sigV, u, sigVeff}=layeredStressAt(ctx, midZ, l);
+  /* ctx.stressAt: optional override hook (unused by the app), as before the stiffness standard. */
+  const {sigV, u, sigVeff}=ctx.stressAt ? ctx.stressAt(ctx, midZ, l.gs, l.g) : layeredStressAt(ctx, midZ, l);
   const rf=l.avgRf ?? ctx.assumedRf;
   const es=layerEs(l, l.avgQc, rf, ctx);
   const cls=stiffnessClass(l.type, l.subtype);
