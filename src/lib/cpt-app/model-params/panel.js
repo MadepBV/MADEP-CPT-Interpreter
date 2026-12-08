@@ -26,12 +26,17 @@ function srcTag(txt){
   return txt ? `<span style="font-size:9px;color:var(--tx3)">${txt}</span>` : '';
 }
 
+/** Reset button while the override of field f is active. */
+function resetBtn(l, i, f){
+  return l.ovr[f] ? ` <button class="ovr-reset" title="Default" onclick="resetLayerOvr(${i},'${f}')">&#8634;</button>` : '';
+}
+
 /** Override input with a reset button while the override is active (f: aE | m | r). */
 function ovrInput(l, i, f, value, step, min, max, handler){
   const on=!!l.ovr[f];
   return `<input class="input input--sm${on?' ovr':''}" type="number" step="${step}" min="${min}" max="${max}"
       value="${value}" style="width:58px" data-i="${i}" onchange="${handler}(this)">`
-    + (on?` <button class="ovr-reset" title="Default" onclick="resetLayerOvr(${i},'${f}')">&#8634;</button>`:'');
+    + resetBtn(l, i, f);
 }
 
 /** Per-layer options: plastic (MH/CH), transition soil confirmed (only where they act), overconsolidated. */
@@ -91,7 +96,7 @@ export function modelCardsHtml(cpt, {hsParams, khParams, hardeningSoilParams}){
             <tr class="key">
               <td>&nu; <input class="input input--sm${l.ovr.nu?' ovr':''}" type="number" step="0.01" min="0.05" max="0.49"
                 value="${h.nu.toFixed(2)}" style="width:52px;margin-left:4px"
-                data-i="${i}" onchange="editNu(this)"></td>
+                data-i="${i}" onchange="editNu(this)">${resetBtn(l, i, 'nu')}</td>
               <td>${h.nu.toFixed(2)}</td>
             </tr>
             <tr class="key">
@@ -110,7 +115,12 @@ export function modelCardsHtml(cpt, {hsParams, khParams, hardeningSoilParams}){
         <div>
           <div class="card__eyebrow">Soilin &mdash; deformation modulus</div>
           <table class="tbl tbl--kv">
-            <tr><td>&nu; (-)</td><td>${h.nuSoilin.toFixed(2)}</td></tr>
+            <tr class="key">
+              <td>&nu; <input class="input input--sm${l.ovr.nuSoilin?' ovr':''}" type="number" step="0.01" min="0.05" max="0.49"
+                value="${h.nuSoilin.toFixed(2)}" style="width:52px;margin-left:4px"
+                data-i="${i}" onchange="editNuSoilin(this)">${resetBtn(l, i, 'nuSoilin')}</td>
+              <td>${h.nuSoilin.toFixed(2)}</td>
+            </tr>
             <tr><td>&beta; (-)</td><td>${h.beta.toFixed(3)}</td></tr>
             <tr class="key"><td>E_def (kPa)</td><td>${h.Edef.toLocaleString()}</td></tr>
           </table>

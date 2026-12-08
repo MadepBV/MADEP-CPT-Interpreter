@@ -14,6 +14,8 @@
 // instances, render caches, Stage 6 solver caches. Restoring recomputes
 // them, so a stale cache can never be resurrected from a file.
 
+import { migrateLoadedCpt } from '../model-params/legacy-load.js';
+
 export const PROJECT_SNAPSHOT_VERSION = 1;
 export const PROJECT_SNAPSHOT_KIND = 'madep-cp/project';
 
@@ -99,6 +101,8 @@ export function applyProjectSnapshot(project, snapshot, { newCptState }) {
   project.cpts = saved.cpts.map((savedCpt, i) => {
     const base = newCptState(savedCpt.id || `CPT-${i + 1}`);
     mergeInto(base, savedCpt);
+    // Files saved before the HS stiffness standard: stiffMethod, ν override (model-params/legacy-load.js).
+    migrateLoadedCpt(base, savedCpt);
     // Volatile state always starts fresh.
     base.charts = {};
     base.chartsReady = false;

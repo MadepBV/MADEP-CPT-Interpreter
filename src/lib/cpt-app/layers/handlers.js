@@ -39,13 +39,13 @@ export function changeSubtype(cpt, sel, {renderLayers}){
     if(!l.ovr[f]){ l[f]=entry[f]; }
   });
 
-  // The soil-type pick drives the nu proposal: ANY new dropdown selection —
+  // The soil-type pick drives the Soilin nu proposal: ANY new dropdown selection —
   // including a consistency-only refinement within the same family, since the
   // nu defaults are graded per subtype — invalidates a manual Poisson
   // override and re-proposes the subtype default (the engineer can override
   // nu again afterwards in Stage 4).
-  l.ovr.nu=false;
-  delete l.nu_ovr;
+  l.ovr.nuSoilin=false;
+  delete l.nuSoilin_ovr;
 
   renderLayers();
 }
@@ -76,10 +76,10 @@ export function editR(cpt, el, {renderModel}){
   renderModel();
 }
 
-/** Remove a Stage 4 override (aE, m or r): back to the default of the stiffness chain. */
+/** Remove a Stage 4 override (aE, m, r, nu or nuSoilin): back to the default of the stiffness chain. */
 export function resetLayerOvr(cpt, i, f, {renderModel}){
   const l=cpt.layers[i];
-  if(!l || !['aE','m','r'].includes(f)) return;
+  if(!l || !['aE','m','r','nu','nuSoilin'].includes(f)) return;
   delete l[f+'_ovr'];
   l.ovr[f]=false;
   renderModel();
@@ -135,14 +135,14 @@ export function editRShear(cpt, el, {renderModel}){
   renderModel();
 }
 
-/** Stage 4 Poisson override; an empty field returns to the soil-type proposal. */
+/** Stage 4 Mohr-Coulomb Poisson override; an empty field returns to ν = 0.3. */
 export function editNu(cpt, el, {renderModel}){
   const i=+el.dataset.i;
   const raw=String(el.value).trim();
   if(raw===''){
     /* A cleared (or browser-invalid) number input reports value="" — treat it
-       as "return to the soil-type proposal", never as 0 (which would clamp to
-       an extreme 0.05 override). */
+       as "return to ν = 0.3", never as 0 (which would clamp to an extreme
+       0.05 override). */
     cpt.layers[i].ovr.nu=false;
     delete cpt.layers[i].nu_ovr;
     renderModel();
@@ -154,6 +154,29 @@ export function editNu(cpt, el, {renderModel}){
      Rounded to 2 decimals so the stored override always equals the display. */
   cpt.layers[i].nu_ovr=Math.max(Math.min(Math.round(numeric*100)/100, 0.49), 0.05);
   cpt.layers[i].ovr.nu=true;
+  el.classList.add('ovr');
+  renderModel();
+}
+
+/** Stage 4 Soilin Poisson override; an empty field returns to the soil-type proposal. */
+export function editNuSoilin(cpt, el, {renderModel}){
+  const i=+el.dataset.i;
+  const raw=String(el.value).trim();
+  if(raw===''){
+    /* A cleared (or browser-invalid) number input reports value="" — treat it
+       as "return to the soil-type proposal", never as 0 (which would clamp to
+       an extreme 0.05 override). */
+    cpt.layers[i].ovr.nuSoilin=false;
+    delete cpt.layers[i].nuSoilin_ovr;
+    renderModel();
+    return;
+  }
+  const numeric=Number(raw);
+  if(!Number.isFinite(numeric)) return;
+  /* nu < 0.5 strictly: beta = (1+nu)(1-2nu)/(1-nu) degenerates to 0 at 0.5.
+     Rounded to 2 decimals so the stored override always equals the display. */
+  cpt.layers[i].nuSoilin_ovr=Math.max(Math.min(Math.round(numeric*100)/100, 0.49), 0.05);
+  cpt.layers[i].ovr.nuSoilin=true;
   el.classList.add('ovr');
   renderModel();
 }

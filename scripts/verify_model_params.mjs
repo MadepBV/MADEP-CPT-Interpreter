@@ -34,6 +34,7 @@ const {
   stressAt, cptModelCtx, hsParams, khParams, workingLayers
 } = await import('../src/lib/cpt-app/model-params/index.js');
 const { normalizeAssumedRf, DEFAULT_ASSUMED_RF } = await import('../src/lib/cpt-app/classification-core.js');
+const { migrateLoadedCpt } = await import('../src/lib/cpt-app/model-params/legacy-load.js');
 
 let fails = 0;
 let count = 0;
@@ -224,11 +225,14 @@ check('m / ν / R_inter overrides with clamping; β and E_def from the rounded �
   assert.equal(h.m, 0.7);
   assert.equal(h.nu, 0.49);
   assert.equal(h.rShear, 0.25);     // Number(0) || 0.25 → 0.25, clamped to [0.01, 1]
-  assert.equal(h.beta, +(((1 + 0.49) * (1 - 2 * 0.49)) / (1 - 0.49)).toFixed(3));
+  assert.equal(h.beta, +(((1 + h.nuSoilin) * (1 - 2 * h.nuSoilin)) / (1 - h.nuSoilin)).toFixed(3));
   assert.equal(h.Edef, +(h.beta * h.Eoed_i).toFixed(0));
   assert.equal(h.psi, 4);
   assert.equal(h.nu_ur, 0.20);
-  assert.equal(h.nuSoilin, 0.49);   // an engineer ν applies to the Mohr-Coulomb set and the Soilin β alike
+  assert.equal(h.nuSoilin, MC_NU_BY_SUBTYPE['zand, matig']);   // the MC ν override leaves the Soilin ν alone
+  const hS = hsParams(layer({ ovr: { nuSoilin: true }, nuSoilin_ovr: 0.42 }), ctxOf());
+  assert.equal(hS.nuSoilin, 0.42); assert.equal(hS.nu, 0.3);
+  assert.equal(hS.beta, +(((1 + 0.42) * (1 - 2 * 0.42)) / (1 - 0.42)).toFixed(3));
   // Mohr-Coulomb E from Tabel 13: zand, matig is the class 4–10 MPa; qc 12 lies above → nearest bound 30 MPa
   assert.equal(h.Emc, 30000); assert.equal(h.EmcSource, 'Table 13, E NC');
   const d = hsParams(layer(), ctxOf());
@@ -237,6 +241,17 @@ check('m / ν / R_inter overrides with clamping; β and E_def from the rounded �
   assert.equal(d.beta, +(((1 + d.nuSoilin) * (1 - 2 * d.nuSoilin)) / (1 - d.nuSoilin)).toFixed(3));
   assert.equal(d.rShear, MC_RSHEAR_BY_SUBTYPE['zand, matig']);
   assert.equal(d.K0nc, 1 - Math.sin(34 * Math.PI / 180));    // unrounded (HS stiffness standard)
+});
+check('migrateLoadedCpt: stiffMethod normalised; a pre-standard ν override becomes the Soilin override', () => {
+  const old = { stiffMethod: 'A', layers: [{ ovr: { nu: true }, nu_ovr: 0.42 }, { ovr: {} }] };
+  migrateLoadedCpt(old, {});
+  assert.equal(old.stiffMethod, 'std');
+  assert.deepEqual(old.layers[0], { ovr: { nu: false, nuSoilin: true }, nuSoilin_ovr: 0.42 });
+  assert.equal(old.stiffnessStandard, 1);
+  for (const [saved, want] of [['B', 'B'], [undefined, 'std'], ['std', 'std']]) assert.equal(migrateLoadedCpt({ stiffMethod: saved }, {}).stiffMethod, want);
+  const current = { stiffMethod: 'B', layers: [{ ovr: { nu: true }, nu_ovr: 0.31 }] };
+  migrateLoadedCpt(current, { stiffnessStandard: 1 });
+  assert.deepEqual(current.layers[0], { ovr: { nu: true }, nu_ovr: 0.31 });   // saved on the standard: MC ν override kept
 });
 check('TAW levels from ctx.elev, "—" without a surface level; stresses from ctx.wt at mid-depth', () => {
   const h = hsParams(layer(), ctxOf({ elev: 10, wt: 1.7 }));
@@ -401,7 +416,7 @@ check('legacy-controller.js no longer declares the moved bodies and imports mode
 check('model-params modules carry the SPDX header and @ts-nocheck', () => {
   const dir = join(ROOT, 'src/lib/cpt-app/model-params');
   const files = readdirSync(dir).filter((f) => f.endsWith('.js'));
-  assert.deepEqual(files.sort(), ['context.js', 'hs-params.js', 'hs-stiffness.js', 'index.js', 'kh-params.js', 'panel.js', 'soil-defaults.js', 'stress.js', 'working-layers.js']);
+  assert.deepEqual(files.sort(), ['context.js', 'hs-params.js', 'hs-stiffness.js', 'index.js', 'kh-params.js', 'legacy-load.js', 'panel.js', 'soil-defaults.js', 'stress.js', 'working-layers.js']);
   for (const f of files) {
     const head = readFileSync(join(dir, f), 'utf8').split('\n').slice(0, 2);
     assert.equal(head[0], '// SPDX-License-Identifier: AGPL-3.0-or-later', f);

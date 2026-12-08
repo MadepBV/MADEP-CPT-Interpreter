@@ -16,7 +16,8 @@
 //   ctx.paramMethod  'def' → strength not from Tabel 3 unless the subtype was chosen by hand
 //   ctx.assumedRf    R_f (%) for layers without measured R_f (family fallback by type)
 //   ctx.elev         surface level m TAW (null → '—' in topTAW/botTAW)
-// Layer overrides: l.ovr.aE/m/r/nu/rShear with l.aE_ovr/m_ovr/r_ovr/nu_ovr/rShear_ovr; layer
+// Layer overrides: l.ovr.aE/m/r/nu/nuSoilin/rShear with l.aE_ovr/m_ovr/r_ovr/nu_ovr/nuSoilin_ovr/rShear_ovr
+// (nu = Mohr-Coulomb ν, nuSoilin = Soilin ν); layer
 // options: l.plastic, l.transitionConfirmed, l.oc {kind:'OCR'|'POP', value}, l.drainage.
 // Pure: no DOM, no module state.
 
@@ -90,14 +91,14 @@ export function hsParams(l, ctx){
   const E_T13=row ? mc.E : null;
   const band=mc.band ? {kind:mc.source.endsWith('OC')?'OC':'NC', range:mc.band} : null;
 
-  const nuOvr = l.ovr && l.ovr.nu ? Math.max(Math.min(Number(l.nu_ovr) || 0.30, 0.49), 0.05) : null;
-  const nu = nuOvr ?? MC_NU;
+  const clampNu = (v) => Math.max(Math.min(Number(v) || 0.30, 0.49), 0.05);
+  const nu = l.ovr && l.ovr.nu ? clampNu(l.nu_ovr) : MC_NU;
 
   /* ── SCIA Engineer deformation modulus (Soilin) ──
      Edef = beta * Eoed,i with beta = (1+nu)(1-2nu)/(1-nu), CSN 73 1001 convention, with the
-     Soilin ν proposal per soil type (soil-defaults.js) unless the engineer overrides ν.
+     Soilin ν proposal per soil type (soil-defaults.js) or its own override (l.nuSoilin_ovr).
      Edef is computed from the ROUNDED beta so beta x Eoed,i reproduces by hand. */
-  const nuSoilin = nuOvr ?? mohrCoulombNuDefault(l.type, l.subtype);
+  const nuSoilin = l.ovr && l.ovr.nuSoilin ? clampNu(l.nuSoilin_ovr) : mohrCoulombNuDefault(l.type, l.subtype);
   const beta=+(((1+nuSoilin)*(1-2*nuSoilin))/(1-nuSoilin)).toFixed(3);
   const Edef=+(beta*hs.Eoed_i).toFixed(0);
 

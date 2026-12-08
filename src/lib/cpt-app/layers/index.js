@@ -57,6 +57,7 @@ import {
   editM as editMOf,
   editRShear as editRShearOf,
   editNu as editNuOf,
+  editNuSoilin as editNuSoilinOf,
   editR as editROf,
   resetLayerOvr as resetLayerOvrOf,
   setLayerFlag as setLayerFlagOf,
@@ -71,7 +72,7 @@ export {
   renderCompatWarnings, renderLayers
 } from './table.js';
 export {
-  editL, changeSubtype, editAlpha, editM, editRShear, editNu,
+  editL, changeSubtype, editAlpha, editM, editRShear, editNu, editNuSoilin,
   editR, resetLayerOvr, setLayerFlag, setLayerOc, editLayerOc, setLayerDrainage,
   setParamMethod, PARAM_METHOD_DESCRIPTIONS
 } from './handlers.js';
@@ -105,6 +106,7 @@ export function installLayersApp(ctx){
     editM: (el) => editMOf(getActive(), el, { renderModel: ctx.renderModel }),
     editRShear: (el) => editRShearOf(getActive(), el, { renderModel: ctx.renderModel }),
     editNu: (el) => editNuOf(getActive(), el, { renderModel: ctx.renderModel }),
+    editNuSoilin: (el) => editNuSoilinOf(getActive(), el, { renderModel: ctx.renderModel }),
     editR: (el) => editROf(getActive(), el, { renderModel: ctx.renderModel }),
     resetLayerOvr: (i, f) => resetLayerOvrOf(getActive(), i, f, { renderModel: ctx.renderModel }),
     setLayerFlag: (i, flag, on) => setLayerFlagOf(getActive(), i, flag, on, { renderModel: ctx.renderModel }),
@@ -144,6 +146,7 @@ export function installLayersApp(ctx){
     editM: app.editM,
     editRShear: app.editRShear,
     editNu: app.editNu,
+    editNuSoilin: app.editNuSoilin,
     editR: app.editR,
     resetLayerOvr: app.resetLayerOvr,
     setLayerFlag: app.setLayerFlag,
