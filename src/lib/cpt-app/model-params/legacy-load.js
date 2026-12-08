@@ -79,7 +79,7 @@ export function migrateLoadedCpt(cpt, savedCpt){
       l.ovr.nuSoilin = true;
       l.nuSoilin_ovr = l.nu_ovr;
     }
-    l.ovr.nu = false;
+    if('nu' in l.ovr) l.ovr.nu = false;
     delete l.nu_ovr;
   }
   cpt.stiffnessStandard = STIFFNESS_STANDARD_VERSION;
