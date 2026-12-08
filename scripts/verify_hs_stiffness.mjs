@@ -22,6 +22,9 @@ import {
 	verticalStressAt
 } from '../src/lib/cpt-app/model-params/hs-stiffness.js';
 import { stressAt } from '../src/lib/cpt-app/model-params/stress.js';
+import { workingLayers } from '../src/lib/cpt-app/model-params/working-layers.js';
+import { migrateLoadedCpt, v060StageSixEmc, v060StageSixNu } from '../src/lib/cpt-app/model-params/legacy-load.js';
+import { syncMaterials } from '../src/lib/cpt-app/seepslope/model/sync-soil-model.js';
 import { buildSublayerProfile, effectiveVerticalStressAtDepth, eoedAtStress } from '../src/lib/cpt-app/stage6-engineering.js';
 
 // case: [subtype, qc MPa, top, bot, water table, options]
@@ -159,6 +162,51 @@ check('ponded water: sigma_v0_eff', verticalStressAt(2, -1, [{ top: 0, bot: 4, g
 	const seg = buildSublayerProfile([stage6Layer], { dz: 0.5, totalStressWt: wt, poreWt: wt }).find((x) => Math.abs(x.zMid - 2.75) < 1e-9);
 	check('ponded water: Stage 6 sublayer profile sigma_eff = chain', seg.sigmaEff, verticalStressAt(2.75, wt, [lay]).sigVeff, 1e-9);
 	check('ponded water: Stage 2 stressAt sigma_eff = chain', stressAt({ wt }, 3, 20, 18).sigVeff, sv, 1e-9);
+}
+
+// Stage 6 (Seep/Slope) materials follow Stage 4 after the import: Mohr-Coulomb E, ν and OCR, unless
+// the engineer edited the value in Stage 6. V6 layer (Tabel 13 E NC 9 000, E OC 12–24 MPa).
+{
+	const r = row('klei (zh), vrij vast');
+	const lay = { id: 0, top: 6, bot: 10, type: r.type, subtype: r.subtype, avgQc: 3.0, avgRf: 3, g: r.g, gs: r.gs, phi: r.phi, c: r.c, cu: r.cu, ovr: {}, transitionConfirmed: true };
+	const cpt = { wt: 2.0, elev: null, alphaMethod: 'B', stiffMethod: 'std', khKvMethod: 'A', paramMethod: 'sb260', assumedRf: 3, layers: [lay] };
+	const draft = { strengthSet: 'characteristic', materials: [] };
+	syncMaterials(draft, workingLayers(cpt));
+	const m0 = draft.materials[0];
+	check('Stage 6 import: Emc = Tabel 13 E NC', m0.Emc, 9000);
+	check('Stage 6 import: nu = 0.3', m0.nu, 0.3, 1e-12);
+	check('Stage 6 import: OCR = 1', m0.hs.OCR, 1);
+	lay.ovr.nu = true; lay.nu_ovr = 0.42; lay.oc = { kind: 'OCR', value: 2 };
+	syncMaterials(draft, workingLayers(cpt));
+	const m1 = draft.materials[0];
+	check('Stage 4 nu 0.42 reaches the material', m1.nu, 0.42, 1e-12);
+	check('Stage 4 OCR 2 reaches the material', m1.hs.OCR, 2, 1e-12);
+	check('Stage 4 OCR 2 → material Emc = Tabel 13 E OC 18 000', m1.Emc, 18000);
+	m1.Emc = 12345; m1.hs.OCR = 2.5;                                  // edited in Stage 6
+	lay.nu_ovr = 0.35; lay.oc = { kind: 'OCR', value: 3 };
+	syncMaterials(draft, workingLayers(cpt));
+	const m2 = draft.materials[0];
+	check('Stage 6 edit of Emc is kept', m2.Emc, 12345);
+	check('Stage 6 edit of OCR is kept', m2.hs.OCR, 2.5, 1e-12);
+	check('unedited nu still follows Stage 4', m2.nu, 0.35, 1e-12);
+	// a file saved before the standard: seeds = what v0.6.0 imported; equal values refresh, edits stay
+	const oldLay = { ...lay, ovr: {}, oc: undefined, nu_ovr: undefined };
+	const saved = { alphaMethod: 'B', stiffMethod: 'B', assumedRf: 3, layers: [oldLay] };
+	const oldEmc = v060StageSixEmc(oldLay, saved), oldNu = v060StageSixNu(oldLay);
+	const loaded = { ...saved, layers: [{ ...oldLay, ovr: {} }, { ...oldLay, top: 10, bot: 12, ovr: {} }], stage6: { bishop: { materials: [
+		{ Emc: oldEmc, nu: oldNu, hs: { OCR: 1 } }, { Emc: 7777, nu: oldNu, hs: { OCR: 1 } }] } } };
+	migrateLoadedCpt(loaded, saved);
+	// v0.6.0 rounded α to 3 decimals before Es: 2.333 · 3.0 MPa = 6 999 kPa (method B: E50,i = Eoed,i)
+	check('legacy seed Emc = v0.6.0 E50,i', loaded.stage6.bishop.materials[0].stage4.Emc, 6999);
+	const d2 = { strengthSet: 'characteristic', materials: loaded.stage6.bishop.materials, sourceLayerSignature: null };
+	loaded.wt = 2; loaded.khKvMethod = 'A'; loaded.paramMethod = 'sb260'; loaded.elev = null;
+	loaded.layers.forEach((l) => { l.transitionConfirmed = true; });
+	const wl = workingLayers(loaded);
+	d2.materials.forEach((m, i) => { m.sourceLayerKey = `${wl[i].type}|${wl[i].subtype}|${wl[i].top}|${wl[i].bot}`; m.sourceStrengthSet = 'characteristic'; });
+	syncMaterials(d2, wl);
+	check('legacy material at the v0.6.0 value refreshes to the standard', d2.materials[0].Emc, wl[0].Emc);
+	check('legacy material edited in Stage 6 keeps its Emc', d2.materials[1].Emc, 7777);
+	check('legacy nu refreshes to the MC nu 0.3', d2.materials[0].nu, 0.3, 1e-12);
 }
 
 // OCR / POP limits: OCR >= 1 (PLAXIS rejects OCR < 1), POP >= 0; export only OCR > 1 or POP > 0

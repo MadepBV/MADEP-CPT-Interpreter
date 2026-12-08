@@ -267,12 +267,12 @@ check('ctx.stressAt hook overrides the stress model when supplied', () => {
 });
 
 console.log('\n[6] workingLayers(cpt)');
-check('copies every layer and adds index + the 13 derived fields of the CPT\'s own ctx', () => {
+check('copies every layer and adds index + the 14 derived fields of the CPT\'s own ctx', () => {
   const cpt = { wt: 1.7, elev: 10, alphaMethod: 'B', stiffMethod: 'B', khKvMethod: 'A', assumedRf: 3, layers: [layer(), layer({ id: 1, top: 6, bot: 9, type: 'Clay', subtype: 'klei, vast', avgQc: 1.5, phi: 24, c: 5, g: 17, gs: 18 })] };
   const wl = workingLayers(cpt);
   assert.equal(wl.length, 2);
   assert.notEqual(wl[0], cpt.layers[0]);
-  assert.deepEqual(Object.keys(wl[0]).filter((k) => !(k in cpt.layers[0])), ['index', 'Eoed_ref', 'Eoed_i', 'E50_ref', 'Eur_ref', 'm', 'Emc', 'nu', 'K0nc', 'rShear', 'psi', 'kh', 'kv', 'nu_ur']);
+  assert.deepEqual(Object.keys(wl[0]).filter((k) => !(k in cpt.layers[0])), ['index', 'Eoed_ref', 'Eoed_i', 'E50_ref', 'Eur_ref', 'm', 'Emc', 'nu', 'ocr', 'K0nc', 'rShear', 'psi', 'kh', 'kv', 'nu_ur']);
   const ctx = cptModelCtx(cpt);
   const h = hsParams(cpt.layers[1], ctx), k = khParams(cpt.layers[1], ctx);
   assert.deepEqual([wl[1].index, wl[1].Eoed_ref, wl[1].kh, wl[1].kv, wl[1].nu_ur], [1, h.Eoed_ref, k.kh_rep, k.kv_rep, h.nu_ur]);

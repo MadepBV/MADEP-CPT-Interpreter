@@ -2884,7 +2884,10 @@ export function importBishopMaterialsFromLayers(layers, existing = [], strengthS
       kx: permeability.kx,
       ky: permeability.ky,
       kSource: permeability.kSource,
-      color: prior.color || DEFAULT_MATERIAL_COLORS[index % DEFAULT_MATERIAL_COLORS.length]
+      color: prior.color || DEFAULT_MATERIAL_COLORS[index % DEFAULT_MATERIAL_COLORS.length],
+      // values last taken from Stage 4 (Emc, ν, OCR): the sync keeps a Stage 6 edit only
+      // where the material differs from them (seepslope/model/sync-soil-model.js mirrorHsParams)
+      ...(prior.stage4 && typeof prior.stage4 === 'object' ? { stage4: { ...prior.stage4 } } : {})
     };
   });
 }

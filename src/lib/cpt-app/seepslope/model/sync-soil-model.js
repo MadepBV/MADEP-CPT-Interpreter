@@ -114,6 +114,14 @@ export function mirrorHsParams(material, layer){
   next.nu_ur = Math.min(Math.max(Number.isFinite(Number(layer?.nu_ur)) ? Number(layer.nu_ur) : 0.2, -0.99), 0.49);
   if(Number.isFinite(Number(layer?.K0nc))) next.K0nc = Number(layer.K0nc);
   if(Number.isFinite(Number(layer?.psi))) next.psi = Number(layer.psi);
+  // Mohr-Coulomb E, ν and the OCR follow Stage 4 too, unless the engineer edited them here:
+  // `stage4` keeps the values last taken from Stage 4; a material value that differs from it
+  // was edited in Stage 6 and is kept.
+  const seed = next.stage4 && typeof next.stage4 === 'object' ? next.stage4 : null;
+  const edited = (value, field) => seed != null && Number.isFinite(Number(seed[field])) && Number(value) !== Number(seed[field]);
+  const layerEmc = Number(layer?.Emc);
+  const layerNu = Number(layer?.nu);
+  const layerOcr = Number(layer?.ocr) > 1 ? Number(layer.ocr) : 1;
   // HS-only sub-block: parameters with no upstream analogue. Only these
   // are editable from the HS panel; the inherited block above is
   // read-only (engineer edits them via the Stage 5 layer / material
@@ -125,6 +133,16 @@ export function mirrorHsParams(material, layer){
   hs.e_init = Number.isFinite(Number(hs.e_init)) ? Number(hs.e_init) : -1;
   hs.e_max = Number.isFinite(Number(hs.e_max)) ? Number(hs.e_max) : -1;
   hs.OCR = Math.max(Number(hs.OCR) || 1, 1e-6);
+  if(layer){
+    if(Number.isFinite(layerEmc) && layerEmc > 0 && !edited(next.Emc, 'Emc')) next.Emc = layerEmc;
+    if(Number.isFinite(layerNu) && !edited(next.nu, 'nu')) next.nu = layerNu;
+    if(!edited(hs.OCR, 'OCR')) hs.OCR = layerOcr;
+    next.stage4 = {
+      Emc: Number.isFinite(layerEmc) && layerEmc > 0 ? layerEmc : (seed?.Emc ?? null),
+      nu: Number.isFinite(layerNu) ? layerNu : (seed?.nu ?? null),
+      OCR: layerOcr
+    };
+  }
   const legacyHsReserved = Number(hs.reserved);
   hs.nearSurfaceMinConfiningStress = Math.max(
     Number.isFinite(Number(hs.nearSurfaceMinConfiningStress))

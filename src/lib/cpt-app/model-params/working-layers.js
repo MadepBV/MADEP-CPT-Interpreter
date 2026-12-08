@@ -27,6 +27,7 @@ export function workingLayers(cpt){
       m:h.m,
       Emc:h.Emc,
       nu:h.nu,
+      ocr:h.ocr,
       K0nc:h.K0nc,
       rShear:h.rShear,
       psi:h.psi,
