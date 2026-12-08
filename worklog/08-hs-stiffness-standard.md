@@ -1,8 +1,8 @@
 # Hardening Soil stiffness from the CPT: the standard chain (Stage 4)
 
 Date: 2026-12-08. Branch `stiffness-standard-v060`, based on `v0.6.0` (7c5375c). Implements the CPT → Hardening Soil
-stiffness standard written and checked in civiel (memo of 2026-12-07, change list §12 items 1–14; HSsmall, item 15,
-is a later step). The first implementation was made on the old `main` line and ported here onto the refactored
+stiffness standard defined and independently checked beforehand (reference calculation with worked examples V1–V13;
+HSsmall is a later step). The first implementation was made on the old `main` line and ported here onto the refactored
 package structure.
 
 ## 1. Chain
@@ -18,7 +18,7 @@ package structure.
 | Mohr-Coulomb | E NC of Tabel 13 at the layer qc (E OC for an overconsolidated row that has one), ν = 0.3; E′ = (26/35)·Es alongside | Richtlijnen beschoeiingen 2022, p. 23, bijlage 4 |
 
 Rounding: Eoed,i, Eoed,ref, E50,ref, Eur,ref each to 1 kPa, half up, in that order. `npm run verify:hs` checks the
-worked examples V1–V13 of the memo to 1 kPa, the over-consolidated V6 values (E50 at initial stress 9 061 / 9 801 /
+worked examples V1–V13 of the reference calculation to 1 kPa, the over-consolidated V6 values (E50 at initial stress 9 061 / 9 801 /
 10 500 kPa for OCR 1.5 / 2 / 3) and the OCR/POP limits.
 
 ## 2. Code

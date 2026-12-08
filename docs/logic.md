@@ -630,7 +630,7 @@ Tabel 13 of the Richtlijnen gives E "enkel geldig voor gebruik in een lineair el
 E   = E NC of Tabel 13 at the layer qc                    [kPa]   source "Table 13, E NC"
       overconsolidated layer (OCR > 1 or POP > 0) whose row has an E OC band:
       E OC of Tabel 13, same interpolation                         source "Table 13, E OC"
-      (memo §10: "In een Mohr-Coulomb-model geldt E OC van Tabel 13")
+      (an overconsolidated layer takes the E OC band of Tabel 13, Richtlijnen beschoeiingen 2022, bijlage 4)
       linear within the qc class of the row (qc,min → lower bound, qc,max → upper bound)
       open class: E_lower · qc / qc,min, capped at the upper bound
       average qc outside the class of the row: the nearest bound

@@ -2,9 +2,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // Worked examples V1–V13 of the CPT → Hardening Soil stiffness standard
-// (civiel memo "Hardening Soil-stijfheid uit de sondering", 2026-12-07, §3; reference
-// script output uitvoer.json). Expected values are copied from the memo and
-// never adjusted to the code. Moduli to 1 kPa, σ'v0 to 0.001 kPa.
+// (the reference calculation of the standard, independently checked; sources:
+// SB 260 v3.0 §31-6.4.10.1 tabel 31-6-5, PLAXIS Material Models Manual 2024.1
+// eq. [152], BGGG TA20 (2018), Richtlijnen beschoeiingen 2022 Tabels 3 and 13).
+// Expected values are copied from that reference and never adjusted to the code. Moduli to 1 kPa, σ'v0 to 0.001 kPa.
 
 import { CAT } from '../src/lib/cpt-app/eurocode-tabel3.js';
 import {
@@ -48,7 +49,7 @@ const CASES = {
 	V13: ['leem (zh), vast', 5.0, 2, 4, 3.0, { transitionConfirmed: true }]
 };
 
-// memo §3 table (σ'v0, α, a, m, Eoed,i, Eoed,ref, E50,ref, Eur,ref, E50,i, Eur,i, E T13, E');
+// reference table (σ'v0, α, a, m, Eoed,i, Eoed,ref, E50,ref, Eur,ref, E50,i, Eur,i, E T13, E');
 // V4b from uitvoer.json ("V4b zand (lh) zonder bevestiging")
 const EXPECTED = {
 	V1: [70.76, 4, 0, 0.5, 32000, 38041, 38041, 114123, 22627, 67882, 24000, 23771],
@@ -112,9 +113,10 @@ for(const name of Object.keys(CASES)){
 }
 
 // Overconsolidated branch (V6, klei (zh) vrij vast, with confirmation): E50 at initial stress for
-// OCR 1.5 / 2 / 3 with K0 = (1 − sin φ')·√OCR (NBN EN 1997-1 eq. (9.1), civiel decision B-EC7-086)
-// and σ'3 = min(K0, 1)·σ'v0. These replace the earlier memo §10 vectors 9 358 / 10 505 / 12 652 kPa,
-// which followed PLAXIS eq. [68]; values as recomputed by civiel's independent checker.
+// OCR 1.5 / 2 / 3 with K0 = (1 − sin φ')·√OCR (NBN EN 1997-1 §9.5.2(3) eq. (9.1)) and
+// σ'3 = min(K0, 1)·σ'v0 (σ'3 the minor principal stress, PLAXIS MM 2024.1 p. 68). These replace the
+// earlier vectors 9 358 / 10 505 / 12 652 kPa, which used K0 from PLAXIS eq. [68]; values from an
+// independent check.
 const V6_OC = { 1.5: 9061, 2.0: 9801, 3.0: 10500 };
 {
 	const r = row('klei (zh), vrij vast');
@@ -130,8 +132,8 @@ const V6_OC = { 1.5: 9061, 2.0: 9801, 3.0: 10500 };
 	// POP gives OCR = (σ'v0 + POP)/σ'v0 at mid-layer: POP = σ'v0 must equal OCR 2
 	const ocrPop = ocrAt({ kind: 'POP', value: sigVeff }, sigVeff);
 	check('POP = sigma_v0 -> OCR 2', ocrPop, 2, 1e-12);
-	// Mohr-Coulomb E: memo §10 "In een Mohr-Coulomb-model geldt E OC van Tabel 13", band E OC 12–24 MPa for
-	// this row. The memo gives no E value for OCR 2; 18 000 kPa is derived here from that band with the §9
+	// Mohr-Coulomb E: for an overconsolidated layer the E OC band of Tabel 13 applies (Richtlijnen
+	// beschoeiingen 2022, bijlage 4), 12–24 MPa for this row; 18 000 kPa is derived from that band with the
 	// interpolation: 12 + (3 − 2)/(4 − 2)·(24 − 12) = 18 MPa.
 	const t3 = table3RowFor(r.subtype, 3.0, CAT);
 	const mcOc = mohrCoulombE({ row: t3, qc: 3.0, ocr: 2.0, Eoed_i: 7000 });
@@ -143,7 +145,7 @@ const V6_OC = { 1.5: 9061, 2.0: 9801, 3.0: 10500 };
 	check('V2 OCR 2 MC E stays E NC', mohrCoulombE({ row: t2, qc: 1.2, ocr: 2.0, Eoed_i: 3600 }).E, 2600);
 }
 
-// Water table above the surface (not covered by the memo; mechanics): free water adds γw·|wt| to σv0,
+// Water table above the surface (not covered by the reference table; mechanics): free water adds γw·|wt| to σv0,
 // so σ'v0 = (γsat − γw)·z. wt = −1 m, γsat 18, z = 2 m → (18 − 9.81)·2 = 16.38 kPa.
 check('ponded water: sigma_v0_eff', verticalStressAt(2, -1, [{ top: 0, bot: 4, g: 17, gs: 18 }]).sigVeff, 16.38, 1e-9);
 
@@ -234,7 +236,7 @@ check('export OCR 2', ocExportPair({ kind: 'OCR', value: 2 })?.[1] ?? -1, 2);
 check('export POP 50', ocExportPair({ kind: 'POP', value: 50 })?.[1] ?? -1, 50);
 check('OCR 0.5 is not overconsolidated', ocrAt({ kind: 'OCR', value: 0.5 }, 85.14) === null ? 1 : 0, 1);
 
-// Rounding half up: 1,25·8 066 = 10 082,5 → 10 083 (memo §3)
+// Rounding half up: 1,25·8 066 = 10 082,5 → 10 083 (the rounding rule of the standard)
 check('round 1.25*8066', roundKpa(1.25 * 8066), 10083);
 check('round 1.25*8062', roundKpa(1.25 * 8062), 10078);
 

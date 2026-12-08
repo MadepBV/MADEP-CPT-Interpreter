@@ -315,7 +315,7 @@ export function table13E(row, qc, kind = 'nc'){
 }
 
 /** Mohr-Coulomb E [kPa]: Tabel 13 E OC for an overconsolidated layer whose row has an OC band
-    (memo §10), else E NC; outside Tabel 3 E' = (26/35)·Eoed,i.
+    (Richtlijnen beschoeiingen 2022, bijlage 4), else E NC; outside Tabel 3 E' = (26/35)·Eoed,i.
     @param {{row:Table3Row|null, qc:number, ocr?:number|null, Eoed_i:number}} input */
 export function mohrCoulombE({ row, qc, ocr = null, Eoed_i }){
   const E_el = elasticFromOedometer(Eoed_i);
