@@ -143,7 +143,7 @@ check('below the water table: σv = γunsat·wt + γsat·(z−wt), u = 9.81·(z�
 check('γunsat omitted → γsat for both zones (Stage 2 usage); σ′v floored at 1 kPa; wt above surface', () => {
   assert.deepEqual(stressAt({ wt: 1.0 }, 2.0, 18), { sigV: 36, u: 9.81, sigVeff: 36 - 9.81 });
   assert.equal(stressAt({ wt: 0 }, 0.05, 18, 17).sigVeff, 1);
-  const sigV = 18 * -0.5 + 20 * (1.0 - -0.5), u = 9.81 * (1.0 - -0.5);
+  const sigV = 9.81 * 0.5 + 20 * 1.0, u = 9.81 * (1.0 - -0.5);   // free water above the surface: γw·|wt| on top of γsat·z
   assert.deepEqual(stressAt({ wt: -0.5 }, 1.0, 20, 18), { sigV: +sigV.toFixed(2), u: +u.toFixed(2), sigVeff: sigV - u });
 });
 check('reads only cpt.wt — a model ctx works as the first argument', () => {

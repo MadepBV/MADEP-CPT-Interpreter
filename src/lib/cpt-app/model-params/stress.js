@@ -23,6 +23,8 @@ export function stressAt(cpt, z, gamma_sat, gamma_unsat){
   let sigV;
   if(z <= wt){
     sigV = gu * z;
+  } else if(wt < 0){
+    sigV = 9.81 * -wt + gamma_sat * z;   // free water above the surface: γw·|wt|, soil saturated from the surface
   } else {
     sigV = gu * wt + gamma_sat * (z - wt);
   }

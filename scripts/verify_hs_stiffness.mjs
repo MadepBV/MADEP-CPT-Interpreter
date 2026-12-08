@@ -21,6 +21,8 @@ import {
 	table3RowFor,
 	verticalStressAt
 } from '../src/lib/cpt-app/model-params/hs-stiffness.js';
+import { stressAt } from '../src/lib/cpt-app/model-params/stress.js';
+import { buildSublayerProfile, effectiveVerticalStressAtDepth, eoedAtStress } from '../src/lib/cpt-app/stage6-engineering.js';
 
 // case: [subtype, qc MPa, top, bot, water table, options]
 // above: Tabel 3 rows of the overlying layers [subtype, top, bot]
@@ -140,6 +142,24 @@ const V6_OC = { 1.5: 9061, 2.0: 9801, 3.0: 10500 };
 // Water table above the surface (not covered by the memo; mechanics): free water adds γw·|wt| to σv0,
 // so σ'v0 = (γsat − γw)·z. wt = −1 m, γsat 18, z = 2 m → (18 − 9.81)·2 = 16.38 kPa.
 check('ponded water: sigma_v0_eff', verticalStressAt(2, -1, [{ top: 0, bot: 4, g: 17, gs: 18 }]).sigVeff, 16.38, 1e-9);
+
+// Ponded water carried consistently: water table 2 m above the surface, one sand layer 0–6 m (γsat 20).
+// The HS chain converts Eoed,i at σ'v0 = (γsat − γw)·3 to Eoed,ref; Stage 6 must read Eoed back at the
+// same σ'v0, so Eoed(mid) / Eoed,i = 1.0 (to the 1 kPa rounding of Eoed,ref). Stage 2 stressAt agrees.
+{
+	const wt = -2;
+	const lay = { top: 0, bot: 6, g: 18, gs: 20, phi: 30, c: 0 };
+	const sv = verticalStressAt(3, wt, [lay]).sigVeff;
+	check('ponded water: chain sigma_v0_eff = (20 − 9.81)·3', sv, (20 - 9.81) * 3, 1e-9);
+	const hs = hsChain({ EsMPa: 32, sigVeff: sv, c: 0, phi: 30, m: 0.5, r: 1 });
+	const stage6Layer = { ...lay, m: 0.5, Eoed_ref: hs.Eoed_ref };
+	const s6 = effectiveVerticalStressAtDepth([stage6Layer], 3, wt).sigmaEff;
+	check('ponded water: Stage 6 sigma_eff at mid-layer = chain', s6, sv, 1e-9);
+	check('ponded water: Stage 6 Eoed(mid) / Eoed,i = 1.0', eoedAtStress(stage6Layer, s6) / hs.Eoed_i, 1, 2e-5);
+	const seg = buildSublayerProfile([stage6Layer], { dz: 0.5, totalStressWt: wt, poreWt: wt }).find((x) => Math.abs(x.zMid - 2.75) < 1e-9);
+	check('ponded water: Stage 6 sublayer profile sigma_eff = chain', seg.sigmaEff, verticalStressAt(2.75, wt, [lay]).sigVeff, 1e-9);
+	check('ponded water: Stage 2 stressAt sigma_eff = chain', stressAt({ wt }, 3, 20, 18).sigVeff, sv, 1e-9);
+}
 
 // OCR / POP limits: OCR >= 1 (PLAXIS rejects OCR < 1), POP >= 0; export only OCR > 1 or POP > 0
 check('clamp OCR 0.5 -> 1', clampOcValue('OCR', 0.5), 1);

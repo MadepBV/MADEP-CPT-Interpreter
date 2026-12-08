@@ -317,7 +317,8 @@ export function designSoilLayer(layer, combination = 'M1') {
 
 export function totalVerticalStressAtDepth(layers, depth, wtDepth) {
   const z = Math.max(depth, 0);
-  let total = 0;
+  // Free water above the surface (water table above ground) loads the soil: γw·|wt|.
+  let total = GAMMA_W * Math.max(-(Number(wtDepth) || 0), 0);
   for (const layer of layers) {
     if ((layer.top ?? 0) >= z) break;
     const top = Math.max(layer.top ?? 0, 0);
@@ -377,7 +378,8 @@ export function buildSublayerProfile(
         .filter((depth) => Number.isFinite(depth) && depth > 0 && depth < lim)
     : [];
   const profile = [];
-  let sigmaTop = 0;
+  // Free water above the surface (total-stress water table above ground) adds γw·|wt|.
+  let sigmaTop = gammaW * Math.max(-(Number(totalStressWt) || 0), 0);
   layers.forEach((layer, layerIndex) => {
     const layerTop = Math.max(positive(layer.top), 0);
     const layerBot = Math.min(positive(layer.bot), lim);
