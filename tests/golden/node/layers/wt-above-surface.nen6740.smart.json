@@ -14,7 +14,7 @@
     "rfIndeterminate": false,
     "subtype": "zand (lh), los",
     "top": 0,
-    "type": "Gravel"
+    "type": "Sand"
   },
   {
     "avgFs": 0.07983,
@@ -68,10 +68,10 @@
     "type": "Sandy clay"
   },
   {
-    "avgFs": 0.1063,
-    "avgQc": 17.507,
-    "avgRf": 0.6,
-    "bot": 11.7,
+    "avgFs": 0.10962,
+    "avgQc": 16.852,
+    "avgRf": 0.65,
+    "bot": 14.95,
     "c": 0,
     "cu": 0,
     "g": 18,
@@ -85,23 +85,6 @@
     "type": "Sand"
   },
   {
-    "avgFs": 0.11038,
-    "avgQc": 16.701,
-    "avgRf": 0.66,
-    "bot": 14.95,
-    "c": 0,
-    "cu": 0,
-    "g": 18,
-    "gs": 20,
-    "id": 5,
-    "ovr": {},
-    "phi": 35,
-    "rfIndeterminate": false,
-    "subtype": "zand, zeer dicht",
-    "top": 11.7,
-    "type": "Sand"
-  },
-  {
     "avgFs": 0.05266,
     "avgQc": 1.412,
     "avgRf": 3.72,
@@ -110,7 +93,7 @@
     "cu": 50,
     "g": 17,
     "gs": 17,
-    "id": 6,
+    "id": 5,
     "ovr": {},
     "phi": 20,
     "rfIndeterminate": false,

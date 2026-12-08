@@ -16,7 +16,8 @@ c' (kPa) 0
 &psi; (°) 0
 &gamma; / &gamma;_sat 16 / 18 kN/m³
 Soilin — deformation modulus
-&nu; (-) 0.30
+&nu;
+0.30
 &beta; (-) 0.743
 E_def (kPa) 6,631
 E_def = &beta;·E_oed,i · &beta; = (1+&nu;)(1−2&nu;)/(1−&nu;)

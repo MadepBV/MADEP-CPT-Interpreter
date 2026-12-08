@@ -33,7 +33,12 @@
     "sourceLayerKey": "Gravel|grind, matig|0|1.45",
     "sourceStrengthSet": "characteristic",
     "sourceSubtype": "grind, matig",
-    "sourceType": "Gravel"
+    "sourceType": "Gravel",
+    "stage4": {
+      "Emc": 59814,
+      "OCR": 1,
+      "nu": 0.3
+    }
   },
   {
     "E50_ref": 92000,
@@ -69,7 +74,12 @@
     "sourceLayerKey": "Gravel|grind, matig|1.45|2.65",
     "sourceStrengthSet": "characteristic",
     "sourceSubtype": "grind, matig",
-    "sourceType": "Gravel"
+    "sourceType": "Gravel",
+    "stage4": {
+      "Emc": 55886,
+      "OCR": 1,
+      "nu": 0.3
+    }
   },
   {
     "E50_ref": 78907,
@@ -105,7 +115,12 @@
     "sourceLayerKey": "Gravel|grind, matig|2.65|3.7",
     "sourceStrengthSet": "characteristic",
     "sourceSubtype": "grind, matig",
-    "sourceType": "Gravel"
+    "sourceType": "Gravel",
+    "stage4": {
+      "Emc": 56834,
+      "OCR": 1,
+      "nu": 0.3
+    }
   },
   {
     "E50_ref": 77043,
@@ -141,7 +156,12 @@
     "sourceLayerKey": "Gravel|grind, dicht|3.7|5.2",
     "sourceStrengthSet": "characteristic",
     "sourceSubtype": "grind, dicht",
-    "sourceType": "Gravel"
+    "sourceType": "Gravel",
+    "stage4": {
+      "Emc": 63615,
+      "OCR": 1,
+      "nu": 0.3
+    }
   },
   {
     "E50_ref": 65302,
@@ -177,7 +197,12 @@
     "sourceLayerKey": "Gravel|grind, dicht|5.2|7.25",
     "sourceStrengthSet": "characteristic",
     "sourceSubtype": "grind, dicht",
-    "sourceType": "Gravel"
+    "sourceType": "Gravel",
+    "stage4": {
+      "Emc": 60564,
+      "OCR": 1,
+      "nu": 0.3
+    }
   },
   {
     "E50_ref": 56264,
@@ -213,7 +238,12 @@
     "sourceLayerKey": "Gravel|grind, matig|7.25|8.7",
     "sourceStrengthSet": "characteristic",
     "sourceSubtype": "grind, matig",
-    "sourceType": "Gravel"
+    "sourceType": "Gravel",
+    "stage4": {
+      "Emc": 57472,
+      "OCR": 1,
+      "nu": 0.3
+    }
   },
   {
     "E50_ref": 48894,
@@ -249,7 +279,12 @@
     "sourceLayerKey": "Gravel|grind, matig|8.7|12.75",
     "sourceStrengthSet": "characteristic",
     "sourceSubtype": "grind, matig",
-    "sourceType": "Gravel"
+    "sourceType": "Gravel",
+    "stage4": {
+      "Emc": 56252,
+      "OCR": 1,
+      "nu": 0.3
+    }
   },
   {
     "E50_ref": 45807,
@@ -285,7 +320,12 @@
     "sourceLayerKey": "Gravel|grind, matig|12.75|13.55",
     "sourceStrengthSet": "characteristic",
     "sourceSubtype": "grind, matig",
-    "sourceType": "Gravel"
+    "sourceType": "Gravel",
+    "stage4": {
+      "Emc": 57410,
+      "OCR": 1,
+      "nu": 0.3
+    }
   },
   {
     "E50_ref": 43269,
@@ -321,6 +361,11 @@
     "sourceLayerKey": "Gravel|grind, matig|13.55|15",
     "sourceStrengthSet": "characteristic",
     "sourceSubtype": "grind, matig",
-    "sourceType": "Gravel"
+    "sourceType": "Gravel",
+    "stage4": {
+      "Emc": 56172,
+      "OCR": 1,
+      "nu": 0.3
+    }
   }
 ]

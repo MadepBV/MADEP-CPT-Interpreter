@@ -117,7 +117,8 @@ c' (kPa)0
 ψ (°)0
 γ / γ_sat16 / 18 kN/m³
 Soilin — deformation modulus
-ν (-)0.30
+ν
+0.30
 β (-)0.743
 E_def (kPa)21.520
 E_def = β·E_oed,i · β = (1+ν)(1−2ν)/(1−ν)
@@ -163,7 +164,8 @@ c' (kPa)0
 ψ (°)0
 γ / γ_sat16 / 18 kN/m³
 Soilin — deformation modulus
-ν (-)0.28
+ν
+0.28
 β (-)0.782
 E_def (kPa)111.735
 E_def = β·E_oed,i · β = (1+ν)(1−2ν)/(1−ν)
@@ -210,7 +212,8 @@ c' (kPa)2
 γ / γ_sat16 / 16 kN/m³
 c_u (kPa)20
 Soilin — deformation modulus
-ν (-)0.40
+ν
+0.40
 β (-)0.467
 E_def (kPa)2.034
 E_def = β·E_oed,i · β = (1+ν)(1−2ν)/(1−ν)
@@ -256,7 +259,8 @@ c' (kPa)2
 ψ (°)0
 γ / γ_sat16 / 16 kN/m³
 Soilin — deformation modulus
-ν (-)0.40
+ν
+0.40
 β (-)0.467
 E_def (kPa)3.452
 E_def = β·E_oed,i · β = (1+ν)(1−2ν)/(1−ν)
@@ -303,7 +307,8 @@ c' (kPa)2
 γ / γ_sat16 / 16 kN/m³
 c_u (kPa)20
 Soilin — deformation modulus
-ν (-)0.40
+ν
+0.40
 β (-)0.467
 E_def (kPa)2.181
 E_def = β·E_oed,i · β = (1+ν)(1−2ν)/(1−ν)
@@ -349,7 +354,8 @@ c' (kPa)4
 ψ (°)0
 γ / γ_sat19 / 19 kN/m³
 Soilin — deformation modulus
-ν (-)0.32
+ν
+0.32
 β (-)0.699
 E_def (kPa)16.245
 E_def = β·E_oed,i · β = (1+ν)(1−2ν)/(1−ν)
@@ -395,7 +401,8 @@ c' (kPa)4
 ψ (°)0
 γ / γ_sat19 / 19 kN/m³
 Soilin — deformation modulus
-ν (-)0.32
+ν
+0.32
 β (-)0.699
 E_def (kPa)16.545
 E_def = β·E_oed,i · β = (1+ν)(1−2ν)/(1−ν)
@@ -441,7 +448,8 @@ c' (kPa)8
 ψ (°)0
 γ / γ_sat18 / 18 kN/m³
 Soilin — deformation modulus
-ν (-)0.33
+ν
+0.33
 β (-)0.675
 E_def (kPa)11.858
 E_def = β·E_oed,i · β = (1+ν)(1−2ν)/(1−ν)
@@ -488,7 +496,8 @@ c' (kPa)0
 ψ (°)5
 γ / γ_sat18 / 20 kN/m³
 Soilin — deformation modulus
-ν (-)0.35
+ν
+0.35
 β (-)0.623
 E_def (kPa)136.484
 E_def = β·E_oed,i · β = (1+ν)(1−2ν)/(1−ν)
@@ -536,7 +545,8 @@ c' (kPa)4
 γ / γ_sat17 / 17 kN/m³
 c_u (kPa)50
 Soilin — deformation modulus
-ν (-)0.38
+ν
+0.38
 β (-)0.534
 E_def (kPa)3.770
 E_def = β·E_oed,i · β = (1+ν)(1−2ν)/(1−ν)

@@ -806,6 +806,7 @@
         },
         "stage6Cache": {},
         "stiffMethod": "B",
+        "stiffnessStandard": 1,
         "tuning": [
           {
             "fit": {

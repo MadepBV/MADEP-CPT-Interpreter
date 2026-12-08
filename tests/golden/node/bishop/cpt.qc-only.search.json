@@ -135,8 +135,8 @@
       "reason": "",
       "sliceCount": 34,
       "slices": {
-        "<digest>": "522844f25fbc21399df00f25",
-        "bytes": 56407,
+        "<digest>": "adb39186ffc41de71bfc0f75",
+        "bytes": 57750,
         "n": 34
       },
       "spencerAttempted": true,
@@ -285,8 +285,8 @@
       "reason": "",
       "sliceCount": 33,
       "slices": {
-        "<digest>": "7a7686d96ef6089241cb71b1",
-        "bytes": 55268,
+        "<digest>": "a5082d9046147e2f988fc29a",
+        "bytes": 56569,
         "n": 33
       },
       "spencerAttempted": true,
@@ -482,7 +482,12 @@
           "sourceLayerKey": "Sandy clay|klei, vrij vast|0|0.95",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, vrij vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 5570,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666668,
         "index": 0,
@@ -556,7 +561,12 @@
           "sourceLayerKey": "Sandy clay|klei, vrij vast|0|0.95",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, vrij vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 5570,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666668,
         "index": 1,
@@ -630,7 +640,12 @@
           "sourceLayerKey": "Sandy clay|klei, vrij vast|0|0.95",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, vrij vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 5570,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.2378455307197651,
         "index": 2,
@@ -704,7 +719,12 @@
           "sourceLayerKey": "Sandy clay|klei, vast|0.95|3.95",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 15000,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.22882113594690168,
         "index": 3,
@@ -779,7 +799,12 @@
           "sourceLayerKey": "Sandy clay|klei, vast|0.95|3.95",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 15000,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666668,
         "index": 4,
@@ -854,7 +879,12 @@
           "sourceLayerKey": "Sandy clay|klei, vast|0.95|3.95",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 15000,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666659,
         "index": 5,
@@ -929,7 +959,12 @@
           "sourceLayerKey": "Sandy clay|klei, vast|0.95|3.95",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 15000,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666677,
         "index": 6,
@@ -1004,7 +1039,12 @@
           "sourceLayerKey": "Sandy clay|klei, vast|0.95|3.95",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 15000,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.1999999999999993,
         "index": 7,
@@ -1079,7 +1119,12 @@
           "sourceLayerKey": "Sandy clay|klei, vast|0.95|3.95",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 15000,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.2666666666666657,
         "index": 8,
@@ -1154,7 +1199,12 @@
           "sourceLayerKey": "Sandy clay|klei, vast|0.95|3.95",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 15000,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.46666666666666856,
         "index": 9,
@@ -1229,7 +1279,12 @@
           "sourceLayerKey": "Sandy clay|klei, vast|0.95|3.95",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 15000,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.466666666666665,
         "index": 10,
@@ -1304,7 +1359,12 @@
           "sourceLayerKey": "Sandy clay|klei, vast|0.95|3.95",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 15000,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666668,
         "index": 11,
@@ -1379,7 +1439,12 @@
           "sourceLayerKey": "Sandy clay|klei, vast|0.95|3.95",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 15000,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666668,
         "index": 12,
@@ -1454,7 +1519,12 @@
           "sourceLayerKey": "Sandy clay|klei, vast|0.95|3.95",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 15000,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.46666666666666856,
         "index": 13,
@@ -1529,7 +1599,12 @@
           "sourceLayerKey": "Sandy clay|klei, vast|0.95|3.95",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 15000,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.23189849127677675,
         "index": 14,
@@ -1604,7 +1679,12 @@
           "sourceLayerKey": "Sandy clay|klei, weinig vast|3.95|7.95",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, weinig vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 1860,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.23476817538988826,
         "index": 15,
@@ -1680,7 +1760,12 @@
           "sourceLayerKey": "Sandy clay|klei, weinig vast|3.95|7.95",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, weinig vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 1860,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666668,
         "index": 16,
@@ -1756,7 +1841,12 @@
           "sourceLayerKey": "Sandy clay|klei, weinig vast|3.95|7.95",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, weinig vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 1860,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666668,
         "index": 17,
@@ -1832,7 +1922,12 @@
           "sourceLayerKey": "Sandy clay|klei, weinig vast|3.95|7.95",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, weinig vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 1860,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666668,
         "index": 18,
@@ -1908,7 +2003,12 @@
           "sourceLayerKey": "Sandy clay|klei, weinig vast|3.95|7.95",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, weinig vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 1860,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666668,
         "index": 19,
@@ -1984,7 +2084,12 @@
           "sourceLayerKey": "Sandy clay|klei, weinig vast|3.95|7.95",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, weinig vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 1860,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666668,
         "index": 20,
@@ -2059,7 +2164,12 @@
           "sourceLayerKey": "Sandy clay|klei, weinig vast|3.95|7.95",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, weinig vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 1860,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666668,
         "index": 21,
@@ -2134,7 +2244,12 @@
           "sourceLayerKey": "Sandy clay|klei, weinig vast|3.95|7.95",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, weinig vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 1860,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.466666666666665,
         "index": 22,
@@ -2209,7 +2324,12 @@
           "sourceLayerKey": "Sandy clay|klei, weinig vast|3.95|7.95",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, weinig vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 1860,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666668,
         "index": 23,
@@ -2284,7 +2404,12 @@
           "sourceLayerKey": "Sandy clay|klei, weinig vast|3.95|7.95",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, weinig vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 1860,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666668,
         "index": 24,
@@ -2359,7 +2484,12 @@
           "sourceLayerKey": "Sandy clay|klei, weinig vast|3.95|7.95",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, weinig vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 1860,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.46666666666666856,
         "index": 25,
@@ -2434,7 +2564,12 @@
           "sourceLayerKey": "Sandy clay|klei, weinig vast|3.95|7.95",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, weinig vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 1860,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.46666666666666856,
         "index": 26,
@@ -2509,7 +2644,12 @@
           "sourceLayerKey": "Sandy clay|klei, weinig vast|3.95|7.95",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, weinig vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 1860,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.466666666666665,
         "index": 27,
@@ -2584,7 +2724,12 @@
           "sourceLayerKey": "Sandy clay|klei, weinig vast|3.95|7.95",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, weinig vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 1860,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.16810150872322183,
         "index": 28,
@@ -2659,7 +2804,12 @@
           "sourceLayerKey": "Sandy clay|klei, vast|0.95|3.95",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 15000,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.2985651579434432,
         "index": 29,
@@ -2733,7 +2883,12 @@
           "sourceLayerKey": "Sandy clay|klei, vast|0.95|3.95",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 15000,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.46666666666666856,
         "index": 30,
@@ -2807,7 +2962,12 @@
           "sourceLayerKey": "Sandy clay|klei, vast|0.95|3.95",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 15000,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.466666666666665,
         "index": 31,
@@ -2881,7 +3041,12 @@
           "sourceLayerKey": "Sandy clay|klei, vast|0.95|3.95",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 15000,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.466666666666665,
         "index": 32,
@@ -2955,7 +3120,12 @@
           "sourceLayerKey": "Sandy clay|klei, vast|0.95|3.95",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 15000,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.46666666666666856,
         "index": 33,

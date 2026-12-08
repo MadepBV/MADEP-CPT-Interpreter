@@ -16,4 +16,4 @@ Ic (-)
 [#classAssumedRfNote]
 
 [#minThkInfo]
--> 10 layers
+-> 9 layers

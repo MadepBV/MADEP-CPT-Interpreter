@@ -31,6 +31,7 @@
       "nu": 0.3,
       "nuSoilin": 0.28,
       "nu_ur": 0.2,
+      "ocExport": null,
       "ocr": null,
       "options": {
         "plastic": false,
@@ -78,6 +79,7 @@
       "nu": 0.3,
       "nuSoilin": 0.28,
       "nu_ur": 0.2,
+      "ocExport": null,
       "ocr": null,
       "options": {
         "plastic": false,
@@ -125,6 +127,7 @@
       "nu": 0.3,
       "nuSoilin": 0.28,
       "nu_ur": 0.2,
+      "ocExport": null,
       "ocr": null,
       "options": {
         "plastic": false,
@@ -172,6 +175,7 @@
       "nu": 0.3,
       "nuSoilin": 0.3,
       "nu_ur": 0.2,
+      "ocExport": null,
       "ocr": null,
       "options": {
         "plastic": false,
@@ -219,6 +223,7 @@
       "nu": 0.3,
       "nuSoilin": 0.3,
       "nu_ur": 0.2,
+      "ocExport": null,
       "ocr": null,
       "options": {
         "plastic": false,
@@ -266,6 +271,7 @@
       "nu": 0.3,
       "nuSoilin": 0.28,
       "nu_ur": 0.2,
+      "ocExport": null,
       "ocr": null,
       "options": {
         "plastic": false,
@@ -313,6 +319,7 @@
       "nu": 0.3,
       "nuSoilin": 0.28,
       "nu_ur": 0.2,
+      "ocExport": null,
       "ocr": null,
       "options": {
         "plastic": false,
@@ -360,6 +367,7 @@
       "nu": 0.3,
       "nuSoilin": 0.28,
       "nu_ur": 0.2,
+      "ocExport": null,
       "ocr": null,
       "options": {
         "plastic": false,
@@ -407,6 +415,7 @@
       "nu": 0.3,
       "nuSoilin": 0.28,
       "nu_ur": 0.2,
+      "ocExport": null,
       "ocr": null,
       "options": {
         "plastic": false,

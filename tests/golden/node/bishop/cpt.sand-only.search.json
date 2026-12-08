@@ -133,8 +133,8 @@
       "reason": "",
       "sliceCount": 32,
       "slices": {
-        "<digest>": "a7f9bd98f16def3e8fc5ddb5",
-        "bytes": 50313,
+        "<digest>": "c7cde8ed5f8efd85030278d6",
+        "bytes": 51593,
         "n": 32
       },
       "spencerAttempted": true,
@@ -283,8 +283,8 @@
       "reason": "",
       "sliceCount": 33,
       "slices": {
-        "<digest>": "efc534a8abee4e5e5579fe49",
-        "bytes": 52275,
+        "<digest>": "3289906483f91abfa8b148e8",
+        "bytes": 53595,
         "n": 33
       },
       "spencerAttempted": true,
@@ -478,7 +478,12 @@
           "sourceLayerKey": "Gravel|grind, matig|0|1.45",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "grind, matig",
-          "sourceType": "Gravel"
+          "sourceType": "Gravel",
+          "stage4": {
+            "Emc": 59814,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666668,
         "index": 0,
@@ -552,7 +557,12 @@
           "sourceLayerKey": "Gravel|grind, matig|0|1.45",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "grind, matig",
-          "sourceType": "Gravel"
+          "sourceType": "Gravel",
+          "stage4": {
+            "Emc": 59814,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666668,
         "index": 1,
@@ -626,7 +636,12 @@
           "sourceLayerKey": "Gravel|grind, matig|0|1.45",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "grind, matig",
-          "sourceType": "Gravel"
+          "sourceType": "Gravel",
+          "stage4": {
+            "Emc": 59814,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666668,
         "index": 2,
@@ -700,7 +715,12 @@
           "sourceLayerKey": "Gravel|grind, matig|0|1.45",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "grind, matig",
-          "sourceType": "Gravel"
+          "sourceType": "Gravel",
+          "stage4": {
+            "Emc": 59814,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666668,
         "index": 3,
@@ -774,7 +794,12 @@
           "sourceLayerKey": "Gravel|grind, matig|0|1.45",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "grind, matig",
-          "sourceType": "Gravel"
+          "sourceType": "Gravel",
+          "stage4": {
+            "Emc": 59814,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666659,
         "index": 4,
@@ -848,7 +873,12 @@
           "sourceLayerKey": "Gravel|grind, matig|0|1.45",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "grind, matig",
-          "sourceType": "Gravel"
+          "sourceType": "Gravel",
+          "stage4": {
+            "Emc": 59814,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666677,
         "index": 5,
@@ -922,7 +952,12 @@
           "sourceLayerKey": "Gravel|grind, matig|0|1.45",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "grind, matig",
-          "sourceType": "Gravel"
+          "sourceType": "Gravel",
+          "stage4": {
+            "Emc": 59814,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.1999999999999993,
         "index": 6,
@@ -996,7 +1031,12 @@
           "sourceLayerKey": "Gravel|grind, matig|0|1.45",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "grind, matig",
-          "sourceType": "Gravel"
+          "sourceType": "Gravel",
+          "stage4": {
+            "Emc": 59814,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.2666666666666657,
         "index": 7,
@@ -1070,7 +1110,12 @@
           "sourceLayerKey": "Gravel|grind, matig|0|1.45",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "grind, matig",
-          "sourceType": "Gravel"
+          "sourceType": "Gravel",
+          "stage4": {
+            "Emc": 59814,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.46666666666666856,
         "index": 8,
@@ -1144,7 +1189,12 @@
           "sourceLayerKey": "Gravel|grind, matig|0|1.45",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "grind, matig",
-          "sourceType": "Gravel"
+          "sourceType": "Gravel",
+          "stage4": {
+            "Emc": 59814,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.466666666666665,
         "index": 9,
@@ -1218,7 +1268,12 @@
           "sourceLayerKey": "Gravel|grind, matig|0|1.45",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "grind, matig",
-          "sourceType": "Gravel"
+          "sourceType": "Gravel",
+          "stage4": {
+            "Emc": 59814,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666668,
         "index": 10,
@@ -1292,7 +1347,12 @@
           "sourceLayerKey": "Gravel|grind, matig|0|1.45",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "grind, matig",
-          "sourceType": "Gravel"
+          "sourceType": "Gravel",
+          "stage4": {
+            "Emc": 59814,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666668,
         "index": 11,
@@ -1366,7 +1426,12 @@
           "sourceLayerKey": "Gravel|grind, matig|0|1.45",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "grind, matig",
-          "sourceType": "Gravel"
+          "sourceType": "Gravel",
+          "stage4": {
+            "Emc": 59814,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.46666666666666856,
         "index": 12,
@@ -1440,7 +1505,12 @@
           "sourceLayerKey": "Gravel|grind, matig|0|1.45",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "grind, matig",
-          "sourceType": "Gravel"
+          "sourceType": "Gravel",
+          "stage4": {
+            "Emc": 59814,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.1737645477713059,
         "index": 13,
@@ -1514,7 +1584,12 @@
           "sourceLayerKey": "Gravel|grind, matig|1.45|2.65",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "grind, matig",
-          "sourceType": "Gravel"
+          "sourceType": "Gravel",
+          "stage4": {
+            "Emc": 55886,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.2929021188953591,
         "index": 14,
@@ -1589,7 +1664,12 @@
           "sourceLayerKey": "Gravel|grind, matig|1.45|2.65",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "grind, matig",
-          "sourceType": "Gravel"
+          "sourceType": "Gravel",
+          "stage4": {
+            "Emc": 55886,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666668,
         "index": 15,
@@ -1664,7 +1744,12 @@
           "sourceLayerKey": "Gravel|grind, matig|1.45|2.65",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "grind, matig",
-          "sourceType": "Gravel"
+          "sourceType": "Gravel",
+          "stage4": {
+            "Emc": 55886,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666668,
         "index": 16,
@@ -1739,7 +1824,12 @@
           "sourceLayerKey": "Gravel|grind, matig|1.45|2.65",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "grind, matig",
-          "sourceType": "Gravel"
+          "sourceType": "Gravel",
+          "stage4": {
+            "Emc": 55886,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666668,
         "index": 17,
@@ -1814,7 +1904,12 @@
           "sourceLayerKey": "Gravel|grind, matig|1.45|2.65",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "grind, matig",
-          "sourceType": "Gravel"
+          "sourceType": "Gravel",
+          "stage4": {
+            "Emc": 55886,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666668,
         "index": 18,
@@ -1889,7 +1984,12 @@
           "sourceLayerKey": "Gravel|grind, matig|1.45|2.65",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "grind, matig",
-          "sourceType": "Gravel"
+          "sourceType": "Gravel",
+          "stage4": {
+            "Emc": 55886,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666668,
         "index": 19,
@@ -1964,7 +2064,12 @@
           "sourceLayerKey": "Gravel|grind, matig|1.45|2.65",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "grind, matig",
-          "sourceType": "Gravel"
+          "sourceType": "Gravel",
+          "stage4": {
+            "Emc": 55886,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666668,
         "index": 20,
@@ -2039,7 +2144,12 @@
           "sourceLayerKey": "Gravel|grind, matig|1.45|2.65",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "grind, matig",
-          "sourceType": "Gravel"
+          "sourceType": "Gravel",
+          "stage4": {
+            "Emc": 55886,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.466666666666665,
         "index": 21,
@@ -2114,7 +2224,12 @@
           "sourceLayerKey": "Gravel|grind, matig|1.45|2.65",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "grind, matig",
-          "sourceType": "Gravel"
+          "sourceType": "Gravel",
+          "stage4": {
+            "Emc": 55886,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666668,
         "index": 22,
@@ -2189,7 +2304,12 @@
           "sourceLayerKey": "Gravel|grind, matig|1.45|2.65",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "grind, matig",
-          "sourceType": "Gravel"
+          "sourceType": "Gravel",
+          "stage4": {
+            "Emc": 55886,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666668,
         "index": 23,
@@ -2263,7 +2383,12 @@
           "sourceLayerKey": "Gravel|grind, matig|1.45|2.65",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "grind, matig",
-          "sourceType": "Gravel"
+          "sourceType": "Gravel",
+          "stage4": {
+            "Emc": 55886,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.46666666666666856,
         "index": 24,
@@ -2337,7 +2462,12 @@
           "sourceLayerKey": "Gravel|grind, matig|1.45|2.65",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "grind, matig",
-          "sourceType": "Gravel"
+          "sourceType": "Gravel",
+          "stage4": {
+            "Emc": 55886,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.44311675966566,
         "index": 25,
@@ -2411,7 +2541,12 @@
           "sourceLayerKey": "Gravel|grind, matig|2.65|3.7",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "grind, matig",
-          "sourceType": "Gravel"
+          "sourceType": "Gravel",
+          "stage4": {
+            "Emc": 56834,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.49021657366767357,
         "index": 26,
@@ -2486,7 +2621,12 @@
           "sourceLayerKey": "Gravel|grind, matig|2.65|3.7",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "grind, matig",
-          "sourceType": "Gravel"
+          "sourceType": "Gravel",
+          "stage4": {
+            "Emc": 56834,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.466666666666665,
         "index": 27,
@@ -2561,7 +2701,12 @@
           "sourceLayerKey": "Gravel|grind, matig|2.65|3.7",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "grind, matig",
-          "sourceType": "Gravel"
+          "sourceType": "Gravel",
+          "stage4": {
+            "Emc": 56834,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.46666666666666856,
         "index": 28,
@@ -2636,7 +2781,12 @@
           "sourceLayerKey": "Gravel|grind, matig|2.65|3.7",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "grind, matig",
-          "sourceType": "Gravel"
+          "sourceType": "Gravel",
+          "stage4": {
+            "Emc": 56834,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.466666666666665,
         "index": 29,
@@ -2711,7 +2861,12 @@
           "sourceLayerKey": "Gravel|grind, matig|2.65|3.7",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "grind, matig",
-          "sourceType": "Gravel"
+          "sourceType": "Gravel",
+          "stage4": {
+            "Emc": 56834,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.466666666666665,
         "index": 30,
@@ -2785,7 +2940,12 @@
           "sourceLayerKey": "Gravel|grind, matig|2.65|3.7",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "grind, matig",
-          "sourceType": "Gravel"
+          "sourceType": "Gravel",
+          "stage4": {
+            "Emc": 56834,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.46666666666666856,
         "index": 31,

@@ -1241,6 +1241,7 @@
       }
     },
     "stiffMethod": "std",
+    "stiffnessStandard": 1,
     "tuning": null,
     "useSB260params": false,
     "wt": 1,
@@ -2805,6 +2806,7 @@
           }
         },
         "stiffMethod": "std",
+        "stiffnessStandard": 1,
         "tuning": null,
         "useSB260params": false,
         "wt": 1.7,
@@ -4260,6 +4262,7 @@
           }
         },
         "stiffMethod": "std",
+        "stiffnessStandard": 1,
         "tuning": null,
         "useSB260params": false,
         "wt": 2.5,

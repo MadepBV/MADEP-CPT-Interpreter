@@ -52,7 +52,7 @@
         "gs": 18,
         "id": 1,
         "ovr": {
-          "nu": false,
+          "nuSoilin": false,
           "subtype": true,
           "type": true
         },
@@ -443,7 +443,12 @@
             "sourceLayerKey": "Sand|zand (lh), los|0|0.95",
             "sourceStrengthSet": "characteristic",
             "sourceSubtype": "zand (lh), los",
-            "sourceType": "Sand"
+            "sourceType": "Sand",
+            "stage4": {
+              "Emc": 6684,
+              "OCR": 1,
+              "nu": 0.3
+            }
           },
           {
             "E50_ref": 247447,
@@ -479,7 +484,12 @@
             "sourceLayerKey": "Sand|zand, los|0.95|3.95",
             "sourceStrengthSet": "characteristic",
             "sourceSubtype": "zand, los",
-            "sourceType": "Sand"
+            "sourceType": "Sand",
+            "stage4": {
+              "Emc": 12000,
+              "OCR": 1,
+              "nu": 0.3
+            }
           },
           {
             "E50_ref": 12711,
@@ -515,7 +525,12 @@
             "sourceLayerKey": "Clay|klei, weinig vast|3.95|4.95",
             "sourceStrengthSet": "characteristic",
             "sourceSubtype": "klei, weinig vast",
-            "sourceType": "Clay"
+            "sourceType": "Clay",
+            "stage4": {
+              "Emc": 1785,
+              "OCR": 1,
+              "nu": 0.3
+            }
           },
           {
             "E50_ref": 19667,
@@ -551,7 +566,12 @@
             "sourceLayerKey": "Sandy clay|klei, weinig vast|4.95|5.65",
             "sourceStrengthSet": "characteristic",
             "sourceSubtype": "klei, weinig vast",
-            "sourceType": "Sandy clay"
+            "sourceType": "Sandy clay",
+            "stage4": {
+              "Emc": 1873,
+              "OCR": 1,
+              "nu": 0.3
+            }
           },
           {
             "E50_ref": 10748,
@@ -587,7 +607,12 @@
             "sourceLayerKey": "Clay|klei, weinig vast|5.65|7.95",
             "sourceStrengthSet": "characteristic",
             "sourceSubtype": "klei, weinig vast",
-            "sourceType": "Clay"
+            "sourceType": "Clay",
+            "stage4": {
+              "Emc": 1890,
+              "OCR": 1,
+              "nu": 0.3
+            }
           },
           {
             "E50_ref": 41675,
@@ -623,7 +648,12 @@
             "sourceLayerKey": "Silty sand|leem, vrij vast|7.95|8.65",
             "sourceStrengthSet": "characteristic",
             "sourceSubtype": "leem, vrij vast",
-            "sourceType": "Silty sand"
+            "sourceType": "Silty sand",
+            "stage4": {
+              "Emc": 5810,
+              "OCR": 1,
+              "nu": 0.3
+            }
           },
           {
             "E50_ref": 39789,
@@ -659,7 +689,12 @@
             "sourceLayerKey": "Silty sand|leem, vrij vast|8.65|9.85",
             "sourceStrengthSet": "characteristic",
             "sourceSubtype": "leem, vrij vast",
-            "sourceType": "Silty sand"
+            "sourceType": "Silty sand",
+            "stage4": {
+              "Emc": 5918,
+              "OCR": 1,
+              "nu": 0.3
+            }
           },
           {
             "E50_ref": 27597,
@@ -695,7 +730,12 @@
             "sourceLayerKey": "Sandy clay|klei (zh), vrij vast|9.85|10.95",
             "sourceStrengthSet": "characteristic",
             "sourceSubtype": "klei (zh), vrij vast",
-            "sourceType": "Sandy clay"
+            "sourceType": "Sandy clay",
+            "stage4": {
+              "Emc": 6588,
+              "OCR": 1,
+              "nu": 0.3
+            }
           },
           {
             "E50_ref": 202331,
@@ -731,7 +771,12 @@
             "sourceLayerKey": "Sand|zand, zeer dicht|10.95|14.95",
             "sourceStrengthSet": "characteristic",
             "sourceSubtype": "zand, zeer dicht",
-            "sourceType": "Sand"
+            "sourceType": "Sand",
+            "stage4": {
+              "Emc": 50556,
+              "OCR": 1,
+              "nu": 0.3
+            }
           },
           {
             "E50_ref": 8214,
@@ -767,7 +812,12 @@
             "sourceLayerKey": "Clay|klei, matig vast|14.95|18",
             "sourceStrengthSet": "characteristic",
             "sourceSubtype": "klei, matig vast",
-            "sourceType": "Clay"
+            "sourceType": "Clay",
+            "stage4": {
+              "Emc": 3236,
+              "OCR": 1,
+              "nu": 0.3
+            }
           }
         ],
         "measurement": {
@@ -1239,6 +1289,7 @@
       }
     },
     "stiffMethod": "std",
+    "stiffnessStandard": 1,
     "tuning": {
       "<unchanged-since>": "06-tuning",
       "<digest>": "ae2729086af975bcbf8c8b51",
@@ -1256,13 +1307,13 @@
   "cache": {
     "beam": {
       "<unchanged-since>": "07-beam-beam-l-8",
-      "<digest>": "dd94006370a0112a03117719",
-      "bytes": 183042
+      "<digest>": "7b11dd02ea89b4f8a0b70e10",
+      "bytes": 185230
     },
     "bearing": {
       "<unchanged-since>": "07-bearing-bearing-b-2",
-      "<digest>": "577dea9af9c1e6d5daf9432e",
-      "bytes": 103380
+      "<digest>": "a27d4ce2762d5cdfd9092979",
+      "bytes": 104228
     },
     "bishopLineProbe": {
       "message": "Line plots are currently available in the seepage and deformation workspaces.",
@@ -1311,7 +1362,12 @@
             "sourceLayerKey": "Sand|zand (lh), los|0|0.95",
             "sourceStrengthSet": "characteristic",
             "sourceSubtype": "zand (lh), los",
-            "sourceType": "Sand"
+            "sourceType": "Sand",
+            "stage4": {
+              "Emc": 6684,
+              "OCR": 1,
+              "nu": 0.3
+            }
           },
           "polygon": [
             {"x":0,"y":2.3833333333333337},
@@ -1359,7 +1415,12 @@
             "sourceLayerKey": "Sand|zand, los|0.95|3.95",
             "sourceStrengthSet": "characteristic",
             "sourceSubtype": "zand, los",
-            "sourceType": "Sand"
+            "sourceType": "Sand",
+            "stage4": {
+              "Emc": 12000,
+              "OCR": 1,
+              "nu": 0.3
+            }
           },
           "polygon": [
             {"x":0,"y":-0.6166666666666667},
@@ -1409,7 +1470,12 @@
             "sourceLayerKey": "Clay|klei, weinig vast|3.95|4.95",
             "sourceStrengthSet": "characteristic",
             "sourceSubtype": "klei, weinig vast",
-            "sourceType": "Clay"
+            "sourceType": "Clay",
+            "stage4": {
+              "Emc": 1785,
+              "OCR": 1,
+              "nu": 0.3
+            }
           },
           "polygon": [
             {"x":0,"y":-1.6166666666666667},
@@ -1458,7 +1524,12 @@
             "sourceLayerKey": "Sandy clay|klei, weinig vast|4.95|5.65",
             "sourceStrengthSet": "characteristic",
             "sourceSubtype": "klei, weinig vast",
-            "sourceType": "Sandy clay"
+            "sourceType": "Sandy clay",
+            "stage4": {
+              "Emc": 1873,
+              "OCR": 1,
+              "nu": 0.3
+            }
           },
           "polygon": [
             {"x":0,"y":-2.316666666666667},
@@ -1507,7 +1578,12 @@
             "sourceLayerKey": "Clay|klei, weinig vast|5.65|7.95",
             "sourceStrengthSet": "characteristic",
             "sourceSubtype": "klei, weinig vast",
-            "sourceType": "Clay"
+            "sourceType": "Clay",
+            "stage4": {
+              "Emc": 1890,
+              "OCR": 1,
+              "nu": 0.3
+            }
           },
           "polygon": [
             {"x":0,"y":-4.616666666666667},
@@ -1556,7 +1632,12 @@
             "sourceLayerKey": "Silty sand|leem, vrij vast|7.95|8.65",
             "sourceStrengthSet": "characteristic",
             "sourceSubtype": "leem, vrij vast",
-            "sourceType": "Silty sand"
+            "sourceType": "Silty sand",
+            "stage4": {
+              "Emc": 5810,
+              "OCR": 1,
+              "nu": 0.3
+            }
           },
           "polygon": [
             {"x":0,"y":-5.316666666666666},
@@ -1605,7 +1686,12 @@
             "sourceLayerKey": "Silty sand|leem, vrij vast|8.65|9.85",
             "sourceStrengthSet": "characteristic",
             "sourceSubtype": "leem, vrij vast",
-            "sourceType": "Silty sand"
+            "sourceType": "Silty sand",
+            "stage4": {
+              "Emc": 5918,
+              "OCR": 1,
+              "nu": 0.3
+            }
           },
           "polygon": [
             {"x":0,"y":-6.516666666666666},
@@ -1654,7 +1740,12 @@
             "sourceLayerKey": "Sandy clay|klei (zh), vrij vast|9.85|10.95",
             "sourceStrengthSet": "characteristic",
             "sourceSubtype": "klei (zh), vrij vast",
-            "sourceType": "Sandy clay"
+            "sourceType": "Sandy clay",
+            "stage4": {
+              "Emc": 6588,
+              "OCR": 1,
+              "nu": 0.3
+            }
           },
           "polygon": [
             {"x":0,"y":-7.616666666666665},
@@ -1703,7 +1794,12 @@
             "sourceLayerKey": "Sand|zand, zeer dicht|10.95|14.95",
             "sourceStrengthSet": "characteristic",
             "sourceSubtype": "zand, zeer dicht",
-            "sourceType": "Sand"
+            "sourceType": "Sand",
+            "stage4": {
+              "Emc": 50556,
+              "OCR": 1,
+              "nu": 0.3
+            }
           },
           "polygon": [
             {"x":0,"y":-11.616666666666665},
@@ -1752,7 +1848,12 @@
             "sourceLayerKey": "Clay|klei, matig vast|14.95|18",
             "sourceStrengthSet": "characteristic",
             "sourceSubtype": "klei, matig vast",
-            "sourceType": "Clay"
+            "sourceType": "Clay",
+            "stage4": {
+              "Emc": 3236,
+              "OCR": 1,
+              "nu": 0.3
+            }
           },
           "polygon": [
             {"x":0,"y":-14.666666666666666},
@@ -1814,7 +1915,12 @@
           "sourceLayerKey": "Sand|zand (lh), los|0|0.95",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "zand (lh), los",
-          "sourceType": "Sand"
+          "sourceType": "Sand",
+          "stage4": {
+            "Emc": 6684,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         {
           "E50_ref": 247447,
@@ -1850,7 +1956,12 @@
           "sourceLayerKey": "Sand|zand, los|0.95|3.95",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "zand, los",
-          "sourceType": "Sand"
+          "sourceType": "Sand",
+          "stage4": {
+            "Emc": 12000,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         {
           "E50_ref": 12711,
@@ -1886,7 +1997,12 @@
           "sourceLayerKey": "Clay|klei, weinig vast|3.95|4.95",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, weinig vast",
-          "sourceType": "Clay"
+          "sourceType": "Clay",
+          "stage4": {
+            "Emc": 1785,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         {
           "E50_ref": 19667,
@@ -1922,7 +2038,12 @@
           "sourceLayerKey": "Sandy clay|klei, weinig vast|4.95|5.65",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, weinig vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 1873,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         {
           "E50_ref": 10748,
@@ -1958,7 +2079,12 @@
           "sourceLayerKey": "Clay|klei, weinig vast|5.65|7.95",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, weinig vast",
-          "sourceType": "Clay"
+          "sourceType": "Clay",
+          "stage4": {
+            "Emc": 1890,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         {
           "E50_ref": 41675,
@@ -1994,7 +2120,12 @@
           "sourceLayerKey": "Silty sand|leem, vrij vast|7.95|8.65",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "leem, vrij vast",
-          "sourceType": "Silty sand"
+          "sourceType": "Silty sand",
+          "stage4": {
+            "Emc": 5810,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         {
           "E50_ref": 39789,
@@ -2030,7 +2161,12 @@
           "sourceLayerKey": "Silty sand|leem, vrij vast|8.65|9.85",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "leem, vrij vast",
-          "sourceType": "Silty sand"
+          "sourceType": "Silty sand",
+          "stage4": {
+            "Emc": 5918,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         {
           "E50_ref": 27597,
@@ -2066,7 +2202,12 @@
           "sourceLayerKey": "Sandy clay|klei (zh), vrij vast|9.85|10.95",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei (zh), vrij vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 6588,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         {
           "E50_ref": 202331,
@@ -2102,7 +2243,12 @@
           "sourceLayerKey": "Sand|zand, zeer dicht|10.95|14.95",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "zand, zeer dicht",
-          "sourceType": "Sand"
+          "sourceType": "Sand",
+          "stage4": {
+            "Emc": 50556,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         {
           "E50_ref": 8214,
@@ -2138,7 +2284,12 @@
           "sourceLayerKey": "Clay|klei, matig vast|14.95|18",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, matig vast",
-          "sourceType": "Clay"
+          "sourceType": "Clay",
+          "stage4": {
+            "Emc": 3236,
+            "OCR": 1,
+            "nu": 0.3
+          }
         }
       ],
       "phreatic": null,
@@ -2182,7 +2333,12 @@
             "sourceLayerKey": "Sand|zand (lh), los|0|0.95",
             "sourceStrengthSet": "characteristic",
             "sourceSubtype": "zand (lh), los",
-            "sourceType": "Sand"
+            "sourceType": "Sand",
+            "stage4": {
+              "Emc": 6684,
+              "OCR": 1,
+              "nu": 0.3
+            }
           },
           "polygon": [
             {"x":0,"y":2.3833333333333337},
@@ -2230,7 +2386,12 @@
             "sourceLayerKey": "Sand|zand, los|0.95|3.95",
             "sourceStrengthSet": "characteristic",
             "sourceSubtype": "zand, los",
-            "sourceType": "Sand"
+            "sourceType": "Sand",
+            "stage4": {
+              "Emc": 12000,
+              "OCR": 1,
+              "nu": 0.3
+            }
           },
           "polygon": [
             {"x":0,"y":-0.6166666666666667},
@@ -2280,7 +2441,12 @@
             "sourceLayerKey": "Clay|klei, weinig vast|3.95|4.95",
             "sourceStrengthSet": "characteristic",
             "sourceSubtype": "klei, weinig vast",
-            "sourceType": "Clay"
+            "sourceType": "Clay",
+            "stage4": {
+              "Emc": 1785,
+              "OCR": 1,
+              "nu": 0.3
+            }
           },
           "polygon": [
             {"x":0,"y":-1.6166666666666667},
@@ -2329,7 +2495,12 @@
             "sourceLayerKey": "Sandy clay|klei, weinig vast|4.95|5.65",
             "sourceStrengthSet": "characteristic",
             "sourceSubtype": "klei, weinig vast",
-            "sourceType": "Sandy clay"
+            "sourceType": "Sandy clay",
+            "stage4": {
+              "Emc": 1873,
+              "OCR": 1,
+              "nu": 0.3
+            }
           },
           "polygon": [
             {"x":0,"y":-2.316666666666667},
@@ -2378,7 +2549,12 @@
             "sourceLayerKey": "Clay|klei, weinig vast|5.65|7.95",
             "sourceStrengthSet": "characteristic",
             "sourceSubtype": "klei, weinig vast",
-            "sourceType": "Clay"
+            "sourceType": "Clay",
+            "stage4": {
+              "Emc": 1890,
+              "OCR": 1,
+              "nu": 0.3
+            }
           },
           "polygon": [
             {"x":0,"y":-4.616666666666667},
@@ -2427,7 +2603,12 @@
             "sourceLayerKey": "Silty sand|leem, vrij vast|7.95|8.65",
             "sourceStrengthSet": "characteristic",
             "sourceSubtype": "leem, vrij vast",
-            "sourceType": "Silty sand"
+            "sourceType": "Silty sand",
+            "stage4": {
+              "Emc": 5810,
+              "OCR": 1,
+              "nu": 0.3
+            }
           },
           "polygon": [
             {"x":0,"y":-5.316666666666666},
@@ -2476,7 +2657,12 @@
             "sourceLayerKey": "Silty sand|leem, vrij vast|8.65|9.85",
             "sourceStrengthSet": "characteristic",
             "sourceSubtype": "leem, vrij vast",
-            "sourceType": "Silty sand"
+            "sourceType": "Silty sand",
+            "stage4": {
+              "Emc": 5918,
+              "OCR": 1,
+              "nu": 0.3
+            }
           },
           "polygon": [
             {"x":0,"y":-6.516666666666666},
@@ -2525,7 +2711,12 @@
             "sourceLayerKey": "Sandy clay|klei (zh), vrij vast|9.85|10.95",
             "sourceStrengthSet": "characteristic",
             "sourceSubtype": "klei (zh), vrij vast",
-            "sourceType": "Sandy clay"
+            "sourceType": "Sandy clay",
+            "stage4": {
+              "Emc": 6588,
+              "OCR": 1,
+              "nu": 0.3
+            }
           },
           "polygon": [
             {"x":0,"y":-7.616666666666665},
@@ -2574,7 +2765,12 @@
             "sourceLayerKey": "Sand|zand, zeer dicht|10.95|14.95",
             "sourceStrengthSet": "characteristic",
             "sourceSubtype": "zand, zeer dicht",
-            "sourceType": "Sand"
+            "sourceType": "Sand",
+            "stage4": {
+              "Emc": 50556,
+              "OCR": 1,
+              "nu": 0.3
+            }
           },
           "polygon": [
             {"x":0,"y":-11.616666666666665},
@@ -2623,7 +2819,12 @@
             "sourceLayerKey": "Clay|klei, matig vast|14.95|18",
             "sourceStrengthSet": "characteristic",
             "sourceSubtype": "klei, matig vast",
-            "sourceType": "Clay"
+            "sourceType": "Clay",
+            "stage4": {
+              "Emc": 3236,
+              "OCR": 1,
+              "nu": 0.3
+            }
           },
           "polygon": [
             {"x":0,"y":-14.666666666666666},

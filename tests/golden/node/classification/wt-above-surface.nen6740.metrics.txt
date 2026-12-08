@@ -16,4 +16,4 @@ qc,NEN (MPa)
 [#classAssumedRfNote]
 
 [#minThkInfo]
--> 7 layers
+-> 6 layers

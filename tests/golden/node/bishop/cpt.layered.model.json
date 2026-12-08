@@ -38,7 +38,12 @@
         "sourceLayerKey": "Sand|zand (lh), los|0|0.95",
         "sourceStrengthSet": "characteristic",
         "sourceSubtype": "zand (lh), los",
-        "sourceType": "Sand"
+        "sourceType": "Sand",
+        "stage4": {
+          "Emc": 6684,
+          "OCR": 1,
+          "nu": 0.3
+        }
       },
       "polygon": [
         {"x":0,"y":2.3833333333333337},
@@ -86,7 +91,12 @@
         "sourceLayerKey": "Sand|zand, dicht|0.95|1.95",
         "sourceStrengthSet": "characteristic",
         "sourceSubtype": "zand, dicht",
-        "sourceType": "Sand"
+        "sourceType": "Sand",
+        "stage4": {
+          "Emc": 33462,
+          "OCR": 1,
+          "nu": 0.3
+        }
       },
       "polygon": [
         {"x":0,"y":1.3833333333333335},
@@ -135,7 +145,12 @@
         "sourceLayerKey": "Gravel|grind, matig|1.95|3.95",
         "sourceStrengthSet": "characteristic",
         "sourceSubtype": "grind, matig",
-        "sourceType": "Gravel"
+        "sourceType": "Gravel",
+        "stage4": {
+          "Emc": 41818,
+          "OCR": 1,
+          "nu": 0.3
+        }
       },
       "polygon": [
         {"x":0,"y":-0.6166666666666667},
@@ -185,7 +200,12 @@
         "sourceLayerKey": "Clay|klei, weinig vast|3.95|7.95",
         "sourceStrengthSet": "characteristic",
         "sourceSubtype": "klei, weinig vast",
-        "sourceType": "Clay"
+        "sourceType": "Clay",
+        "stage4": {
+          "Emc": 1860,
+          "OCR": 1,
+          "nu": 0.3
+        }
       },
       "polygon": [
         {"x":0,"y":-4.616666666666667},
@@ -234,7 +254,12 @@
         "sourceLayerKey": "Sandy clay|klei (zh), vrij vast|7.95|10.95",
         "sourceStrengthSet": "characteristic",
         "sourceSubtype": "klei (zh), vrij vast",
-        "sourceType": "Sandy clay"
+        "sourceType": "Sandy clay",
+        "stage4": {
+          "Emc": 6882,
+          "OCR": 1,
+          "nu": 0.3
+        }
       },
       "polygon": [
         {"x":0,"y":-7.616666666666665},
@@ -283,7 +308,12 @@
         "sourceLayerKey": "Gravel|grind, matig|10.95|14.95",
         "sourceStrengthSet": "characteristic",
         "sourceSubtype": "grind, matig",
-        "sourceType": "Gravel"
+        "sourceType": "Gravel",
+        "stage4": {
+          "Emc": 53704,
+          "OCR": 1,
+          "nu": 0.3
+        }
       },
       "polygon": [
         {"x":0,"y":-11.616666666666665},
@@ -332,7 +362,12 @@
         "sourceLayerKey": "Clay|klei, matig vast|14.95|18",
         "sourceStrengthSet": "characteristic",
         "sourceSubtype": "klei, matig vast",
-        "sourceType": "Clay"
+        "sourceType": "Clay",
+        "stage4": {
+          "Emc": 3236,
+          "OCR": 1,
+          "nu": 0.3
+        }
       },
       "polygon": [
         {"x":0,"y":-14.666666666666666},
@@ -481,7 +516,12 @@
       "sourceLayerKey": "Sand|zand (lh), los|0|0.95",
       "sourceStrengthSet": "characteristic",
       "sourceSubtype": "zand (lh), los",
-      "sourceType": "Sand"
+      "sourceType": "Sand",
+      "stage4": {
+        "Emc": 6684,
+        "OCR": 1,
+        "nu": 0.3
+      }
     },
     {
       "E50_ref": 86003,
@@ -517,7 +557,12 @@
       "sourceLayerKey": "Sand|zand, dicht|0.95|1.95",
       "sourceStrengthSet": "characteristic",
       "sourceSubtype": "zand, dicht",
-      "sourceType": "Sand"
+      "sourceType": "Sand",
+      "stage4": {
+        "Emc": 33462,
+        "OCR": 1,
+        "nu": 0.3
+      }
     },
     {
       "E50_ref": 64963,
@@ -553,7 +598,12 @@
       "sourceLayerKey": "Gravel|grind, matig|1.95|3.95",
       "sourceStrengthSet": "characteristic",
       "sourceSubtype": "grind, matig",
-      "sourceType": "Gravel"
+      "sourceType": "Gravel",
+      "stage4": {
+        "Emc": 41818,
+        "OCR": 1,
+        "nu": 0.3
+      }
     },
     {
       "E50_ref": 6257,
@@ -589,7 +639,12 @@
       "sourceLayerKey": "Clay|klei, weinig vast|3.95|7.95",
       "sourceStrengthSet": "characteristic",
       "sourceSubtype": "klei, weinig vast",
-      "sourceType": "Clay"
+      "sourceType": "Clay",
+      "stage4": {
+        "Emc": 1860,
+        "OCR": 1,
+        "nu": 0.3
+      }
     },
     {
       "E50_ref": 5534,
@@ -625,7 +680,12 @@
       "sourceLayerKey": "Sandy clay|klei (zh), vrij vast|7.95|10.95",
       "sourceStrengthSet": "characteristic",
       "sourceSubtype": "klei (zh), vrij vast",
-      "sourceType": "Sandy clay"
+      "sourceType": "Sandy clay",
+      "stage4": {
+        "Emc": 6882,
+        "OCR": 1,
+        "nu": 0.3
+      }
     },
     {
       "E50_ref": 48754,
@@ -661,7 +721,12 @@
       "sourceLayerKey": "Gravel|grind, matig|10.95|14.95",
       "sourceStrengthSet": "characteristic",
       "sourceSubtype": "grind, matig",
-      "sourceType": "Gravel"
+      "sourceType": "Gravel",
+      "stage4": {
+        "Emc": 53704,
+        "OCR": 1,
+        "nu": 0.3
+      }
     },
     {
       "E50_ref": 4842,
@@ -697,7 +762,12 @@
       "sourceLayerKey": "Clay|klei, matig vast|14.95|18",
       "sourceStrengthSet": "characteristic",
       "sourceSubtype": "klei, matig vast",
-      "sourceType": "Clay"
+      "sourceType": "Clay",
+      "stage4": {
+        "Emc": 3236,
+        "OCR": 1,
+        "nu": 0.3
+      }
     }
   ],
   "phreatic": null,
@@ -741,7 +811,12 @@
         "sourceLayerKey": "Sand|zand (lh), los|0|0.95",
         "sourceStrengthSet": "characteristic",
         "sourceSubtype": "zand (lh), los",
-        "sourceType": "Sand"
+        "sourceType": "Sand",
+        "stage4": {
+          "Emc": 6684,
+          "OCR": 1,
+          "nu": 0.3
+        }
       },
       "polygon": [
         {"x":0,"y":2.3833333333333337},
@@ -789,7 +864,12 @@
         "sourceLayerKey": "Sand|zand, dicht|0.95|1.95",
         "sourceStrengthSet": "characteristic",
         "sourceSubtype": "zand, dicht",
-        "sourceType": "Sand"
+        "sourceType": "Sand",
+        "stage4": {
+          "Emc": 33462,
+          "OCR": 1,
+          "nu": 0.3
+        }
       },
       "polygon": [
         {"x":0,"y":1.3833333333333335},
@@ -838,7 +918,12 @@
         "sourceLayerKey": "Gravel|grind, matig|1.95|3.95",
         "sourceStrengthSet": "characteristic",
         "sourceSubtype": "grind, matig",
-        "sourceType": "Gravel"
+        "sourceType": "Gravel",
+        "stage4": {
+          "Emc": 41818,
+          "OCR": 1,
+          "nu": 0.3
+        }
       },
       "polygon": [
         {"x":0,"y":-0.6166666666666667},
@@ -888,7 +973,12 @@
         "sourceLayerKey": "Clay|klei, weinig vast|3.95|7.95",
         "sourceStrengthSet": "characteristic",
         "sourceSubtype": "klei, weinig vast",
-        "sourceType": "Clay"
+        "sourceType": "Clay",
+        "stage4": {
+          "Emc": 1860,
+          "OCR": 1,
+          "nu": 0.3
+        }
       },
       "polygon": [
         {"x":0,"y":-4.616666666666667},
@@ -937,7 +1027,12 @@
         "sourceLayerKey": "Sandy clay|klei (zh), vrij vast|7.95|10.95",
         "sourceStrengthSet": "characteristic",
         "sourceSubtype": "klei (zh), vrij vast",
-        "sourceType": "Sandy clay"
+        "sourceType": "Sandy clay",
+        "stage4": {
+          "Emc": 6882,
+          "OCR": 1,
+          "nu": 0.3
+        }
       },
       "polygon": [
         {"x":0,"y":-7.616666666666665},
@@ -986,7 +1081,12 @@
         "sourceLayerKey": "Gravel|grind, matig|10.95|14.95",
         "sourceStrengthSet": "characteristic",
         "sourceSubtype": "grind, matig",
-        "sourceType": "Gravel"
+        "sourceType": "Gravel",
+        "stage4": {
+          "Emc": 53704,
+          "OCR": 1,
+          "nu": 0.3
+        }
       },
       "polygon": [
         {"x":0,"y":-11.616666666666665},
@@ -1035,7 +1135,12 @@
         "sourceLayerKey": "Clay|klei, matig vast|14.95|18",
         "sourceStrengthSet": "characteristic",
         "sourceSubtype": "klei, matig vast",
-        "sourceType": "Clay"
+        "sourceType": "Clay",
+        "stage4": {
+          "Emc": 3236,
+          "OCR": 1,
+          "nu": 0.3
+        }
       },
       "polygon": [
         {"x":0,"y":-14.666666666666666},

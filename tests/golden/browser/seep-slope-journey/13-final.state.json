@@ -397,7 +397,7 @@
           ],
           "mesh": {
             "<unchanged-since>": "12-deformation",
-            "<digest>": "c87ede5cc577233b1b01ab26",
+            "<digest>": "96e1acf79b8a4f59399cd437",
             "bytes": 95770
           },
           "options": {
@@ -473,7 +473,7 @@
           "rejectReason": "",
           "result": {
             "<unchanged-since>": "12-deformation",
-            "<digest>": "17d413a15b03c36a60af5f7a",
+            "<digest>": "3a1a78a1cd83982e5555c689",
             "bytes": 115046
           },
           "stale": false,
@@ -560,7 +560,12 @@
             "sourceLayerKey": "Sand|zand (lh), los|0|0.95",
             "sourceStrengthSet": "characteristic",
             "sourceSubtype": "zand (lh), los",
-            "sourceType": "Sand"
+            "sourceType": "Sand",
+            "stage4": {
+              "Emc": 6684,
+              "OCR": 1,
+              "nu": 0.3
+            }
           },
           {
             "E50_ref": 69640,
@@ -596,7 +601,12 @@
             "sourceLayerKey": "Sand|zand, dicht|0.95|3.95",
             "sourceStrengthSet": "characteristic",
             "sourceSubtype": "zand, dicht",
-            "sourceType": "Sand"
+            "sourceType": "Sand",
+            "stage4": {
+              "Emc": 32973,
+              "OCR": 1,
+              "nu": 0.3
+            }
           },
           {
             "E50_ref": 6867,
@@ -632,7 +642,12 @@
             "sourceLayerKey": "Clay|klei, weinig vast|3.95|4.95",
             "sourceStrengthSet": "characteristic",
             "sourceSubtype": "klei, weinig vast",
-            "sourceType": "Clay"
+            "sourceType": "Clay",
+            "stage4": {
+              "Emc": 1785,
+              "OCR": 1,
+              "nu": 0.3
+            }
           },
           {
             "E50_ref": 6699,
@@ -668,7 +683,12 @@
             "sourceLayerKey": "Sandy clay|klei, weinig vast|4.95|5.65",
             "sourceStrengthSet": "characteristic",
             "sourceSubtype": "klei, weinig vast",
-            "sourceType": "Sandy clay"
+            "sourceType": "Sandy clay",
+            "stage4": {
+              "Emc": 1873,
+              "OCR": 1,
+              "nu": 0.3
+            }
           },
           {
             "E50_ref": 5931,
@@ -704,7 +724,12 @@
             "sourceLayerKey": "Clay|klei, weinig vast|5.65|7.95",
             "sourceStrengthSet": "characteristic",
             "sourceSubtype": "klei, weinig vast",
-            "sourceType": "Clay"
+            "sourceType": "Clay",
+            "stage4": {
+              "Emc": 1890,
+              "OCR": 1,
+              "nu": 0.3
+            }
           },
           {
             "E50_ref": 5976,
@@ -740,7 +765,12 @@
             "sourceLayerKey": "Silty sand|leem, vrij vast|7.95|8.65",
             "sourceStrengthSet": "characteristic",
             "sourceSubtype": "leem, vrij vast",
-            "sourceType": "Silty sand"
+            "sourceType": "Silty sand",
+            "stage4": {
+              "Emc": 5810,
+              "OCR": 1,
+              "nu": 0.3
+            }
           },
           {
             "E50_ref": 5730,
@@ -776,7 +806,12 @@
             "sourceLayerKey": "Silty sand|leem, vrij vast|8.65|9.85",
             "sourceStrengthSet": "characteristic",
             "sourceSubtype": "leem, vrij vast",
-            "sourceType": "Silty sand"
+            "sourceType": "Silty sand",
+            "stage4": {
+              "Emc": 5918,
+              "OCR": 1,
+              "nu": 0.3
+            }
           },
           {
             "E50_ref": 4989,
@@ -812,7 +847,12 @@
             "sourceLayerKey": "Sandy clay|klei (zh), vrij vast|9.85|10.95",
             "sourceStrengthSet": "characteristic",
             "sourceSubtype": "klei (zh), vrij vast",
-            "sourceType": "Sandy clay"
+            "sourceType": "Sandy clay",
+            "stage4": {
+              "Emc": 6588,
+              "OCR": 1,
+              "nu": 0.3
+            }
           },
           {
             "E50_ref": 48377,
@@ -848,7 +888,12 @@
             "sourceLayerKey": "Sand|zand, zeer dicht|10.95|14.95",
             "sourceStrengthSet": "characteristic",
             "sourceSubtype": "zand, zeer dicht",
-            "sourceType": "Sand"
+            "sourceType": "Sand",
+            "stage4": {
+              "Emc": 50556,
+              "OCR": 1,
+              "nu": 0.3
+            }
           },
           {
             "E50_ref": 4803,
@@ -884,7 +929,12 @@
             "sourceLayerKey": "Clay|klei, matig vast|14.95|18",
             "sourceStrengthSet": "characteristic",
             "sourceSubtype": "klei, matig vast",
-            "sourceType": "Clay"
+            "sourceType": "Clay",
+            "stage4": {
+              "Emc": 3236,
+              "OCR": 1,
+              "nu": 0.3
+            }
           }
         ],
         "measurement": {
@@ -989,7 +1039,7 @@
           "lastAppliedBcType": "head",
           "mesh": {
             "<unchanged-since>": "10-seepage",
-            "<digest>": "51209e73608bc4bb81a77221",
+            "<digest>": "68d2932147dcb36075637393",
             "bytes": 195047
           },
           "options": {
@@ -1456,6 +1506,7 @@
       }
     },
     "stiffMethod": "std",
+    "stiffnessStandard": 1,
     "tuning": null,
     "useSB260params": false,
     "wt": 1.7,
@@ -1468,12 +1519,12 @@
   "cache": {
     "bearing": {
       "<unchanged-since>": "01-bishop-empty",
-      "<digest>": "7b1ade9880b2ded892a0ac47",
-      "bytes": 103739
+      "<digest>": "0ea8a59886e484fddf834ee6",
+      "bytes": 104509
     },
     "bishopDeformationContourDerived": {
       "<unchanged-since>": "12-deformation",
-      "<digest>": "03265548e3f652f7306176c4",
+      "<digest>": "4d0b38059adac7a3d11513ac",
       "bytes": 55
     },
     "bishopLineProbe": {
@@ -1483,8 +1534,8 @@
     },
     "bishopModel": {
       "<unchanged-since>": "12-deformation",
-      "<digest>": "bc1ab053db1f8d3187cc7297",
-      "bytes": 24493
+      "<digest>": "ce9e1d869109eca5438bf35b",
+      "bytes": 25669
     },
     "bishopSeepageBoundary": {
       "<unchanged-since>": "02-terrain",
@@ -1494,7 +1545,7 @@
     },
     "bishopSeepageContourDerived": {
       "<unchanged-since>": "10-seepage",
-      "<digest>": "cf0cd3557f2d7d8cc28c519b",
+      "<digest>": "0f6d014db73ba9f5a517ce03",
       "bytes": 55
     }
   },

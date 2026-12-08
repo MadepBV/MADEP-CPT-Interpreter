@@ -52,7 +52,7 @@
         "gs": 18,
         "id": 1,
         "ovr": {
-          "nu": false,
+          "nuSoilin": false,
           "subtype": true,
           "type": true
         },
@@ -858,6 +858,7 @@
       }
     },
     "stiffMethod": "std",
+    "stiffnessStandard": 1,
     "tuning": {
       "<unchanged-since>": "06-tuning",
       "<digest>": "ae2729086af975bcbf8c8b51",
@@ -875,8 +876,8 @@
   "cache": {
     "bearing": {
       "<unchanged-since>": "07-bearing-bearing-b-2",
-      "<digest>": "577dea9af9c1e6d5daf9432e",
-      "bytes": 103380
+      "<digest>": "a27d4ce2762d5cdfd9092979",
+      "bytes": 104228
     },
     "pile": {
       "<unchanged-since>": "07-pile-pile-ztoe-12",

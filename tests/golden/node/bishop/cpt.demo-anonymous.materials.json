@@ -33,7 +33,12 @@
     "sourceLayerKey": "Sandy clay|klei, weinig vast|0|0.58",
     "sourceStrengthSet": "characteristic",
     "sourceSubtype": "klei, weinig vast",
-    "sourceType": "Sandy clay"
+    "sourceType": "Sandy clay",
+    "stage4": {
+      "Emc": 630,
+      "OCR": 1,
+      "nu": 0.3
+    }
   },
   {
     "E50_ref": 50943,
@@ -69,7 +74,12 @@
     "sourceLayerKey": "Sand|zand, matig|0.58|2.98",
     "sourceStrengthSet": "characteristic",
     "sourceSubtype": "zand, matig",
-    "sourceType": "Sand"
+    "sourceType": "Sand",
+    "stage4": {
+      "Emc": 20595,
+      "OCR": 1,
+      "nu": 0.3
+    }
   },
   {
     "E50_ref": 11882,
@@ -105,7 +115,12 @@
     "sourceLayerKey": "Clay|klei, matig vast|2.98|5.44",
     "sourceStrengthSet": "characteristic",
     "sourceSubtype": "klei, matig vast",
-    "sourceType": "Clay"
+    "sourceType": "Clay",
+    "stage4": {
+      "Emc": 4145,
+      "OCR": 1,
+      "nu": 0.3
+    }
   },
   {
     "E50_ref": 11157,
@@ -141,7 +156,12 @@
     "sourceLayerKey": "Clay|klei, matig vast|5.44|6.98",
     "sourceStrengthSet": "characteristic",
     "sourceSubtype": "klei, matig vast",
-    "sourceType": "Clay"
+    "sourceType": "Clay",
+    "stage4": {
+      "Emc": 4616,
+      "OCR": 1,
+      "nu": 0.3
+    }
   },
   {
     "E50_ref": 20003,
@@ -177,7 +197,12 @@
     "sourceLayerKey": "Sand|zand (lh), matig|6.98|9.48",
     "sourceStrengthSet": "characteristic",
     "sourceSubtype": "zand (lh), matig",
-    "sourceType": "Sand"
+    "sourceType": "Sand",
+    "stage4": {
+      "Emc": 17928,
+      "OCR": 1,
+      "nu": 0.3
+    }
   },
   {
     "E50_ref": 5678,
@@ -213,7 +238,12 @@
     "sourceLayerKey": "Clay|klei, vrij vast|9.48|10.98",
     "sourceStrengthSet": "characteristic",
     "sourceSubtype": "klei, vrij vast",
-    "sourceType": "Clay"
+    "sourceType": "Clay",
+    "stage4": {
+      "Emc": 6235,
+      "OCR": 1,
+      "nu": 0.3
+    }
   },
   {
     "E50_ref": 10520,
@@ -249,6 +279,11 @@
     "sourceLayerKey": "Sand|leem, vast|10.98|21.72",
     "sourceStrengthSet": "characteristic",
     "sourceSubtype": "leem, vast",
-    "sourceType": "Sand"
+    "sourceType": "Sand",
+    "stage4": {
+      "Emc": 15000,
+      "OCR": 1,
+      "nu": 0.3
+    }
   }
 ]

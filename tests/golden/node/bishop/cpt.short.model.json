@@ -38,7 +38,12 @@
         "sourceLayerKey": "Sand|zand (lh), los|0|2",
         "sourceStrengthSet": "characteristic",
         "sourceSubtype": "zand (lh), los",
-        "sourceType": "Sand"
+        "sourceType": "Sand",
+        "stage4": {
+          "Emc": 10443,
+          "OCR": 1,
+          "nu": 0.3
+        }
       },
       "polygon": [
         {"x":0,"y":-11.666666666666666},
@@ -184,7 +189,12 @@
       "sourceLayerKey": "Sand|zand (lh), los|0|2",
       "sourceStrengthSet": "characteristic",
       "sourceSubtype": "zand (lh), los",
-      "sourceType": "Sand"
+      "sourceType": "Sand",
+      "stage4": {
+        "Emc": 10443,
+        "OCR": 1,
+        "nu": 0.3
+      }
     }
   ],
   "phreatic": null,
@@ -228,7 +238,12 @@
         "sourceLayerKey": "Sand|zand (lh), los|0|2",
         "sourceStrengthSet": "characteristic",
         "sourceSubtype": "zand (lh), los",
-        "sourceType": "Sand"
+        "sourceType": "Sand",
+        "stage4": {
+          "Emc": 10443,
+          "OCR": 1,
+          "nu": 0.3
+        }
       },
       "polygon": [
         {"x":0,"y":-11.666666666666666},

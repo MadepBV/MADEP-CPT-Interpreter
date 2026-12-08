@@ -141,8 +141,8 @@
     "available": ["bearing","settlement","dewatering","beam","pile"],
     "beam": {
       "analysis": {
-        "<digest>": "579e3e6ebab16c66e537c3a6",
-        "bytes": 73133
+        "<digest>": "6e2287c6c88605439f85c25e",
+        "bytes": 73353
       },
       "config": {
         "B": 1.5,
@@ -187,8 +187,8 @@
     },
     "bearing": {
       "analysis": {
-        "<digest>": "8c7f3fc6ea31d44599925fde",
-        "bytes": 17962
+        "<digest>": "c2bafb9fdc9f23fb5c840b69",
+        "bytes": 18094
       },
       "config": {
         "B": 1.5,
@@ -255,6 +255,7 @@
         "m_ovr": 0.5,
         "nu": 0.3,
         "nu_ur": 0.2,
+        "ocr": null,
         "ovr": {
           "m": true
         },

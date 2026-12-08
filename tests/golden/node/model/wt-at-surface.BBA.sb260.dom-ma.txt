@@ -16,7 +16,8 @@ c' (kPa) 0
 &psi; (°) 0
 &gamma; / &gamma;_sat 16 / 18 kN/m³
 Soilin — deformation modulus
-&nu; (-) 0.30
+&nu;
+0.30
 &beta; (-) 0.743
 E_def (kPa) 3,311
 E_def = &beta;·E_oed,i · &beta; = (1+&nu;)(1−2&nu;)/(1−&nu;)
@@ -64,7 +65,8 @@ c' (kPa) 0
 &psi; (°) 2
 &gamma; / &gamma;_sat 18 / 20 kN/m³
 Soilin — deformation modulus
-&nu; (-) 0.33
+&nu;
+0.33
 &beta; (-) 0.675
 E_def (kPa) 28,558
 E_def = &beta;·E_oed,i · &beta; = (1+&nu;)(1−2&nu;)/(1−&nu;)
@@ -112,7 +114,8 @@ c' (kPa) 0
 &psi; (°) 5
 &gamma; / &gamma;_sat 18 / 20 kN/m³
 Soilin — deformation modulus
-&nu; (-) 0.28
+&nu;
+0.28
 &beta; (-) 0.782
 E_def (kPa) 32,702
 E_def = &beta;·E_oed,i · &beta; = (1+&nu;)(1−2&nu;)/(1−&nu;)
@@ -162,7 +165,8 @@ c' (kPa) 2
 &gamma; / &gamma;_sat 16 / 16 kN/m³
 c_u (kPa) 20
 Soilin — deformation modulus
-&nu; (-) 0.40
+&nu;
+0.40
 &beta; (-) 0.467
 E_def (kPa) 1,283
 E_def = &beta;·E_oed,i · &beta; = (1+&nu;)(1−2&nu;)/(1−&nu;)
@@ -211,7 +215,8 @@ c' (kPa) 8
 &psi; (°) 0
 &gamma; / &gamma;_sat 18 / 18 kN/m³
 Soilin — deformation modulus
-&nu; (-) 0.33
+&nu;
+0.33
 &beta; (-) 0.675
 E_def (kPa) 2,323
 E_def = &beta;·E_oed,i · &beta; = (1+&nu;)(1−2&nu;)/(1−&nu;)
@@ -260,7 +265,8 @@ c' (kPa) 0
 &psi; (°) 5
 &gamma; / &gamma;_sat 18 / 20 kN/m³
 Soilin — deformation modulus
-&nu; (-) 0.28
+&nu;
+0.28
 &beta; (-) 0.782
 E_def (kPa) 41,997
 E_def = &beta;·E_oed,i · &beta; = (1+&nu;)(1−2&nu;)/(1−&nu;)
@@ -310,7 +316,8 @@ c' (kPa) 4
 &gamma; / &gamma;_sat 17 / 17 kN/m³
 c_u (kPa) 50
 Soilin — deformation modulus
-&nu; (-) 0.38
+&nu;
+0.38
 &beta; (-) 0.534
 E_def (kPa) 2,262
 E_def = &beta;·E_oed,i · &beta; = (1+&nu;)(1−2&nu;)/(1−&nu;)

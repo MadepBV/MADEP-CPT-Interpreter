@@ -153,7 +153,7 @@
         "transitionConfirmed": null
       },
       "overrides": {
-        "nu": false,
+        "nuSoilin": false,
         "subtype": true,
         "type": true
       },
@@ -481,8 +481,8 @@
     "available": ["bearing","settlement","dewatering","beam","pile"],
     "beam": {
       "analysis": {
-        "<digest>": "a3a051aba90800615ced6eb8",
-        "bytes": 179218
+        "<digest>": "c1d7031e9e32c4652ce75be8",
+        "bytes": 181406
       },
       "config": {
         "B": 1.5,
@@ -527,8 +527,8 @@
     },
     "bearing": {
       "analysis": {
-        "<digest>": "9a4d76ee54d648cb45feed0a",
-        "bytes": 103476
+        "<digest>": "cecf6a3fd74c805cdfad328b",
+        "bytes": 104324
       },
       "config": {
         "B": 1.5,
@@ -595,6 +595,7 @@
         "m_ovr": 0.298,
         "nu": 0.3,
         "nu_ur": 0.2,
+        "ocr": null,
         "ovr": {
           "m": true
         },
@@ -628,8 +629,9 @@
         "m": 0.7,
         "nu": 0.3,
         "nu_ur": 0.2,
+        "ocr": null,
         "ovr": {
-          "nu": false,
+          "nuSoilin": false,
           "subtype": true,
           "type": true
         },
@@ -663,6 +665,7 @@
         "m": 1,
         "nu": 0.3,
         "nu_ur": 0.2,
+        "ocr": null,
         "ovr": {},
         "phi": 20,
         "psi": 0,
@@ -694,6 +697,7 @@
         "m": 0.7,
         "nu": 0.3,
         "nu_ur": 0.2,
+        "ocr": null,
         "ovr": {},
         "phi": 20,
         "psi": 0,
@@ -725,6 +729,7 @@
         "m": 0.7,
         "nu": 0.3,
         "nu_ur": 0.2,
+        "ocr": null,
         "ovr": {},
         "phi": 20,
         "psi": 0,
@@ -756,6 +761,7 @@
         "m": 0.7,
         "nu": 0.3,
         "nu_ur": 0.2,
+        "ocr": null,
         "ovr": {},
         "phi": 20,
         "psi": 0,

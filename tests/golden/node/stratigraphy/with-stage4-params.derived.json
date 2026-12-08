@@ -419,6 +419,10 @@
           "min": 0.623,
           "wmean": 0.68
         },
+        "drainage": {
+          "mixed": true,
+          "value": null
+        },
         "kh": 0.000027206541876652626,
         "kv": 0.000027206541876652626,
         "m": 0.5,
@@ -431,6 +435,10 @@
           "max": 0.35,
           "min": 0.3,
           "wmean": 0.33
+        },
+        "ocExport": {
+          "mixed": false,
+          "value": null
         },
         "psi": {
           "max": 5,
@@ -550,6 +558,10 @@
           "min": 0.623,
           "wmean": 0.623
         },
+        "drainage": {
+          "mixed": false,
+          "value": "Undrained A"
+        },
         "kh": 0.0000029999999999999997,
         "kv": 0.0000010000000000000004,
         "m": 0.65,
@@ -562,6 +574,10 @@
           "max": 0.35,
           "min": 0.35,
           "wmean": 0.35
+        },
+        "ocExport": {
+          "mixed": false,
+          "value": null
         },
         "psi": {
           "max": 0,
@@ -682,6 +698,10 @@
           "min": 0.623,
           "wmean": 0.655
         },
+        "drainage": {
+          "mixed": false,
+          "value": "Drained"
+        },
         "kh": 0.00016770147855468942,
         "kv": 0.00016770147855468942,
         "m": 0.5,
@@ -694,6 +714,10 @@
           "max": 0.35,
           "min": 0.33,
           "wmean": 0.34
+        },
+        "ocExport": {
+          "mixed": false,
+          "value": null
         },
         "psi": {
           "max": 5,
@@ -814,6 +838,10 @@
           "min": 0.623,
           "wmean": 0.623
         },
+        "drainage": {
+          "mixed": true,
+          "value": null
+        },
         "kh": 0.000012766013616483608,
         "kv": 0.000006215250242703743,
         "m": 0.65,
@@ -826,6 +854,10 @@
           "max": 0.35,
           "min": 0.35,
           "wmean": 0.35
+        },
+        "ocExport": {
+          "mixed": false,
+          "value": null
         },
         "psi": {
           "max": 5,
@@ -945,6 +977,10 @@
           "min": 0.467,
           "wmean": 0.467
         },
+        "drainage": {
+          "mixed": false,
+          "value": "Undrained A"
+        },
         "kh": 5.000000000000005e-8,
         "kv": 1.7e-8,
         "m": 1,
@@ -957,6 +993,10 @@
           "max": 0.4,
           "min": 0.4,
           "wmean": 0.4
+        },
+        "ocExport": {
+          "mixed": false,
+          "value": null
         },
         "psi": {
           "max": 0,
@@ -1076,6 +1116,10 @@
           "min": 0.623,
           "wmean": 0.623
         },
+        "drainage": {
+          "mixed": false,
+          "value": "Drained"
+        },
         "kh": 0.00019999999999999985,
         "kv": 0.00019999999999999985,
         "m": 0.5,
@@ -1088,6 +1132,10 @@
           "max": 0.35,
           "min": 0.35,
           "wmean": 0.35
+        },
+        "ocExport": {
+          "mixed": false,
+          "value": null
         },
         "psi": {
           "max": 5,
@@ -1207,6 +1255,10 @@
           "min": 0.467,
           "wmean": 0.467
         },
+        "drainage": {
+          "mixed": false,
+          "value": "Undrained A"
+        },
         "kh": 4.999999999999993e-7,
         "kv": 1.6999999999999956e-7,
         "m": 1,
@@ -1219,6 +1271,10 @@
           "max": 0.4,
           "min": 0.4,
           "wmean": 0.4
+        },
+        "ocExport": {
+          "mixed": false,
+          "value": null
         },
         "psi": {
           "max": 0,
@@ -1338,6 +1394,10 @@
           "min": 0.467,
           "wmean": 0.467
         },
+        "drainage": {
+          "mixed": false,
+          "value": "Undrained A"
+        },
         "kh": 5.000000000000002e-7,
         "kv": 1.6999999999999985e-7,
         "m": 1,
@@ -1350,6 +1410,10 @@
           "max": 0.4,
           "min": 0.4,
           "wmean": 0.4
+        },
+        "ocExport": {
+          "mixed": false,
+          "value": null
         },
         "psi": {
           "max": 0,
@@ -1469,6 +1533,10 @@
           "min": 0.467,
           "wmean": 0.467
         },
+        "drainage": {
+          "mixed": false,
+          "value": "Undrained A"
+        },
         "kh": 5.000000000000005e-8,
         "kv": 1.7e-8,
         "m": 1,
@@ -1481,6 +1549,10 @@
           "max": 0.4,
           "min": 0.4,
           "wmean": 0.4
+        },
+        "ocExport": {
+          "mixed": false,
+          "value": null
         },
         "psi": {
           "max": 0,
@@ -1600,6 +1672,10 @@
           "min": 0.699,
           "wmean": 0.699
         },
+        "drainage": {
+          "mixed": false,
+          "value": "Undrained A"
+        },
         "kh": 0.0000029999999999999997,
         "kv": 0.0000010000000000000004,
         "m": 0.65,
@@ -1612,6 +1688,10 @@
           "max": 0.32,
           "min": 0.32,
           "wmean": 0.32
+        },
+        "ocExport": {
+          "mixed": false,
+          "value": null
         },
         "psi": {
           "max": 0,
@@ -1731,6 +1811,10 @@
           "min": 0.467,
           "wmean": 0.467
         },
+        "drainage": {
+          "mixed": false,
+          "value": "Undrained A"
+        },
         "kh": 5.000000000000005e-8,
         "kv": 1.7e-8,
         "m": 1,
@@ -1743,6 +1827,10 @@
           "max": 0.4,
           "min": 0.4,
           "wmean": 0.4
+        },
+        "ocExport": {
+          "mixed": false,
+          "value": null
         },
         "psi": {
           "max": 0,
@@ -1862,6 +1950,10 @@
           "min": 0.699,
           "wmean": 0.699
         },
+        "drainage": {
+          "mixed": false,
+          "value": "Undrained A"
+        },
         "kh": 0.0000029999999999999997,
         "kv": 0.0000010000000000000004,
         "m": 0.65,
@@ -1874,6 +1966,10 @@
           "max": 0.32,
           "min": 0.32,
           "wmean": 0.32
+        },
+        "ocExport": {
+          "mixed": false,
+          "value": null
         },
         "psi": {
           "max": 0,
@@ -1993,6 +2089,10 @@
           "min": 0.623,
           "wmean": 0.623
         },
+        "drainage": {
+          "mixed": false,
+          "value": "Drained"
+        },
         "kh": 0.00019999999999999985,
         "kv": 0.00019999999999999985,
         "m": 0.5,
@@ -2005,6 +2105,10 @@
           "max": 0.35,
           "min": 0.35,
           "wmean": 0.35
+        },
+        "ocExport": {
+          "mixed": false,
+          "value": null
         },
         "psi": {
           "max": 5,
@@ -2124,6 +2228,10 @@
           "min": 0.675,
           "wmean": 0.675
         },
+        "drainage": {
+          "mixed": false,
+          "value": "Undrained A"
+        },
         "kh": 5.000000000000002e-7,
         "kv": 1.6999999999999985e-7,
         "m": 0.7,
@@ -2136,6 +2244,10 @@
           "max": 0.33,
           "min": 0.33,
           "wmean": 0.33
+        },
+        "ocExport": {
+          "mixed": false,
+          "value": null
         },
         "psi": {
           "max": 0,
@@ -2255,6 +2367,10 @@
           "min": 0.623,
           "wmean": 0.623
         },
+        "drainage": {
+          "mixed": false,
+          "value": "Drained"
+        },
         "kh": 0.00019999999999999985,
         "kv": 0.00019999999999999985,
         "m": 0.5,
@@ -2267,6 +2383,10 @@
           "max": 0.35,
           "min": 0.35,
           "wmean": 0.35
+        },
+        "ocExport": {
+          "mixed": false,
+          "value": null
         },
         "psi": {
           "max": 5,
@@ -2387,6 +2507,10 @@
           "min": 0.623,
           "wmean": 0.623
         },
+        "drainage": {
+          "mixed": false,
+          "value": "Drained"
+        },
         "kh": 0.00019999999999999985,
         "kv": 0.00019999999999999985,
         "m": 0.5,
@@ -2399,6 +2523,10 @@
           "max": 0.35,
           "min": 0.35,
           "wmean": 0.35
+        },
+        "ocExport": {
+          "mixed": false,
+          "value": null
         },
         "psi": {
           "max": 5,
@@ -2518,6 +2646,10 @@
           "min": 0.534,
           "wmean": 0.534
         },
+        "drainage": {
+          "mixed": false,
+          "value": "Undrained A"
+        },
         "kh": 5.000000000000005e-8,
         "kv": 1.7e-8,
         "m": 0.7,
@@ -2530,6 +2662,10 @@
           "max": 0.38,
           "min": 0.38,
           "wmean": 0.38
+        },
+        "ocExport": {
+          "mixed": false,
+          "value": null
         },
         "psi": {
           "max": 0,
@@ -2649,6 +2785,10 @@
           "min": 0.623,
           "wmean": 0.623
         },
+        "drainage": {
+          "mixed": false,
+          "value": "Drained"
+        },
         "kh": 0.00019999999999999985,
         "kv": 0.00019999999999999985,
         "m": 0.5,
@@ -2661,6 +2801,10 @@
           "max": 0.35,
           "min": 0.35,
           "wmean": 0.35
+        },
+        "ocExport": {
+          "mixed": false,
+          "value": null
         },
         "psi": {
           "max": 5,
@@ -2780,6 +2924,10 @@
           "min": 0.467,
           "wmean": 0.467
         },
+        "drainage": {
+          "mixed": false,
+          "value": "Undrained A"
+        },
         "kh": 5.000000000000005e-8,
         "kv": 1.7e-8,
         "m": 1,
@@ -2792,6 +2940,10 @@
           "max": 0.4,
           "min": 0.4,
           "wmean": 0.4
+        },
+        "ocExport": {
+          "mixed": false,
+          "value": null
         },
         "psi": {
           "max": 0,
@@ -2911,6 +3063,10 @@
           "min": 0.623,
           "wmean": 0.623
         },
+        "drainage": {
+          "mixed": false,
+          "value": "Drained"
+        },
         "kh": 0.00019999999999999985,
         "kv": 0.00019999999999999985,
         "m": 0.5,
@@ -2923,6 +3079,10 @@
           "max": 0.35,
           "min": 0.35,
           "wmean": 0.35
+        },
+        "ocExport": {
+          "mixed": false,
+          "value": null
         },
         "psi": {
           "max": 5,
@@ -3042,6 +3202,10 @@
           "min": 0.623,
           "wmean": 0.623
         },
+        "drainage": {
+          "mixed": false,
+          "value": "Drained"
+        },
         "kh": 0.00019999999999999985,
         "kv": 0.00019999999999999985,
         "m": 0.5,
@@ -3054,6 +3218,10 @@
           "max": 0.35,
           "min": 0.35,
           "wmean": 0.35
+        },
+        "ocExport": {
+          "mixed": false,
+          "value": null
         },
         "psi": {
           "max": 5,
@@ -3173,6 +3341,10 @@
           "min": 0.623,
           "wmean": 0.623
         },
+        "drainage": {
+          "mixed": false,
+          "value": "Drained"
+        },
         "kh": 0.00019999999999999985,
         "kv": 0.00019999999999999985,
         "m": 0.5,
@@ -3185,6 +3357,10 @@
           "max": 0.35,
           "min": 0.35,
           "wmean": 0.35
+        },
+        "ocExport": {
+          "mixed": false,
+          "value": null
         },
         "psi": {
           "max": 5,
@@ -3304,6 +3480,10 @@
           "min": 0.534,
           "wmean": 0.534
         },
+        "drainage": {
+          "mixed": false,
+          "value": "Undrained A"
+        },
         "kh": 5.000000000000005e-8,
         "kv": 1.7e-8,
         "m": 0.7,
@@ -3316,6 +3496,10 @@
           "max": 0.38,
           "min": 0.38,
           "wmean": 0.38
+        },
+        "ocExport": {
+          "mixed": false,
+          "value": null
         },
         "psi": {
           "max": 0,

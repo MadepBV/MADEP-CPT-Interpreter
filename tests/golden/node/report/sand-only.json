@@ -147,7 +147,7 @@
         "transitionConfirmed": null
       },
       "overrides": {
-        "nu": false,
+        "nuSoilin": false,
         "subtype": true,
         "type": true
       },
@@ -673,8 +673,8 @@
     "available": ["bearing","settlement","dewatering","beam","pile"],
     "beam": {
       "analysis": {
-        "<digest>": "ac8b7dfd62ecf359da3d9f79",
-        "bytes": 160774
+        "<digest>": "2be2b88ba7a908632c2ba994",
+        "bytes": 162546
       },
       "config": {
         "B": 1.5,
@@ -719,8 +719,8 @@
     },
     "bearing": {
       "analysis": {
-        "<digest>": "6e2515fd895b1696fa766035",
-        "bytes": 86899
+        "<digest>": "1ac5e9eaf44ea98257d0a61c",
+        "bytes": 87567
       },
       "config": {
         "B": 1.5,
@@ -787,6 +787,7 @@
         "m_ovr": 0.5,
         "nu": 0.3,
         "nu_ur": 0.2,
+        "ocr": null,
         "ovr": {
           "m": true
         },
@@ -820,8 +821,9 @@
         "m": 0.7,
         "nu": 0.3,
         "nu_ur": 0.2,
+        "ocr": null,
         "ovr": {
-          "nu": false,
+          "nuSoilin": false,
           "subtype": true,
           "type": true
         },
@@ -855,6 +857,7 @@
         "m": 0.5,
         "nu": 0.3,
         "nu_ur": 0.2,
+        "ocr": null,
         "ovr": {},
         "phi": 35,
         "psi": 5,
@@ -886,6 +889,7 @@
         "m": 0.5,
         "nu": 0.3,
         "nu_ur": 0.2,
+        "ocr": null,
         "ovr": {},
         "phi": 40,
         "psi": 10,
@@ -917,6 +921,7 @@
         "m": 0.5,
         "nu": 0.3,
         "nu_ur": 0.2,
+        "ocr": null,
         "ovr": {},
         "phi": 40,
         "psi": 10,
@@ -948,6 +953,7 @@
         "m": 0.5,
         "nu": 0.3,
         "nu_ur": 0.2,
+        "ocr": null,
         "ovr": {},
         "phi": 35,
         "psi": 5,
@@ -979,6 +985,7 @@
         "m": 0.5,
         "nu": 0.3,
         "nu_ur": 0.2,
+        "ocr": null,
         "ovr": {},
         "phi": 35,
         "psi": 5,
@@ -1010,6 +1017,7 @@
         "m": 0.5,
         "nu": 0.3,
         "nu_ur": 0.2,
+        "ocr": null,
         "ovr": {},
         "phi": 35,
         "psi": 5,
@@ -1041,6 +1049,7 @@
         "m": 0.5,
         "nu": 0.3,
         "nu_ur": 0.2,
+        "ocr": null,
         "ovr": {},
         "phi": 35,
         "psi": 5,

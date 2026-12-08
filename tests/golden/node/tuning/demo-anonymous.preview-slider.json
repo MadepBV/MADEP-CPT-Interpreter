@@ -27,6 +27,7 @@
     "nu": 0.3,
     "nuSoilin": 0.4,
     "nu_ur": 0.2,
+    "ocExport": null,
     "ocr": null,
     "options": {
       "plastic": true,

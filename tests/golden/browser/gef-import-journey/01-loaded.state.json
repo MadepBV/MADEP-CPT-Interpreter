@@ -1020,6 +1020,7 @@
       }
     },
     "stiffMethod": "std",
+    "stiffnessStandard": 1,
     "tuning": null,
     "useSB260params": false,
     "wt": 1.7,

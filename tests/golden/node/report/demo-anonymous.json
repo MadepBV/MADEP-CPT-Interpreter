@@ -536,8 +536,8 @@
     "available": ["bearing","settlement","dewatering","beam","pile"],
     "beam": {
       "analysis": {
-        "<digest>": "9c3489f18a9cdfbfcaf6371b",
-        "bytes": 202959
+        "<digest>": "989b2d4d4ce85a296f4186b5",
+        "bytes": 205379
       },
       "config": {
         "B": 1.5,
@@ -582,8 +582,8 @@
     },
     "bearing": {
       "analysis": {
-        "<digest>": "c28e84d4aa5be913c06904e2",
-        "bytes": 124052
+        "<digest>": "5fe3e7e718ce7e9b5c3f8499",
+        "bytes": 124976
       },
       "config": {
         "B": 1.5,
@@ -650,6 +650,7 @@
         "m_ovr": 1,
         "nu": 0.3,
         "nu_ur": 0.2,
+        "ocr": null,
         "ovr": {
           "m": true
         },
@@ -683,6 +684,7 @@
         "m": 0.5,
         "nu": 0.3,
         "nu_ur": 0.2,
+        "ocr": null,
         "ovr": {},
         "phi": 30,
         "psi": 0,
@@ -714,6 +716,7 @@
         "m": 0.7,
         "nu": 0.3,
         "nu_ur": 0.2,
+        "ocr": null,
         "ovr": {},
         "phi": 20,
         "psi": 0,
@@ -745,6 +748,7 @@
         "m": 0.7,
         "nu": 0.3,
         "nu_ur": 0.2,
+        "ocr": null,
         "ovr": {},
         "phi": 20,
         "psi": 0,
@@ -776,6 +780,7 @@
         "m": 0.5,
         "nu": 0.3,
         "nu_ur": 0.2,
+        "ocr": null,
         "ovr": {},
         "phi": 27,
         "psi": 0,
@@ -807,6 +812,7 @@
         "m": 0.7,
         "nu": 0.3,
         "nu_ur": 0.2,
+        "ocr": null,
         "ovr": {},
         "phi": 20,
         "psi": 0,
@@ -838,6 +844,7 @@
         "m": 0.65,
         "nu": 0.3,
         "nu_ur": 0.2,
+        "ocr": null,
         "ovr": {},
         "phi": 22,
         "psi": 0,

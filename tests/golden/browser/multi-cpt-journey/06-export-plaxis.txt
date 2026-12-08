@@ -2,6 +2,8 @@
 # MADEP stratigrafie — PLAXIS 2D materiaalcommando's per grondeenheid
 # Parameters: dikte-gewogen gemiddelden over de deelnemende CPT-lagen;
 # sterkte volgens karakteristieke keuze "wmean".
+# Eenheid Quartair zand: drainagetype verschilt tussen de lagen — standaardregel gebruikt.
+# Eenheid D — leem, weinig vast: drainagetype verschilt tussen de lagen — standaardregel gebruikt.
 
 soilmat "Identification" "UNIT_A_zand_zeer_dicht_MC" "SoilModel" 2 "DrainageType" "Drained" "gammaUnsat" 17.1 "gammaSat" 19 "ERef" 36389 "nu" 0.3 "cRef" 0.1 "phi" 30.3 "psi" 3 "PermHorizontalPrimary" 2.350645 "PermVertical" 2.350645
 soilmat "Identification" "UNIT_A_zand_zeer_dicht_HS" "SoilModel" 3 "DrainageType" "Drained" "gammaUnsat" 17.1 "gammaSat" 19 "E50Ref" 113864 "EOedRef" 113864 "EURRef" 341592 "PowerM" 0.5 "pRef" 100 "cRef" 0.1 "phi" 30.3 "psi" 3 "PermHorizontalPrimary" 2.350645 "PermVertical" 2.350645

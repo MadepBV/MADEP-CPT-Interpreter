@@ -31,7 +31,7 @@ C' (KPA) 0
 Ψ (°) 0
 Γ / Γ_SAT 16 / 18 kN/m³
 SOILIN — DEFORMATION MODULUS
-Ν (-) 0.30
+Ν 0.30
 Β (-) 0.743
 E_DEF (KPA) 3.311
 E_def = β·E_oed,i · β = (1+ν)(1−2ν)/(1−ν)
@@ -78,7 +78,7 @@ C' (KPA) 0
 Ψ (°) 0
 Γ / Γ_SAT 16 / 18 kN/m³
 SOILIN — DEFORMATION MODULUS
-Ν (-) 0.28
+Ν 0.28
 Β (-) 0.782
 E_DEF (KPA) 32.830
 E_def = β·E_oed,i · β = (1+ν)(1−2ν)/(1−ν)
@@ -127,7 +127,7 @@ C' (KPA) 2
 Γ / Γ_SAT 16 / 16 kN/m³
 C_U (KPA) 20
 SOILIN — DEFORMATION MODULUS
-Ν (-) 0.40
+Ν 0.40
 Β (-) 0.467
 E_DEF (KPA) 1.220
 E_def = β·E_oed,i · β = (1+ν)(1−2ν)/(1−ν)
@@ -175,7 +175,7 @@ C' (KPA) 2
 Ψ (°) 0
 Γ / Γ_SAT 16 / 16 kN/m³
 SOILIN — DEFORMATION MODULUS
-Ν (-) 0.40
+Ν 0.40
 Β (-) 0.467
 E_DEF (KPA) 1.295
 E_def = β·E_oed,i · β = (1+ν)(1−2ν)/(1−ν)
@@ -224,7 +224,7 @@ C' (KPA) 2
 Γ / Γ_SAT 16 / 16 kN/m³
 C_U (KPA) 20
 SOILIN — DEFORMATION MODULUS
-Ν (-) 0.40
+Ν 0.40
 Β (-) 0.467
 E_DEF (KPA) 1.309
 E_def = β·E_oed,i · β = (1+ν)(1−2ν)/(1−ν)
@@ -272,7 +272,7 @@ C' (KPA) 4
 Ψ (°) 0
 Γ / Γ_SAT 19 / 19 kN/m³
 SOILIN — DEFORMATION MODULUS
-Ν (-) 0.32
+Ν 0.32
 Β (-) 0.699
 E_DEF (KPA) 2.437
 E_def = β·E_oed,i · β = (1+ν)(1−2ν)/(1−ν)
@@ -320,7 +320,7 @@ C' (KPA) 4
 Ψ (°) 0
 Γ / Γ_SAT 19 / 19 kN/m³
 SOILIN — DEFORMATION MODULUS
-Ν (-) 0.32
+Ν 0.32
 Β (-) 0.699
 E_DEF (KPA) 2.482
 E_def = β·E_oed,i · β = (1+ν)(1−2ν)/(1−ν)
@@ -368,7 +368,7 @@ C' (KPA) 8
 Ψ (°) 0
 Γ / Γ_SAT 18 / 18 kN/m³
 SOILIN — DEFORMATION MODULUS
-Ν (-) 0.33
+Ν 0.33
 Β (-) 0.675
 E_DEF (KPA) 2.223
 E_def = β·E_oed,i · β = (1+ν)(1−2ν)/(1−ν)
@@ -417,7 +417,7 @@ C' (KPA) 0
 Ψ (°) 5
 Γ / Γ_SAT 18 / 20 kN/m³
 SOILIN — DEFORMATION MODULUS
-Ν (-) 0.35
+Ν 0.35
 Β (-) 0.623
 E_DEF (KPA) 33.458
 E_def = β·E_oed,i · β = (1+ν)(1−2ν)/(1−ν)
@@ -467,7 +467,7 @@ C' (KPA) 4
 Γ / Γ_SAT 17 / 17 kN/m³
 C_U (KPA) 50
 SOILIN — DEFORMATION MODULUS
-Ν (-) 0.38
+Ν 0.38
 Β (-) 0.534
 E_DEF (KPA) 2.262
 E_def = β·E_oed,i · β = (1+ν)(1−2ν)/(1−ν)

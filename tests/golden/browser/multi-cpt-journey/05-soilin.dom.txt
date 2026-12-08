@@ -39,7 +39,7 @@ T zand, zeer dicht 35.4 0.35 18.0 20.0 0.50
 U zand, zeer dicht 33.8 0.35 18.0 20.0 0.50
 V zand, zeer dicht 36.1 0.35 18.0 20.0 0.50
 W klei, matig vast 2.3 0.38 17.0 17.0 0.70
-E_def = β·E_oed,i met β = (1+ν)(1−2ν)/(1−ν) (ČSN 73 1001-conventie, zie Stage 4). m is de spanningsexponent uit Stage 4 (CUR 2003-7); controleer of dit overeenkomt met de door uw SOILIN-werkwijze verwachte coëfficiënt m.
+E_def = β·E_oed,i met β = (1+ν)(1−2ν)/(1−ν) (ČSN 73 1001-conventie, zie Stage 4). m is de spanningsexponent van het Hardening Soil-model uit Stage 4 (per grondklasse); controleer of dit overeenkomt met de door uw SOILIN-werkwijze verwachte coëfficiënt m.
 Boorprofielen — over te nemen in SCIA Engineer
 Eén boring per CPT. Rijen met dikte 0,01 m ook invoeren: de volgorde telt.
 layered

@@ -134,8 +134,8 @@
       "reason": "",
       "sliceCount": 33,
       "slices": {
-        "<digest>": "5316b609103f8635ffee4802",
-        "bytes": 51266,
+        "<digest>": "8a69c671e4b1d302acd6c74c",
+        "bytes": 52569,
         "n": 33
       },
       "spencerAttempted": true,
@@ -284,8 +284,8 @@
       "reason": "",
       "sliceCount": 33,
       "slices": {
-        "<digest>": "b6153efe9817a37823f9f0a9",
-        "bytes": 51333,
+        "<digest>": "379764c32858952dd3fa044e",
+        "bytes": 52638,
         "n": 33
       },
       "spencerAttempted": true,
@@ -480,7 +480,12 @@
           "sourceLayerKey": "Sandy clay|klei, weinig vast|0|0.58",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, weinig vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 630,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666668,
         "index": 0,
@@ -554,7 +559,12 @@
           "sourceLayerKey": "Sandy clay|klei, weinig vast|0|0.58",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, weinig vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 630,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666668,
         "index": 1,
@@ -628,7 +638,12 @@
           "sourceLayerKey": "Sandy clay|klei, weinig vast|0|0.58",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, weinig vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 630,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666668,
         "index": 2,
@@ -702,7 +717,12 @@
           "sourceLayerKey": "Sandy clay|klei, weinig vast|0|0.58",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, weinig vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 630,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666668,
         "index": 3,
@@ -776,7 +796,12 @@
           "sourceLayerKey": "Sandy clay|klei, weinig vast|0|0.58",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, weinig vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 630,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666659,
         "index": 4,
@@ -850,7 +875,12 @@
           "sourceLayerKey": "Sandy clay|klei, weinig vast|0|0.58",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, weinig vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 630,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666677,
         "index": 5,
@@ -924,7 +954,12 @@
           "sourceLayerKey": "Sandy clay|klei, weinig vast|0|0.58",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, weinig vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 630,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.1999999999999993,
         "index": 6,
@@ -998,7 +1033,12 @@
           "sourceLayerKey": "Sandy clay|klei, weinig vast|0|0.58",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, weinig vast",
-          "sourceType": "Sandy clay"
+          "sourceType": "Sandy clay",
+          "stage4": {
+            "Emc": 630,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.09037447373900243,
         "index": 7,
@@ -1072,7 +1112,12 @@
           "sourceLayerKey": "Sand|zand, matig|0.58|2.98",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "zand, matig",
-          "sourceType": "Sand"
+          "sourceType": "Sand",
+          "stage4": {
+            "Emc": 20595,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.1762921929276633,
         "index": 8,
@@ -1147,7 +1192,12 @@
           "sourceLayerKey": "Sand|zand, matig|0.58|2.98",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "zand, matig",
-          "sourceType": "Sand"
+          "sourceType": "Sand",
+          "stage4": {
+            "Emc": 20595,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.46666666666666856,
         "index": 9,
@@ -1222,7 +1272,12 @@
           "sourceLayerKey": "Sand|zand, matig|0.58|2.98",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "zand, matig",
-          "sourceType": "Sand"
+          "sourceType": "Sand",
+          "stage4": {
+            "Emc": 20595,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.466666666666665,
         "index": 10,
@@ -1297,7 +1352,12 @@
           "sourceLayerKey": "Sand|zand, matig|0.58|2.98",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "zand, matig",
-          "sourceType": "Sand"
+          "sourceType": "Sand",
+          "stage4": {
+            "Emc": 20595,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666668,
         "index": 11,
@@ -1372,7 +1432,12 @@
           "sourceLayerKey": "Sand|zand, matig|0.58|2.98",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "zand, matig",
-          "sourceType": "Sand"
+          "sourceType": "Sand",
+          "stage4": {
+            "Emc": 20595,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666668,
         "index": 12,
@@ -1447,7 +1512,12 @@
           "sourceLayerKey": "Sand|zand, matig|0.58|2.98",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "zand, matig",
-          "sourceType": "Sand"
+          "sourceType": "Sand",
+          "stage4": {
+            "Emc": 20595,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.46666666666666856,
         "index": 13,
@@ -1522,7 +1592,12 @@
           "sourceLayerKey": "Sand|zand, matig|0.58|2.98",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "zand, matig",
-          "sourceType": "Sand"
+          "sourceType": "Sand",
+          "stage4": {
+            "Emc": 20595,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.466666666666665,
         "index": 14,
@@ -1597,7 +1672,12 @@
           "sourceLayerKey": "Sand|zand, matig|0.58|2.98",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "zand, matig",
-          "sourceType": "Sand"
+          "sourceType": "Sand",
+          "stage4": {
+            "Emc": 20595,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666668,
         "index": 15,
@@ -1672,7 +1752,12 @@
           "sourceLayerKey": "Sand|zand, matig|0.58|2.98",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "zand, matig",
-          "sourceType": "Sand"
+          "sourceType": "Sand",
+          "stage4": {
+            "Emc": 20595,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666668,
         "index": 16,
@@ -1747,7 +1832,12 @@
           "sourceLayerKey": "Sand|zand, matig|0.58|2.98",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "zand, matig",
-          "sourceType": "Sand"
+          "sourceType": "Sand",
+          "stage4": {
+            "Emc": 20595,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666668,
         "index": 17,
@@ -1821,7 +1911,12 @@
           "sourceLayerKey": "Sand|zand, matig|0.58|2.98",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "zand, matig",
-          "sourceType": "Sand"
+          "sourceType": "Sand",
+          "stage4": {
+            "Emc": 20595,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666668,
         "index": 18,
@@ -1895,7 +1990,12 @@
           "sourceLayerKey": "Sand|zand, matig|0.58|2.98",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "zand, matig",
-          "sourceType": "Sand"
+          "sourceType": "Sand",
+          "stage4": {
+            "Emc": 20595,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666668,
         "index": 19,
@@ -1969,7 +2069,12 @@
           "sourceLayerKey": "Sand|zand, matig|0.58|2.98",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "zand, matig",
-          "sourceType": "Sand"
+          "sourceType": "Sand",
+          "stage4": {
+            "Emc": 20595,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666668,
         "index": 20,
@@ -2043,7 +2148,12 @@
           "sourceLayerKey": "Sand|zand, matig|0.58|2.98",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "zand, matig",
-          "sourceType": "Sand"
+          "sourceType": "Sand",
+          "stage4": {
+            "Emc": 20595,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.466666666666665,
         "index": 21,
@@ -2117,7 +2227,12 @@
           "sourceLayerKey": "Sand|zand, matig|0.58|2.98",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "zand, matig",
-          "sourceType": "Sand"
+          "sourceType": "Sand",
+          "stage4": {
+            "Emc": 20595,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666668,
         "index": 22,
@@ -2191,7 +2306,12 @@
           "sourceLayerKey": "Sand|zand, matig|0.58|2.98",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "zand, matig",
-          "sourceType": "Sand"
+          "sourceType": "Sand",
+          "stage4": {
+            "Emc": 20595,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.4666666666666668,
         "index": 23,
@@ -2265,7 +2385,12 @@
           "sourceLayerKey": "Sand|zand, matig|0.58|2.98",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "zand, matig",
-          "sourceType": "Sand"
+          "sourceType": "Sand",
+          "stage4": {
+            "Emc": 20595,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.46666666666666856,
         "index": 24,
@@ -2339,7 +2464,12 @@
           "sourceLayerKey": "Sand|zand, matig|0.58|2.98",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "zand, matig",
-          "sourceType": "Sand"
+          "sourceType": "Sand",
+          "stage4": {
+            "Emc": 20595,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.46666666666666856,
         "index": 25,
@@ -2413,7 +2543,12 @@
           "sourceLayerKey": "Sand|zand, matig|0.58|2.98",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "zand, matig",
-          "sourceType": "Sand"
+          "sourceType": "Sand",
+          "stage4": {
+            "Emc": 20595,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.466666666666665,
         "index": 26,
@@ -2487,7 +2622,12 @@
           "sourceLayerKey": "Sand|zand, matig|0.58|2.98",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "zand, matig",
-          "sourceType": "Sand"
+          "sourceType": "Sand",
+          "stage4": {
+            "Emc": 20595,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.466666666666665,
         "index": 27,
@@ -2561,7 +2701,12 @@
           "sourceLayerKey": "Sand|zand, matig|0.58|2.98",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "zand, matig",
-          "sourceType": "Sand"
+          "sourceType": "Sand",
+          "stage4": {
+            "Emc": 20595,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.46666666666666856,
         "index": 28,
@@ -2635,7 +2780,12 @@
           "sourceLayerKey": "Sand|zand, matig|0.58|2.98",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "zand, matig",
-          "sourceType": "Sand"
+          "sourceType": "Sand",
+          "stage4": {
+            "Emc": 20595,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.466666666666665,
         "index": 29,
@@ -2709,7 +2859,12 @@
           "sourceLayerKey": "Sand|zand, matig|0.58|2.98",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "zand, matig",
-          "sourceType": "Sand"
+          "sourceType": "Sand",
+          "stage4": {
+            "Emc": 20595,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.466666666666665,
         "index": 30,
@@ -2783,7 +2938,12 @@
           "sourceLayerKey": "Sand|zand, matig|0.58|2.98",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "zand, matig",
-          "sourceType": "Sand"
+          "sourceType": "Sand",
+          "stage4": {
+            "Emc": 20595,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.2532436718400568,
         "index": 31,
@@ -2857,7 +3017,12 @@
           "sourceLayerKey": "Clay|klei, matig vast|2.98|5.44",
           "sourceStrengthSet": "characteristic",
           "sourceSubtype": "klei, matig vast",
-          "sourceType": "Clay"
+          "sourceType": "Clay",
+          "stage4": {
+            "Emc": 4145,
+            "OCR": 1,
+            "nu": 0.3
+          }
         },
         "dx": 0.21342299482661176,
         "index": 32,

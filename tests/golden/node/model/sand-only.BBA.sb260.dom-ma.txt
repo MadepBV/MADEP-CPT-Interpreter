@@ -15,7 +15,8 @@ c' (kPa) 0
 &psi; (°) 5
 &gamma; / &gamma;_sat 18 / 20 kN/m³
 Soilin — deformation modulus
-&nu; (-) 0.28
+&nu;
+0.28
 &beta; (-) 0.782
 E_def (kPa) 46,775
 E_def = &beta;·E_oed,i · &beta; = (1+&nu;)(1−2&nu;)/(1−&nu;)
@@ -63,7 +64,8 @@ c' (kPa) 0
 &psi; (°) 5
 &gamma; / &gamma;_sat 18 / 20 kN/m³
 Soilin — deformation modulus
-&nu; (-) 0.28
+&nu;
+0.28
 &beta; (-) 0.782
 E_def (kPa) 43,703
 E_def = &beta;·E_oed,i · &beta; = (1+&nu;)(1−2&nu;)/(1−&nu;)
@@ -111,7 +113,8 @@ c' (kPa) 0
 &psi; (°) 5
 &gamma; / &gamma;_sat 18 / 20 kN/m³
 Soilin — deformation modulus
-&nu; (-) 0.28
+&nu;
+0.28
 &beta; (-) 0.782
 E_def (kPa) 44,444
 E_def = &beta;·E_oed,i · &beta; = (1+&nu;)(1−2&nu;)/(1−&nu;)
@@ -159,7 +162,8 @@ c' (kPa) 0
 &psi; (°) 10
 &gamma; / &gamma;_sat 19 / 21 kN/m³
 Soilin — deformation modulus
-&nu; (-) 0.30
+&nu;
+0.30
 &beta; (-) 0.743
 E_def (kPa) 46,371
 E_def = &beta;·E_oed,i · &beta; = (1+&nu;)(1−2&nu;)/(1−&nu;)
@@ -207,7 +211,8 @@ c' (kPa) 0
 &psi; (°) 10
 &gamma; / &gamma;_sat 19 / 21 kN/m³
 Soilin — deformation modulus
-&nu; (-) 0.30
+&nu;
+0.30
 &beta; (-) 0.743
 E_def (kPa) 44,859
 E_def = &beta;·E_oed,i · &beta; = (1+&nu;)(1−2&nu;)/(1−&nu;)
@@ -255,7 +260,8 @@ c' (kPa) 0
 &psi; (°) 5
 &gamma; / &gamma;_sat 18 / 20 kN/m³
 Soilin — deformation modulus
-&nu; (-) 0.28
+&nu;
+0.28
 &beta; (-) 0.782
 E_def (kPa) 44,943
 E_def = &beta;·E_oed,i · &beta; = (1+&nu;)(1−2&nu;)/(1−&nu;)
@@ -303,7 +309,8 @@ c' (kPa) 0
 &psi; (°) 5
 &gamma; / &gamma;_sat 18 / 20 kN/m³
 Soilin — deformation modulus
-&nu; (-) 0.28
+&nu;
+0.28
 &beta; (-) 0.782
 E_def (kPa) 43,989
 E_def = &beta;·E_oed,i · &beta; = (1+&nu;)(1−2&nu;)/(1−&nu;)
@@ -351,7 +358,8 @@ c' (kPa) 0
 &psi; (°) 5
 &gamma; / &gamma;_sat 18 / 20 kN/m³
 Soilin — deformation modulus
-&nu; (-) 0.28
+&nu;
+0.28
 &beta; (-) 0.782
 E_def (kPa) 44,895
 E_def = &beta;·E_oed,i · &beta; = (1+&nu;)(1−2&nu;)/(1−&nu;)
@@ -399,7 +407,8 @@ c' (kPa) 0
 &psi; (°) 5
 &gamma; / &gamma;_sat 18 / 20 kN/m³
 Soilin — deformation modulus
-&nu; (-) 0.28
+&nu;
+0.28
 &beta; (-) 0.782
 E_def (kPa) 43,927
 E_def = &beta;·E_oed,i · &beta; = (1+&nu;)(1−2&nu;)/(1−&nu;)

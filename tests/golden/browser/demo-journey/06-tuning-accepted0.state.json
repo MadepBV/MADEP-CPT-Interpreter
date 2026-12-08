@@ -52,7 +52,7 @@
         "gs": 18,
         "id": 1,
         "ovr": {
-          "nu": false,
+          "nuSoilin": false,
           "subtype": true,
           "type": true
         },
@@ -894,6 +894,7 @@
       }
     },
     "stiffMethod": "std",
+    "stiffnessStandard": 1,
     "tuning": {
       "<unchanged-since>": "06-tuning",
       "<digest>": "cde780ee7b3629174d7119aa",

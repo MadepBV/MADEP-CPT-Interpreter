@@ -3,6 +3,30 @@
 Every intentional golden update: date, commit, suite — reason — affected cases. CI requires an entry
 here whenever `tests/golden/**` changes in a pull request.
 
+## 2026-12-08 — stiffness-standard review fixes (on 99c218b … f42b25c)
+
+Node tier, `golden:check --update` (full run), 331 cases; the five `stratigraphy/*.db4` cases again left as they were
+(Node 26 deflate bytes).
+- Free water above the surface in the Stage 2 stress (99c218b): `classification` (11) and `layers` (6) of the
+  `wt-above-surface` fixture only — σv now starts at γw·|wt|, so Qt, Ic and some reading types change, and with them
+  the detected layers; every other fixture is unchanged. The Stage 6 stress functions take the same term; no Stage 6
+  golden has the water table above the surface.
+- Separate Soilin ν override (0c358ca): `layers` (7 `*.edited`: the subtype pick now clears `ovr.nuSoilin`
+  instead of `ovr.nu`), `model` (9 `dom-ma` texts: the Soilin ν becomes an input), `project-io` (15: the restored
+  projects carry `stiffnessStandard: 1`; their DOMs show the Soilin ν input), `exports` (9: `saveProject` carries
+  `stiffnessStandard`), `report` (2 of the 7: `overrides.nuSoilin`).
+- Stage 6 materials follow Stage 4 (a6beb0c): `bishop` (21: every material carries `stage4`, the Emc / ν / OCR last
+  taken from Stage 4; slice digests carry the material copies; every critical F unchanged), `seepage` (1: the
+  `cpt.layered.mesh` cell digest, cells carry the materials), working layers gain `ocr`: `stage6-bearing` (35),
+  `stage6-beam` (28: `ksInfo.profile` layer copies), `report` (7: `stage6.layers[].ocr` and the annex digests).
+- Unit PLAXIS export (1020044): `stratigraphy` (2: `with-stage4-params.derived` unit `drainage` / `ocExport`;
+  `.plaxis` header notes for two units whose layers differ in drainage type — the commands themselves unchanged).
+  hsParams exposes `ocExport`: `model` (144), `tuning` (36).
+
+Browser tier, 106 files from a check run (no PNG; `03-layers` / `04-layers-edited` DOMs still failing as on the
+v0.6.0 tip): `stiffnessStandard` in every state, `ovr.nuSoilin` for the subtype edit, `stage4` on the Stage 6
+materials, the Stage 4 DOM with the Soilin ν input, the SOILIN report footnote, the unit PLAXIS header notes.
+
 ## 2026-12-08 — Hardening Soil stiffness standard (Stage 4, on a823a09 / 7c374c2)
 
 Intentional behaviour change of the Stage 4 stiffness chain (`worklog/08-hs-stiffness-standard.md`): σ′v0 from the
