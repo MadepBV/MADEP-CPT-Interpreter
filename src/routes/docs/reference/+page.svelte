@@ -123,7 +123,7 @@
 		{ field: 'c', meaning: 'Effective cohesion.', unit: 'kPa', note: 'Characteristic or design value according to the selected route.' },
 		{ field: 'cu', meaning: 'Undrained shear strength proxy.', unit: 'kPa', note: 'Provided for workflows that need undrained interpretation.' },
 		{ field: 'alphaE', meaning: 'CPT-to-stiffness conversion factor alpha_E.', unit: '[-]', note: 'Selected by the current Stage 4 alpha method.' },
-		{ field: 'alphaMethod', meaning: 'Alpha-method identifier.', unit: 'text', note: 'Method A = Sanglerat fixed; Method B = SB260 qc-dependent.' },
+		{ field: 'alphaMethod', meaning: 'Alpha-method identifier.', unit: 'text', note: 'Method A = fixed α per CPT type; Method B = SB 260 v3.0 tabel 31-6-5.' },
 		{ field: 'Eoed_i_kPa', meaning: 'Current-stress constrained modulus E_oed,i.', unit: 'kPa', note: 'Computed at the representative layer stress state.' },
 		{ field: 'Eoed_ref_kPa', meaning: 'Reference constrained modulus E_oed,ref.', unit: 'kPa', note: 'Reference-stress form used by the HS-style family.' },
 		{ field: 'E50_ref_kPa', meaning: 'Reference secant stiffness E_50,ref.', unit: 'kPa', note: 'Derived from the selected stiffness method.' },
@@ -132,21 +132,32 @@
 			field: 'E_mc_kPa',
 			meaning: 'Mohr-Coulomb stiffness exported for the current loading route.',
 			unit: 'kPa',
-			note: 'At present this is taken as E50,i, not an independent stiffness family.'
+			note: 'E NC of Table 13 at the layer q_c (E OC for an overconsolidated layer whose row has one); E′ below Table 3.'
 		},
-		{ field: 'nu', meaning: 'Drained Poisson ratio used by the Mohr-Coulomb family.', unit: '[-]', note: 'Soil-type default, re-proposed on any Stage 3 soil-type selection; manual override per layer in Stage 4 (clearing the input restores the proposal).' },
-		{ field: 'beta', meaning: 'Oedometric-to-deformation modulus coefficient β = (1+ν)(1−2ν)/(1−ν).', unit: '[-]', note: 'Derived from nu; ČSN 73 1001 / SCIA Soilin convention.' },
+		{ field: 'nu', meaning: 'Poisson ratio of the Mohr-Coulomb set.', unit: '[-]', note: '0.3 with Table 13; manual override per layer in Stage 4 (clearing the input restores 0.3).' },
+		{ field: 'beta', meaning: 'Oedometric-to-deformation modulus coefficient β = (1+ν)(1−2ν)/(1−ν).', unit: '[-]', note: 'Derived from the Soilin ν (nu_Soilin); ČSN 73 1001 / SCIA Soilin convention.' },
 		{ field: 'Edef_kPa', meaning: 'Deformation modulus E_def = β·E_oed,i for SCIA Engineer subsoil input.', unit: 'kPa', note: 'Derived from beta and Eoed_i_kPa; not independently editable.' },
 		{ field: 'rShear', meaning: 'Reduced Stage 1 shear factor.', unit: '[-]', note: 'Relevant only to the Stage 1 pseudo-plastic route.' },
 		{ field: 'm', meaning: 'Stress-dependency exponent.', unit: '[-]', note: 'Manual override or default/tuned value.' },
 		{ field: 'K0nc', meaning: 'At-rest earth pressure ratio for normally consolidated conditions.', unit: '[-]', note: 'Used for in-situ confinement interpretation.' },
 		{ field: 'nu_ur', meaning: 'Unload-reload Poisson ratio.', unit: '[-]', note: 'Currently fixed by the Stage 4 route unless later extended.' },
-		{ field: 'stiffMethod', meaning: 'Stiffness-family derivation method identifier.', unit: 'text', note: 'Method A = CUR 2003-7 ratios; Method B = E50 = Eoed.' },
+		{ field: 'stiffMethod', meaning: 'Stiffness-family derivation method identifier.', unit: 'text', note: 'std = E50,ref = r·E_oed,ref (r 1.0 granular, 1.5 cohesive); B = E50,ref = E_oed,ref.' },
 		{ field: 'kh_ms', meaning: 'Representative horizontal conductivity.', unit: 'm/s', note: 'Exported in internal hydraulic units.' },
 		{ field: 'kv_ms', meaning: 'Representative vertical conductivity.', unit: 'm/s', note: 'Exported in internal hydraulic units.' },
 		{ field: 'khkv', meaning: 'Conductivity anisotropy ratio k_h/k_v.', unit: '[-]', note: 'Used for hydraulic interpretation and export traceability.' },
 		{ field: 'psi_unsat_m', meaning: 'Unsaturated suction head proxy psi_unsat.', unit: 'm', note: 'Used for the hydraulic family and PLAXIS-style compatibility.' },
-		{ field: 'Infiltratie_klasse', meaning: 'Infiltration class label.', unit: 'text', note: 'Design-oriented qualitative classification derived from k_h.' }
+		{ field: 'Infiltratie_klasse', meaning: 'Infiltration class label.', unit: 'text', note: 'Design-oriented qualitative classification derived from k_h.' },
+		{ field: 'sigma_v0_eff_kPa', meaning: 'Effective vertical stress at mid-layer from the weights of every overlying layer.', unit: 'kPa', note: 'The stress of the HS chain.' },
+		{ field: 'r_E50_Eoed', meaning: 'E_50,ref / E_oed,ref.', unit: '[-]', note: '1.0 granular, 1.5 cohesive by default; per-layer override.' },
+		{ field: 'E50_i_kPa', meaning: 'E_50 at σ′3 = min(K0, 1)·σ′v0.', unit: 'kPa', note: 'Check value; K0 = (1 − sin φ′)·√OCR for an overconsolidated layer.' },
+		{ field: 'Eur_i_kPa', meaning: 'E_ur at the same σ′3.', unit: 'kPa', note: 'Check value.' },
+		{ field: 'E_mc_source', meaning: 'Source of E_mc_kPa.', unit: 'text', note: 'Table 13, E NC / Table 13, E OC / E′.' },
+		{ field: 'E_el_kPa', meaning: 'E′ = (26/35)·E_s (ν = 0.3).', unit: 'kPa', note: 'Elastic conversion of the oedometer modulus, shown alongside.' },
+		{ field: 'nu_Soilin', meaning: 'Poisson ratio of the Soilin set (β, E_def).', unit: '[-]', note: 'Soil-type proposal, re-proposed on any Stage 3 soil-type selection; own override per layer.' },
+		{ field: 'plastic', meaning: 'Layer option plastic (MH/CH).', unit: '0/1', note: 'Empty where the option does not act.' },
+		{ field: 'transition_confirmed', meaning: 'Layer option transition soil confirmed.', unit: '0/1', note: 'Empty where the option does not act.' },
+		{ field: 'OC_kind / OC_value', meaning: 'Overconsolidation input written to the HS export.', unit: 'text / [-] or kPa', note: 'OCR (> 1) or POP (> 0); empty otherwise.' },
+		{ field: 'DrainageType', meaning: 'PLAXIS drainage type of the layer.', unit: 'text', note: 'Chosen per layer in Stage 4, else the default rule.' }
 	];
 
 	const plaxisMcFields = [

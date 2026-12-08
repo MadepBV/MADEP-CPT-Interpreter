@@ -88,7 +88,7 @@ let __legacyControllerHashBound = false;
 const STAGE6_ENABLE_HARDENING_SOIL_UI = false;
 // The Stage 4 Hardening Soil *parameter display* is decoupled from the solver
 // gate above: E_oed,i / E_oed,ref / E_50,ref / E_ur,ref / m are pure CPT
-// correlations (Sanglerat / SB260 -> CUR 2003-7) already exported to the CSV,
+// correlations (SB 260 v3.0 tabel 31-6-5 and the HS stiffness standard) already exported to the CSV,
 // PLAXIS commands, and the Stage 7 report, so they are shown in the Stage 4
 // model-parameters card regardless of the deformation-solver readiness.
 const STAGE4_ENABLE_HARDENING_SOIL_PARAMS = true;

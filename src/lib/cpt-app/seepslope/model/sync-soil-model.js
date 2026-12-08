@@ -101,8 +101,8 @@ export function mirrorHsParams(material, layer){
   }
   // The HS stiffness fields (E50_ref / Eoed_ref / Eur_ref / m / ν_ur) and
   // the cohesion/friction-derived K0_nc + ψ are computed upstream in
-  // `hsParams` per CUR 2003-7 / SB260-21-6.4.10 (cohesion-corrected
-  // formula + binary stress-exponent default, with Stage 5 m-fit
+  // `hsParams` (the CPT stiffness standard: cohesion-corrected
+  // reference stiffness, m per soil class, with Stage 5 m-fit
   // overrides).  Mirror them onto the bishop material on every sync so
   // toggling alphaMethod / stiffMethod / m_ovr upstream is reflected
   // without requiring a full layer-signature rebuild.

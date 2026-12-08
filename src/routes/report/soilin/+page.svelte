@@ -151,8 +151,8 @@
                 </table>
                 <p class="soilin-footnote">
                   E_def = β·E_oed,i met β = (1+ν)(1−2ν)/(1−ν) (ČSN 73 1001-conventie, zie Stage 4).
-                  m is de spanningsexponent uit Stage 4 (CUR 2003-7); controleer of dit overeenkomt
-                  met de door uw SOILIN-werkwijze verwachte coëfficiënt m.
+                  m is de spanningsexponent van het Hardening Soil-model uit Stage 4 (per grondklasse);
+                  controleer of dit overeenkomt met de door uw SOILIN-werkwijze verwachte coëfficiënt m.
                 </p>
               </section>
 

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // @ts-nocheck
 //
-// model-params/soil-defaults.js — Stage 4 soil parameter tables and the α (Sanglerat / SB260) helpers.
+// model-params/soil-defaults.js — Stage 4 soil parameter tables and the α helpers (fixed per type; SB 260).
 //
 // Moved verbatim out of src/lib/cpt-app/legacy-controller.js (PR 5, refactor step 2), lines 821-1035:
 //   DEF                        821-829   generic per-type γ/γsat/φ/c/cu defaults

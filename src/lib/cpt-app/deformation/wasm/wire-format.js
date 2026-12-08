@@ -155,8 +155,8 @@ function computeInputSize({ numNodes, numElements, numRegions, numConstraints, n
 // Read an HS parameter from a region. The HS stiffness fields
 // (E50_ref / Eoed_ref / Eur_ref / m / ν_ur / K0_nc) live on the MATERIAL'S
 // TOP LEVEL because they are inherited from the upstream layer /
-// classification model (CUR 2003-7 / SB260-21-6.4.10 / Schanz, Vermeer &
-// Bonnier (1999)) and exposed read-only in the HS panel.  The HS-only
+// classification model (the CPT stiffness standard, model-params/hs-stiffness.js)
+// and exposed read-only in the HS panel.  The HS-only
 // fields (R_f, OCR, p_ref, e_init, e_max) live inside `region.hs`.
 //
 // Lookup order: material top-level wins, with `region.hs[name]` as a

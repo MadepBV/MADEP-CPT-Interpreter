@@ -409,8 +409,8 @@ export function buildPanelsViewModel(input, env){
   // ── Hardening Soil panel ────────────────────────────────────────────
   // The HS stiffness parameters (E50_ref / Eoed_ref / Eur_ref / m / ν_ur)
   // and the cohesion / friction-derived K0_nc + ψ are seeded UPSTREAM in
-  // `hsParams` per CUR 2003-7 / SB260-21-6.4.10 / Schanz, Vermeer &
-  // Bonnier (1999) via `importBishopMaterialsFromLayers`.  Those values
+  // `hsParams` (the CPT stiffness standard, model-params/hs-stiffness.js)
+  // via `importBishopMaterialsFromLayers`.  Those values
   // become the Stage 6 defaults, but — mirroring the MC panel convention
   // — the engineer may override each row per material here. Edits are
   // wired through `stage6BishopSetMaterialField`, the same handler MC
@@ -501,7 +501,7 @@ export function buildPanelsViewModel(input, env){
   ` : '';
   const hsMaterialTableHtml = deformationUsesHardeningSoil ? `
     ${hsConsistentTangentPromptHtml}
-    <div class="st6-help">Hardening Soil parameters. The strength (c', φ', ψ', γ, γ_sat) and stiffness (E50_ref, Eoed_ref, Eur_ref, m, ν_ur, K0_nc) blocks are inherited from the layer / material classification per CUR 2003-7 (binary stress exponent m, cohesion-corrected reference stiffness, Jaky K0_nc) and the deformation-material editor above. To change them, edit the parent layer or material in Stage 5. Only the HS-specific knobs — R_f, OCR, p_ref, e_init, e_max, the explicit near-surface σ3' floor, and the Simo-Hughes tangent selector — are editable here.</div>
+    <div class="st6-help">Hardening Soil parameters. The strength (c', φ', ψ', γ, γ_sat) and stiffness (E50_ref, Eoed_ref, Eur_ref, m, ν_ur, K0_nc) blocks are inherited from the Stage 4 layer model (CPT stiffness standard: m and E50,ref/Eoed,ref per soil class, cohesion-corrected reference stiffness, K0_nc = 1 − sin φ′) and the deformation-material editor above. To change them, edit the layer in Stage 4 or 5. Only the HS-specific knobs — R_f, OCR, p_ref, e_init, e_max, the explicit near-surface σ3' floor, and the Simo-Hughes tangent selector — are editable here.</div>
     ${hsMaterialWarnings.length ? `<div class="warn">${hsMaterialWarnings.map(stage6EscAttr).join('<br>')}</div>` : ''}
     <div class="st6-help" style="margin-top:6px"><strong>Inherited from layer / material (read-only)</strong></div>
     <div style="overflow:auto">

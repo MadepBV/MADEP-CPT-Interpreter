@@ -2819,8 +2819,8 @@ export function importBishopMaterialsFromLayers(layers, existing = [], strengthS
       : !hasPrior;
     // The HS stiffness parameters (E50_ref, Eoed_ref, Eur_ref, m, ν_ur) and
     // the K0_nc / ψ values are SEEDED from the upstream layer-classification
-    // logic (`hsParams` in legacy-controller, per CUR 2003-7 /
-    // SB260-21-6.4.10 / Schanz, Vermeer & Bonnier (1999)). They live on the
+    // logic (`hsParams`, the CPT stiffness standard in
+    // model-params/hs-stiffness.js). They live on the
     // material as top-level fields — NOT inside `material.hs` — so the wire
     // encoder can route them directly to the WASM HS block by name and so
     // the HS panel can override them per material (mirroring MC). Prior

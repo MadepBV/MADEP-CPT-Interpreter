@@ -79,7 +79,7 @@ export function prepareMechanicalMaterial(material, warnings = []) {
   const sharedConsistentTangent = selectorEnabled(material?.useConsistentTangent ?? material?.mc?.useConsistentTangent);
   // HS stiffness fields (E50_ref / Eoed_ref / Eur_ref / m / ν_ur / K0_nc)
   // live on the material top-level — inherited from the upstream layer
-  // classification (CUR 2003-7).  The HS sub-block holds only the
+  // model (the CPT stiffness standard).  The HS sub-block holds only the
   // HS-specific R_f / OCR / p_ref / e_init / e_max / σ3,min. Material top-level
   // wins; we keep the hs.* fallback so older fixtures and verifiers that
   // populate the legacy hs.E50_ref shape still resolve correctly.
