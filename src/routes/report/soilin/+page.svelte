@@ -129,7 +129,7 @@
                       <th class="num">ν [-]</th>
                       <th class="num">γ_dry [kN/m³]</th>
                       <th class="num">γ_sat [kN/m³]</th>
-                      <th class="num">m [-]</th>
+                      <th class="num" title="structural strength coefficient m (ČSN 73 1001; 0.2 for EC)">m [-]</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -151,8 +151,8 @@
                 </table>
                 <p class="soilin-footnote">
                   E_def = β·E_oed,i met β = (1+ν)(1−2ν)/(1−ν) (ČSN 73 1001-conventie, zie Stage 4).
-                  m is de spanningsexponent van het Hardening Soil-model uit Stage 4 (per grondklasse);
-                  controleer of dit overeenkomt met de door uw SOILIN-werkwijze verwachte coëfficiënt m.
+                  m: structural strength coefficient m (ČSN 73 1001; 0.2 for EC); het bepaalt de grensdiepte
+                  waar σz = m·σor (SCIA Engineer Topic Training Foundations 25.0, p. 29 en 41).
                 </p>
               </section>
 
@@ -182,7 +182,7 @@
                             <th class="num">ν [-]</th>
                             <th class="num">γ_dry [kN/m³]</th>
                             <th class="num">γ_sat [kN/m³]</th>
-                            <th class="num">m [-]</th>
+                            <th class="num" title="structural strength coefficient m (ČSN 73 1001; 0.2 for EC)">m [-]</th>
                           </tr>
                         </thead>
                         <tbody>

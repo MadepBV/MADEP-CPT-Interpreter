@@ -8,13 +8,19 @@
 // is entered with thickness 0. This module builds exactly that: for every
 // CPT a borehole table listing ALL soil units in stratigraphic order with
 // the local thickness (0.00 where the unit pinches out) and the unit's
-// derived SOILIN parameters: E_def [MN/m²], ν, γ_dry, γ_sat and m.
+// derived SOILIN parameters: E_def [MN/m²], ν, γ_dry, γ_sat and the structural strength
+// coefficient m.
 //
 // The payload is rendered by the /report/soilin route (print → PDF), using
 // the same storage hand-off pattern as the Stage 7 report.
 
 export const SOILIN_REPORT_STORAGE_PREFIX = 'soilin-report:';
 export const SOILIN_REPORT_VERSION = 1;
+
+/* SOILIN's m is the structural strength coefficient of ČSN 73 1001 (settlement where
+   σz > m·σor, which sets the limit depth); 0.1–0.5 under ČSN, 0.2 for the Eurocode (SCIA Engineer
+   25.0 Topic Training Foundations, p. 29 and 41). It is not the Hardening Soil stress exponent. */
+export const SOILIN_STRUCTURAL_STRENGTH_M = 0.2;
 
 const round = (v, d) => (v == null || !Number.isFinite(v) ? null : +(+v).toFixed(d));
 
@@ -36,7 +42,7 @@ export function buildSoilinReportPayload(derived, meta = {}) {
     beta: u.params ? round(u.params.beta.wmean, 3) : null,
     gammaDry: round(u.characteristic.g, 1),
     gammaSat: round(u.characteristic.gs, 1),
-    m: u.params ? round(u.params.m, 2) : null
+    m: SOILIN_STRUCTURAL_STRENGTH_M
   }));
 
   const unitByMember = new Map();

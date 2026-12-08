@@ -193,6 +193,9 @@ const dbFile = buildGeologicProfilesPayload(soilin);
 const dbBack = parseGeologicProfilesPayload(dbFile);
 check('db4 from real pipeline parses back', dbBack.profiles.length === 2 && dbBack.profiles[0].layers.length === soilin.units.length);
 check('Edef transported in MPa', Math.abs(dbBack.profiles[0].layers[0].EdefMPa - 4) < 1e-9);
+// SOILIN m is the ČSN 73 1001 structural strength coefficient, 0.2 for the Eurocode (SCIA Engineer
+// Topic Training Foundations 25.0, p. 29 and 41) — never the Hardening Soil exponent (m = 1 above)
+check('m = 0.2 in every unit and every db4 layer', soilin.units.every((u) => u.m === 0.2) && dbBack.profiles.every((p) => p.layers.every((l) => l.m === 0.2)));
 
 console.log(failures ? `\n${failures} check(s) FAILED` : '\nAll SCIA db4 checks passed.');
 process.exit(failures ? 1 : 0);

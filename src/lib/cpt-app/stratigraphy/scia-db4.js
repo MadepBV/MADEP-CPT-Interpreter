@@ -19,7 +19,7 @@
 //               layerCount × layer,
 //               f64 waterDepth, 6×u8 0, i32 -1, u32 2
 //   layer     = u16 nameLen, UTF-16LE name,
-//               f64 E_def [N/m²], f64 ν [-], f64 γ_dry [N/m³], f64 m [-],
+//               f64 E_def [N/m²], f64 ν [-], f64 γ_dry [N/m³], f64 m [-] (structural strength coefficient),
 //               f64 thickness [m], f64 γ_sat [N/m³], u32 0
 //
 // All multi-byte values little-endian. Verified by byte-identical
@@ -119,7 +119,7 @@ export function buildGeologicProfilesPayload(soilin) {
       w.f64(Math.round((u.EdefMPa ?? 0) * 1e6)); // MPa → N/m²
       w.f64(u.nu ?? 0);
       w.f64(Math.round((u.gammaDry ?? 0) * 1000)); // kN/m³ → N/m³
-      w.f64(u.m ?? 0);
+      w.f64(u.m ?? 0);   // structural strength coefficient (ČSN 73 1001; 0.2 for EC), soilin-report.js
       w.f64(row.thickness ?? 0);
       w.f64(Math.round((u.gammaSat ?? 0) * 1000));
       w.u32(0);
