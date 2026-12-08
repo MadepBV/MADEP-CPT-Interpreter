@@ -3,6 +3,19 @@
 Every intentional golden update: date, commit, suite — reason — affected cases. CI requires an entry
 here whenever `tests/golden/**` changes in a pull request.
 
+## 2026-12-08 — SOILIN m is the structural strength coefficient, 0.2
+
+SOILIN's `m` is the structural strength coefficient of ČSN 73 1001 ("Dimensionless value in the formula for settlement
+according to CSN 73 1001 … For other codes (other than CSN) this coefficient is equal to 0.2", SCIA Engineer 25.0
+Topic Training Foundations, p. 29; settlement where σz > m·σor, "for EC & DIN it is fixed at 0,2", p. 41). The SOILIN
+report and the SCIA db4 now write m = 0.2 for every unit instead of the Hardening Soil stress exponent (0.5 / 0.65 /
+0.70 / 1.0, or null → 0 for a unit without Stage 4 parameters). Node tier: `stratigraphy` 10 (`*.soilin`
+`payload.units[].m` and the `*.db4-payload` texts, the decoded `m` of every layer). Browser tier: `multi-cpt-journey`
+`05-soilin.payload.json` / `05-soilin.dom.txt` (m column, footnote) and `06-export-db4.json` (the browser-deflated
+container: bytes, head, sha256), which passed on this machine before. Not regenerated: the five Node
+`stratigraphy/*.db4` containers (`2cpt`, `2cpt.manual`, `3cpt`, `3cpt.manual`, `with-stage4-params`), whose deflate bytes
+already differ under Node 26; their decoded payloads are the updated `*.db4-payload` goldens.
+
 ## 2026-12-08 — stiffness-standard review fixes (on 99c218b … f42b25c)
 
 Node tier, `golden:check --update` (full run), 331 cases; the five `stratigraphy/*.db4` cases again left as they were
