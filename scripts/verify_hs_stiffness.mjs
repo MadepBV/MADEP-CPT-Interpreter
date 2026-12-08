@@ -25,6 +25,7 @@ import { stressAt } from '../src/lib/cpt-app/model-params/stress.js';
 import { workingLayers } from '../src/lib/cpt-app/model-params/working-layers.js';
 import { migrateLoadedCpt, v060StageSixEmc, v060StageSixNu } from '../src/lib/cpt-app/model-params/legacy-load.js';
 import { syncMaterials } from '../src/lib/cpt-app/seepslope/model/sync-soil-model.js';
+import { buildPlaxisUnitCommands } from '../src/lib/cpt-app/stratigraphy/exports.js';
 import { buildSublayerProfile, effectiveVerticalStressAtDepth, eoedAtStress } from '../src/lib/cpt-app/stage6-engineering.js';
 
 // case: [subtype, qc MPa, top, bot, water table, options]
@@ -207,6 +208,19 @@ check('ponded water: sigma_v0_eff', verticalStressAt(2, -1, [{ top: 0, bot: 4, g
 	check('legacy material at the v0.6.0 value refreshes to the standard', d2.materials[0].Emc, wl[0].Emc);
 	check('legacy material edited in Stage 6 keeps its Emc', d2.materials[1].Emc, 7777);
 	check('legacy nu refreshes to the MC nu 0.3', d2.materials[0].nu, 0.3, 1e-12);
+}
+
+// Stratigraphy unit PLAXIS export: the members' shared drainage choice and OCR/POP, else the default rule
+{
+	const unit = (drainage, ocExport) => ({ name: 'A', letter: 'A', type: 'Clay', subtype: 'klei, vast', characteristic: { c: 15, g: 19, gs: 19, phi: 20 },
+		params: { kh: 1e-8, kv: 1e-8, psi: { wmean: 0 }, Emc: { wmean: 10000 }, nu: { wmean: 0.3 }, E50_ref: { wmean: 1 }, Eoed_ref: { wmean: 1 }, Eur_ref: { wmean: 3 }, m: 0.7, drainage, ocExport } });
+	const text = (u) => buildPlaxisUnitCommands({ settings: { characteristic: 'wmean' }, units: [u] }).text;
+	const t1 = text(unit({ value: 'Drained', mixed: false }, { value: ['OCR', 2], mixed: false }));
+	check('unit export: shared drainage choice', (t1.match(/"DrainageType" "Drained"/g) || []).length, 2);
+	check('unit export: shared OCR in the HS material', (t1.match(/"OCR" 2/g) || []).length, 1);
+	const t2 = text(unit({ value: null, mixed: true }, { value: null, mixed: true }));
+	check('unit export: mixed drainage → default rule (clay: Undrained A)', (t2.match(/"DrainageType" "Undrained A"/g) || []).length, 2);
+	check('unit export: mixed OCR → not written, noted', (/"OCR"|"POP"/.test(t2) ? 1 : 0) + (/OCR\/POP verschilt/.test(t2) ? 10 : 0), 10);
 }
 
 // OCR / POP limits: OCR >= 1 (PLAXIS rejects OCR < 1), POP >= 0; export only OCR > 1 or POP > 0

@@ -25,7 +25,7 @@ import { CAT } from '../eurocode-tabel3.js';
 import { AE, mohrCoulombNuDefault, mohrCoulombRShearDefault } from './soil-defaults.js';
 import {
   HS_NU_UR, HS_PREF, HS_RF, MC_NU, TABLE13,
-  alphaBoundariesNear, hsChain, mohrCoulombE, ocrAt, sb260Es, stiffnessClass, table3RowFor
+  alphaBoundariesNear, hsChain, mohrCoulombE, ocExportPair, ocrAt, sb260Es, stiffnessClass, table3RowFor
 } from './hs-stiffness.js';
 import { layeredStressAt } from './stress.js';
 
@@ -125,7 +125,7 @@ export function hsParams(l, ctx){
     Eoed_i:hs.Eoed_i, Eoed_ref:hs.Eoed_ref, E50_ref:hs.E50_ref, Eur_ref:hs.Eur_ref,
     E50_i:hs.E50_i, Eur_i:hs.Eur_i, eoedOverE50:hs.eoedOverE50,
     m, mDefault, r, rDefault, stiffClass:cls.id,
-    K0nc:hs.K0nc, K0:hs.K0, ocr,
+    K0nc:hs.K0nc, K0:hs.K0, ocr, ocExport:ocExportPair(l.oc),
     nu, nuSoilin, nu_ur:HS_NU_UR, Rf:HS_RF, pref:HS_PREF, beta, Edef, rShear,
     aE:+es.alpha.toFixed(3), family:es.family,
     sigV:+sigV.toFixed(1), u:+u.toFixed(1), sigVeff:+sigVeff.toFixed(1),

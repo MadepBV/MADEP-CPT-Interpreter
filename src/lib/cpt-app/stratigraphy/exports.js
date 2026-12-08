@@ -33,7 +33,8 @@ const csvLine = (cells) => cells.map(csvCell).join(',');
 const fmt = (v, d = 2) => (v == null || !Number.isFinite(v) ? '' : (+v).toFixed(d));
 const msToMday = (v) => (Number.isFinite(v) ? +(v * 86400).toFixed(6) : 0);
 
-/* Same drainage convention as the per-CPT PLAXIS export. */
+/* Same default drainage convention as the per-CPT PLAXIS export (used when the member layers
+   do not share a Stage 4 drainage choice). */
 export function drainageType(unit) {
   const sub = (unit.subtype || '').toLowerCase();
   if (sub.includes('(lh)') || sub.includes('(kh)') || sub.includes('leemhoudend') || sub.includes('klei-/leemhoudend')) {
@@ -185,7 +186,11 @@ export function buildPlaxisUnitCommands(derived, projectName = 'project') {
     }
     const p = u.params;
     const base = `UNIT_${safeToken(u.letter)}_${safeToken(u.subtype || u.type)}`;
-    const dr = drainageType(u);
+    // per-layer choices of Stage 4 when every member layer shares them (drainage type, OCR/POP)
+    const dr = p.drainage?.value || drainageType(u);
+    if (p.drainage?.mixed) notes.push(`Eenheid ${u.name}: drainagetype verschilt tussen de lagen — standaardregel gebruikt.`);
+    const oc = p.ocExport?.value || null;
+    if (p.ocExport?.mixed) notes.push(`Eenheid ${u.name}: OCR/POP verschilt tussen de lagen — niet geëxporteerd.`);
     const khMday = msToMday(p.kh);
     const kvMday = msToMday(p.kv);
     const cohesion = Math.max(u.characteristic.c ?? 0, 0.1);
@@ -220,6 +225,7 @@ export function buildPlaxisUnitCommands(derived, projectName = 'project') {
         ['cRef', +cohesion.toFixed(1)],
         ['phi', +(u.characteristic.phi ?? 0).toFixed(1)],
         ['psi', psi],
+        ...(oc ? [oc] : []),
         ['PermHorizontalPrimary', khMday],
         ['PermVertical', kvMday]
       ])

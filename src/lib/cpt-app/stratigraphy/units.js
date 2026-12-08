@@ -79,6 +79,13 @@ function thicknessVote(members, field) {
  *   state, α-method); null when unavailable (e.g. in Node verification).
  * @param {{characteristic?: 'wmean'|'min'}} options
  */
+/** {value, mixed}: the value every entry shares (deep-equal), else value null and mixed true. */
+function commonValue(values) {
+  const keys = values.map((v) => JSON.stringify(v ?? null));
+  const mixed = keys.some((k) => k !== keys[0]);
+  return { value: mixed ? null : (values[0] ?? null), mixed };
+}
+
 export function deriveUnitProperties(members, layerLookup, paramsFor = () => null, options = {}) {
   const characteristic = options.characteristic === 'min' ? 'min' : 'wmean';
   const resolved = members
@@ -133,6 +140,9 @@ export function deriveUnitProperties(members, layerLookup, paramsFor = () => nul
       beta: aggregate(hsOf((h) => h.beta), weightsArr, 3),
       psi: aggregate(hsOf((h) => h.psi), weightsArr, 1),
       m: mVote,
+      // per-layer PLAXIS choices: shared by every member, else null with mixed = true
+      drainage: commonValue(hsOf((h) => h.drainage ?? null)),
+      ocExport: commonValue(hsOf((h) => h.ocExport ?? null)),
       kh: geometricMean(khOf((k) => k.kh_rep), weightsArr),
       kv: geometricMean(khOf((k) => k.kv_rep), weightsArr)
     };
