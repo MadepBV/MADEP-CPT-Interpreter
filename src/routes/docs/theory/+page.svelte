@@ -122,7 +122,7 @@
 					<div class="equations">
 						<div class="formula">σ′ = σ − u I</div>
 						<div class="formula">u(z) = γ<sub>w</sub> · max(0, z − z<sub>w</sub>)</div>
-						<div class="formula">σ<sub>v</sub>(z) = Σ γ<sub>i</sub> · Δz<sub>i</sub> &nbsp;&nbsp; with γ<sub>i</sub> = γ for z<sub>i</sub> ≤ z<sub>w</sub>, γ<sub>i</sub> = γ<sub>sat</sub> for z<sub>i</sub> &gt; z<sub>w</sub></div>
+						<div class="formula">σ<sub>v</sub>(z) = γ<sub>w</sub> · max(0, −z<sub>w</sub>) + Σ γ<sub>i</sub> · Δz<sub>i</sub> &nbsp;&nbsp; with γ<sub>i</sub> = γ for z<sub>i</sub> ≤ z<sub>w</sub>, γ<sub>i</sub> = γ<sub>sat</sub> for z<sub>i</sub> &gt; z<sub>w</sub> (free water above the surface for z<sub>w</sub> &lt; 0)</div>
 						<div class="formula">σ′<sub>v</sub>(z) = σ<sub>v</sub>(z) − u(z)</div>
 					</div>
 					<p>
@@ -391,187 +391,123 @@
 				</section>
 
 				<section class="doc-subsection">
-					<h3>3.3 q<sub>c</sub>-to-E<sub>oed,i</sub> correlation and α methods</h3>
+					<h3>3.3 q<sub>c</sub>-to-E<sub>oed,i</sub>: SB 260 v3.0</h3>
 					<p>
-						The first stiffness step converts the representative cone resistance into an
-						oedometric modulus through one of two α correlations selected in the Stage 4 UI:
-						<strong>Method A — Sanglerat literature</strong> (fixed α per behavioural soil
-						type) or <strong>Method B — SB260-21-6.4.10</strong> (q<sub>c</sub>-graded family
-						rules). Method A and Method B are alternative routes; they produce different α —
-						and hence different E<sub>oed,i</sub> — for the same layer. The result
-						E<sub>oed,i</sub> is a CPT-derived stiffness at the layer's in-situ stress level,
-						<em>before</em> the Hardening Soil reference-stress correction.
+						SB 260 v3.0 §31-6.4.10.1 gives E<sub>s</sub> = C·σ′<sub>v</sub> = α·q<sub>c</sub>,
+						an oedometer modulus. In the Hardening Soil chain E<sub>oed,i</sub> = E<sub>s</sub>
+						at the layer's σ′<sub>v0</sub>. The family follows the selected Tabel 3 subtype, else
+						the CPT type; E<sub>s</sub> comes from the formula of each family, and
+						α = E<sub>s</sub>/q<sub>c</sub> is shown for reference only.
 					</p>
 					<div class="equations">
-						<div class="formula">E<sub>oed,i</sub> = α · avg q<sub>c</sub> · 1000</div>
+						<div class="formula">E<sub>oed,i</sub> = E<sub>s</sub>(avg q<sub>c</sub>) · 1000</div>
 					</div>
-					<p>
-						<strong>Method A — Sanglerat fixed α by behavioural type.</strong> Method A applies
-						a fixed Sanglerat-style α default keyed to the broad layer <em>type</em>, so a
-						single α applies to the whole layer regardless of q<sub>c</sub>.
-					</p>
 					<table class="doc-table">
 						<thead>
-							<tr>
-								<th>Soil type</th>
-								<th>α (Sanglerat literature)</th>
-							</tr>
+							<tr><th>Family (Tabel 3 rows)</th><th>q<sub>c</sub> [MPa]</th><th>E<sub>s</sub></th></tr>
 						</thead>
 						<tbody>
-							<tr><td>Peat / organic</td><td>1.5</td></tr>
-							<tr><td>Soft clay</td><td>3.0</td></tr>
-							<tr><td>Clay</td><td>5.0</td></tr>
-							<tr><td>Sandy clay</td><td>8.0</td></tr>
-							<tr><td>Silty sand</td><td>10.0</td></tr>
-							<tr><td>Sand</td><td>13.0</td></tr>
-							<tr><td>Gravel</td><td>15.0</td></tr>
+							<tr><td>Granular: zand, grind, grind (kh)</td><td>≤ 10 / 10–50 / &gt; 50</td><td>4q<sub>c</sub> / 2q<sub>c</sub> + 20 / 120 MPa</td></tr>
+							<tr><td>Clay and loam, CPT data only: klei, leem</td><td>&lt; 0.7 / 0.7–2 / ≥ 2</td><td>smaller α of the rows CL and ML: 4 / 3 / 1.5</td></tr>
+							<tr><td>Clay and loam, layer option plastic (MH/CH)</td><td>&lt; 2 / ≥ 2</td><td>α = 3 / 2</td></tr>
+							<tr><td>Peat: veen</td><td>any</td><td>α = 1.5 (water content unknown)</td></tr>
+							<tr><td>Transition, option confirmed: zand (lh), leem (zh), klei (zh)</td><td>&lt; 2.5 / 2.5–5 / ≥ 5</td><td>α = 2 / 4q<sub>c</sub> − 5 / α = 3</td></tr>
+							<tr><td>Transition, not confirmed (default)</td><td>any</td><td>smaller of the transition value and the base-soil value</td></tr>
 						</tbody>
 					</table>
-					<p>
-						<strong>Method B — SB260-21-6.4.10 by family, keyed to the EC7 subtype.</strong>
-						Method B applies the Tabel 21-6-5 rules, structured around three families:
-						<em>cohesive</em> (klei, leem, veen), <em>transition / overgangsgronden</em>
-						(the (zh) and (lh) subtype variants), and <em>granular / zandgronden</em>
-						(zand, grind, grind (kh)). The family is selected from the EC7 subtype string
-						first, falling back to the broad type when no subtype is set.
-					</p>
-					<div class="equations">
-						<div class="formula"><em>Cohesive:</em></div>
-						<div class="formula">α = 1.5 &nbsp;&nbsp; for veen, ... (any q<sub>c</sub>; w unknown in the app)</div>
-						<div class="formula">α = 5, 3, 1.5 &nbsp;&nbsp; for klei, ... with q<sub>c</sub> &lt; 0.7, 0.7–2.0, ≥ 2.0 MPa</div>
-						<div class="formula">α = 4, 2 &nbsp;&nbsp; for leem, ... with q<sub>c</sub> &lt; 2.0, ≥ 2.0 MPa</div>
-						<div class="formula"><em>Transition (overgangsgronden):</em></div>
-						<div class="formula">α = 2.0; (4q<sub>c</sub> − 5)/q<sub>c</sub>; 2.0 &nbsp;&nbsp; for klei (zh) / leem (zh) / zand (lh) with q<sub>c</sub> &lt; 2.5, 2.5–5.0, ≥ 5.0 MPa</div>
-						<div class="formula"><em>Granular (zandgronden):</em></div>
-						<div class="formula">α = 4.0; (2q<sub>c</sub> + 20)/q<sub>c</sub>; 120/q<sub>c</sub> &nbsp;&nbsp; for zand / grind / grind (kh) with q<sub>c</sub> ≤ 10, 10–50, &gt; 50 MPa</div>
-					</div>
 					<ul class="notes">
-						<li>Method A and Method B are <em>not interchangeable</em>: Method A is Sanglerat literature, with high α for granular soils (Sand = 13, Gravel = 15). Method B is SB260 with E<sub>s</sub> = 4q<sub>c</sub> in the granular family, which gives much smaller effective α (e.g. α = 4 for q<sub>c</sub> ≤ 10 MPa).</li>
-						<li>The (zh) suffix on klei / leem and (lh) suffix on zand route to the <em>transition</em> family. The (kh) suffix on grind routes to the <em>granular</em> family.</li>
-						<li>For peat, water content w is not available in the app, so Method B uses the SB260 default α = 1.5.</li>
-						<li>For the full implemented α reference table — every family, q<sub>c</sub> band, and modulus formula — see Stage 4 §4.2 of the workflow specification.</li>
+						<li>With CPT data only SB 260 takes the rows "klei, weinig plastisch" or "leem, weinig plastisch": the smaller α of both. The option <em>plastic (MH/CH)</em> is for Atterberg limits with w<sub>L</sub> ≥ 50 % or published limits of the formation.</li>
+						<li>The transition values need the confirmation SB 260 asks for (boring, laboratory tests or the geological map); without it the smaller value is never on the favourable side.</li>
+						<li>Method A (fixed α per CPT type: 1.5 / 3 / 5 / 8 / 10 / 13 / 15) remains selectable; these values are not part of SB 260 tabel 31-6-5. An engineer α overrides both methods.</li>
 					</ul>
 				</section>
 
 				<section class="doc-subsection">
 					<h3>3.4 Effective stress at layer midpoint</h3>
 					<p>
-						The reference-stress correction below uses the effective vertical stress at layer
-						midpoint as the in-situ anchor. Above the water table γ is used; below it,
-						γ<sub>sat</sub> is used. Pore pressure is hydrostatic.
+						σ<sub>v0</sub> adds up the unit weights of every overlying layer — γ above and
+						γ<sub>sat</sub> below the water table — and the layer itself down to z<sub>mid</sub>;
+						the first layer reaches up to the surface. Free water above the surface adds
+						γ<sub>w</sub>·|z<sub>w</sub>|. Pore pressure is hydrostatic.
 					</p>
 					<div class="equations">
 						<div class="formula">z<sub>mid</sub> = (z<sub>top</sub> + z<sub>bot</sub>) / 2</div>
-						<div class="formula">σ<sub>v0</sub> = γ z<sub>mid</sub> &nbsp;&nbsp; for z<sub>mid</sub> ≤ z<sub>w</sub></div>
-						<div class="formula">σ<sub>v0</sub> = γ z<sub>w</sub> + γ<sub>sat</sub>(z<sub>mid</sub> − z<sub>w</sub>) &nbsp;&nbsp; for z<sub>mid</sub> &gt; z<sub>w</sub></div>
+						<div class="formula">σ<sub>v0</sub> = γ<sub>w</sub> · max(0, −z<sub>w</sub>) + Σ γ<sub>i</sub> · h<sub>i</sub> &nbsp;&nbsp; over the layer parts above z<sub>mid</sub></div>
 						<div class="formula">u = γ<sub>w</sub> · max(0, z<sub>mid</sub> − z<sub>w</sub>)</div>
 						<div class="formula">σ′<sub>v0</sub> = max(σ<sub>v0</sub> − u, 1)</div>
 					</div>
-					<p>
-						The phreatic level therefore directly affects the reference stiffness correction
-						in the next subsection.
-					</p>
 				</section>
 
 				<section class="doc-subsection">
-					<h3>3.5 Reference-stress correction (shared by Methods A and B)</h3>
+					<h3>3.5 Hardening Soil reference stiffnesses</h3>
 					<p>
-						Both Method A and Method B apply the <em>same</em> Hardening Soil reference-stress
-						correction to convert the in-situ E<sub>oed,i</sub> from §3.3 into the reference-stress
-						quantity E<sub>oed,ref</sub> at p<sub>ref</sub> = 100 kPa. The cohesion-corrected
-						form is used so the correction stays well-behaved in cohesive layers where
-						σ′<sub>v0</sub> can be small relative to c′ cot φ′. Methods A and B differ <em>only</em>
-						in how E<sub>50,ref</sub> and E<sub>ur,ref</sub> are derived from this shared
-						E<sub>oed,ref</sub>; the depth correction itself is identical in both routes.
+						Only E<sub>oed</sub> is converted with the stress; E<sub>50,ref</sub> and
+						E<sub>ur,ref</sub> follow as multiples of E<sub>oed,ref</sub>. m and
+						r = E<sub>50,ref</sub>/E<sub>oed,ref</sub> follow the stiffness class of the subtype
+						(without a Tabel 3 subtype, the CPT type) and can be overridden per layer, as can α.
 					</p>
 					<div class="equations">
-						<div class="formula">E<sub>oed,ref</sub> = E<sub>oed,i</sub> · [(p<sub>ref</sub> + c′ cot φ′) / (σ′<sub>v0</sub> + c′ cot φ′)]<sup>m</sup></div>
-						<div class="formula">p<sub>ref</sub> = 100 kPa</div>
-					</div>
-					<p>
-						The stress-exponent default uses the CUR 2003-7 binary: m = 0.5 for granular soils
-						(Sand, Silty sand, Gravel) and m = 1.0 for cohesive soils — klei en leem (Clay,
-						Soft clay, Sandy clay, Peat / organic). The grouping of "klei en leem" includes
-						Sandy clay (leem), so leem is treated as cohesive in both the stress-exponent and
-						the family-rule defaults. Stage 5 m-fitting can override m per layer when
-						site-specific evidence supports a different value.
-					</p>
-					<table class="doc-table">
-						<thead>
-							<tr>
-								<th>Soil</th>
-								<th>m (default)</th>
-								<th>ν<sub>ur</sub></th>
-								<th>ψ<sub>unsat</sub> [m]</th>
-							</tr>
-						</thead>
-						<tbody>
-							<tr><td>Sand</td><td>0.5</td><td>0.20</td><td>0.1</td></tr>
-							<tr><td>Silty sand</td><td>0.5</td><td>0.20</td><td>0.1</td></tr>
-							<tr><td>Gravel</td><td>0.5</td><td>0.20</td><td>0.1</td></tr>
-							<tr><td>Sandy clay (leem)</td><td>1.0</td><td>0.20</td><td>1.0</td></tr>
-							<tr><td>Clay</td><td>1.0</td><td>0.20</td><td>3.0</td></tr>
-							<tr><td>Soft clay</td><td>1.0</td><td>0.20</td><td>3.0</td></tr>
-							<tr><td>Peat / organic</td><td>1.0</td><td>0.20</td><td>3.0</td></tr>
-						</tbody>
-					</table>
-					<p style="font-size:11px;color:var(--tx2)">
-						Sources: CUR 2003-7 (m binary, ν<sub>ur</sub>);
-						Schanz, Vermeer &amp; Bonnier (1999) (HS reference-stress correction);
-						SB260-21-6.4.10 (cohesion-corrected denominator form); PLAXIS 2D Material
-						Models Manual (ψ<sub>unsat</sub>).
-					</p>
-				</section>
-
-				<section class="doc-subsection">
-					<h3>3.6 Method A — CUR 2003-7 stiffness ratios</h3>
-					<p>
-						Method A takes the shared E<sub>oed,ref</sub> from §3.5 and applies the CUR 2003-7
-						family rule to derive E<sub>50,ref</sub>. E<sub>ur,ref</sub> is taken as three times
-						E<sub>50,ref</sub>. The family rule treats klei and leem together, so Sandy clay
-						(leem) is in the cohesive set with the 1.25 factor; for granular soils
-						E<sub>50,ref</sub> is set equal to E<sub>oed,ref</sub>.
-					</p>
-					<div class="equations">
-						<div class="formula">E<sub>50,ref</sub> = E<sub>oed,ref</sub> &nbsp;&nbsp; for granular soils (Sand, Silty sand, Gravel)</div>
-						<div class="formula">E<sub>50,ref</sub> = 1.25 · E<sub>oed,ref</sub> &nbsp;&nbsp; for cohesive soils — klei en leem (Clay, Soft clay, Sandy clay, Peat)</div>
+						<div class="formula">E<sub>oed,ref</sub> = E<sub>oed,i</sub> · [(p<sub>ref</sub> + c′ cot φ′) / (σ′<sub>v0</sub> + c′ cot φ′)]<sup>m</sup> &nbsp;&nbsp; p<sub>ref</sub> = 100 kPa</div>
+						<div class="formula">E<sub>50,ref</sub> = r · E<sub>oed,ref</sub></div>
 						<div class="formula">E<sub>ur,ref</sub> = 3 · E<sub>50,ref</sub></div>
-						<div class="formula">K<sub>0,nc</sub> = 1 − sin φ′</div>
+						<div class="formula">ν<sub>ur</sub> = 0.2; &nbsp; K<sub>0,nc</sub> = 1 − sin φ′; &nbsp; R<sub>f</sub> = 0.9</div>
 					</div>
 					<table class="doc-table">
 						<thead>
-							<tr>
-								<th>Soil</th>
-								<th>E<sub>50,ref</sub> / E<sub>oed,ref</sub></th>
-							</tr>
+							<tr><th>Class</th><th>Tabel 3 rows; CPT type</th><th>m</th><th>r</th></tr>
 						</thead>
 						<tbody>
-							<tr><td>Sand, Silty sand, Gravel</td><td>1.0</td></tr>
-							<tr><td>Sandy clay (leem), Clay, Soft clay, Peat / organic</td><td>1.25</td></tr>
+							<tr><td>1–2</td><td>zand, grind, grind (kh), zand (lh); Sand, Silty sand, Gravel</td><td>0.50</td><td>1.0</td></tr>
+							<tr><td>3</td><td>leem, leem (zh); Sandy clay</td><td>0.65</td><td>1.5</td></tr>
+							<tr><td>4–5</td><td>klei (zh); klei matig vast, vrij vast, vast; Clay</td><td>0.70</td><td>1.5</td></tr>
+							<tr><td>7–8</td><td>klei weinig vast, veen; Soft clay, Peat / organic</td><td>1.0</td><td>1.5</td></tr>
 						</tbody>
 					</table>
+					<p>
+						The stiffness toggle offers the standard (E<sub>50,ref</sub> = r·E<sub>oed,ref</sub>)
+						and method B (E<sub>50,ref</sub> = E<sub>oed,ref</sub> for every soil, the PLAXIS
+						default setting). E<sub>oed,i</sub>, E<sub>oed,ref</sub>, E<sub>50,ref</sub> and
+						E<sub>ur,ref</sub> are each rounded to 1 kPa, half up, in that order. Back-analysed
+						moduli have ranged from 0.38 to 4.15 times the CPT-derived value, so where stiffness
+						governs a check a low and a high estimate, or tests, remain the rule.
+					</p>
 					<p style="font-size:11px;color:var(--tx2)">
-						Sources: CUR 2003-7 (E<sub>50</sub>/E<sub>oed</sub> ratio); aGEO
-						(E<sub>ur,ref</sub> = 3 E<sub>50,ref</sub>); Jáky / EN 1997-1 (K<sub>0,nc</sub>).
+						Sources: SB 260 v3.0 §31-6.4.10.1, tabel 31-6-5; PLAXIS Material Models Manual
+						2024.1, eq. [152], p. 7, 68–69, 74–77, 110; BGGG TA20 (2018), clay and silt of low
+						plasticity (m 0.7 / 0.65, E<sub>50</sub>/E<sub>oed</sub> = 1.5).
 					</p>
 				</section>
 
 				<section class="doc-subsection">
-					<h3>3.7 Method B — E<sub>50,ref</sub> = E<sub>oed,ref</sub></h3>
+					<h3>3.6 Initial-stress values and overconsolidation</h3>
 					<p>
-						Method B takes the shared E<sub>oed,ref</sub> from §3.5 and sets E<sub>50,ref</sub>
-						equal to E<sub>oed,ref</sub> for all soils. E<sub>ur,ref</sub> remains three times
-						the selected E<sub>50,ref</sub>.
+						For checking, E<sub>50,i</sub> and E<sub>ur,i</sub> are evaluated at
+						σ′<sub>3</sub> = min(K<sub>0</sub>, 1)·σ′<sub>v0</sub> (σ′<sub>3</sub> is the minor
+						principal stress) and shown next to the Table 13 band. The layer option
+						<em>overconsolidated</em> (off by default) takes OCR ≥ 1 or POP ≥ 0 kPa, with
+						OCR = (σ′<sub>v0</sub> + POP)/σ′<sub>v0</sub> at mid-layer; it changes K<sub>0</sub>
+						for these checks, selects the E OC band, and is written to the HS export. The
+						reference values stay those of the normally consolidated chain.
 					</p>
 					<div class="equations">
-						<div class="formula">E<sub>50,ref</sub> = E<sub>oed,ref</sub></div>
-						<div class="formula">E<sub>ur,ref</sub> = 3 · E<sub>oed,ref</sub></div>
+						<div class="formula">K<sub>0</sub> = (1 − sin φ′) · √OCR &nbsp;&nbsp; (NBN EN 1997-1 §9.5.2(3), eq. (9.1))</div>
+						<div class="formula">E<sub>50,i</sub> = E<sub>50,ref</sub> · [(min(K<sub>0</sub>, 1)·σ′<sub>v0</sub> + c′ cot φ′) / (p<sub>ref</sub> + c′ cot φ′)]<sup>m</sup></div>
 					</div>
+				</section>
+
+				<section class="doc-subsection">
+					<h3>3.7 Mohr-Coulomb</h3>
 					<p>
-						This gives a single consistent reference stiffness and is sometimes preferred in
-						practice when the engineer wants to avoid the cohesive-soil
-						E<sub>50</sub>/E<sub>oed</sub> split.
+						E is E NC of Table 13 (Richtlijnen beschoeiingen 2022, bijlage 4) at the layer
+						q<sub>c</sub>: linear within the class of the row, proportional to q<sub>c</sub> and
+						capped at the upper bound in an open class, and the nearest bound when q<sub>c</sub>
+						lies outside the class. An overconsolidated layer whose row has an E OC band takes
+						E OC. Below Table 3 only E′ is given. ν = 0.3 (Richtlijnen p. 23), with its own
+						per-layer override; the Soilin set keeps a per-subtype ν with a separate override.
 					</p>
+					<div class="equations">
+						<div class="formula">E′ = (1 + ν)(1 − 2ν)/(1 − ν) · E<sub>s</sub> = (26/35) · E<sub>s</sub> &nbsp;&nbsp; ν = 0.3, shown alongside</div>
+					</div>
 				</section>
 
 				<section class="doc-subsection">
@@ -636,7 +572,7 @@
 					</div>
 					<p>
 						The fit is experimental and remains an engineer preview: the routine never
-						overrides the CUR 2003-7 default automatically. The interface shows the default
+						overrides the class default of m automatically. The interface shows the default
 						line, the fitted line, and the point cloud; the engineer may still adjust the
 						previewed m before acceptance, and accepting the fit overrides m only — the
 						reference stiffness is then recomputed from the accepted m.
@@ -872,7 +808,7 @@
 
 				<h3 style="font-size:14px;margin-top:18px">7.1 Eurocodes and Belgian National Annexes</h3>
 				<ul class="reference-list">
-					<li><strong>EN 1997-1:2004+A1:2013</strong> — Eurocode 7, geotechnical design, general rules.</li>
+					<li><strong>EN 1997-1:2004+A1:2013</strong> — Eurocode 7, geotechnical design, general rules; §9.5.2(3) eq. (9.1) for K<sub>0</sub> of overconsolidated soil.</li>
 					<li><strong>NBN EN 1997-1 ANB:2022</strong> — Belgian National Annex to EN 1997-1, Design Approach 1.</li>
 					<li><strong>EN 1990:2002+A1:2005</strong> — basis of structural design.</li>
 					<li><strong>NBN EN 1990 ANB:2005</strong> — Belgian National Annex to EN 1990.</li>
@@ -891,8 +827,10 @@
 
 				<h3 style="font-size:14px;margin-top:18px">7.3 Belgian and Dutch practice documents</h3>
 				<ul class="reference-list">
-					<li><strong>SB260</strong> — Standaardbestek 260, artikel 21-6.4.10: karakteristieke grondparameters op basis van elektrische sondering.</li>
-					<li><strong>CUR 2003-7</strong> — CPT-correlated geotechnical parameter guidance used in Belgian and Dutch practice; basis of the Stage 4 Method-A m and E<sub>50</sub>/E<sub>oed</sub> defaults.</li>
+					<li><strong>SB 260 v3.0</strong> (July 2025) — Standaardbestek 260, hoofdstuk 31, §31-6.4.10.1 and tabel 31-6-5: E<sub>s</sub> = C·σ′<sub>v</sub> = α·q<sub>c</sub> from the electrical CPT.</li>
+					<li><strong>Richtlijnen beschoeiingen (2022)</strong> — NA EC 7 richtlijnen beschoeiingen: Tabel 3 (soil parameters from the CPT), ν (p. 23) and informative bijlage 4, Tabel 13 (E for Mohr-Coulomb).</li>
+					<li><strong>BGGG TA20 (2018)</strong> — HS parameters from the CPT; clay and silt of low plasticity m 0.7 / 0.65, E<sub>50</sub>/E<sub>oed</sub> = 1.5.</li>
+					<li><strong>CUR 2003-7</strong> — Dutch CPT-correlated parameter guidance; cited for the k<sub>h</sub>/k<sub>v</sub> anisotropy ratio, not for the HS stiffness chain.</li>
 					<li><strong>NEN 6740</strong> — Dutch geotechnical design standard with stress-dependent CPT material classification.</li>
 					<li><strong>Deltares D-SHEET Piling User Manual</strong> (v24.1, §34.2.2) — documents the NEN stress-correction formula q<sub>c,NEN</sub> = q<sub>c</sub>(100/σ′<sub>v0</sub>)<sup>0.67</sup>.</li>
 					<li><strong>PLAXIS 2D 2018 Reference Manual</strong> — broad CUR 3 layers classification chart (Sand, Silt, Clay, Peat).</li>
@@ -900,6 +838,7 @@
 
 				<h3 style="font-size:14px;margin-top:18px">7.4 PLAXIS workflows</h3>
 				<ul class="reference-list">
+					<li><strong>PLAXIS Material Models Manual (2024.1)</strong> — Hardening Soil: E<sub>oed,ref</sub> eq. [152], E<sub>ur,ref</sub> = 3E<sub>50,ref</sub>, ν<sub>ur</sub>, K<sub>0,nc</sub>, R<sub>f</sub>, the E<sub>oed</sub> ≈ E<sub>50</sub> default setting (p. 7) and the model limit E<sub>oed,ref</sub>/E<sub>50,ref</sub> ≥ 0.5 (p. 110).</li>
 					<li><strong>PLAXIS 2D Material Models Manual (2025.1)</strong> — Mohr-Coulomb Young's modulus guidance, Hooke-law stiffness relations, ψ<sub>unsat</sub> defaults.</li>
 					<li><strong>Bentley KB0109063</strong> — defining and editing a material via the command line; supported soilmat workflow.</li>
 					<li><strong>Bentley KB0109071</strong> — PLAXIS soil model numbers for command-line material creation.</li>
@@ -909,7 +848,7 @@
 
 				<h3 style="font-size:14px;margin-top:18px">7.5 Hydraulic conductivity and constitutive parameter sources</h3>
 				<ul class="reference-list">
-					<li><strong>Schanz, Vermeer &amp; Bonnier (1999)</strong> — The Hardening Soil model: formulation and stress-dependent stiffness basis (origin of m = 0.5 / 1.0 binary used by CUR 2003-7).</li>
+					<li><strong>Schanz, Vermeer &amp; Bonnier (1999)</strong> — The Hardening Soil model: formulation and stress-dependent stiffness basis (stress-dependent stiffness; E<sub>50,ref</sub> and E<sub>oed,ref</sub> given independently).</li>
 					<li><strong>OVAM 2002 / I-RA-11461</strong> — indicative hydraulic conductivity ranges by Belgian texture class (Tabel 2-44); basis of k<sub>h</sub>/k<sub>v</sub> Method A.</li>
 					<li><strong>De Smedt / VUB (2005)</strong> — indicative hydraulic conductivity ranges by USDA texture class (Tabel 2-45).</li>
 					<li><strong>Bear (1979)</strong> — <em>Hydraulics of Groundwater</em>; literature-typical anisotropy used by k<sub>h</sub>/k<sub>v</sub> Method B.</li>
