@@ -649,7 +649,7 @@ const handlers = {
   // the seven stages
   ...loadApp.handlers,           // 21 — Stage 1
   ...classificationApp.handlers, //  5 — Stage 2
-  ...layersApp.handlers,         // 34 — Stage 3 and the Stage 4 per-layer editors
+  ...layersApp.handlers,         // 35 — Stage 3 and the Stage 4 per-layer editors
   ...modelParamsApp.handlers,    // 11 — Stage 4
   ...tuningApp.handlers,         // 11 — Stage 5
   ...stage6App.handlers,         //  5 — the Stage 6 shell

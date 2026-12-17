@@ -52,7 +52,7 @@
 							id="btnStiffStd"
 							class="segmented__btn active"
 							onclick={() => call('setStiffMethod', 'std')}
-							title="E₅₀,ref = r·E_oed,ref with r = 1.0 (granular) and 1.5 (cohesive); E_ur,ref = 3·E₅₀,ref. r per layer can be overridden."
+							title="E₅₀,ref = r·E_oed,ref and E_ur,ref = k·E₅₀,ref with m, r and k per stiffness class (BGGG TA20 2018, TA02 2011, TA16 2015); m, r and k per layer can be overridden."
 						>
 							E₅₀ = r · E_oed
 						</button>

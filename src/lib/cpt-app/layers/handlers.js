@@ -76,10 +76,20 @@ export function editR(cpt, el, {renderModel}){
   renderModel();
 }
 
-/** Remove a Stage 4 override (aE, m, r, nu or nuSoilin): back to the default of the stiffness chain. */
+/** Stage 4 Eur,ref/E50,ref (k) override. */
+export function editK(cpt, el, {renderModel}){
+  const i=+el.dataset.i;
+  const numeric=Number(el.value);
+  if(!Number.isFinite(numeric) || numeric<=0) return;
+  cpt.layers[i].k_ovr=numeric; cpt.layers[i].ovr.k=true;
+  el.classList.add('ovr');
+  renderModel();
+}
+
+/** Remove a Stage 4 override (aE, m, r, k, nu or nuSoilin): back to the default of the stiffness chain. */
 export function resetLayerOvr(cpt, i, f, {renderModel}){
   const l=cpt.layers[i];
-  if(!l || !['aE','m','r','nu','nuSoilin'].includes(f)) return;
+  if(!l || !['aE','m','r','k','nu','nuSoilin'].includes(f)) return;
   delete l[f+'_ovr'];
   l.ovr[f]=false;
   renderModel();

@@ -59,6 +59,7 @@ import {
   editNu as editNuOf,
   editNuSoilin as editNuSoilinOf,
   editR as editROf,
+  editK as editKOf,
   resetLayerOvr as resetLayerOvrOf,
   setLayerFlag as setLayerFlagOf,
   setLayerOc as setLayerOcOf,
@@ -73,7 +74,7 @@ export {
 } from './table.js';
 export {
   editL, changeSubtype, editAlpha, editM, editRShear, editNu, editNuSoilin,
-  editR, resetLayerOvr, setLayerFlag, setLayerOc, editLayerOc, setLayerDrainage,
+  editR, editK, resetLayerOvr, setLayerFlag, setLayerOc, editLayerOc, setLayerDrainage,
   setParamMethod, PARAM_METHOD_DESCRIPTIONS
 } from './handlers.js';
 
@@ -108,6 +109,7 @@ export function installLayersApp(ctx){
     editNu: (el) => editNuOf(getActive(), el, { renderModel: ctx.renderModel }),
     editNuSoilin: (el) => editNuSoilinOf(getActive(), el, { renderModel: ctx.renderModel }),
     editR: (el) => editROf(getActive(), el, { renderModel: ctx.renderModel }),
+    editK: (el) => editKOf(getActive(), el, { renderModel: ctx.renderModel }),
     resetLayerOvr: (i, f) => resetLayerOvrOf(getActive(), i, f, { renderModel: ctx.renderModel }),
     setLayerFlag: (i, flag, on) => setLayerFlagOf(getActive(), i, flag, on, { renderModel: ctx.renderModel }),
     setLayerOc: (i, on) => setLayerOcOf(getActive(), i, on, { renderModel: ctx.renderModel }),
@@ -148,6 +150,7 @@ export function installLayersApp(ctx){
     editNu: app.editNu,
     editNuSoilin: app.editNuSoilin,
     editR: app.editR,
+    editK: app.editK,
     resetLayerOvr: app.resetLayerOvr,
     setLayerFlag: app.setLayerFlag,
     setLayerOc: app.setLayerOc,

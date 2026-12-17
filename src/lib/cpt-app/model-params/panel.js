@@ -3,7 +3,7 @@
 //
 // model-params/panel.js — the Stage 4 parameter cards (`#ma`): one card per layer with the
 // Mohr-Coulomb (Tabel 13), Soilin, Hardening Soil and hydraulic-conductivity columns, the inline
-// editors (ν, r_shear, α_E, r, m, drainage), the per-layer options and the per-layer notes. 01-monolith-map.md §6.1 row `model-params/` (`panel.js`), moved
+// editors (ν, r_shear, α_E, r, k, m, drainage), the per-layer options and the per-layer notes. 01-monolith-map.md §6.1 row `model-params/` (`panel.js`), moved
 // out of legacy-controller.js in PR 20 / refactor step 10.
 //
 // `modelCardsHtml` is a pure string builder over (cpt, {hsParams, khParams, hardeningSoilParams});
@@ -31,7 +31,7 @@ function resetBtn(l, i, f){
   return l.ovr[f] ? ` <button class="ovr-reset" title="Default" onclick="resetLayerOvr(${i},'${f}')">&#8634;</button>` : '';
 }
 
-/** Override input with a reset button while the override is active (f: aE | m | r). */
+/** Override input with a reset button while the override is active (f: aE | m | r | k). */
 function ovrInput(l, i, f, value, step, min, max, handler){
   const on=!!l.ovr[f];
   return `<input class="input input--sm${on?' ovr':''}" type="number" step="${step}" min="${min}" max="${max}"
@@ -74,7 +74,9 @@ export function modelCardsHtml(cpt, {hsParams, khParams, hardeningSoilParams}){
     const infCol=INFILTRATION_COLOURS[k.infClass]||'var(--tx2)';
 
     const alphaSrc=l.ovr.aE?'':cpt.alphaMethod==='A'?'fixed per type':'SB 260 v3.0, §31-6.4.10.1, tabel 31-6-5';
-    const e50Src=l.ovr.r?'':cpt.stiffMethod==='B'||h.rDefault===1?'= E_oed':'keuze; BGGG TA20 (2018), weinig plastisch';
+    const stdSet=cpt.stiffMethod!=='B';
+    const e50Src=l.ovr.r?'':!stdSet||h.rDefault===1?'= E_oed':h.stiffClassSource;
+    const eurSrc=l.ovr.k?'':stdSet?h.stiffClassSource:'PLAXIS, standaard';
     const bandTxt=h.band?`${h.band.range[0]}–${h.band.range[1]} MPa`:'—';
     const k0Row=h.ocr>1?`<tr><td>K0 (EN 1997-1 9.1) &middot; OCR ${h.ocr.toFixed(2)}</td><td>${h.K0.toFixed(3)}</td></tr>`:'';
     const drainOpts=['Drained','Undrained A'].map(v=>`<option value="${v}"${h.drainage===v?' selected':''}>${v}</option>`).join('');
@@ -138,7 +140,8 @@ export function modelCardsHtml(cpt, {hsParams, khParams, hardeningSoilParams}){
               <tr class="key"><td>E_oed,ref (kPa) ${srcTag('PLAXIS Material Models Manual 2024.1, vgl. [152]')}</td><td>${kpa(h.Eoed_ref)}</td></tr>
               <tr><td>r = E_50,ref / E_oed,ref</td><td>${ovrInput(l,i,'r',h.r,0.05,0.5,3,'editR')}</td></tr>
               <tr class="key"><td>E_50,ref (kPa) ${srcTag(e50Src)}</td><td>${kpa(h.E50_ref)}</td></tr>
-              <tr class="key"><td>E_ur,ref (kPa) ${srcTag('PLAXIS, standaard')}</td><td>${kpa(h.Eur_ref)}</td></tr>
+              <tr><td>k = E_ur,ref / E_50,ref</td><td>${ovrInput(l,i,'k',h.k,0.5,2,10,'editK')}</td></tr>
+              <tr class="key"><td>E_ur,ref (kPa) ${srcTag(eurSrc)}</td><td>${kpa(h.Eur_ref)}</td></tr>
               <tr class="key"><td>m</td><td>${ovrInput(l,i,'m',h.m.toFixed(2),0.05,0.3,1.2,'editM')}</td></tr>
               <tr><td>K0_nc</td><td>${h.K0nc.toFixed(3)}</td></tr>
               ${k0Row}

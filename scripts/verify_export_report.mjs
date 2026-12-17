@@ -155,7 +155,7 @@ check('buildLayersCsv: header + one row per layer, LF-joined, TAW from elev, hs/
   assert.ok(lines[1].includes(`,${h.aE.toFixed(3)},B,${h.Eoed_i},`), 'alphaE + alphaMethod columns');   // α to 3 decimals (HS stiffness standard)
   assert.ok(lines[1].includes(`,${k.kh_rep.toExponential(2)},${k.kv_rep.toExponential(2)},${k.khkv},${k.psi_unsat},"${k.infClass}",`), 'kh columns');
   // HS stiffness standard: the per-layer choices and the initial-stress / Mohr-Coulomb values close the row
-  assert.ok(lines[1].endsWith(`,${h.sigVeff},${h.r},${h.E50_i},${h.Eur_i},"${h.EmcSource}",${h.E_el},${h.nuSoilin},,0,,,"${h.drainage}"`), 'stiffness-standard columns');
+  assert.ok(lines[1].endsWith(`,${h.sigVeff},${h.r},${h.E50_i},${h.Eur_i},"${h.EmcSource}",${h.E_el},${h.nuSoilin},,0,,,"${h.drainage}",${h.k}`), 'stiffness-standard columns');
   assert.ok(lines[2].startsWith('2,Clay,"klei, weinig vast",1.000,3.000,9.00,7.00,2.000,0.916,,'), 'avgRf null → empty cell');
   assert.ok(!csv.endsWith('\n'));
   // no elev → empty TAW cells; a ctx override drives both the derivation and the printed method
@@ -254,9 +254,9 @@ check('label helpers', () => {
   assert.equal(rep.stage7ParamMethodLabel('sb260'), 'Tabel 3 EC7 België (ANB:2022)');
   assert.equal(rep.stage7AlphaMethodLabel('A'), 'A - fixed per type');
   assert.equal(rep.stage7AlphaMethodLabel('B'), 'B - SB 260 v3.0 §31-6.4.10.1, tabel 31-6-5');
-  assert.equal(rep.stage7StiffMethodLabel('std'), 'Standard - E50,ref = r·Eoed,ref (r 1.0 granular, 1.5 cohesive), Eur,ref = 3·E50,ref');
+  assert.equal(rep.stage7StiffMethodLabel('std'), 'Standard - E50,ref = r·Eoed,ref, Eur,ref = k·E50,ref, m, r and k per stiffness class (BGGG TA20 (2018) p. 92, TA02 (2011) p. 83, TA16 (2015) p. 75)');
   assert.equal(rep.stage7StiffMethodLabel('A'), rep.stage7StiffMethodLabel('std'));   // a saved 'A' (CUR ratios, removed) reads as the standard
-  assert.equal(rep.stage7StiffMethodLabel('B'), 'B - E50,ref = Eoed,ref');
+  assert.equal(rep.stage7StiffMethodLabel('B'), 'B - E50,ref = Eoed,ref, Eur,ref = 3·E50,ref');
   assert.equal(rep.stage7WtSourceLabel({ wtFromFile: true, wtSource: 'GEF' }), 'GEF');
   assert.equal(rep.stage7WtSourceLabel({ wtFromFile: true, wtSource: null }), 'File');
   assert.equal(rep.stage7WtSourceLabel({ wtFromFile: false, wtSource: 'x' }), 'Manual / default');
@@ -303,12 +303,12 @@ check('stage7WorkingLayerPayload: deps.hsParams / khParams drive the hs & hydrau
   cpt.layers[0].ovr = { m: 0.7 };
   cpt.tuning = [{ i: 0, fit: { m_fit: 0.7 } }];
   const hs = { aE: 1, Eoed_i: 2, Eoed_ref: 3, E50_ref: 4, Eur_ref: 5, m: 6, K0nc: 7, nu: 8, nu_ur: 9, beta: 10, Edef: 11, rShear: 12, psi: 13, Emc: 14, sigV: 15, u: 16, sigVeff: 17,
-    r: 18, E50_i: 19, Eur_i: 20, ocr: null, nuSoilin: 21, EmcSource: 'S', E_el: 22, band: null, drainage: 'D', notes: [], options: { plastic: false, transitionConfirmed: false } };
+    r: 18, k: 23, E50_i: 19, Eur_i: 20, ocr: null, nuSoilin: 21, EmcSource: 'S', E_el: 22, band: null, drainage: 'D', notes: [], options: { plastic: false, transitionConfirmed: false } };
   const kh = { kh_rep: 1e-5, kv_rep: 2e-6, khkv: 5, psi_unsat: 0.1, infClass: 'X' };
   const calls = [];
   const p = rep.stage7WorkingLayerPayload(cpt, cpt.layers[0], 0, { hsParams: (l) => { calls.push(['hs', l]); return hs; }, khParams: (l) => { calls.push(['kh', l]); return kh; } });
   assert.deepEqual(calls, [['hs', cpt.layers[0]], ['kh', cpt.layers[0]]]);
-  assert.deepEqual(p.hs, { alphaE: 1, eOedI: 2, eOedRef: 3, r: 18, e50Ref: 4, eurRef: 5, e50I: 19, eurI: 20, m: 6, k0nc: 7, ocr: null, nu: 8, nuSoilin: 21, nuUr: 9, beta: 10, eDef: 11, rShear: 12, psi: 13, eMc: 14, eMcSource: 'S', eEl: 22, band: null, drainage: 'D', notes: [], sigmaV: 15, porePressure: 16, sigmaVEff: 17 });
+  assert.deepEqual(p.hs, { alphaE: 1, eOedI: 2, eOedRef: 3, r: 18, k: 23, e50Ref: 4, eurRef: 5, e50I: 19, eurI: 20, m: 6, k0nc: 7, ocr: null, nu: 8, nuSoilin: 21, nuUr: 9, beta: 10, eDef: 11, rShear: 12, psi: 13, eMc: 14, eMcSource: 'S', eEl: 22, band: null, drainage: 'D', notes: [], sigmaV: 15, porePressure: 16, sigmaVEff: 17 });
   assert.deepEqual(p.options, { plastic: null, transitionConfirmed: null, overconsolidation: null });
   assert.deepEqual(p.hydraulic, { kh: 1e-5, kv: 2e-6, khkv: 5, psiUnsat: 0.1, infiltrationClass: 'X' });
   assert.equal(p.index, 1); assert.equal(p.topTaw, 10); assert.equal(p.botTaw, 9); assert.equal(p.thickness, 1); assert.equal(p.avgFsKPa, 42);
@@ -503,7 +503,7 @@ check('buildStage7Payload: guard → null; deps order (ensure before workingLaye
   assert.deepEqual(p.project, { name: 'P', phase: 'analysis' });
   assert.deepEqual(p.cpt, { id: 'mini', displayId: 'S1', coordinates: { x: 12.5, y: -3 } });
   assert.deepEqual(p.metadata, { testid: 'S1', fname: 'a.gef', nRows: 4, depthMin: 0.5, depthMax: 9, hasFs: true, hasRf: true, sourceFile: 'a.gef', assumedRf: 3, rfAssumedCount: 2 });
-  assert.deepEqual(p.replication, { method: 'sb260', methodLabel: 'Tabel 3 EC7 België (ANB:2022)', smartMerge: true, smartMergeSensitivity: 1.235, minThickness: 0.5, parameterMethod: 'sb260', parameterMethodLabel: 'Tabel 3 EC7 België (ANB:2022)', alphaMethod: 'B', alphaMethodLabel: 'B - SB 260 v3.0 §31-6.4.10.1, tabel 31-6-5', stiffnessMethod: 'A', stiffnessMethodLabel: 'Standard - E50,ref = r·Eoed,ref (r 1.0 granular, 1.5 cohesive), Eur,ref = 3·E50,ref', waterTable: 1.5, waterTableTaw: 8.5, waterTableSource: 'GEF', surfaceElevation: 10, surfaceElevationSource: 'Manual' });
+  assert.deepEqual(p.replication, { method: 'sb260', methodLabel: 'Tabel 3 EC7 België (ANB:2022)', smartMerge: true, smartMergeSensitivity: 1.235, minThickness: 0.5, parameterMethod: 'sb260', parameterMethodLabel: 'Tabel 3 EC7 België (ANB:2022)', alphaMethod: 'B', alphaMethodLabel: 'B - SB 260 v3.0 §31-6.4.10.1, tabel 31-6-5', stiffnessMethod: 'A', stiffnessMethodLabel: 'Standard - E50,ref = r·Eoed,ref, Eur,ref = k·E50,ref, m, r and k per stiffness class (BGGG TA20 (2018) p. 92, TA02 (2011) p. 83, TA16 (2015) p. 75)', waterTable: 1.5, waterTableTaw: 8.5, waterTableSource: 'GEF', surfaceElevation: 10, surfaceElevationSource: 'Manual' });
   assert.deepEqual(p.summary, { layerCount: 2, depthMin: 0.5, depthMax: 9, acceptedTuningCount: 0, manualOverrideCount: 0, stage6Annexes: ['bearing'] });
   assert.deepEqual(p.chartInputs, { raw: { maxDepth: 9.5, maxQc: 8 * 1.15, maxFs: 40 * 1.15 } });
   assert.deepEqual(p.rawRows[1], { depth: 1.5, taw: 8.5, qc: 8, fsMPa: null, fsKPa: null, rf: null, u2: null });

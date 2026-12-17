@@ -16,7 +16,7 @@ import { ocExportPair } from '../model-params/hs-stiffness.js';
 /** The controller's guard message when there is nothing to export. */
 export const NO_LAYERS_MESSAGE = 'No layers to export. Run classification first.';
 
-export const LAYERS_CSV_HEADER = 'Layer,Type,Subtype,Top_m,Bot_m,Top_TAW,Bot_TAW,Thick_m,avgQc_MPa,avgRf_pct,gamma,gamma_sat,phi,c,cu,alphaE,alphaMethod,Eoed_i_kPa,Eoed_ref_kPa,E50_ref_kPa,Eur_ref_kPa,E_mc_kPa,nu,beta,Edef_kPa,rShear,m,K0nc,nu_ur,stiffMethod,kh_ms,kv_ms,khkv,psi_unsat_m,Infiltratie_klasse,sigma_v0_eff_kPa,r_E50_Eoed,E50_i_kPa,Eur_i_kPa,E_mc_source,E_el_kPa,nu_Soilin,plastic,transition_confirmed,OC_kind,OC_value,DrainageType';
+export const LAYERS_CSV_HEADER = 'Layer,Type,Subtype,Top_m,Bot_m,Top_TAW,Bot_TAW,Thick_m,avgQc_MPa,avgRf_pct,gamma,gamma_sat,phi,c,cu,alphaE,alphaMethod,Eoed_i_kPa,Eoed_ref_kPa,E50_ref_kPa,Eur_ref_kPa,E_mc_kPa,nu,beta,Edef_kPa,rShear,m,K0nc,nu_ur,stiffMethod,kh_ms,kv_ms,khkv,psi_unsat_m,Infiltratie_klasse,sigma_v0_eff_kPa,r_E50_Eoed,E50_i_kPa,Eur_i_kPa,E_mc_source,E_el_kPa,nu_Soilin,plastic,transition_confirmed,OC_kind,OC_value,DrainageType,k_Eur_E50';
 
 /**
  * Layer table CSV text (LF-joined, no trailing newline — as the controller wrote it).
@@ -41,7 +41,7 @@ export function buildLayersCsv(cpt, ctx = cptModelCtx(cpt)){
       `"${k.infClass}"`,
       h.sigVeff,h.r,h.E50_i,h.Eur_i,`"${h.EmcSource}"`,h.E_el,h.nuSoilin,
       h.options.plastic?(l.plastic?1:0):'',h.options.transitionConfirmed?(l.transitionConfirmed?1:0):'',
-      ocPair?.[0]??'',ocPair?.[1]??'',`"${h.drainage}"`].join(',');
+      ocPair?.[0]??'',ocPair?.[1]??'',`"${h.drainage}"`,h.k].join(',');
   });
   return [hdr,...rows].join('\n');
 }

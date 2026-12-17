@@ -501,7 +501,7 @@ export function buildPanelsViewModel(input, env){
   ` : '';
   const hsMaterialTableHtml = deformationUsesHardeningSoil ? `
     ${hsConsistentTangentPromptHtml}
-    <div class="st6-help">Hardening Soil parameters. The strength (c', φ', ψ', γ, γ_sat) and stiffness (E50_ref, Eoed_ref, Eur_ref, m, ν_ur, K0_nc) blocks are inherited from the Stage 4 layer model (CPT stiffness standard: m and E50,ref/Eoed,ref per soil class, cohesion-corrected reference stiffness, K0_nc = 1 − sin φ′) and the deformation-material editor above. To change them, edit the layer in Stage 4 or 5. Only the HS-specific knobs — R_f, OCR, p_ref, e_init, e_max, the explicit near-surface σ3' floor, and the Simo-Hughes tangent selector — are editable here.</div>
+    <div class="st6-help">Hardening Soil parameters. The strength (c', φ', ψ', γ, γ_sat) and stiffness (E50_ref, Eoed_ref, Eur_ref, m, ν_ur, K0_nc) blocks are inherited from the Stage 4 layer model (CPT stiffness standard: m, E50,ref/Eoed,ref and Eur,ref/E50,ref per soil class, cohesion-corrected reference stiffness, K0_nc = 1 − sin φ′) and the deformation-material editor above. To change them, edit the layer in Stage 4 or 5. Only the HS-specific knobs — R_f, OCR, p_ref, e_init, e_max, the explicit near-surface σ3' floor, and the Simo-Hughes tangent selector — are editable here.</div>
     ${hsMaterialWarnings.length ? `<div class="warn">${hsMaterialWarnings.map(stage6EscAttr).join('<br>')}</div>` : ''}
     <div class="st6-help" style="margin-top:6px"><strong>Inherited from layer / material (read-only)</strong></div>
     <div style="overflow:auto">

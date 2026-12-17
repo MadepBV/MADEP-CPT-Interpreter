@@ -56,7 +56,7 @@ export function stage7AlphaMethodLabel(method){
 }
 
 export function stage7StiffMethodLabel(method){
-  return method === 'B' ? 'B - E50,ref = Eoed,ref' : 'Standard - E50,ref = r·Eoed,ref (r 1.0 granular, 1.5 cohesive), Eur,ref = 3·E50,ref';
+  return method === 'B' ? 'B - E50,ref = Eoed,ref, Eur,ref = 3·E50,ref' : 'Standard - E50,ref = r·Eoed,ref, Eur,ref = k·E50,ref, m, r and k per stiffness class (BGGG TA20 (2018) p. 92, TA02 (2011) p. 83, TA16 (2015) p. 75)';
 }
 
 export function stage7WtSourceLabel(cpt){
@@ -172,6 +172,7 @@ export function stage7WorkingLayerPayload(cpt, layer, index, deps){
       eOedI:hs.Eoed_i,
       eOedRef:hs.Eoed_ref,
       r:hs.r,
+      k:hs.k,
       e50Ref:hs.E50_ref,
       eurRef:hs.Eur_ref,
       e50I:hs.E50_i,

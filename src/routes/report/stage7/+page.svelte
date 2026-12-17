@@ -909,6 +909,7 @@
                 <th>E<sub>oed,ref</sub> (kPa)</th>
                 <th>r (-)</th>
                 <th>E<sub>50,ref</sub> (kPa)</th>
+                <th>E<sub>ur,ref</sub>/E<sub>50,ref</sub> (-)</th>
                 <th>E<sub>ur,ref</sub> (kPa)</th>
                 <th>m (-)</th>
                 <th>K<sub>0,nc</sub> (-)</th>
@@ -934,6 +935,7 @@
                   <td>{fmtInt(layer.hs.eOedRef)}</td>
                   <td>{fmt(layer.hs.r, 2)}</td>
                   <td>{fmtInt(layer.hs.e50Ref)}</td>
+                  <td>{fmt(layer.hs.k, 2)}</td>
                   <td>{fmtInt(layer.hs.eurRef)}</td>
                   <td>{fmt(layer.hs.m, 3)}</td>
                   <td>{fmt(layer.hs.k0nc, 3)}</td>
