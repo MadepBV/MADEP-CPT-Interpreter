@@ -496,10 +496,15 @@ correlations, not a replacement for laboratory or in-situ stiffness testing. The
 Sources (edition as used):
 - SB 260 v3.0 (July 2025), hoofdstuk 31, §31-6.4.10.1, tabel 31-6-5: Es = C·σ'v = α·qc.
 - PLAXIS 3D Material Models Manual 2024.1: Eoed,ref as tangent stiffness at σ'1 = pref, eq. [152] (p. 75–76);
-  Eur,ref = 3·E50,ref (p. 69); νur = 0.2, K0nc = 1 − sin φ' (p. 77); Rf = 0.9 (p. 74); Eoed ≈ E50 as default setting
-  (p. 7); σ'3 the minor principal stress (p. 68); HS not suitable for Eoed,ref/E50,ref < 0.5 (p. 110).
+  Eur,ref = 3·E50,ref as default setting (p. 69, method B); νur = 0.2, K0nc = 1 − sin φ' (p. 77); Rf = 0.9 (p. 74);
+  Eoed ≈ E50 as default setting (p. 7); σ'3 the minor principal stress (p. 68); HS not suitable for
+  Eoed,ref/E50,ref < 0.5 (p. 110).
 - NBN EN 1997-1 §9.5.2(3) eq. (9.1): K0 = (1 − sin φ')·√OCR for an overconsolidated layer.
-- BGGG TA20 (6 March 2018): m 0.7 (clay of low plasticity) and 0.65 (silt of low plasticity); E50/Eoed = 1.5 for both.
+- BGGG TA20 (6 March 2018), p. 92: m, E50/Eoed and Eur/Eoed per soil: sand 0.5, 1, 3; silts of low plasticity
+  0.65, 1.5, 6; clay of low plasticity 0.7, 1.5, 6; highly plastic silts and clays 0.8, 2, 10; peat and organic clay
+  0.9, 2, 10.
+- BGGG TA02 Zettingsberekeningen (9 June 2011), p. 83: sand E50 = Eoed, Eur = 3·E50; clay E50 = 2·Eoed, Eur = 5·E50.
+- BGGG TA16 Beschoeiingen (30 April 2015), p. 75: soft soil (OCR = 1) Eoed/E50/Eur = 1/2/8 to 1/2/16; clay m = 1.
 - NA EC 7 richtlijnen beschoeiingen (March 2022): Tabel 3 (strength, unit weights); informative bijlage 4, Tabel 13
   (E for a linear elastic, perfectly plastic model).
 
@@ -550,7 +555,7 @@ Family from the selected Tabel 3 subtype (else from the CPT type; Sand/Silty san
 - "Met enkel sonderingen" SB 260 takes the row "klei, weinig plastisch" or "leem, weinig plastisch": the smaller α
   of both rows.
 - The layer option **plastic (MH/CH)** (off) is for Atterberg limits with wL ≥ 50 %, or published limits of the
-  formation.
+  formation. It also sets stiffness class 6 (§4.3).
 - The layer option **transition soil confirmed** (off) is for the confirmation SB 260 asks for (boring, laboratory
   tests or the geotechnical/geological map). Without it the smaller value never lies on the favourable side.
 - The lower qc bound belongs to the class. Above 5 MPa the printed "qc > 2,5 MPa: α = 3" is read as qc ≥ 5 MPa; both
@@ -566,31 +571,30 @@ Only Eoed is converted with the stress (σ'v0); E50,ref and Eur,ref follow as mu
 a        = c' · cot φ'
 Eoed,ref = Eoed,i · ((p_ref + a) / (sigma_v0' + a))^m          PLAXIS MM 2024.1, eq. [152]; ratio floored at 0.05
 E50,ref  = r · Eoed,ref
-Eur,ref  = 3 · E50,ref                                         PLAXIS MM 2024.1, p. 69
+Eur,ref  = k · E50,ref                                         k from the rounded E50,ref
 nu_ur = 0.2;  K0,nc = 1 - sin φ' (unrounded);  Rf = 0.9;  p_ref = 100 kPa
 ```
 
-**m and r per stiffness class** (class from the Tabel 3 subtype; without one, from the CPT type):
+**m, r and k per stiffness class** (class from the Tabel 3 subtype; without one, from the CPT type):
 
-| Class | Rows; CPT type | m | r = E50,ref/Eoed,ref |
-|---|---|---|---|
-| 1–2 | zand, grind, grind (kh), zand (lh); Sand, Silty sand, Gravel | 0.50 | 1.0 |
-| 3 | leem, leem (zh); Sandy clay | 0.65 | 1.5 |
-| 4 | klei (zh) | 0.70 | 1.5 |
-| 5 | klei, matig vast / vrij vast / vast; Clay | 0.70 | 1.5 |
-| 6 | klei or leem with the option plastic | as class 3, 5 or 7 (only α changes) | 1.5 |
-| 7 | klei, weinig vast; Soft clay | 1.0 | 1.5 |
-| 8 | veen; Peat / organic | 1.0 | 1.5 |
+| Class | Rows; CPT type | m | r = E50,ref/Eoed,ref | k = Eur,ref/E50,ref | Eur,ref/Eoed,ref | Source |
+|---|---|---|---|---|---|---|
+| 1–2 | zand, grind, grind (kh), zand (lh); Sand, Gravel, Silty sand | 0.50 | 1.0 | 3 | 3 | TA20 p. 92 "Sand"; TA02 p. 83 |
+| 3 | leem, leem (zh); Sandy clay | 0.65 | 1.5 | 4 | 6 | TA20 p. 92 "Silts of low plasticity" |
+| 4–5 | klei (zh); klei, matig vast / vrij vast / vast; Clay | 0.70 | 1.5 | 4 | 6 | TA20 p. 92 "Clay of low plasticity" |
+| 6 | klei or leem (and Clay, Soft clay, Sandy clay) with the option plastic (MH/CH) | 0.80 | 2.0 | 5 | 10 | TA20 p. 92 "Highly plastic silts and clays"; TA02 p. 83 |
+| 7 | klei, weinig vast; Soft clay | 1.0 | 2.0 | 5 | 10 | TA16 p. 75 "Slappe grondsoorten (OCR = 1): 1/2/8 tot 1/2/16", klei m = 1; TA02 p. 83 |
+| 8 | veen; Peat / organic | 0.90 | 2.0 | 5 | 10 | TA20 p. 92 "Peat and organic clay" |
 
-- m: PLAXIS MM 2024.1 p. 68 (0.5 for sands; 1.0 for logarithmic compression of soft clays); BGGG TA20 (2018) for
-  clay (0.7) and silt (0.65) of low plasticity.
-- r = 1.5 for cohesive soil: choice following BGGG TA20 (2018) for clay and silt of low plasticity, the row SB 260
-  prescribes with CPT data only. r = 1.0 for granular soil.
-- **Method B** (E50,ref = Eoed,ref, all soils) remains a Stage 4 option; PLAXIS MM 2024.1 p. 7 gives Eoed ≈ E50 as
-  the default setting. r can be overridden per layer, as α and m; each override can be reset.
+- The option **plastic (MH/CH)** acts on every klei and leem layer, and on Clay, Soft clay and Sandy clay without a
+  Tabel 3 subtype; not on klei (zh), leem (zh) or veen. It sets class 6 whatever the α source, and with SB 260 α also
+  the row MH/CH (§4.2).
+- **Method B** (E50,ref = Eoed,ref and Eur,ref = 3·E50,ref, all soils) remains a Stage 4 option; PLAXIS MM 2024.1
+  p. 7 and p. 69 give Eoed ≈ E50 and Eur = 3·E50 as the default setting. m, r and k can be overridden per layer, as
+  α; each override can be reset.
 - Rounding: Eoed,i, Eoed,ref, E50,ref and Eur,ref each to 1 kPa, half up (`Number.toFixed`), in that order
   (1.25 · 8 066 = 10 082.5 → 10 083). σ'v0, α, K0,nc and the stress factors stay unrounded.
-- The set holds with the c' and φ' it was derived with; it is recomputed whenever c', φ', α, m or r change.
+- The set holds with the c' and φ' it was derived with; it is recomputed whenever c', φ', α, m, r or k change.
 
 **Initial-stress values (display and checks only):**
 
@@ -603,7 +607,8 @@ E50,i    = E50,ref · f3;   Eur,i = Eur,ref · f3                (from the round
 ```
 
 The UI labels this K0 "K0 (EN 1997-1 9.1)". Example (V6, klei (zh) vrij vast, qc 3.0 MPa, 6–10 m, WT 2.0 m,
-confirmed transition soil): E50,i = 8 148 kPa normally consolidated; 9 061 / 9 801 / 10 500 kPa for OCR 1.5 / 2 / 3.
+confirmed transition soil): E50,i = 8 148 kPa normally consolidated; 9 061 / 9 801 / 10 500 kPa for OCR 1.5 / 2 / 3;
+Eur,i = 32 592 kPa normally consolidated; 36 244 / 39 203 / 42 000 kPa for OCR 1.5 / 2 / 3.
 
 The layer option **overconsolidated** (off) takes OCR (≥ 1) or POP (≥ 0 kPa); OCR = (σ'v0 + POP)/σ'v0 at
 mid-layer. It changes K0 for the checks (EN 1997-1 eq. (9.1)), switches the Tabel 13 band and the Mohr-Coulomb E to
@@ -611,16 +616,17 @@ E OC where the row has one (§4.4), and adds OCR (only when > 1) or POP (only wh
 derives its own K0; the reference values stay those of the normally consolidated chain.
 
 **Checks and notes per layer:** Eoed,ref/E50,ref (shown; note below 0.5); E50,i and Eur,i next to the Tabel 13 band
-(E NC, or E OC for an overconsolidated layer); notes for peat (HS not indicated for very compressible soil; PLAXIS HS
-rejects the peat set with m = 1.0; Soft Soil (Creep) is the indicated model), for an average qc within 10 % of an α
+(E NC, or E OC for an overconsolidated layer); notes for peat (HS not indicated for very compressible soil; Soft Soil
+(Creep) is the indicated model), for an average qc within 10 % of an α
 class boundary where Es jumps (both values shown), for rows with E OC in Tabel 13, and for layers without a Tabel 3
 subtype or with the DEF parameter method and a subtype not chosen by hand (strength not from Table 3), or with qc
 below Table 3.
 
 **Worked example (V2, klei, matig vast, 2–6 m, WT 1.0 m, qc 1.2 MPa, γ 17, φ' 20°, c' 4 kPa):**
 σ'v0 = 38.57 kPa; α = 3 → Eoed,i = 3 600 kPa; a = 10.990 kPa; m = 0.70 → Eoed,ref = 6 330 kPa; E50,ref = 9 495 kPa;
-Eur,ref = 28 485 kPa; K0,nc = 0.658 → E50,i = 4 348 kPa, Eur,i = 13 044 kPa; Tabel 13 E NC 2–5 MPa; MC E = 2 600 kPa,
-E' = 2 674 kPa.
+Eur,ref = 4 · 9 495 = 37 980 kPa; K0,nc = 0.658 → E50,i = 4 348 kPa, Eur,i = 17 392 kPa; Tabel 13 E NC 2–5 MPa;
+MC E = 2 600 kPa, E' = 2 674 kPa. With the option plastic (class 6, V2p): α = 3, m = 0.80 → Eoed,ref = 6 862 kPa;
+E50,ref = 13 724 kPa; Eur,ref = 68 620 kPa; E50,i = 5 621 kPa, Eur,i = 28 106 kPa.
 
 ### 4.4 Mohr-Coulomb [IMPLEMENTED]
 
@@ -979,7 +985,7 @@ Within each gate, qc determines consistency (weinig vast / matig vast / vrij vas
 
 **Thin-layer merge direction:** upward only. The topmost segment is never merged regardless of t_min.
 
-**E50,ref for cohesive soil:** r = 1.5 is a choice following BGGG TA20 (2018); no Belgian measurement in normally consolidated clay or loam underpins it. r is overridable per layer; method B (E50,ref = Eoed,ref) remains an option.
+**Ratios per class:** m, r and k follow the published Belgian practice (BGGG TA20 (2018) p. 92, TA02 (2011) p. 83, TA16 (2015) p. 75); they are correlations, not measurements in the layer. A softer set is not automatically conservative: it raises the predicted displacements, but it can lower or raise wall moments and support forces. m, r and k are overridable per layer; method B (E50,ref = Eoed,ref, Eur,ref = 3·E50,ref) remains an option.
 
 **Stiffness from the CPT:** back-analysed moduli have ranged from 0.38 to 4.15 × the CPT-derived value; where stiffness governs a check, a low and a high estimate (or tests) remain the rule.
 
@@ -987,7 +993,7 @@ Within each gate, qc determines consistency (weinig vast / matig vast / vrij vas
 
 **Cohesion term in Eoed,ref:** a = c'·cot φ' as in PLAXIS MM 2024.1 eq. [152]. The export floor cRef = 0.1 kPa changes Eoed at σ'v0 slightly for cohesionless layers (up to about 2 % for a shallow layer).
 
-**Peat:** HS is not the indicated model for very compressible soil; PLAXIS HS rejects the peat set with m = 1.0. Soft Soil (Creep) is the indicated model for peat.
+**Peat:** HS is not the indicated model for very compressible soil; Soft Soil (Creep) is the indicated model for peat.
 
 ---
 
@@ -1917,6 +1923,8 @@ Reasons:
 - Standaardbestek 260 v3.0 (July 2025), hoofdstuk 31, §31-6.4.10.1 and tabel 31-6-5: Es = C·σ'v = α·qc.
 - NA EC 7 richtlijnen beschoeiingen (March 2022): Tabel 3; p. 23 (ν); informative bijlage 4, Tabel 13.
 - BGGG technical afternoon TA20 (6 March 2018): HS parameters from the CPT, p. 92–93.
+- BGGG technical afternoon TA02 Zettingsberekeningen (9 June 2011): HS parameters for sand and clay, p. 83.
+- BGGG technical afternoon TA16 Beschoeiingen en grondankers (30 April 2015): stiffness ratios and m, p. 75.
 - PLAXIS 3D Material Models Manual 2024.1. Bentley Systems. Eq. [152]; p. 7, 68–69, 74–77, 110.
 - NBN EN 1997-1 §9.5.2(3) eq. (9.1): K0 of overconsolidated soil.
 - Sanglerat, G. (1972). The Penetrometer and Soil Exploration. Elsevier.

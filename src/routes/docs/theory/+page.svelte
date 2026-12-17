@@ -416,7 +416,7 @@
 						</tbody>
 					</table>
 					<ul class="notes">
-						<li>With CPT data only SB 260 takes the rows "klei, weinig plastisch" or "leem, weinig plastisch": the smaller α of both. The option <em>plastic (MH/CH)</em> is for Atterberg limits with w<sub>L</sub> ≥ 50 % or published limits of the formation.</li>
+						<li>With CPT data only SB 260 takes the rows "klei, weinig plastisch" or "leem, weinig plastisch": the smaller α of both. The option <em>plastic (MH/CH)</em> is for Atterberg limits with w<sub>L</sub> ≥ 50 % or published limits of the formation; it also sets stiffness class 6 (3.5).</li>
 						<li>The transition values need the confirmation SB 260 asks for (boring, laboratory tests or the geological map); without it the smaller value is never on the favourable side.</li>
 						<li>Method A (fixed α per CPT type: 1.5 / 3 / 5 / 8 / 10 / 13 / 15) remains selectable; these values are not part of SB 260 tabel 31-6-5. An engineer α overrides both methods.</li>
 					</ul>
@@ -442,39 +442,44 @@
 					<h3>3.5 Hardening Soil reference stiffnesses</h3>
 					<p>
 						Only E<sub>oed</sub> is converted with the stress; E<sub>50,ref</sub> and
-						E<sub>ur,ref</sub> follow as multiples of E<sub>oed,ref</sub>. m and
-						r = E<sub>50,ref</sub>/E<sub>oed,ref</sub> follow the stiffness class of the subtype
-						(without a Tabel 3 subtype, the CPT type) and can be overridden per layer, as can α.
+						E<sub>ur,ref</sub> follow as multiples of E<sub>oed,ref</sub>. m,
+						r = E<sub>50,ref</sub>/E<sub>oed,ref</sub> and k = E<sub>ur,ref</sub>/E<sub>50,ref</sub>
+						follow the stiffness class of the subtype (without a Tabel 3 subtype, the CPT type) and
+						can be overridden per layer, as can α.
 					</p>
 					<div class="equations">
 						<div class="formula">E<sub>oed,ref</sub> = E<sub>oed,i</sub> · [(p<sub>ref</sub> + c′ cot φ′) / (σ′<sub>v0</sub> + c′ cot φ′)]<sup>m</sup> &nbsp;&nbsp; p<sub>ref</sub> = 100 kPa</div>
 						<div class="formula">E<sub>50,ref</sub> = r · E<sub>oed,ref</sub></div>
-						<div class="formula">E<sub>ur,ref</sub> = 3 · E<sub>50,ref</sub></div>
+						<div class="formula">E<sub>ur,ref</sub> = k · E<sub>50,ref</sub></div>
 						<div class="formula">ν<sub>ur</sub> = 0.2; &nbsp; K<sub>0,nc</sub> = 1 − sin φ′; &nbsp; R<sub>f</sub> = 0.9</div>
 					</div>
 					<table class="doc-table">
 						<thead>
-							<tr><th>Class</th><th>Tabel 3 rows; CPT type</th><th>m</th><th>r</th></tr>
+							<tr><th>Class</th><th>Tabel 3 rows; CPT type</th><th>m</th><th>r</th><th>k</th><th>E<sub>ur,ref</sub>/E<sub>oed,ref</sub></th><th>Source</th></tr>
 						</thead>
 						<tbody>
-							<tr><td>1–2</td><td>zand, grind, grind (kh), zand (lh); Sand, Silty sand, Gravel</td><td>0.50</td><td>1.0</td></tr>
-							<tr><td>3</td><td>leem, leem (zh); Sandy clay</td><td>0.65</td><td>1.5</td></tr>
-							<tr><td>4–5</td><td>klei (zh); klei matig vast, vrij vast, vast; Clay</td><td>0.70</td><td>1.5</td></tr>
-							<tr><td>7–8</td><td>klei weinig vast, veen; Soft clay, Peat / organic</td><td>1.0</td><td>1.5</td></tr>
+							<tr><td>1–2</td><td>zand, grind, grind (kh), zand (lh); Sand, Silty sand, Gravel</td><td>0.50</td><td>1.0</td><td>3</td><td>3</td><td>TA20 p. 92; TA02 p. 83</td></tr>
+							<tr><td>3</td><td>leem, leem (zh); Sandy clay</td><td>0.65</td><td>1.5</td><td>4</td><td>6</td><td>TA20 p. 92</td></tr>
+							<tr><td>4–5</td><td>klei (zh); klei matig vast, vrij vast, vast; Clay</td><td>0.70</td><td>1.5</td><td>4</td><td>6</td><td>TA20 p. 92</td></tr>
+							<tr><td>6</td><td>klei or leem with the option plastic (MH/CH)</td><td>0.80</td><td>2.0</td><td>5</td><td>10</td><td>TA20 p. 92; TA02 p. 83</td></tr>
+							<tr><td>7</td><td>klei weinig vast; Soft clay</td><td>1.0</td><td>2.0</td><td>5</td><td>10</td><td>TA16 p. 75; TA02 p. 83</td></tr>
+							<tr><td>8</td><td>veen; Peat / organic</td><td>0.90</td><td>2.0</td><td>5</td><td>10</td><td>TA20 p. 92</td></tr>
 						</tbody>
 					</table>
 					<p>
 						The stiffness toggle offers the standard (E<sub>50,ref</sub> = r·E<sub>oed,ref</sub>)
-						and method B (E<sub>50,ref</sub> = E<sub>oed,ref</sub> for every soil, the PLAXIS
-						default setting). E<sub>oed,i</sub>, E<sub>oed,ref</sub>, E<sub>50,ref</sub> and
-						E<sub>ur,ref</sub> are each rounded to 1 kPa, half up, in that order. Back-analysed
-						moduli have ranged from 0.38 to 4.15 times the CPT-derived value, so where stiffness
-						governs a check a low and a high estimate, or tests, remain the rule.
+						and method B (E<sub>50,ref</sub> = E<sub>oed,ref</sub> and E<sub>ur,ref</sub> =
+						3·E<sub>50,ref</sub> for every soil, the PLAXIS default setting). E<sub>oed,i</sub>,
+						E<sub>oed,ref</sub>, E<sub>50,ref</sub> and E<sub>ur,ref</sub> are each rounded to
+						1 kPa, half up, in that order. Back-analysed moduli have ranged from 0.38 to 4.15 times
+						the CPT-derived value, so where stiffness governs a check a low and a high estimate, or
+						tests, remain the rule. A softer set is not automatically conservative: it raises the
+						predicted displacements, but it can lower or raise wall moments and support forces.
 					</p>
 					<p style="font-size:11px;color:var(--tx2)">
 						Sources: SB 260 v3.0 §31-6.4.10.1, tabel 31-6-5; PLAXIS Material Models Manual
-						2024.1, eq. [152], p. 7, 68–69, 74–77, 110; BGGG TA20 (2018), clay and silt of low
-						plasticity (m 0.7 / 0.65, E<sub>50</sub>/E<sub>oed</sub> = 1.5).
+						2024.1, eq. [152], p. 7, 68–69, 74–77, 110; BGGG TA20 (2018), p. 92; BGGG TA02 (2011),
+						p. 83; BGGG TA16 (2015), p. 75.
 					</p>
 				</section>
 
@@ -829,7 +834,9 @@
 				<ul class="reference-list">
 					<li><strong>SB 260 v3.0</strong> (July 2025) — Standaardbestek 260, hoofdstuk 31, §31-6.4.10.1 and tabel 31-6-5: E<sub>s</sub> = C·σ′<sub>v</sub> = α·q<sub>c</sub> from the electrical CPT.</li>
 					<li><strong>Richtlijnen beschoeiingen (2022)</strong> — NA EC 7 richtlijnen beschoeiingen: Tabel 3 (soil parameters from the CPT), ν (p. 23) and informative bijlage 4, Tabel 13 (E for Mohr-Coulomb).</li>
-					<li><strong>BGGG TA20 (2018)</strong> — HS parameters from the CPT; clay and silt of low plasticity m 0.7 / 0.65, E<sub>50</sub>/E<sub>oed</sub> = 1.5.</li>
+					<li><strong>BGGG TA20 (2018)</strong> — HS parameters from the CPT, p. 92: m, E<sub>50</sub>/E<sub>oed</sub> and E<sub>ur</sub>/E<sub>oed</sub> per soil (sand; silt and clay of low plasticity; highly plastic silts and clays; peat and organic clay).</li>
+					<li><strong>BGGG TA02 (2011)</strong> — Zettingsberekeningen, p. 83: sand E<sub>50</sub> = E<sub>oed</sub>, E<sub>ur</sub> = 3E<sub>50</sub>; clay E<sub>50</sub> = 2E<sub>oed</sub>, E<sub>ur</sub> = 5E<sub>50</sub>.</li>
+					<li><strong>BGGG TA16 (2015)</strong> — Beschoeiingen en grondankers, p. 75: soft soil (OCR = 1) E<sub>oed</sub>/E<sub>50</sub>/E<sub>ur</sub> = 1/2/8 to 1/2/16; clay m = 1.</li>
 					<li><strong>CUR 2003-7</strong> — Dutch CPT-correlated parameter guidance; cited for the k<sub>h</sub>/k<sub>v</sub> anisotropy ratio, not for the HS stiffness chain.</li>
 					<li><strong>NEN 6740</strong> — Dutch geotechnical design standard with stress-dependent CPT material classification.</li>
 					<li><strong>Deltares D-SHEET Piling User Manual</strong> (v24.1, §34.2.2) — documents the NEN stress-correction formula q<sub>c,NEN</sub> = q<sub>c</sub>(100/σ′<sub>v0</sub>)<sup>0.67</sup>.</li>
@@ -838,7 +845,7 @@
 
 				<h3 style="font-size:14px;margin-top:18px">7.4 PLAXIS workflows</h3>
 				<ul class="reference-list">
-					<li><strong>PLAXIS Material Models Manual (2024.1)</strong> — Hardening Soil: E<sub>oed,ref</sub> eq. [152], E<sub>ur,ref</sub> = 3E<sub>50,ref</sub>, ν<sub>ur</sub>, K<sub>0,nc</sub>, R<sub>f</sub>, the E<sub>oed</sub> ≈ E<sub>50</sub> default setting (p. 7) and the model limit E<sub>oed,ref</sub>/E<sub>50,ref</sub> ≥ 0.5 (p. 110).</li>
+					<li><strong>PLAXIS Material Models Manual (2024.1)</strong> — Hardening Soil: E<sub>oed,ref</sub> eq. [152], the default E<sub>ur,ref</sub> = 3E<sub>50,ref</sub> (method B), ν<sub>ur</sub>, K<sub>0,nc</sub>, R<sub>f</sub>, the E<sub>oed</sub> ≈ E<sub>50</sub> default setting (p. 7) and the model limit E<sub>oed,ref</sub>/E<sub>50,ref</sub> ≥ 0.5 (p. 110).</li>
 					<li><strong>PLAXIS 2D Material Models Manual (2025.1)</strong> — Mohr-Coulomb Young's modulus guidance, Hooke-law stiffness relations, ψ<sub>unsat</sub> defaults.</li>
 					<li><strong>Bentley KB0109063</strong> — defining and editing a material via the command line; supported soilmat workflow.</li>
 					<li><strong>Bentley KB0109071</strong> — PLAXIS soil model numbers for command-line material creation.</li>

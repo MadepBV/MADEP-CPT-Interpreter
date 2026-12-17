@@ -141,14 +141,14 @@
 		{ field: 'm', meaning: 'Stress-dependency exponent.', unit: '[-]', note: 'Manual override or default/tuned value.' },
 		{ field: 'K0nc', meaning: 'At-rest earth pressure ratio for normally consolidated conditions.', unit: '[-]', note: 'Used for in-situ confinement interpretation.' },
 		{ field: 'nu_ur', meaning: 'Unload-reload Poisson ratio.', unit: '[-]', note: 'Currently fixed by the Stage 4 route unless later extended.' },
-		{ field: 'stiffMethod', meaning: 'Stiffness-family derivation method identifier.', unit: 'text', note: 'std = E50,ref = r·E_oed,ref (r 1.0 granular, 1.5 cohesive); B = E50,ref = E_oed,ref.' },
+		{ field: 'stiffMethod', meaning: 'Stiffness-family derivation method identifier.', unit: 'text', note: 'std = E50,ref = r·E_oed,ref and E_ur,ref = k·E50,ref with r and k per stiffness class; B = E50,ref = E_oed,ref, E_ur,ref = 3·E50,ref.' },
 		{ field: 'kh_ms', meaning: 'Representative horizontal conductivity.', unit: 'm/s', note: 'Exported in internal hydraulic units.' },
 		{ field: 'kv_ms', meaning: 'Representative vertical conductivity.', unit: 'm/s', note: 'Exported in internal hydraulic units.' },
 		{ field: 'khkv', meaning: 'Conductivity anisotropy ratio k_h/k_v.', unit: '[-]', note: 'Used for hydraulic interpretation and export traceability.' },
 		{ field: 'psi_unsat_m', meaning: 'Unsaturated suction head proxy psi_unsat.', unit: 'm', note: 'Used for the hydraulic family and PLAXIS-style compatibility.' },
 		{ field: 'Infiltratie_klasse', meaning: 'Infiltration class label.', unit: 'text', note: 'Design-oriented qualitative classification derived from k_h.' },
 		{ field: 'sigma_v0_eff_kPa', meaning: 'Effective vertical stress at mid-layer from the weights of every overlying layer.', unit: 'kPa', note: 'The stress of the HS chain.' },
-		{ field: 'r_E50_Eoed', meaning: 'E_50,ref / E_oed,ref.', unit: '[-]', note: '1.0 granular, 1.5 cohesive by default; per-layer override.' },
+		{ field: 'r_E50_Eoed', meaning: 'E_50,ref / E_oed,ref.', unit: '[-]', note: 'Per stiffness class: 1.0 granular, 1.5 loam and clay, 2.0 plastic clay or loam, soft clay and peat; per-layer override.' },
 		{ field: 'E50_i_kPa', meaning: 'E_50 at σ′3 = min(K0, 1)·σ′v0.', unit: 'kPa', note: 'Check value; K0 = (1 − sin φ′)·√OCR for an overconsolidated layer.' },
 		{ field: 'Eur_i_kPa', meaning: 'E_ur at the same σ′3.', unit: 'kPa', note: 'Check value.' },
 		{ field: 'E_mc_source', meaning: 'Source of E_mc_kPa.', unit: 'text', note: 'Table 13, E NC / Table 13, E OC / E′.' },
@@ -157,7 +157,8 @@
 		{ field: 'plastic', meaning: 'Layer option plastic (MH/CH).', unit: '0/1', note: 'Empty where the option does not act.' },
 		{ field: 'transition_confirmed', meaning: 'Layer option transition soil confirmed.', unit: '0/1', note: 'Empty where the option does not act.' },
 		{ field: 'OC_kind / OC_value', meaning: 'Overconsolidation input written to the HS export.', unit: 'text / [-] or kPa', note: 'OCR (> 1) or POP (> 0); empty otherwise.' },
-		{ field: 'DrainageType', meaning: 'PLAXIS drainage type of the layer.', unit: 'text', note: 'Chosen per layer in Stage 4, else the default rule.' }
+		{ field: 'DrainageType', meaning: 'PLAXIS drainage type of the layer.', unit: 'text', note: 'Chosen per layer in Stage 4, else the default rule.' },
+		{ field: 'k_Eur_E50', meaning: 'E_ur,ref / E_50,ref.', unit: '[-]', note: 'Per stiffness class: 3 granular, 4 loam and clay, 5 plastic clay or loam, soft clay and peat; 3 with method B; per-layer override.' }
 	];
 
 	const plaxisMcFields = [
@@ -232,6 +233,7 @@
 		{ field: 'hs.eOedI', meaning: 'Current-stress constrained modulus.', unit: 'kPa', note: 'Mirror of Eoed_i.' },
 		{ field: 'hs.eOedRef', meaning: 'Reference constrained modulus.', unit: 'kPa', note: 'Mirror of Eoed_ref.' },
 		{ field: 'hs.e50Ref', meaning: 'Reference secant stiffness.', unit: 'kPa', note: 'Mirror of E50_ref.' },
+		{ field: 'hs.k', meaning: 'E_ur,ref / E_50,ref.', unit: '[-]', note: 'Mirror of k_Eur_E50.' },
 		{ field: 'hs.eurRef', meaning: 'Reference unload-reload stiffness.', unit: 'kPa', note: 'Mirror of Eur_ref.' },
 		{ field: 'hs.m', meaning: 'Stress-dependency exponent.', unit: '[-]', note: 'Current accepted or default value.' },
 		{ field: 'hs.k0nc', meaning: 'At-rest earth pressure ratio.', unit: '[-]', note: 'Mirror of K0nc.' },

@@ -157,8 +157,10 @@ export const workflowReferenceGroups: ReferenceGroup[] = [
 		items: [
 			{ label: 'SB260', detail: 'Standaardbestek 260 v3.0 (July 2025), hoofdstuk 31, §31-6.4.10.1 and tabel 31-6-5: E<sub>s</sub> = C·σ′<sub>v</sub> = α·q<sub>c</sub> from the electrical CPT.' },
 			{ label: 'Richtlijnen beschoeiingen (2022)', detail: 'NA EC 7 richtlijnen beschoeiingen, March 2022: Tabel 3, ν (p. 23) and informative bijlage 4, Tabel 13 (E for Mohr-Coulomb).' },
-			{ label: 'BGGG TA20 (2018)', detail: 'BGGG technical afternoon, 6 March 2018: HS parameters from the CPT; clay and silt of low plasticity m 0.7 / 0.65, E<sub>50</sub>/E<sub>oed</sub> = 1.5.' },
-			{ label: 'PLAXIS Material Models Manual (2024.1)', detail: 'Hardening Soil model: E<sub>oed,ref</sub> at σ′<sub>1</sub> = p<sub>ref</sub>, eq. [152]; E<sub>ur,ref</sub> = 3E<sub>50,ref</sub>, ν<sub>ur</sub> = 0.2, K<sub>0,nc</sub> = 1 − sinφ′, R<sub>f</sub> = 0.9; Eoed ≈ E50 default (p. 7).' },
+			{ label: 'BGGG TA20 (2018)', detail: 'BGGG technical afternoon, 6 March 2018, p. 92: m, E<sub>50</sub>/E<sub>oed</sub> and E<sub>ur</sub>/E<sub>oed</sub> per soil: sand 0.5 / 1 / 3; silt and clay of low plasticity 0.65 and 0.7 / 1.5 / 6; highly plastic silts and clays 0.8 / 2 / 10; peat and organic clay 0.9 / 2 / 10.' },
+			{ label: 'BGGG TA02 (2011)', detail: 'BGGG technical afternoon Zettingsberekeningen, 9 June 2011, p. 83: sand E<sub>50</sub> = E<sub>oed</sub>, E<sub>ur</sub> = 3E<sub>50</sub>; clay E<sub>50</sub> = 2E<sub>oed</sub>, E<sub>ur</sub> = 5E<sub>50</sub>.' },
+			{ label: 'BGGG TA16 (2015)', detail: 'BGGG technical afternoon Beschoeiingen en grondankers, 30 April 2015, p. 75: soft soil (OCR = 1) E<sub>oed</sub>/E<sub>50</sub>/E<sub>ur</sub> = 1/2/8 to 1/2/16; clay m = 1.' },
+			{ label: 'PLAXIS Material Models Manual (2024.1)', detail: 'Hardening Soil model: E<sub>oed,ref</sub> at σ′<sub>1</sub> = p<sub>ref</sub>, eq. [152]; E<sub>ur,ref</sub> = 3E<sub>50,ref</sub> default (method B), ν<sub>ur</sub> = 0.2, K<sub>0,nc</sub> = 1 − sinφ′, R<sub>f</sub> = 0.9; Eoed ≈ E50 default (p. 7).' },
 			{ label: 'NBN EN 1997-1 eq. (9.1)', detail: 'K<sub>0</sub> = (1 − sinφ′)·√OCR for overconsolidated soil (§9.5.2(3)).' },
 			{ label: 'CUR 2003-7', detail: 'Dutch CPT-correlated parameter guidance; cited for the k<sub>h</sub>/k<sub>v</sub> anisotropy ratio, not for the HS stiffness chain.' },
 			{ label: 'NEN 6740', detail: 'Dutch geotechnical design standard with stress-dependent CPT material classification.' },
@@ -754,25 +756,27 @@ export const workflowStageSections: DocSection[] = [
 				id: 'stage4-refstress',
 				title: '4.3 Hardening Soil reference stiffnesses',
 				paragraphs: [
-					'Only E<sub>oed</sub> is converted with the stress (σ′<sub>v0</sub>); E<sub>50,ref</sub> and E<sub>ur,ref</sub> follow as multiples of E<sub>oed,ref</sub>. m and r follow the stiffness class of the subtype and can be overridden per layer, as can α. Method B (E<sub>50,ref</sub> = E<sub>oed,ref</sub>, the PLAXIS default setting) remains available.',
-					'Class 1–2 (zand, grind, zand (lh)): m 0.50, r 1.0. Class 3 (leem, leem (zh)): m 0.65, r 1.5. Class 4–5 (klei (zh); klei matig vast and stiffer): m 0.70, r 1.5. Class 7 (klei weinig vast, Soft clay) and 8 (veen): m 1.0, r 1.5. Without a Tabel 3 subtype the class follows the CPT type.',
+					'Only E<sub>oed</sub> is converted with the stress (σ′<sub>v0</sub>); E<sub>50,ref</sub> and E<sub>ur,ref</sub> follow as multiples of E<sub>oed,ref</sub>. m, r = E<sub>50,ref</sub>/E<sub>oed,ref</sub> and k = E<sub>ur,ref</sub>/E<sub>50,ref</sub> follow the stiffness class of the subtype and can be overridden per layer, as can α. Method B (E<sub>50,ref</sub> = E<sub>oed,ref</sub>, E<sub>ur,ref</sub> = 3E<sub>50,ref</sub>, the PLAXIS default setting) remains available.',
+					'Class 1–2 (zand, grind, zand (lh)): m 0.50, r 1.0, k 3 (BGGG TA20 (2018) p. 92; TA02 (2011) p. 83). Class 3 (leem, leem (zh)): m 0.65, r 1.5, k 4 (TA20 p. 92). Class 4–5 (klei (zh); klei matig vast and stiffer): m 0.70, r 1.5, k 4 (TA20 p. 92). Class 6 (klei or leem with the option plastic (MH/CH)): m 0.80, r 2.0, k 5 (TA20 p. 92; TA02 p. 83). Class 7 (klei weinig vast, Soft clay): m 1.0, r 2.0, k 5 (TA16 (2015) p. 75; TA02 p. 83). Class 8 (veen): m 0.90, r 2.0, k 5 (TA20 p. 92). Without a Tabel 3 subtype the class follows the CPT type.',
+					'A softer set is not automatically conservative: it raises the predicted displacements, but it can lower or raise wall moments and support forces.',
 					'E<sub>50,i</sub> and E<sub>ur,i</sub> at σ′<sub>3</sub> = min(K<sub>0</sub>, 1)·σ′<sub>v0</sub> are shown for checking against the Table 13 band. The layer option <em>overconsolidated</em> (OCR or POP, off by default) sets K<sub>0</sub> = (1 − sinφ′)·√OCR (NBN EN 1997-1 eq. (9.1)) for these checks and is written to the HS export; the reference values stay the same.',
 					'Rounding: E<sub>oed,i</sub>, E<sub>oed,ref</sub>, E<sub>50,ref</sub> and E<sub>ur,ref</sub> each to 1 kPa, half up, in that order.'
 				],
 				equations: [
 					"E<sub>oed,ref</sub> = E<sub>oed,i</sub> · [(p<sub>ref</sub> + c′cotφ′)/(σ′<sub>v0</sub> + c′cotφ′)]<sup>m</sup> &nbsp;&nbsp; PLAXIS MM 2024.1, eq. [152]",
-					'E<sub>50,ref</sub> = r · E<sub>oed,ref</sub> &nbsp;&nbsp; r = 1.0 granular, 1.5 cohesive (BGGG TA20 (2018), low plasticity)',
-					'E<sub>ur,ref</sub> = 3 · E<sub>50,ref</sub> &nbsp;&nbsp; PLAXIS default',
+					'E<sub>50,ref</sub> = r · E<sub>oed,ref</sub> &nbsp;&nbsp; r per stiffness class',
+					'E<sub>ur,ref</sub> = k · E<sub>50,ref</sub> &nbsp;&nbsp; k per stiffness class (method B: 3, PLAXIS default)',
 					'E<sub>50,i</sub> = E<sub>50,ref</sub> · [(min(K<sub>0</sub>, 1)σ′<sub>v0</sub> + c′cotφ′)/(p<sub>ref</sub> + c′cotφ′)]<sup>m</sup>',
 					'ν<sub>ur</sub> = 0.2; &nbsp; K<sub>0,nc</sub> = 1 − sinφ′; &nbsp; R<sub>f</sub> = 0.9; &nbsp; p<sub>ref</sub> = 100 kPa'
 				],
 				symbols: [
 					{ term: 'E<sub>oed,ref</sub>', meaning: 'reference oedometric stiffness at p<sub>ref</sub> [kPa]' },
 					{ term: 'r', meaning: 'E<sub>50,ref</sub>/E<sub>oed,ref</sub> [-]' },
+					{ term: 'k', meaning: 'E<sub>ur,ref</sub>/E<sub>50,ref</sub> [-]' },
 					{ term: 'm', meaning: 'Hardening Soil stress exponent [-]' }
 				],
 				bullets: [
-					'Notes per layer: E<sub>oed,ref</sub>/E<sub>50,ref</sub> below 0.5; peat (HS not suited; PLAXIS HS rejects the peat set with m = 1.0; Soft Soil (Creep) indicated); q<sub>c</sub> within 10 % of an α class boundary; Table 13 rows with E OC; strength not from Table 3.'
+					'Notes per layer: E<sub>oed,ref</sub>/E<sub>50,ref</sub> below 0.5; peat (HS not suited; Soft Soil (Creep) indicated); q<sub>c</sub> within 10 % of an α class boundary; Table 13 rows with E OC; strength not from Table 3.'
 				]
 			},
 			{
@@ -902,6 +906,8 @@ export const workflowStageSections: DocSection[] = [
 			'SB260',
 			'Richtlijnen beschoeiingen (2022)',
 			'BGGG TA20 (2018)',
+			'BGGG TA02 (2011)',
+			'BGGG TA16 (2015)',
 			'PLAXIS Material Models Manual (2024.1)',
 			'NBN EN 1997-1 eq. (9.1)',
 			'Schanz, Vermeer & Bonnier (1999)',
