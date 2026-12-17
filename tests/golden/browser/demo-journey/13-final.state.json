@@ -460,10 +460,10 @@
         },
         "materials": [
           {
-            "E50_ref": 26481,
+            "E50_ref": 35308,
             "Emc": 1260,
             "Eoed_ref": 17654,
-            "Eur_ref": 79443,
+            "Eur_ref": 176540,
             "K0nc": 0.6579798566743313,
             "cEff": 2,
             "color": "#b68a60",
@@ -545,7 +545,7 @@
             "E50_ref": 33948,
             "Emc": 4187,
             "Eoed_ref": 22632,
-            "Eur_ref": 101844,
+            "Eur_ref": 135792,
             "K0nc": 0.6579798566743313,
             "cEff": 4,
             "color": "#a67bbd",
@@ -586,7 +586,7 @@
             "E50_ref": 30218,
             "Emc": 4433,
             "Eoed_ref": 20145,
-            "Eur_ref": 90654,
+            "Eur_ref": 120872,
             "K0nc": 0.6579798566743313,
             "cEff": 4,
             "color": "#d6b26f",
@@ -709,7 +709,7 @@
             "E50_ref": 30716,
             "Emc": 6235,
             "Eoed_ref": 20477,
-            "Eur_ref": 92148,
+            "Eur_ref": 122864,
             "K0nc": 0.6579798566743313,
             "cEff": 8,
             "color": "#8f9aa7",
@@ -750,7 +750,7 @@
             "E50_ref": 91128,
             "Emc": 15000,
             "Eoed_ref": 60752,
-            "Eur_ref": 273384,
+            "Eur_ref": 364512,
             "K0nc": 0.625393406584088,
             "cEff": 8,
             "color": "#b7a27c",
@@ -791,7 +791,7 @@
             "E50_ref": 63365,
             "Emc": 16000,
             "Eoed_ref": 42243,
-            "Eur_ref": 190095,
+            "Eur_ref": 253460,
             "K0nc": 0.625393406584088,
             "cEff": 15,
             "color": "#b68a60",
@@ -832,7 +832,7 @@
             "E50_ref": 54956,
             "Emc": 16000,
             "Eoed_ref": 36637,
-            "Eur_ref": 164868,
+            "Eur_ref": 219824,
             "K0nc": 0.625393406584088,
             "cEff": 15,
             "color": "#7aa6c2",
@@ -873,7 +873,7 @@
             "E50_ref": 54026,
             "Emc": 16000,
             "Eoed_ref": 36017,
-            "Eur_ref": 162078,
+            "Eur_ref": 216104,
             "K0nc": 0.625393406584088,
             "cEff": 15,
             "color": "#a67bbd",
@@ -914,7 +914,7 @@
             "E50_ref": 68288,
             "Emc": 15000,
             "Eoed_ref": 45525,
-            "Eur_ref": 204864,
+            "Eur_ref": 273152,
             "K0nc": 0.625393406584088,
             "cEff": 8,
             "color": "#d6b26f",
@@ -955,7 +955,7 @@
             "E50_ref": 50735,
             "Emc": 16000,
             "Eoed_ref": 33823,
-            "Eur_ref": 152205,
+            "Eur_ref": 202940,
             "K0nc": 0.625393406584088,
             "cEff": 15,
             "color": "#94b47b",
@@ -1011,8 +1011,8 @@
         "regionDraftMaterialId": "layer_0",
         "results": {
           "<unchanged-since>": "07-bishop-stability",
-          "<digest>": "842c3f6415c2447dc8a6bb32",
-          "bytes": 306130
+          "<digest>": "9a16a5dbb1a583ea0c898a8d",
+          "bytes": 306166
         },
         "schemaVersion": 3,
         "search": {
@@ -1495,13 +1495,13 @@
   "cache": {
     "beam": {
       "<unchanged-since>": "07-beam-beam-l-8",
-      "<digest>": "0bbad6854ef11cb8322fe220",
-      "bytes": 212609
+      "<digest>": "3dbe2874214b7990aa735cb0",
+      "bytes": 212653
     },
     "bearing": {
       "<unchanged-since>": "07-bearing-bearing-b-2",
-      "<digest>": "24bbf94b839b865817dee02a",
-      "bytes": 125209
+      "<digest>": "dc9758ea146c1a5d335da910",
+      "bytes": 125224
     },
     "bishopLineProbe": {
       "<unchanged-since>": "07-bishop-model",
@@ -1510,8 +1510,8 @@
     },
     "bishopModel": {
       "<unchanged-since>": "07-bishop-model",
-      "<digest>": "93b1c6eda9d623fceb6fa14f",
-      "bytes": 32425
+      "<digest>": "1365fa486395b53a6c87ab2b",
+      "bytes": 32434
     },
     "bishopSeepageBoundary": {
       "<unchanged-since>": "07-bishop-model",

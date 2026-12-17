@@ -3,6 +3,33 @@
 Every intentional golden update: date, commit, suite — reason — affected cases. CI requires an entry
 here whenever `tests/golden/**` changes in a pull request.
 
+## 2026-12-17 — stiffness ratios per class aligned with Belgian practice
+
+Intentional behaviour change of the Stage 4 stiffness standard (`worklog/09-hs-stiffness-belgian-practice.md`):
+Eur,ref = k·E50,ref with k per stiffness class (3 granular, 4 classes 3–5, 5 classes 6–8) instead of 3 for every class;
+r = 2.0 for soft clay, peat and the option plastic (was 1.5); m = 0.9 for peat (was 1.0); the option plastic (MH/CH)
+sets class 6 (m 0.8, r 2.0, k 5) and now acts on every klei / leem layer whatever the α source; method B keeps
+E50 = Eoed, Eur = 3·E50. New hsParams keys `k`, `kDefault`, `stiffClassSource`; the layer card gains the k row; the CSV
+gains the last column `k_Eur_E50`; the Stage 7 payload gains `hs.k`; the stiffness-method labels state k.
+Node tier, `golden:check --update` (full run), 274 cases: `model` (153: k keys, Eur_ref / Eur_i of every cohesive
+layer, E50 and r of soft-clay layers, `options.plastic` now true for klei / leem layers under α method A or an engineer
+α, the `#ma` text with the k row), `tuning` (36), `exports` (16: CSV k column and values, PLAXIS HS `E50Ref` / `EURRef`),
+`report` (7: `hs.k`, Eur values, the stiffness-method label, the Stage 6 annex digests that carry the working layers),
+`project-io` (3: the restored projects' Stage 4 DOM with the k row; values unchanged, method B), `bishop` (13: the
+mirrored E50_ref / Eur_ref and the slice digests that carry them; every critical F unchanged), `stage6-bearing` (25)
+and `stage6-beam` (20) (working-layer E50_ref / Eur_ref and the `ksInfo.profile` digests that carry them; with the
+old ratios patched back in, every digest of `stage6-beam`, `stage6-bearing`, `bishop` and `seepage` reproduces the
+previous golden), `seepage` (1: `cpt.layered.mesh` cell digest). Not updated: the five `stratigraphy/*.db4` cases,
+which fail identically on the v0.6.0 tip (Node 26 deflate bytes and the SOILIN m of 2026-12-08).
+
+Browser tier, `GOLDEN_MODE=update`, 76 files (no PNG; the `03-layers` / `04-layers-edited` DOMs of `demo-journey`
+and `gef-import-journey` left as they were, they fail identically on the tip): `demo-journey` (27),
+`gef-import-journey` (27), `seep-slope-journey` (13), `save-load-journey` (7), `multi-cpt-journey` (2): states with
+the new hsParams keys and values, the Stage 4 DOMs with the k row and the option plastic under α method A, the layer
+CSV, the Stage 7 report, the units CSV, the Stage 6 materials and the digests that carry them. With the old ratios
+patched back in and the previous goldens, only the 18 DOM / CSV / payload files of the new row, column, label and
+option differ (4 of them the pre-existing ones); no digest or byte count.
+
 ## 2026-12-08 — SOILIN m is the structural strength coefficient, 0.2
 
 SOILIN's `m` is the structural strength coefficient of ČSN 73 1001 ("Dimensionless value in the formula for settlement

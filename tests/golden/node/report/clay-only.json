@@ -39,16 +39,17 @@
         },
         "beta": 0.467,
         "drainage": "Undrained A",
-        "e50I": 4141,
-        "e50Ref": 4230,
+        "e50I": 5521,
+        "e50Ref": 5640,
         "eDef": 1299,
         "eEl": 2066,
         "eMc": 1878,
         "eMcSource": "Table 13, E NC",
         "eOedI": 2781,
         "eOedRef": 2820,
-        "eurI": 12423,
-        "eurRef": 12690,
+        "eurI": 27606,
+        "eurRef": 28200,
+        "k": 5,
         "k0nc": 0.6579798566743313,
         "m": 0.02,
         "notes": [],
@@ -58,7 +59,7 @@
         "ocr": null,
         "porePressure": 49.1,
         "psi": 0,
-        "r": 1.5,
+        "r": 2,
         "rShear": 0.12,
         "sigmaV": 96,
         "sigmaVEff": 46.9
@@ -129,7 +130,7 @@
     "smartMerge": true,
     "smartMergeSensitivity": 1.1,
     "stiffnessMethod": "std",
-    "stiffnessMethodLabel": "Standard - E50,ref = r·Eoed,ref (r 1.0 granular, 1.5 cohesive), Eur,ref = 3·E50,ref",
+    "stiffnessMethodLabel": "Standard - E50,ref = r·Eoed,ref, Eur,ref = k·E50,ref, m, r and k per stiffness class (BGGG TA20 (2018) p. 92, TA02 (2011) p. 83, TA16 (2015) p. 75)",
     "surfaceElevation": 5.2,
     "surfaceElevationSource": "ZID",
     "waterTable": 1,
@@ -141,7 +142,7 @@
     "available": ["bearing","settlement","dewatering","beam","pile"],
     "beam": {
       "analysis": {
-        "<digest>": "6c29f735dc900102ed3a8547",
+        "<digest>": "43b51486d3dd5d05f6ab98a6",
         "bytes": 141101
       },
       "config": {
@@ -187,7 +188,7 @@
     },
     "bearing": {
       "analysis": {
-        "<digest>": "4d7c951a5c8dfc40814294d1",
+        "<digest>": "514bf0708fc3e5f2405ece20",
         "bytes": 84996
       },
       "config": {
@@ -233,11 +234,11 @@
     },
     "layers": [
       {
-        "E50_ref": 4230,
+        "E50_ref": 5640,
         "Emc": 1878,
         "Eoed_i": 2781,
         "Eoed_ref": 2820,
-        "Eur_ref": 12690,
+        "Eur_ref": 28200,
         "K0nc": 0.6579798566743313,
         "avgFs": 0.04171,
         "avgQc": 0.927,

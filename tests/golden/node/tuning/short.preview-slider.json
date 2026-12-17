@@ -24,6 +24,8 @@
     "drainage": "Undrained A",
     "eoedOverE50": 1,
     "family": "transition",
+    "k": 3,
+    "kDefault": 3,
     "m": 0.5,
     "mDefault": 0.5,
     "notes": [],
@@ -44,6 +46,7 @@
     "sigV": 16.4,
     "sigVeff": 14.4,
     "stiffClass": "1-2",
+    "stiffClassSource": "BGGG TA20 (2018), p. 92; TA02 (2011), p. 83",
     "topTAW": "8.10m TAW",
     "u": 2
   },

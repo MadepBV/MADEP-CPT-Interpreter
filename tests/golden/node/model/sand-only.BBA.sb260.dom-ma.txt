@@ -27,6 +27,7 @@ E_oed,i (kPa) 59,814
 E_oed,ref (kPa) PLAXIS Material Models Manual 2024.1, vgl. [152] 165,576
 r = E_50,ref / E_oed,ref
 E_50,ref (kPa) = E_oed 165,576
+k = E_ur,ref / E_50,ref
 E_ur,ref (kPa) PLAXIS, standaard 496,728
 m
 K0_nc 0.426
@@ -76,6 +77,7 @@ E_oed,i (kPa) 55,886
 E_oed,ref (kPa) PLAXIS Material Models Manual 2024.1, vgl. [152] 92,000
 r = E_50,ref / E_oed,ref
 E_50,ref (kPa) = E_oed 92,000
+k = E_ur,ref / E_50,ref
 E_ur,ref (kPa) PLAXIS, standaard 276,000
 m
 K0_nc 0.426
@@ -125,6 +127,7 @@ E_oed,i (kPa) 56,834
 E_oed,ref (kPa) PLAXIS Material Models Manual 2024.1, vgl. [152] 78,907
 r = E_50,ref / E_oed,ref
 E_50,ref (kPa) = E_oed 78,907
+k = E_ur,ref / E_50,ref
 E_ur,ref (kPa) PLAXIS, standaard 236,721
 m
 K0_nc 0.426
@@ -174,6 +177,7 @@ E_oed,i (kPa) 62,410
 E_oed,ref (kPa) PLAXIS Material Models Manual 2024.1, vgl. [152] 77,043
 r = E_50,ref / E_oed,ref
 E_50,ref (kPa) = E_oed 77,043
+k = E_ur,ref / E_50,ref
 E_ur,ref (kPa) PLAXIS, standaard 231,129
 m
 K0_nc 0.357
@@ -223,6 +227,7 @@ E_oed,i (kPa) 60,376
 E_oed,ref (kPa) PLAXIS Material Models Manual 2024.1, vgl. [152] 65,302
 r = E_50,ref / E_oed,ref
 E_50,ref (kPa) = E_oed 65,302
+k = E_ur,ref / E_50,ref
 E_ur,ref (kPa) PLAXIS, standaard 195,906
 m
 K0_nc 0.357
@@ -272,6 +277,7 @@ E_oed,i (kPa) 57,472
 E_oed,ref (kPa) PLAXIS Material Models Manual 2024.1, vgl. [152] 56,264
 r = E_50,ref / E_oed,ref
 E_50,ref (kPa) = E_oed 56,264
+k = E_ur,ref / E_50,ref
 E_ur,ref (kPa) PLAXIS, standaard 168,792
 m
 K0_nc 0.426
@@ -321,6 +327,7 @@ E_oed,i (kPa) 56,252
 E_oed,ref (kPa) PLAXIS Material Models Manual 2024.1, vgl. [152] 48,894
 r = E_50,ref / E_oed,ref
 E_50,ref (kPa) = E_oed 48,894
+k = E_ur,ref / E_50,ref
 E_ur,ref (kPa) PLAXIS, standaard 146,682
 m
 K0_nc 0.426
@@ -370,6 +377,7 @@ E_oed,i (kPa) 57,410
 E_oed,ref (kPa) PLAXIS Material Models Manual 2024.1, vgl. [152] 45,807
 r = E_50,ref / E_oed,ref
 E_50,ref (kPa) = E_oed 45,807
+k = E_ur,ref / E_50,ref
 E_ur,ref (kPa) PLAXIS, standaard 137,421
 m
 K0_nc 0.426
@@ -419,6 +427,7 @@ E_oed,i (kPa) 56,172
 E_oed,ref (kPa) PLAXIS Material Models Manual 2024.1, vgl. [152] 43,269
 r = E_50,ref / E_oed,ref
 E_50,ref (kPa) = E_oed 43,269
+k = E_ur,ref / E_50,ref
 E_ur,ref (kPa) PLAXIS, standaard 129,807
 m
 K0_nc 0.426

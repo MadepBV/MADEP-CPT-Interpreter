@@ -25,6 +25,8 @@
       "drainage": "Undrained A",
       "eoedOverE50": 1,
       "family": null,
+      "k": 3,
+      "kDefault": 3,
       "m": 0.5,
       "mDefault": 0.5,
       "notes": ["Strength not from Table 3."],
@@ -45,6 +47,7 @@
       "sigV": 16.7,
       "sigVeff": 14.7,
       "stiffClass": "1-2",
+      "stiffClassSource": "BGGG TA20 (2018), p. 92; TA02 (2011), p. 83",
       "topTAW": "8.10m TAW",
       "u": 2
     },

@@ -5,10 +5,10 @@
       "coarseness": 1,
       "id": "cpt-0-0",
       "material": {
-        "E50_ref": 8391,
+        "E50_ref": 11188,
         "Emc": 1878,
         "Eoed_ref": 5594,
-        "Eur_ref": 25173,
+        "Eur_ref": 55940,
         "K0nc": 0.6579798566743313,
         "cEff": 2,
         "color": "#b68a60",
@@ -156,10 +156,10 @@
   "drains": [],
   "materials": [
     {
-      "E50_ref": 8391,
+      "E50_ref": 11188,
       "Emc": 1878,
       "Eoed_ref": 5594,
-      "Eur_ref": 25173,
+      "Eur_ref": 55940,
       "K0nc": 0.6579798566743313,
       "cEff": 2,
       "color": "#b68a60",
@@ -205,10 +205,10 @@
       "coarseness": 1,
       "id": "cpt-0-0",
       "material": {
-        "E50_ref": 8391,
+        "E50_ref": 11188,
         "Emc": 1878,
         "Eoed_ref": 5594,
-        "Eur_ref": 25173,
+        "Eur_ref": 55940,
         "K0nc": 0.6579798566743313,
         "cEff": 2,
         "color": "#b68a60",

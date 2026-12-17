@@ -32,7 +32,7 @@ SENSITIVITY (-) 1.1
 MINIMUM THICKNESS (M) 0.5
 PARAMETER METHOD Tabel 3 EC7 België (ANB:2022)
 ALPHA METHOD A - fixed per type
-STIFFNESS METHOD Standard - E50,ref = r·Eoed,ref (r 1.0 granular, 1.5 cohesive), Eur,ref = 3·E50,ref
+STIFFNESS METHOD Standard - E50,ref = r·Eoed,ref, Eur,ref = k·E50,ref, m, r and k per stiffness class (BGGG TA20 (2018) p. 92, TA02 (2011) p. 83, TA16 (2015) p. 75)
 ACCEPTED TUNING (LAYERS) 1
 Executive Summary
 Core interpretation outcomes for the selected CPT.
@@ -138,28 +138,28 @@ CU
 10 14.95 18 -4.95 -8 3.05 Clay klei, matig vast 1.412 52.7 3.72 17 17 20 4 50
 Model Parameters
 Hardening Soil and hydraulic parameters carried into engineering work.
-# ΑE (-) EOED,I (KPA) EOED,REF (KPA) R (-) E50,REF (KPA) EUR,REF (KPA) M (-) K0,NC (-) Ν (-) ΝUR (-) ΝSOILIN (-) Β (-) EDEF (KPA) KH (M/S) KV (M/S) KH/KV (-) ΨUNSAT (M) INFILTRATION OVERRIDES
-1 13 28.964 105.063 1 105.063 315.189 0.5 0.577 0.3 0.2 0.3 0.743 21.520 3.0E-6 3.0E-6 1 0.1 Infiltratie (volledig) m
-2 13 142.883 247.447 1 247.447 742.341 0.5 0.546 0.3 0.2 0.28 0.782 111.735 3.0E-6 3.0E-6 1 0.1 Infiltratie (volledig) type, subtype
-3 5 4.355 8.474 1.5 12.711 38.133 1 0.658 0.3 0.2 0.4 0.467 2.034 5.0E-8 1.7E-8 3 3 Infiltratie + buffer —
-4 8 7.392 13.111 1.5 19.667 59.001 1 0.658 0.3 0.2 0.4 0.467 3.452 5.0E-7 1.7E-7 3 1 Infiltratie (effectief) —
-5 5 4.670 7.165 1.5 10.748 32.244 1 0.658 0.3 0.2 0.4 0.467 2.181 5.0E-8 1.7E-8 3 3 Infiltratie + buffer —
-6 10 23.240 27.783 1.5 41.675 125.025 0.65 0.625 0.3 0.2 0.32 0.699 16.245 3.0E-6 1.0E-6 3 0.1 Infiltratie (volledig) —
-7 10 23.670 26.526 1.5 39.789 119.367 0.65 0.625 0.3 0.2 0.32 0.699 16.545 3.0E-6 1.0E-6 3 0.1 Infiltratie (volledig) —
-8 8 17.568 18.398 1.5 27.597 82.791 0.7 0.625 0.3 0.2 0.33 0.675 11.858 5.0E-7 1.7E-7 3 1 Infiltratie (effectief) —
-9 13 219.076 202.331 1 202.331 606.993 0.5 0.426 0.3 0.2 0.35 0.623 136.484 2.0E-4 2.0E-4 1 0.1 Infiltratie (volledig) —
-10 5 7.060 5.476 1.5 8.214 24.642 0.7 0.658 0.3 0.2 0.38 0.534 3.770 5.0E-8 1.7E-8 3 3 Infiltratie + buffer —
+# ΑE (-) EOED,I (KPA) EOED,REF (KPA) R (-) E50,REF (KPA) EUR,REF/E50,REF (-) EUR,REF (KPA) M (-) K0,NC (-) Ν (-) ΝUR (-) ΝSOILIN (-) Β (-) EDEF (KPA) KH (M/S) KV (M/S) KH/KV (-) ΨUNSAT (M) INFILTRATION OVERRIDES
+1 13 28.964 105.063 1 105.063 3 315.189 0.5 0.577 0.3 0.2 0.3 0.743 21.520 3.0E-6 3.0E-6 1 0.1 Infiltratie (volledig) m
+2 13 142.883 247.447 1 247.447 3 742.341 0.5 0.546 0.3 0.2 0.28 0.782 111.735 3.0E-6 3.0E-6 1 0.1 Infiltratie (volledig) type, subtype
+3 5 4.355 8.474 2 16.948 5 84.740 1 0.658 0.3 0.2 0.4 0.467 2.034 5.0E-8 1.7E-8 3 3 Infiltratie + buffer —
+4 8 7.392 13.111 2 26.222 5 131.110 1 0.658 0.3 0.2 0.4 0.467 3.452 5.0E-7 1.7E-7 3 1 Infiltratie (effectief) —
+5 5 4.670 7.165 2 14.330 5 71.650 1 0.658 0.3 0.2 0.4 0.467 2.181 5.0E-8 1.7E-8 3 3 Infiltratie + buffer —
+6 10 23.240 27.783 1.5 41.675 4 166.700 0.65 0.625 0.3 0.2 0.32 0.699 16.245 3.0E-6 1.0E-6 3 0.1 Infiltratie (volledig) —
+7 10 23.670 26.526 1.5 39.789 4 159.156 0.65 0.625 0.3 0.2 0.32 0.699 16.545 3.0E-6 1.0E-6 3 0.1 Infiltratie (volledig) —
+8 8 17.568 18.398 1.5 27.597 4 110.388 0.7 0.625 0.3 0.2 0.33 0.675 11.858 5.0E-7 1.7E-7 3 1 Infiltratie (effectief) —
+9 13 219.076 202.331 1 202.331 3 606.993 0.5 0.426 0.3 0.2 0.35 0.623 136.484 2.0E-4 2.0E-4 1 0.1 Infiltratie (volledig) —
+10 5 7.060 5.476 1.5 8.214 4 32.856 0.7 0.658 0.3 0.2 0.38 0.534 3.770 5.0E-8 1.7E-8 3 3 Infiltratie + buffer —
 # PLASTIC (MH/CH) TRANSITION CONFIRMED OCR / POP Σ′V0 (KPA) E50,I (KPA) EUR,I (KPA) DRAINAGE EMC (KPA) EMC SOURCE ΝMC (-)
 1 — — — 7.6 22.008 66.025 Undrained A 6.684 Table 13, E NC 0.3
 2 — — — 33.3 105.580 316.740 Drained 12.000 Table 13, E NC 0.3
-3 — — — 48.7 4.525 13.574 Undrained A 1.785 Table 13, E NC 0.3
-4 — — — 54 7.646 22.939 Undrained A 1.873 Table 13, E NC 0.3
-5 — — — 63.3 4.801 14.403 Undrained A 1.890 Table 13, E NC 0.3
-6 — — — 73.6 26.866 80.598 Undrained A 5.810 Table 13, E NC 0.3
-7 — — — 82.3 27.251 81.754 Undrained A 5.918 Table 13, E NC 0.3
-8 — — — 92.4 20.355 61.066 Undrained A 6.588 Table 13, E NC 0.3
+3 no — — 48.7 6.033 30.165 Undrained A 1.785 Table 13, E NC 0.3
+4 no — — 54 10.195 50.974 Undrained A 1.873 Table 13, E NC 0.3
+5 no — — 63.3 6.401 32.006 Undrained A 1.890 Table 13, E NC 0.3
+6 no — — 73.6 26.866 107.464 Undrained A 5.810 Table 13, E NC 0.3
+7 no — — 82.3 27.251 109.005 Undrained A 5.918 Table 13, E NC 0.3
+8 — — — 92.4 20.355 81.421 Undrained A 6.588 Table 13, E NC 0.3
 9 — — — 117.2 143.059 429.178 Drained 50.556 Table 13, E NC 0.3
-10 — — — 148.6 8.098 24.293 Undrained A 3.236 Table 13, E NC 0.3
+10 no — — 148.6 8.098 32.391 Undrained A 3.236 Table 13, E NC 0.3
 Stage 5 Tuning
 Per-layer regression output and accepted m updates, if tuning was run.
 Sand Layer 1 0 - 0.95 m

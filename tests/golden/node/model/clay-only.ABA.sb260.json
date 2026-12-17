@@ -25,6 +25,8 @@
       "drainage": "Undrained A",
       "eoedOverE50": 1,
       "family": null,
+      "k": 3,
+      "kDefault": 3,
       "m": 1,
       "mDefault": 1,
       "notes": [],
@@ -34,7 +36,7 @@
       "ocExport": null,
       "ocr": null,
       "options": {
-        "plastic": false,
+        "plastic": true,
         "transitionConfirmed": false
       },
       "pref": 100,
@@ -45,6 +47,7 @@
       "sigV": 96,
       "sigVeff": 46.9,
       "stiffClass": 7,
+      "stiffClassSource": "BGGG TA16 (2015), p. 75; TA02 (2011), p. 83",
       "topTAW": "5.20m TAW",
       "u": 49.1
     },

@@ -492,10 +492,10 @@
             }
           },
           {
-            "E50_ref": 12711,
+            "E50_ref": 16948,
             "Emc": 1785,
             "Eoed_ref": 8474,
-            "Eur_ref": 38133,
+            "Eur_ref": 84740,
             "K0nc": 0.6579798566743313,
             "cEff": 2,
             "color": "#a67bbd",
@@ -533,10 +533,10 @@
             }
           },
           {
-            "E50_ref": 19667,
+            "E50_ref": 26222,
             "Emc": 1873,
             "Eoed_ref": 13111,
-            "Eur_ref": 59001,
+            "Eur_ref": 131110,
             "K0nc": 0.6579798566743313,
             "cEff": 2,
             "color": "#d6b26f",
@@ -574,10 +574,10 @@
             }
           },
           {
-            "E50_ref": 10748,
+            "E50_ref": 14330,
             "Emc": 1890,
             "Eoed_ref": 7165,
-            "Eur_ref": 32244,
+            "Eur_ref": 71650,
             "K0nc": 0.6579798566743313,
             "cEff": 2,
             "color": "#94b47b",
@@ -618,7 +618,7 @@
             "E50_ref": 41675,
             "Emc": 5810,
             "Eoed_ref": 27783,
-            "Eur_ref": 125025,
+            "Eur_ref": 166700,
             "K0nc": 0.625393406584088,
             "cEff": 4,
             "color": "#d38d8d",
@@ -659,7 +659,7 @@
             "E50_ref": 39789,
             "Emc": 5918,
             "Eoed_ref": 26526,
-            "Eur_ref": 119367,
+            "Eur_ref": 159156,
             "K0nc": 0.625393406584088,
             "cEff": 4,
             "color": "#8f9aa7",
@@ -700,7 +700,7 @@
             "E50_ref": 27597,
             "Emc": 6588,
             "Eoed_ref": 18398,
-            "Eur_ref": 82791,
+            "Eur_ref": 110388,
             "K0nc": 0.625393406584088,
             "cEff": 8,
             "color": "#b7a27c",
@@ -782,7 +782,7 @@
             "E50_ref": 8214,
             "Emc": 3236,
             "Eoed_ref": 5476,
-            "Eur_ref": 24642,
+            "Eur_ref": 32856,
             "K0nc": 0.6579798566743313,
             "cEff": 4,
             "color": "#7aa6c2",
@@ -1301,8 +1301,8 @@
     },
     "bishopModel": {
       "<unchanged-since>": "01-saved",
-      "<digest>": "5456493b198d991a758d0559",
-      "bytes": 24845
+      "<digest>": "5aa92fa7bae06de1178fe455",
+      "bytes": 24851
     },
     "bishopSeepageBoundary": {
       "<unchanged-since>": "01-saved",

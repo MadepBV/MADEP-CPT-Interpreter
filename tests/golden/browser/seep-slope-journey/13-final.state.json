@@ -397,7 +397,7 @@
           ],
           "mesh": {
             "<unchanged-since>": "12-deformation",
-            "<digest>": "96e1acf79b8a4f59399cd437",
+            "<digest>": "8dc017b5c1a8d7a592e305d0",
             "bytes": 95770
           },
           "options": {
@@ -473,7 +473,7 @@
           "rejectReason": "",
           "result": {
             "<unchanged-since>": "12-deformation",
-            "<digest>": "3a1a78a1cd83982e5555c689",
+            "<digest>": "7c667c055e5d8aea7083f106",
             "bytes": 115046
           },
           "stale": false,
@@ -609,10 +609,10 @@
             }
           },
           {
-            "E50_ref": 6867,
+            "E50_ref": 9156,
             "Emc": 1785,
             "Eoed_ref": 4578,
-            "Eur_ref": 20601,
+            "Eur_ref": 45780,
             "K0nc": 0.6579798566743313,
             "cEff": 2,
             "color": "#a67bbd",
@@ -650,10 +650,10 @@
             }
           },
           {
-            "E50_ref": 6699,
+            "E50_ref": 8932,
             "Emc": 1873,
             "Eoed_ref": 4466,
-            "Eur_ref": 20097,
+            "Eur_ref": 44660,
             "K0nc": 0.6579798566743313,
             "cEff": 2,
             "color": "#d6b26f",
@@ -691,10 +691,10 @@
             }
           },
           {
-            "E50_ref": 5931,
+            "E50_ref": 7908,
             "Emc": 1890,
             "Eoed_ref": 3954,
-            "Eur_ref": 17793,
+            "Eur_ref": 39540,
             "K0nc": 0.6579798566743313,
             "cEff": 2,
             "color": "#94b47b",
@@ -735,7 +735,7 @@
             "E50_ref": 5976,
             "Emc": 5810,
             "Eoed_ref": 3984,
-            "Eur_ref": 17928,
+            "Eur_ref": 23904,
             "K0nc": 0.625393406584088,
             "cEff": 4,
             "color": "#d38d8d",
@@ -776,7 +776,7 @@
             "E50_ref": 5730,
             "Emc": 5918,
             "Eoed_ref": 3820,
-            "Eur_ref": 17190,
+            "Eur_ref": 22920,
             "K0nc": 0.625393406584088,
             "cEff": 4,
             "color": "#8f9aa7",
@@ -817,7 +817,7 @@
             "E50_ref": 4989,
             "Emc": 6588,
             "Eoed_ref": 3326,
-            "Eur_ref": 14967,
+            "Eur_ref": 19956,
             "K0nc": 0.625393406584088,
             "cEff": 8,
             "color": "#b7a27c",
@@ -899,7 +899,7 @@
             "E50_ref": 4803,
             "Emc": 3236,
             "Eoed_ref": 3202,
-            "Eur_ref": 14409,
+            "Eur_ref": 19212,
             "K0nc": 0.6579798566743313,
             "cEff": 4,
             "color": "#7aa6c2",
@@ -1039,7 +1039,7 @@
           "lastAppliedBcType": "head",
           "mesh": {
             "<unchanged-since>": "10-seepage",
-            "<digest>": "68d2932147dcb36075637393",
+            "<digest>": "d5cd90d8c76771cd1f178e3c",
             "bytes": 195047
           },
           "options": {
@@ -1519,12 +1519,12 @@
   "cache": {
     "bearing": {
       "<unchanged-since>": "01-bishop-empty",
-      "<digest>": "0ea8a59886e484fddf834ee6",
+      "<digest>": "b1187de509ccd3085da66019",
       "bytes": 104509
     },
     "bishopDeformationContourDerived": {
       "<unchanged-since>": "12-deformation",
-      "<digest>": "4d0b38059adac7a3d11513ac",
+      "<digest>": "136d6bf67f8c4a5a53135c22",
       "bytes": 55
     },
     "bishopLineProbe": {
@@ -1534,7 +1534,7 @@
     },
     "bishopModel": {
       "<unchanged-since>": "12-deformation",
-      "<digest>": "ce9e1d869109eca5438bf35b",
+      "<digest>": "461ffe6326694f86de6d0ba2",
       "bytes": 25669
     },
     "bishopSeepageBoundary": {
@@ -1545,7 +1545,7 @@
     },
     "bishopSeepageContourDerived": {
       "<unchanged-since>": "10-seepage",
-      "<digest>": "0f6d014db73ba9f5a517ce03",
+      "<digest>": "e92a4811194564b85162b44a",
       "bytes": 55
     }
   },

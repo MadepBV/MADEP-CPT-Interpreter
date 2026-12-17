@@ -129,7 +129,8 @@ E_oed,i (kPa)28.964
 E_oed,ref (kPa) PLAXIS Material Models Manual 2024.1, vgl. [152]105.063
 r = E_50,ref / E_oed,ref
 E_50,ref (kPa) = E_oed105.063
-E_ur,ref (kPa) PLAXIS, standaard315.189
+k = E_ur,ref / E_50,ref
+E_ur,ref (kPa) BGGG TA20 (2018), p. 92; TA02 (2011), p. 83315.189
 m ↺
 K0_nc0.577
 νur0.2
@@ -176,7 +177,8 @@ E_oed,i (kPa)142.883
 E_oed,ref (kPa) PLAXIS Material Models Manual 2024.1, vgl. [152]247.447
 r = E_50,ref / E_oed,ref
 E_50,ref (kPa) = E_oed247.447
-E_ur,ref (kPa) PLAXIS, standaard742.341
+k = E_ur,ref / E_50,ref
+E_ur,ref (kPa) BGGG TA20 (2018), p. 92; TA02 (2011), p. 83742.341
 m
 K0_nc0.546
 νur0.2
@@ -198,7 +200,7 @@ Clay
 Layer 3 — 3.95–4.95 m (6.05m TAW → 5.05m TAW) (1.00 m)
 klei, weinig vast
 σv0 75.7 − u 27 = σ'v0 48.7 kPa · αE 5
-overconsolidated
+plastic (MH/CH) overconsolidated
 Mohr-Coulomb
 E (kPa) Table 13, E NC1.785
 E' = 26/35 · E_s (kPa)3.235
@@ -223,14 +225,15 @@ Hardening Soil — p_ref = 100 kPa
 E_oed,i (kPa)4.355
 E_oed,ref (kPa) PLAXIS Material Models Manual 2024.1, vgl. [152]8.474
 r = E_50,ref / E_oed,ref
-E_50,ref (kPa) keuze; BGGG TA20 (2018), weinig plastisch12.711
-E_ur,ref (kPa) PLAXIS, standaard38.133
+E_50,ref (kPa) BGGG TA16 (2015), p. 75; TA02 (2011), p. 8316.948
+k = E_ur,ref / E_50,ref
+E_ur,ref (kPa) BGGG TA16 (2015), p. 75; TA02 (2011), p. 8384.740
 m
 K0_nc0.658
 νur0.2
 R_f0.90
-E_oed,ref / E_50,ref0.67
-E_50,i / E_ur,i (kPa)4.525 / 13.574
+E_oed,ref / E_50,ref0.50
+E_50,i / E_ur,i (kPa)6.033 / 30.165
 Table 13, E NC1–2 MPa
 Hydraulic conductivity
 k_h (m/s)5×10⁻8
@@ -246,7 +249,7 @@ Sandy clay
 Layer 4 — 4.95–5.65 m (5.05m TAW → 4.35m TAW) (0.70 m)
 klei, weinig vast
 σv0 89.3 − u 35.3 = σ'v0 54 kPa · αE 8
-overconsolidated
+plastic (MH/CH) overconsolidated
 Mohr-Coulomb
 E (kPa) Table 13, E NC1.873
 E' = 26/35 · E_s (kPa)5.491
@@ -270,14 +273,15 @@ Hardening Soil — p_ref = 100 kPa
 E_oed,i (kPa)7.392
 E_oed,ref (kPa) PLAXIS Material Models Manual 2024.1, vgl. [152]13.111
 r = E_50,ref / E_oed,ref
-E_50,ref (kPa) keuze; BGGG TA20 (2018), weinig plastisch19.667
-E_ur,ref (kPa) PLAXIS, standaard59.001
+E_50,ref (kPa) BGGG TA16 (2015), p. 75; TA02 (2011), p. 8326.222
+k = E_ur,ref / E_50,ref
+E_ur,ref (kPa) BGGG TA16 (2015), p. 75; TA02 (2011), p. 83131.110
 m
 K0_nc0.658
 νur0.2
 R_f0.90
-E_oed,ref / E_50,ref0.67
-E_50,i / E_ur,i (kPa)7.646 / 22.939
+E_oed,ref / E_50,ref0.50
+E_50,i / E_ur,i (kPa)10.195 / 50.974
 Table 13, E NC1–2 MPa
 Hydraulic conductivity
 k_h (m/s)5×10⁻7
@@ -293,7 +297,7 @@ Clay
 Layer 5 — 5.65–7.95 m (4.35m TAW → 2.05m TAW) (2.30 m)
 klei, weinig vast
 σv0 113.3 − u 50 = σ'v0 63.3 kPa · αE 5
-overconsolidated
+plastic (MH/CH) overconsolidated
 Mohr-Coulomb
 E (kPa) Table 13, E NC1.890
 E' = 26/35 · E_s (kPa)3.469
@@ -318,14 +322,15 @@ Hardening Soil — p_ref = 100 kPa
 E_oed,i (kPa)4.670
 E_oed,ref (kPa) PLAXIS Material Models Manual 2024.1, vgl. [152]7.165
 r = E_50,ref / E_oed,ref
-E_50,ref (kPa) keuze; BGGG TA20 (2018), weinig plastisch10.748
-E_ur,ref (kPa) PLAXIS, standaard32.244
+E_50,ref (kPa) BGGG TA16 (2015), p. 75; TA02 (2011), p. 8314.330
+k = E_ur,ref / E_50,ref
+E_ur,ref (kPa) BGGG TA16 (2015), p. 75; TA02 (2011), p. 8371.650
 m
 K0_nc0.658
 νur0.2
 R_f0.90
-E_oed,ref / E_50,ref0.67
-E_50,i / E_ur,i (kPa)4.801 / 14.403
+E_oed,ref / E_50,ref0.50
+E_50,i / E_ur,i (kPa)6.401 / 32.006
 Table 13, E NC1–2 MPa
 Hydraulic conductivity
 k_h (m/s)5×10⁻8
@@ -341,7 +346,7 @@ Silty sand
 Layer 6 — 7.95–8.65 m (2.05m TAW → 1.35m TAW) (0.70 m)
 leem, vrij vast
 σv0 138.3 − u 64.7 = σ'v0 73.6 kPa · αE 10
-overconsolidated
+plastic (MH/CH) overconsolidated
 Mohr-Coulomb
 E (kPa) Table 13, E NC5.810
 E' = 26/35 · E_s (kPa)17.264
@@ -365,14 +370,15 @@ Hardening Soil — p_ref = 100 kPa
 E_oed,i (kPa)23.240
 E_oed,ref (kPa) PLAXIS Material Models Manual 2024.1, vgl. [152]27.783
 r = E_50,ref / E_oed,ref
-E_50,ref (kPa) keuze; BGGG TA20 (2018), weinig plastisch41.675
-E_ur,ref (kPa) PLAXIS, standaard125.025
+E_50,ref (kPa) BGGG TA20 (2018), p. 9241.675
+k = E_ur,ref / E_50,ref
+E_ur,ref (kPa) BGGG TA20 (2018), p. 92166.700
 m
 K0_nc0.625
 νur0.2
 R_f0.90
 E_oed,ref / E_50,ref0.67
-E_50,i / E_ur,i (kPa)26.866 / 80.598
+E_50,i / E_ur,i (kPa)26.866 / 107.464
 Table 13, E NC5–10 MPa
 Hydraulic conductivity
 k_h (m/s)3×10⁻6
@@ -388,7 +394,7 @@ Silty sand
 Layer 7 — 8.65–9.85 m (1.35m TAW → 0.15m TAW) (1.20 m)
 leem, vrij vast
 σv0 156.4 − u 74.1 = σ'v0 82.3 kPa · αE 10
-overconsolidated
+plastic (MH/CH) overconsolidated
 Mohr-Coulomb
 E (kPa) Table 13, E NC5.918
 E' = 26/35 · E_s (kPa)17.583
@@ -412,14 +418,15 @@ Hardening Soil — p_ref = 100 kPa
 E_oed,i (kPa)23.670
 E_oed,ref (kPa) PLAXIS Material Models Manual 2024.1, vgl. [152]26.526
 r = E_50,ref / E_oed,ref
-E_50,ref (kPa) keuze; BGGG TA20 (2018), weinig plastisch39.789
-E_ur,ref (kPa) PLAXIS, standaard119.367
+E_50,ref (kPa) BGGG TA20 (2018), p. 9239.789
+k = E_ur,ref / E_50,ref
+E_ur,ref (kPa) BGGG TA20 (2018), p. 92159.156
 m
 K0_nc0.625
 νur0.2
 R_f0.90
 E_oed,ref / E_50,ref0.67
-E_50,i / E_ur,i (kPa)27.251 / 81.754
+E_50,i / E_ur,i (kPa)27.251 / 109.005
 Table 13, E NC5–10 MPa
 Hydraulic conductivity
 k_h (m/s)3×10⁻6
@@ -459,14 +466,15 @@ Hardening Soil — p_ref = 100 kPa
 E_oed,i (kPa)17.568
 E_oed,ref (kPa) PLAXIS Material Models Manual 2024.1, vgl. [152]18.398
 r = E_50,ref / E_oed,ref
-E_50,ref (kPa) keuze; BGGG TA20 (2018), weinig plastisch27.597
-E_ur,ref (kPa) PLAXIS, standaard82.791
+E_50,ref (kPa) BGGG TA20 (2018), p. 9227.597
+k = E_ur,ref / E_50,ref
+E_ur,ref (kPa) BGGG TA20 (2018), p. 92110.388
 m
 K0_nc0.625
 νur0.2
 R_f0.90
 E_oed,ref / E_50,ref0.67
-E_50,i / E_ur,i (kPa)20.355 / 61.066
+E_50,i / E_ur,i (kPa)20.355 / 81.421
 Table 13, E NC6–12 MPa
 Hydraulic conductivity
 k_h (m/s)5×10⁻7
@@ -508,7 +516,8 @@ E_oed,i (kPa)219.076
 E_oed,ref (kPa) PLAXIS Material Models Manual 2024.1, vgl. [152]202.331
 r = E_50,ref / E_oed,ref
 E_50,ref (kPa) = E_oed202.331
-E_ur,ref (kPa) PLAXIS, standaard606.993
+k = E_ur,ref / E_50,ref
+E_ur,ref (kPa) BGGG TA20 (2018), p. 92; TA02 (2011), p. 83606.993
 m
 K0_nc0.426
 νur0.2
@@ -531,7 +540,7 @@ Clay
 Layer 10 — 14.95–18.00 m (-4.95m TAW → -8.00m TAW) (3.05 m)
 klei, matig vast
 σv0 293.5 − u 144.9 = σ'v0 148.6 kPa · αE 5
-overconsolidated
+plastic (MH/CH) overconsolidated
 Mohr-Coulomb
 E (kPa) Table 13, E NC3.236
 E' = 26/35 · E_s (kPa)5.245
@@ -556,14 +565,15 @@ Hardening Soil — p_ref = 100 kPa
 E_oed,i (kPa)7.060
 E_oed,ref (kPa) PLAXIS Material Models Manual 2024.1, vgl. [152]5.476
 r = E_50,ref / E_oed,ref
-E_50,ref (kPa) keuze; BGGG TA20 (2018), weinig plastisch8.214
-E_ur,ref (kPa) PLAXIS, standaard24.642
+E_50,ref (kPa) BGGG TA20 (2018), p. 928.214
+k = E_ur,ref / E_50,ref
+E_ur,ref (kPa) BGGG TA20 (2018), p. 9232.856
 m
 K0_nc0.658
 νur0.2
 R_f0.90
 E_oed,ref / E_50,ref0.67
-E_50,i / E_ur,i (kPa)8.098 / 24.293
+E_50,i / E_ur,i (kPa)8.098 / 32.391
 Table 13, E NC2–5 MPa
 Hydraulic conductivity
 k_h (m/s)5×10⁻8
