@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// Worked examples V1–V13 of the CPT → Hardening Soil stiffness standard
-// (the reference calculation of the standard, independently checked; sources:
-// SB 260 v3.0 §31-6.4.10.1 tabel 31-6-5, PLAXIS Material Models Manual 2024.1
-// eq. [152], BGGG TA20 (2018), Richtlijnen beschoeiingen 2022 Tabels 3 and 13).
+// Worked examples V1–V13 of the CPT → Hardening Soil stiffness standard, and V2p, V12p, V14p
+// with the layer option plastic (class 6) (the reference calculation of the standard of
+// 2026-12-17, independently checked; sources: SB 260 v3.0 §31-6.4.10.1 tabel 31-6-5, PLAXIS
+// Material Models Manual 2024.1 eq. [152], BGGG TA20 (2018) p. 92, TA02 (2011) p. 83,
+// TA16 (2015) p. 75, Richtlijnen beschoeiingen 2022 Tabels 3 and 13).
 // Expected values are copied from that reference and never adjusted to the code. Moduli to 1 kPa, σ'v0 to 0.001 kPa.
 
 import { CAT } from '../src/lib/cpt-app/eurocode-tabel3.js';
@@ -46,27 +47,33 @@ const CASES = {
 	V10: ['grind, matig', 15.0, 5, 9, 2.0, { above: [['zand, matig', 0, 5]] }],
 	V11: ['zand, zeer dicht', 60.0, 10, 14, 2.0, {}],
 	V12: ['klei, vrij vast', 2.0, 4, 8, 1.0, {}],
-	V13: ['leem (zh), vast', 5.0, 2, 4, 3.0, { transitionConfirmed: true }]
+	V13: ['leem (zh), vast', 5.0, 2, 4, 3.0, { transitionConfirmed: true }],
+	V2p: ['klei, matig vast', 1.2, 2, 6, 1.0, { plastic: true }],
+	V12p: ['klei, vrij vast', 2.0, 4, 8, 1.0, { plastic: true }],
+	V14p: ['klei, vrij vast', 3.0, 6, 10, 2.0, { plastic: true }]
 };
 
 // reference table (σ'v0, α, a, m, Eoed,i, Eoed,ref, E50,ref, Eur,ref, E50,i, Eur,i, E T13, E');
-// V4b from uitvoer.json ("V4b zand (lh) zonder bevestiging")
+// from uitvoer.json of the reference calculation of 2026-12-17 ("voorbeelden" and "klasse6")
 const EXPECTED = {
 	V1: [70.76, 4, 0, 0.5, 32000, 38041, 38041, 114123, 22627, 67882, 24000, 23771],
-	V2: [38.57, 3, 10.99, 0.7, 3600, 6330, 9495, 28485, 4348, 13044, 2600, 2674],
-	V3: [44.19, 3, 4.95, 0.65, 4500, 7369, 11054, 33162, 5168, 15505, 3500, 3343],
+	V2: [38.57, 3, 10.99, 0.7, 3600, 6330, 9495, 37980, 4348, 17392, 2600, 2674],
+	V3: [44.19, 3, 4.95, 0.65, 4500, 7369, 11054, 44216, 5168, 20673, 3500, 3343],
 	V4: [57.665, 3, 0, 0.5, 18000, 23704, 23704, 71112, 13301, 39902, 18000, 13371],
 	V4b: [57.665, 3, 0, 0.5, 18000, 23704, 23704, 71112, 13301, 39902, 18000, 13371],
-	V5: [11.475, 1.5, 18.66, 1.0, 900, 3544, 5316, 15948, 1217, 3651, 1640, 669],
-	V6: [85.14, 2.333, 19.801, 0.7, 7000, 7680, 11520, 34560, 8148, 24444, 9000, 5200],
-	V6b: [85.14, 1.5, 19.801, 0.7, 4500, 4937, 7406, 22218, 5238, 15715, 9000, 3343],
+	V5: [11.475, 1.5, 18.66, 0.9, 900, 3090, 6180, 30900, 1640, 8198, 1640, 669],
+	V6: [85.14, 2.333, 19.801, 0.7, 7000, 7680, 11520, 46080, 8148, 32592, 9000, 5200],
+	V6b: [85.14, 1.5, 19.801, 0.7, 4500, 4937, 7406, 29624, 5238, 20953, 9000, 3343],
 	V7: [125.33, 3.6, 0, 0.5, 45000, 40196, 40196, 120588, 30853, 92559, 37500, 33429],
-	V8: [44.76, 4, 5.495, 1.0, 2000, 4198, 6297, 18891, 2086, 6258, 1167, 1486],
-	V9: [38.0, 1.5, 9.9, 0.65, 3750, 6434, 9651, 28953, 4473, 13419, 6250, 2786],
+	V8: [44.76, 4, 5.495, 1.0, 2000, 4198, 8396, 41980, 2781, 13906, 1167, 1486],
+	V9: [38.0, 1.5, 9.9, 0.65, 3750, 6434, 9651, 38604, 4473, 17892, 6250, 2786],
 	V10: [81.95, 3.333, 0, 0.5, 50000, 55233, 55233, 165699, 32651, 97952, 50000, 37143],
 	V11: [137.9, 2.0, 0, 0.5, 120000, 102188, 102188, 306564, 78361, 235084, 75000, 89143],
-	V12: [58.95, 1.5, 21.98, 0.7, 3000, 3998, 5997, 17991, 3682, 11047, 5000, 2229],
-	V13: [60.0, 3, 17.156, 0.65, 15000, 19679, 29519, 88557, 17367, 52100, 15000, 11143]
+	V12: [58.95, 1.5, 21.98, 0.7, 3000, 3998, 5997, 23988, 3682, 14729, 5000, 2229],
+	V13: [60.0, 3, 17.156, 0.65, 15000, 19679, 29519, 118076, 17367, 69466, 15000, 11143],
+	V2p: [38.57, 3, 10.99, 0.8, 3600, 6862, 13724, 68620, 5621, 28106, 2600, 2674],
+	V12p: [58.95, 2, 21.98, 0.8, 4000, 5554, 11108, 55540, 6361, 31806, 5000, 2971],
+	V14p: [85.14, 2, 21.98, 0.8, 6000, 6657, 13314, 66570, 9310, 46551, 7500, 4457]
 };
 
 const FIELDS = ['sigVeff', 'alpha', 'a', 'm', 'Eoed_i', 'Eoed_ref', 'E50_ref', 'Eur_ref', 'E50_i', 'Eur_i', 'E_T13', 'E_el'];
@@ -84,9 +91,9 @@ function run(name){
 	const layers = [...(opts.above || []).map(([s, t, b]) => ({ top: t, bot: b, g: row(s).g, gs: row(s).gs })),
 		{ top, bot, g: r.g, gs: r.gs }];
 	const { sigVeff } = verticalStressAt((top + bot) / 2, wt, layers);
-	const es = sb260Es({ type: r.type, subtype, qc, transitionConfirmed: !!opts.transitionConfirmed });
-	const cls = stiffnessClass(r.type, subtype);
-	const hs = hsChain({ EsMPa: es.Es, sigVeff, c: r.c, phi: r.phi, m: cls.m, r: cls.r });
+	const es = sb260Es({ type: r.type, subtype, qc, plastic: !!opts.plastic, transitionConfirmed: !!opts.transitionConfirmed });
+	const cls = stiffnessClass(r.type, subtype, !!opts.plastic);
+	const hs = hsChain({ EsMPa: es.Es, sigVeff, c: r.c, phi: r.phi, m: cls.m, r: cls.r, k: cls.k });
 	const t13 = table13E(table3RowFor(subtype, qc, CAT), qc);
 	return {
 		sigVeff, alpha: es.alpha, a: hs.a, m: cls.m,
@@ -116,8 +123,10 @@ for(const name of Object.keys(CASES)){
 // OCR 1.5 / 2 / 3 with K0 = (1 − sin φ')·√OCR (NBN EN 1997-1 §9.5.2(3) eq. (9.1)) and
 // σ'3 = min(K0, 1)·σ'v0 (σ'3 the minor principal stress, PLAXIS MM 2024.1 p. 68). These replace the
 // earlier vectors 9 358 / 10 505 / 12 652 kPa, which used K0 from PLAXIS eq. [68]; values from an
-// independent check.
+// independent check. Eur at initial stress from Eur,ref = 4·E50,ref = 46 080 kPa (class 4, standard of
+// 2026-12-17), same σ'3: 36 244 / 39 203 / 42 000 kPa.
 const V6_OC = { 1.5: 9061, 2.0: 9801, 3.0: 10500 };
+const V6_OC_EUR = { 1.5: 36244, 2.0: 39203, 3.0: 42000 };
 {
 	const r = row('klei (zh), vrij vast');
 	const { sigVeff } = verticalStressAt(8, 2.0, [{ top: 6, bot: 10, g: r.g, gs: r.gs }]);
@@ -125,8 +134,9 @@ const V6_OC = { 1.5: 9061, 2.0: 9801, 3.0: 10500 };
 	const cls = stiffnessClass(r.type, r.subtype);
 	for(const [ocrTxt, e50i] of Object.entries(V6_OC)){
 		const ocr = +ocrTxt;
-		const hs = hsChain({ EsMPa: es.Es, sigVeff, c: r.c, phi: r.phi, m: cls.m, r: cls.r, ocr });
+		const hs = hsChain({ EsMPa: es.Es, sigVeff, c: r.c, phi: r.phi, m: cls.m, r: cls.r, k: cls.k, ocr });
 		check(`V6 OCR ${ocr} E50_i`, hs.E50_i, e50i);
+		check(`V6 OCR ${ocr} Eur_i`, hs.Eur_i, V6_OC_EUR[ocrTxt]);
 		check(`V6 OCR ${ocr} Eoed_ref unchanged`, hs.Eoed_ref, 7680);
 	}
 	// POP gives OCR = (σ'v0 + POP)/σ'v0 at mid-layer: POP = σ'v0 must equal OCR 2
@@ -157,7 +167,7 @@ check('ponded water: sigma_v0_eff', verticalStressAt(2, -1, [{ top: 0, bot: 4, g
 	const lay = { top: 0, bot: 6, g: 18, gs: 20, phi: 30, c: 0 };
 	const sv = verticalStressAt(3, wt, [lay]).sigVeff;
 	check('ponded water: chain sigma_v0_eff = (20 − 9.81)·3', sv, (20 - 9.81) * 3, 1e-9);
-	const hs = hsChain({ EsMPa: 32, sigVeff: sv, c: 0, phi: 30, m: 0.5, r: 1 });
+	const hs = hsChain({ EsMPa: 32, sigVeff: sv, c: 0, phi: 30, m: 0.5, r: 1, k: 3 });
 	const stage6Layer = { ...lay, m: 0.5, Eoed_ref: hs.Eoed_ref };
 	const s6 = effectiveVerticalStressAtDepth([stage6Layer], 3, wt).sigmaEff;
 	check('ponded water: Stage 6 sigma_eff at mid-layer = chain', s6, sv, 1e-9);

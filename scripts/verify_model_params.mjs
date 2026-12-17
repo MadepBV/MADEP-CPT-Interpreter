@@ -199,26 +199,61 @@ check('method B uses ctx.assumedRf only when the layer has no measured Rf (qc-on
   assert.equal(hsParams(untyped, ctxOf({ assumedRf: 3 })).aE, 3.667);    // Rf 3 % → granular → (2·12+20)/12
   assert.equal(hsParams(layer({ subtype: '', avgRf: 0.7 }), ctxOf({ assumedRf: 1.5 })).aE, 3.667); // measured Rf wins
 });
-// HS stiffness standard: E50,ref = r·Eoed,ref (r 1.0 granular, 1.5 cohesive) by default; method B E50 = Eoed;
-// Eur,ref = 3·E50,ref; m per class (0.5 granular, 0.65 leem, 0.70 klei matig vast and stiffer).
-check('stiffness standard (r·Eoed, any stiffMethod but B) vs B (E50 = Eoed), Eur = 3·E50_ref, m per class', () => {
+// HS stiffness standard: E50,ref = r·Eoed,ref and Eur,ref = k·E50,ref with m, r, k per stiffness class
+// (granular 0.5 / 1.0 / 3, leem 0.65 / 1.5 / 4, klei matig vast and stiffer 0.70 / 1.5 / 4, plastic 0.8 / 2 / 5,
+// klei weinig vast 1.0 / 2 / 5, veen 0.9 / 2 / 5); method B E50 = Eoed, Eur = 3·E50.
+check('stiffness standard (r·Eoed, k·E50, any stiffMethod but B) vs B (E50 = Eoed, Eur = 3·E50), m per class', () => {
   const clay = layer({ type: 'Clay', subtype: 'klei, matig vast', avgQc: 1.2, phi: 22, c: 10, g: 17, gs: 18 });
   const std = hsParams(clay, ctxOf({ stiffMethod: 'std' }));
   const b = hsParams(clay, ctxOf({ stiffMethod: 'B' }));
   assert.equal(std.Eoed_i, b.Eoed_i);
   assert.equal(std.r, 1.5); assert.equal(b.r, 1);
+  assert.equal(std.k, 4); assert.equal(b.k, 3);
   assert.equal(std.E50_ref, +(1.5 * std.Eoed_ref).toFixed(0));
   assert.equal(b.E50_ref, b.Eoed_ref);
-  assert.equal(std.Eur_ref, +(3 * std.E50_ref).toFixed(0));
+  assert.equal(std.Eur_ref, +(4 * std.E50_ref).toFixed(0));
   assert.equal(b.Eur_ref, +(3 * b.Eoed_ref).toFixed(0));
   assert.equal(std.m, 0.7);
   assert.deepEqual(hsParams(clay, ctxOf({ stiffMethod: 'A' })), std);   // a saved 'A' (removed CUR ratios) reads as the standard
   const leem = hsParams(layer({ type: 'Sandy clay', subtype: 'leem, vast', avgQc: 3, phi: 28, c: 2 }), ctxOf({ stiffMethod: 'std' }));
   assert.equal(leem.E50_ref, +(1.5 * leem.Eoed_ref).toFixed(0));
+  assert.equal(leem.Eur_ref, +(4 * leem.E50_ref).toFixed(0));
   assert.equal(leem.m, 0.65);
   const sand = hsParams(layer(), ctxOf({ stiffMethod: 'std' }));
   assert.equal(sand.E50_ref, sand.Eoed_ref);
+  assert.equal(sand.Eur_ref, +(3 * sand.E50_ref).toFixed(0));
   assert.equal(sand.m, 0.5);
+  const soft = hsParams(layer({ type: 'Soft clay', subtype: 'klei, weinig vast', avgQc: 0.5, phi: 20, c: 2 }), ctxOf({ stiffMethod: 'std' }));
+  assert.deepEqual([soft.stiffClass, soft.m, soft.r, soft.k], [7, 1.0, 2, 5]);
+  const peat = hsParams(layer({ type: 'Peat / organic', subtype: 'veen, matig vast', avgQc: 0.6, phi: 15, c: 5 }), ctxOf({ stiffMethod: 'std' }));
+  assert.deepEqual([peat.stiffClass, peat.m, peat.r, peat.k], [8, 0.9, 2, 5]);
+  assert.equal(peat.Eur_ref, +(5 * peat.E50_ref).toFixed(0));
+});
+check('option plastic: class 6 (m 0.8, r 2, k 5) for klei and leem, also with α method A or an engineer α; not for peat or transition soil', () => {
+  const clay = { type: 'Clay', subtype: 'klei, vrij vast', avgQc: 2.0, phi: 22, c: 10, g: 18, gs: 18, plastic: true };
+  const p = hsParams(layer(clay), ctxOf({ stiffMethod: 'std' }));
+  assert.deepEqual([p.stiffClass, p.m, p.r, p.k, p.aE], [6, 0.8, 2, 5, 2]);
+  assert.equal(p.options.plastic, true);
+  const pA = hsParams(layer(clay), ctxOf({ stiffMethod: 'std', alphaMethod: 'A' }));
+  assert.deepEqual([pA.stiffClass, pA.m, pA.r, pA.k, pA.options.plastic], [6, 0.8, 2, 5, true]);
+  const pOvr = hsParams(layer({ ...clay, ovr: { aE: true }, aE_ovr: 4 }), ctxOf({ stiffMethod: 'std' }));
+  assert.deepEqual([pOvr.stiffClass, pOvr.aE, pOvr.options.plastic], [6, 4, true]);
+  const pB = hsParams(layer(clay), ctxOf({ stiffMethod: 'B' }));
+  assert.deepEqual([pB.stiffClass, pB.m, pB.r, pB.k], [6, 0.8, 1, 3]);     // method B keeps E50 = Eoed, Eur = 3·E50
+  const soft = hsParams(layer({ type: 'Soft clay', subtype: 'klei, weinig vast', avgQc: 0.5, phi: 20, c: 2, plastic: true }), ctxOf({ stiffMethod: 'std' }));
+  assert.equal(soft.stiffClass, 6);
+  const leem = hsParams(layer({ type: 'Sandy clay', subtype: 'leem, vast', avgQc: 3, phi: 28, c: 2, plastic: true }), ctxOf({ stiffMethod: 'std' }));
+  assert.equal(leem.stiffClass, 6);
+  const peat = hsParams(layer({ type: 'Peat / organic', subtype: 'veen, matig vast', avgQc: 0.6, phi: 15, c: 5, plastic: true }), ctxOf({ stiffMethod: 'std' }));
+  assert.deepEqual([peat.stiffClass, peat.options.plastic], [8, false]);
+  const zh = hsParams(layer({ type: 'Clay', subtype: 'klei (zh), vrij vast', avgQc: 3, phi: 22, c: 8, plastic: true }), ctxOf({ stiffMethod: 'std' }));
+  assert.deepEqual([zh.stiffClass, zh.options.plastic], [4, false]);
+});
+check('k override per layer (Eur,ref = k·E50,ref), as r', () => {
+  const clay = { type: 'Clay', subtype: 'klei, matig vast', avgQc: 1.2, phi: 22, c: 10, g: 17, gs: 18 };
+  const h = hsParams(layer({ ...clay, ovr: { k: true }, k_ovr: 6 }), ctxOf({ stiffMethod: 'std' }));
+  assert.deepEqual([h.k, h.kDefault], [6, 4]);
+  assert.equal(h.Eur_ref, +(6 * h.E50_ref).toFixed(0));
 });
 check('m / ν / R_inter overrides with clamping; β and E_def from the rounded β; ψ = φ−30', () => {
   const h = hsParams(layer({ ovr: { m: true, nu: true, rShear: true }, m_ovr: 0.7, nu_ovr: 0.9, rShear_ovr: 0 }), ctxOf());

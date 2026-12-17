@@ -15,10 +15,9 @@
 //   S.classified → ctx.classified · S.alphaMethod → ctx.alphaMethod ·
 //   assumedRfValue() → ctx.assumedRf (classification/classify.js, pure) ·
 //   stress → layeredStressAt(ctx, z, l) over ctx.layers / ctx.wt (the HS stiffness standard:
-//   weights of every overlying layer); α and m follow model-params (layerEs, stiffnessClass).
+//   weights of every overlying layer); α and m follow model-params (layerEs, layerStiffnessClass).
 
-import { layerEs, layeredStressAt } from '../model-params/index.js';
-import { stiffnessClass } from '../model-params/hs-stiffness.js';
+import { layerEs, layerStiffnessClass, layeredStressAt } from '../model-params/index.js';
 import { assumedRfValue } from '../classification/index.js';
 
 /** Everything fitLayer reads from a CPT state. */
@@ -43,7 +42,7 @@ export function fitLayer(l, ctx){
   const cCotPhi = l.phi > 0 ? l.c / Math.tan(l.phi*Math.PI/180) : 0;
 
   // Class default of the HS stiffness standard — the same m as hsParams().
-  const mDefault = stiffnessClass(l.type, l.subtype).m;
+  const mDefault = layerStiffnessClass(l, ctx).m;
   const esDefault = layerEs(l, l.avgQc, l.avgRf ?? ctx.assumedRf, ctx);
   const alphaDefault = esDefault.alpha;
 

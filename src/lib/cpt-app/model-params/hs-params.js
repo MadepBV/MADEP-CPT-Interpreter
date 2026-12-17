@@ -2,7 +2,7 @@
 // @ts-nocheck
 //
 // model-params/hs-params.js — Hardening-Soil / Mohr-Coulomb stiffness set of one layer
-// (E_oed,i / E_oed,ref / E_50 / E_ur, m, r, K0nc, E_50,i / E_ur,i, ν, β, E_def, ψ, R_inter,
+// (E_oed,i / E_oed,ref / E_50 / E_ur, m, r, k, K0nc, E_50,i / E_ur,i, ν, β, E_def, ψ, R_inter,
 // stresses, TAW levels, per-layer notes).
 //
 // The chain is the CPT → HS stiffness standard (model-params/hs-stiffness.js; worked
@@ -12,11 +12,12 @@
 //                    (without it the layer's own weights reach up to the surface)
 //   ctx.wt           water table, m below surface
 //   ctx.alphaMethod  'A' fixed α per CPT type (AE) | 'B' SB 260 v3.0 tabel 31-6-5
-//   ctx.stiffMethod  'B' E50,ref = Eoed,ref | anything else: the standard E50,ref = r·Eoed,ref
+//   ctx.stiffMethod  'B' E50,ref = Eoed,ref, Eur,ref = 3·E50,ref | anything else: the standard
+//                    E50,ref = r·Eoed,ref, Eur,ref = k·E50,ref with r and k of the stiffness class
 //   ctx.paramMethod  'def' → strength not from Tabel 3 unless the subtype was chosen by hand
 //   ctx.assumedRf    R_f (%) for layers without measured R_f (family fallback by type)
 //   ctx.elev         surface level m TAW (null → '—' in topTAW/botTAW)
-// Layer overrides: l.ovr.aE/m/r/nu/nuSoilin/rShear with l.aE_ovr/m_ovr/r_ovr/nu_ovr/nuSoilin_ovr/rShear_ovr
+// Layer overrides: l.ovr.aE/m/r/k/nu/nuSoilin/rShear with l.aE_ovr/m_ovr/r_ovr/k_ovr/nu_ovr/nuSoilin_ovr/rShear_ovr
 // (nu = Mohr-Coulomb ν, nuSoilin = Soilin ν); layer
 // options: l.plastic, l.transitionConfirmed, l.oc {kind:'OCR'|'POP', value}, l.drainage.
 // Pure: no DOM, no module state.
@@ -24,8 +25,8 @@
 import { CAT } from '../eurocode-tabel3.js';
 import { AE, mohrCoulombNuDefault, mohrCoulombRShearDefault } from './soil-defaults.js';
 import {
-  HS_NU_UR, HS_PREF, HS_RF, MC_NU, TABLE13,
-  alphaBoundariesNear, hsChain, mohrCoulombE, ocExportPair, ocrAt, sb260Es, stiffnessClass, table3RowFor
+  HS_EUR_E50_METHOD_B, HS_NU_UR, HS_PREF, HS_RF, MC_NU, TABLE13,
+  alphaBoundariesNear, hsChain, mohrCoulombE, ocExportPair, ocrAt, sb260AlphaFamily, sb260Es, stiffnessClass, table3RowFor
 } from './hs-stiffness.js';
 import { layeredStressAt } from './stress.js';
 
@@ -54,13 +55,21 @@ export function layerEs(l, qc, rf, ctx){
     plastic:!!l.plastic, transitionConfirmed:!!l.transitionConfirmed});
 }
 
-/** Which per-layer α options act on this layer: SB 260 α (method B, no engineer α) and the family. */
-export function layerOptionsInEffect(l, family, ctx){
+/** Which per-layer options act on this layer. plastic (MH/CH): klei and leem (the SB 260 family
+    cohesive-clay or cohesive-loam); it sets stiffness class 6 and, with SB 260 α, the row MH/CH.
+    transitionConfirmed: transition soil with SB 260 α (method B, no engineer α). */
+export function layerOptionsInEffect(l, ctx){
+  const family=sb260AlphaFamily(l.type, l.subtype, l.avgRf ?? ctx.assumedRf);
   const sb=ctx.alphaMethod!=='A' && !l.ovr?.aE;
   return{
-    plastic:sb && (family==='cohesive-clay' || family==='cohesive-loam'),
+    plastic:family==='cohesive-clay' || family==='cohesive-loam',
     transitionConfirmed:sb && family==='transition'
   };
+}
+
+/** Stiffness class of a layer (m, r, k): class 6 when the option plastic acts and is on. */
+export function layerStiffnessClass(l, ctx){
+  return stiffnessClass(l.type, l.subtype, !!l.plastic && layerOptionsInEffect(l, ctx).plastic);
 }
 
 function fmtMPa(v){
@@ -73,15 +82,18 @@ export function hsParams(l, ctx){
   const {sigV, u, sigVeff}=ctx.stressAt ? ctx.stressAt(ctx, midZ, l.gs, l.g) : layeredStressAt(ctx, midZ, l);
   const rf=l.avgRf ?? ctx.assumedRf;
   const es=layerEs(l, l.avgQc, rf, ctx);
-  const cls=stiffnessClass(l.type, l.subtype);
+  const options=layerOptionsInEffect(l, ctx);
+  const cls=layerStiffnessClass(l, ctx);
 
   const mDefault=cls.m;
   const m=l.ovr.m ? l.m_ovr : mDefault;
   const rDefault=ctx.stiffMethod==='B' ? 1 : cls.r;
   const r=l.ovr.r ? l.r_ovr : rDefault;
+  const kDefault=ctx.stiffMethod==='B' ? HS_EUR_E50_METHOD_B : cls.k;
+  const k=l.ovr.k ? l.k_ovr : kDefault;
   const ocr=ocrAt(l.oc, sigVeff);
 
-  const hs=hsChain({EsMPa:es.Es, sigVeff, c:l.c, phi:l.phi, m, r, ocr});
+  const hs=hsChain({EsMPa:es.Es, sigVeff, c:l.c, phi:l.phi, m, r, k, ocr});
 
   /* Mohr-Coulomb: Tabel 13 at the layer qc (E OC when overconsolidated and the row has one);
      outside Tabel 3 only E'. ν = 0.3 (Richtlijnen beschoeiingen 2022, p. 23) unless overridden. */
@@ -110,7 +122,7 @@ export function hsParams(l, ctx){
   const strengthFromDef=ctx.paramMethod==='def' && !l.ovr.subtype;
   if(!cls.fromTable3 || strengthFromDef) notes.push('Strength not from Table 3.');
   else if(!row) notes.push('qc below Table 3: Mohr-Coulomb with E\'.');
-  if(cls.id===8) notes.push('Peat: HS is not suited to highly compressible soil; PLAXIS HS rejects this set with m = 1.0 (Invalid material); Soft Soil (Creep) is the indicated model.');
+  if(cls.id===8) notes.push('Peat: HS is not suited to highly compressible soil; Soft Soil (Creep) is the indicated model.');
   if(hs.eoedOverE50!=null && hs.eoedOverE50<0.5) notes.push('Eoed,ref/E50,ref < 0.5: outside the HS model.');
   if(es.family){
     alphaBoundariesNear({type:l.type, subtype:l.subtype, rf, qc:l.avgQc,
@@ -124,13 +136,13 @@ export function hsParams(l, ctx){
   return{
     Eoed_i:hs.Eoed_i, Eoed_ref:hs.Eoed_ref, E50_ref:hs.E50_ref, Eur_ref:hs.Eur_ref,
     E50_i:hs.E50_i, Eur_i:hs.Eur_i, eoedOverE50:hs.eoedOverE50,
-    m, mDefault, r, rDefault, stiffClass:cls.id,
+    m, mDefault, r, rDefault, k, kDefault, stiffClass:cls.id, stiffClassSource:cls.source,
     K0nc:hs.K0nc, K0:hs.K0, ocr, ocExport:ocExportPair(l.oc),
     nu, nuSoilin, nu_ur:HS_NU_UR, Rf:HS_RF, pref:HS_PREF, beta, Edef, rShear,
     aE:+es.alpha.toFixed(3), family:es.family,
     sigV:+sigV.toFixed(1), u:+u.toFixed(1), sigVeff:+sigVeff.toFixed(1),
     psi, Emc:mc.E, EmcSource:mc.source, E_T13, E_el:mc.E_el, band,
-    options:layerOptionsInEffect(l, es.family, ctx),
+    options,
     drainage:plaxisDrainageType(l),
     notes,
     topTAW:taw(l.top), botTAW:taw(l.bot)

@@ -12,8 +12,9 @@
      3. Eoed,i = Es
      4. Eoed,ref = Eoed,i·((pref + a)/(σ'v0 + a))^m, a = c'·cot φ'
                                      PLAXIS Material Models Manual 2024.1, vgl. [152]
-     5. E50,ref = r·Eoed,ref         r = 1,0 (granular), 1,5 (cohesive)
-     6. Eur,ref = 3·E50,ref          PLAXIS Material Models Manual 2024.1, p. 69
+     5. E50,ref = r·Eoed,ref         r per stiffness class (CLASS_PARAMS)
+     6. Eur,ref = k·E50,ref          k per stiffness class (CLASS_PARAMS); method B: k = 3,
+                                     PLAXIS Material Models Manual 2024.1, p. 69
      7. E50,i, Eur,i at σ'3 = min(K0, 1)·σ'v0 (display and checks only);
         K0 = K0nc, or K0nc·√OCR for an overconsolidated layer (NBN EN 1997-1 eq. (9.1))
    Mohr-Coulomb: E NC of Tabel 13 (Richtlijnen beschoeiingen 2022, bijlage 4)
@@ -21,7 +22,8 @@
    ν = 0,3; E' = (26/35)·Es alongside.
 
    Rounding: Eoed,i, Eoed,ref, E50,ref, Eur,ref each to 1 kPa in that order,
-   half up (Number.toFixed); E50,i and Eur,i from the rounded reference values.
+   half up (Number.toFixed); Eur,ref = k·(rounded E50,ref); E50,i and Eur,i from
+   the rounded reference values.
    σ'v0, α, K0nc and the stress factors stay unrounded.
 ════════════════════════════════════════════════════════════════════════ */
 
@@ -29,7 +31,7 @@ export const HS_PREF = 100;       // kPa
 export const GAMMA_W = 9.81;      // kN/m³
 export const HS_NU_UR = 0.2;
 export const HS_RF = 0.9;
-export const HS_EUR_E50 = 3;
+export const HS_EUR_E50_METHOD_B = 3;   // method B: Eur,ref = 3·E50,ref, PLAXIS MM 2024.1 p. 69
 export const MC_NU = 0.3;
 export const OPEN_QC_MAX = 99;    // CAT marks an open qc class with qcMax 99
 
@@ -142,23 +144,29 @@ export function sb260Es({ type, subtype, rf, qc, plastic = false, transitionConf
   return { Es, alpha: Es / q, family };
 }
 
-/* ── Stiffness class: m and r ──────────────────────────────────────────
-   1–2 zand, grind, zand (lh)          m 0,50  r 1,0
-   3   leem, leem (zh)                 m 0,65  r 1,5
-   4   klei (zh)                       m 0,70  r 1,5
-   5   klei matig vast and stiffer     m 0,70  r 1,5
-   7   klei weinig vast, Soft clay     m 1,0   r 1,5
-   8   veen                            m 1,0   r 1,5
-   Class 6 (plastic) only changes α; m and r stay those of class 5 or 7.
+/* ── Stiffness class: m, r = E50,ref/Eoed,ref, k = Eur,ref/E50,ref ─────
+   class  rows; CPT type                               m     r    k   Eur/Eoed
+   1–2    zand, grind, grind (kh), zand (lh);          0,50  1,0  3   3
+          Sand, Gravel, Silty sand
+   3      leem, leem (zh); Sandy clay                  0,65  1,5  4   6
+   4–5    klei (zh), klei matig vast and stiffer; Clay 0,70  1,5  4   6
+   6      klei or leem with the option plastic         0,80  2,0  5   10
+   7      klei weinig vast; Soft clay                  1,0   2,0  5   10
+   8      veen; Peat / organic                         0,90  2,0  5   10
+   Sources: BGGG TA20 (2018), p. 92 (sand; silts and clays of low plasticity; highly plastic
+   silts and clays; peat and organic clay); BGGG TA02 (2011), p. 83 (sand E50 = Eoed,
+   Eur = 3·E50; clay E50 = 2·Eoed, Eur = 5·E50); BGGG TA16 (2015), p. 75 (soft soil, OCR = 1:
+   Eoed/E50/Eur 1/2/8 to 1/2/16; clay m = 1).
    Without a Tabel 3 subtype the class follows the CPT type. */
-/** @type {Record<string, {m:number, r:number}>} */
+/** @type {Record<string, {m:number, r:number, k:number, source:string}>} */
 const CLASS_PARAMS = {
-  '1-2': { m: 0.5, r: 1.0 },
-  3: { m: 0.65, r: 1.5 },
-  4: { m: 0.7, r: 1.5 },
-  5: { m: 0.7, r: 1.5 },
-  7: { m: 1.0, r: 1.5 },
-  8: { m: 1.0, r: 1.5 }
+  '1-2': { m: 0.5, r: 1.0, k: 3, source: 'BGGG TA20 (2018), p. 92; TA02 (2011), p. 83' },
+  3: { m: 0.65, r: 1.5, k: 4, source: 'BGGG TA20 (2018), p. 92' },
+  4: { m: 0.7, r: 1.5, k: 4, source: 'BGGG TA20 (2018), p. 92' },
+  5: { m: 0.7, r: 1.5, k: 4, source: 'BGGG TA20 (2018), p. 92' },
+  6: { m: 0.8, r: 2.0, k: 5, source: 'BGGG TA20 (2018), p. 92; TA02 (2011), p. 83' },
+  7: { m: 1.0, r: 2.0, k: 5, source: 'BGGG TA16 (2015), p. 75; TA02 (2011), p. 83' },
+  8: { m: 0.9, r: 2.0, k: 5, source: 'BGGG TA20 (2018), p. 92' }
 };
 
 /** @param {string|undefined} subtype */
@@ -166,8 +174,10 @@ export function isTable3Subtype(subtype){
   return /^(klei|leem|veen|zand|grind)\b/.test((subtype || '').toLowerCase());
 }
 
-/** @param {string|undefined} type @param {string|undefined} subtype */
-export function stiffnessClass(type, subtype){
+/** Stiffness class of a layer. plastic: high plasticity established (layer option plastic (MH/CH),
+    acting on klei and leem): class 6 instead of 3, 4, 5 or 7.
+    @param {string|undefined} type @param {string|undefined} subtype @param {boolean} [plastic] */
+export function stiffnessClass(type, subtype, plastic = false){
   const sub = (subtype || '').toLowerCase();
   /** @type {string|number} */
   let id;
@@ -183,6 +193,7 @@ export function stiffnessClass(type, subtype){
   else if(type === 'Clay') id = 5;
   else if(type === 'Sandy clay') id = 3;
   else id = '1-2';
+  if(plastic && (id === 3 || id === 4 || id === 5 || id === 7)) id = 6;
   return { id, ...CLASS_PARAMS[String(id)], fromTable3: isTable3Subtype(sub) };
 }
 
@@ -224,16 +235,16 @@ export function ocrAt(oc, sigVeff){
 
 /**
  * EsMPa: oedometer modulus at σ'v0 [MPa]; sigVeff [kPa]; c [kPa]; phi [°];
- * m, r: exponent and E50,ref/Eoed,ref; ocr: optional, for the checks only.
- * @param {{EsMPa:number, sigVeff:number, c:number, phi:number, m:number, r:number, ocr?:number|null}} input
+ * m, r, k: exponent, E50,ref/Eoed,ref and Eur,ref/E50,ref; ocr: optional, for the checks only.
+ * @param {{EsMPa:number, sigVeff:number, c:number, phi:number, m:number, r:number, k:number, ocr?:number|null}} input
  */
-export function hsChain({ EsMPa, sigVeff, c, phi, m, r, ocr = null }){
+export function hsChain({ EsMPa, sigVeff, c, phi, m, r, k, ocr = null }){
   const a = cCotPhi(c, phi);
   const ratioV = Math.max((sigVeff + a) / (HS_PREF + a), 0.05);
   const Eoed_i = roundKpa(EsMPa * 1000);
   const Eoed_ref = roundKpa(Eoed_i / Math.pow(ratioV, m));
   const E50_ref = roundKpa(r * Eoed_ref);
-  const Eur_ref = roundKpa(HS_EUR_E50 * E50_ref);
+  const Eur_ref = roundKpa(k * E50_ref);
   const K0nc = 1 - Math.sin(phi * Math.PI / 180);
   const K0 = ocr != null && ocr > 1 ? k0FromOcr(K0nc, ocr) : K0nc;
   // σ'3 is the minor principal stress (PLAXIS MM 2024.1 p. 68): σ'3 = min(K0, 1)·σ'v0

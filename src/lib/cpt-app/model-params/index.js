@@ -28,7 +28,7 @@ export {
 export { stressAt, layeredStressAt } from './stress.js';
 export { cptModelCtx } from './context.js';
 export {
-  hsParams, layerEs, layerOptionsInEffect, plaxisDrainageType, plaxisDefaultDrainageType
+  hsParams, layerEs, layerOptionsInEffect, layerStiffnessClass, plaxisDrainageType, plaxisDefaultDrainageType
 } from './hs-params.js';
 export * as hsStiffness from './hs-stiffness.js';
 export { khParams } from './kh-params.js';
